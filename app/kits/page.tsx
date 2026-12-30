@@ -1,3 +1,5 @@
+import AutoSubmitSelect from '@/components/AutoSubmitSelect'
+import FindBar, { FindCount } from '@/components/FindBar'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
@@ -55,21 +57,18 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
         </header>
         <Flash />
 
-        <form method="get" action="/kits" className="filter-panel">
+        <FindBar action="/kits">
           {seller && <input type="hidden" name="ch" value={seller} />}
-          <div className="filter-selects">
-            <select name="tinh" defaultValue={tinh} aria-label="Nhận hàng ở">
+            <AutoSubmitSelect name="tinh" all="" defaultValue={tinh} aria-label="Nhận hàng ở">
               <option value="">Mọi tỉnh thành</option>
               {Object.keys(REGION).map((r) => (
                 <optgroup key={r} label={REGION[r]}>
                   {provinces.filter((p) => p.region === r).map((p) => <option key={p.code} value={p.code}>{p.name_vi}{p.code === area ? ' (khu vực của tôi)' : ''}</option>)}
                 </optgroup>
               ))}
-            </select>
-            <button className="btn" type="submit">Lọc</button>
-          </div>
-          <p className="small muted m-0 mt-s">{kits.length} bộ kit đang bán{tinh ? ` gửi được tới ${provName.get(tinh)}` : ''}{seller && <> của một cửa hàng. <Link href="/kits">Xem mọi bộ kit</Link></>}</p>
-        </form>
+            </AutoSubmitSelect>
+        </FindBar>
+        <FindCount total={kits.length} noun={`bộ kit đang bán${tinh ? ` gửi được tới ${provName.get(tinh)}` : ''}${seller ? ' của một cửa hàng' : ''}`} on={!!(tinh || seller)} reset="/kits" />
 
         {kits.length === 0 ? (
           <div className="empty-state">
@@ -97,7 +96,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
                 <div className="offer-foot small">
                   <span className="muted">{k.seller?.display_name ?? 'Thành viên'}<TrustBadge t={trust.get(k.seller_id)} /> · {fmtTime(k.created_at)}</span>
                 </div>
-                {k.seller_id !== user?.id && <Link className="btn pill small-btn" href={`/kits/${k.id}/mua`}><Icon name="shopping_cart" /> Mua nhanh</Link>}
+                {k.seller_id !== user?.id && <Link className="btn small" href={`/kits/${k.id}/mua`}><Icon name="shopping_cart" /> Mua nhanh</Link>}
               </li>
             ))}
           </ul>
@@ -112,7 +111,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
             {isPremium ? ' Bạn đang có gói Pro nên đăng được ngay.' : ' Chỉ thành viên gói Pro đăng bán được.'}
           </p>
           {!!mine && <p className="small m-0 mt-s"><Link href="/cua-toi/don-hang?ban=1#bo-kit">Quản lý {mine} bộ kit của bạn</Link></p>}
-          {!isPremium && <p className="m-0 mt-s"><Link className="btn pill small-btn" href="/nang-cap#goi" data-pro="kit" aria-haspopup="dialog">Nâng cấp Pro</Link></p>}
+          {!isPremium && <p className="m-0 mt-s"><Link className="btn small" href="/nang-cap#goi" data-pro="kit" aria-haspopup="dialog">Nâng cấp Pro</Link></p>}
         </div>
         <div className="card panel tonal small">
           <h2 className="aside-title"><Icon name="warning" /> Lưu ý</h2>

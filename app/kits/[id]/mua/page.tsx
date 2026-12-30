@@ -93,7 +93,7 @@ export default async function KitCheckoutPage({ params, searchParams }: { params
             <h2 className="h3-size m-0 mt-s"><Icon name="shopping_cart" /> Đơn của bạn</h2>
             <KitQuote kitId={k.id} price={Number(k.price_vnd)} ship={k.ship_fee_vnd} quantity={qty} initial={quote!} />
             <p className="small muted m-0">Chỉ người bán thấy số điện thoại và địa chỉ của bạn. Người bán xác nhận đơn rồi gửi trong khoảng {k.prep_days} ngày.</p>
-            <button className="btn pill block" type="submit"><Icon name="shopping_cart" /> Đặt mua</button>
+            <button className="btn block" type="submit"><Icon name="shopping_cart" /> Đặt mua</button>
           </form>
           </>
         )}

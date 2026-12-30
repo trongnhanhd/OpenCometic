@@ -123,7 +123,7 @@ export default function LabelCharts({ inp, coverage, cat, labHref }: { inp: OptI
                   <span className="opt-badge"><Icon name={LEVEL[f.level].icon} /> {LEVEL[f.level].label}</span>
                   <div>
                     <strong className="small">{f.role}</strong>
-                    <p className="small mt-0 mb-0">{f.text}{f.fix && <> <span className="muted">→ {f.fix}</span></>}</p>
+                    <p className="small mt-0 mb-0">{f.text}{f.fix && <> <span className="muted"><Icon name="arrow_forward" /> {f.fix}</span></>}</p>
                   </div>
                 </li>
               ))}
@@ -133,7 +133,7 @@ export default function LabelCharts({ inp, coverage, cat, labHref }: { inp: OptI
             <p className="small m-xs"><strong>Có thể chỉnh:</strong> {sugg.map((x) => x.title.toLowerCase()).join('; ')}.</p>
           )}
           {labHref && (
-            <p className="small m-0"><Link className="btn pill small-btn" href={labHref}><Icon name="science" /> Mở bản ước lượng trong phòng pha chế</Link></p>
+            <p className="small m-0"><Link className="btn small" href={labHref}><Icon name="science" /> Mở bản ước lượng trong phòng pha chế</Link></p>
           )}
         </>
       )}

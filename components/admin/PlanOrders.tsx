@@ -28,10 +28,10 @@ export default function PlanOrders({ orders, planName, back }: { orders: PlanOrd
                 {o.status === 'paid' ? `Đã kích hoạt${o.paid_at ? `, ${day(o.paid_at)}` : ''}` : o.status !== 'pending' ? 'Đã huỷ' : (
                   <div className="promo-acts m-0">
                     <ConfirmForm action={movePlanOrder} ask={{ title: `Đã nhận ${formatVnd(o.price_vnd)} của ${who}?`, text: `${/^gói/i.test(name) ? name : `Gói ${name}`} được kích hoạt ngay. Chỉ bấm khi đã thấy khoản tiền có nội dung ${o.payment_code} trong tài khoản ngân hàng.`, yes: 'Đã nhận tiền' }}>
-                      {key}<input type="hidden" name="action" value="confirm_paid" /><button className="btn pill small-btn" type="submit">Đã nhận tiền</button>
+                      {key}<input type="hidden" name="action" value="confirm_paid" /><button className="btn small" type="submit">Đã nhận tiền</button>
                     </ConfirmForm>
                     <ConfirmForm action={movePlanOrder} ask={{ title: `Huỷ đơn ${o.payment_code} của ${who}?`, text: 'Người mua phải tạo đơn mới nếu vẫn muốn mua gói.', yes: 'Huỷ đơn', danger: true }}>
-                      {key}<input type="hidden" name="action" value="cancel" /><button className="btn secondary pill small-btn danger-btn" type="submit">Huỷ</button>
+                      {key}<input type="hidden" name="action" value="cancel" /><button className="btn secondary danger small" type="submit">Huỷ đơn</button>
                     </ConfirmForm>
                   </div>
                 )}

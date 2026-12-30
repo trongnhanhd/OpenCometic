@@ -1,6 +1,6 @@
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
-import { IconLink, StepNav } from '@/components/NavIcon'
+import { BackLink, StepNav } from '@/components/NavIcon'
 import { notFound } from 'next/navigation'
 import { loadRecipePage, recipeForMeta } from '@/lib/recipe-page'
 import { grams } from '@/lib/recipes'
@@ -43,7 +43,7 @@ export default async function PrintPage({
       <article>
         <h1>{r.title_vi}</h1>
         <p>Bản in công thức Pro chỉ dành cho thành viên Pro.</p>
-        <StepNav back={<IconLink href={`/recipes/${r.slug}`} icon="arrow_back" label="Quay lại công thức" />}><Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link></StepNav>
+        <StepNav back={<BackLink href={`/recipes/${r.slug}`} to="công thức" />}><Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link></StepNav>
       </article>
     )
   }
@@ -69,7 +69,7 @@ export default async function PrintPage({
   const page = (
     <article className="sheet">
       <div className="no-print row mb-m sheet-tools">
-        <IconLink href={`/recipes/${r.slug}`} icon="arrow_back" label="Quay lại công thức" />
+        <BackLink href={`/recipes/${r.slug}`} to="công thức" />
         <PrintButton />
         <form method="get" className="row small">
           <label>Cỡ mẻ (g) <input name="batch" inputMode="decimal" defaultValue={batch} size={6} /></label>
@@ -96,7 +96,7 @@ export default async function PrintPage({
       {!pro && (
         <p className="no-print notice small">
           Bạn đang xem bản in cơ bản: cảnh báo, bảng cân và các bước. Phiếu pha chế đầy đủ (danh sách dụng cụ, sơ đồ thứ tự, cột cân thực tế, ô ghi nhiệt độ và thời gian, nhật ký mẻ và theo dõi mẫu lưu) dành cho{' '}
-          <Link href="/nang-cap#goi" data-pro="print" aria-haspopup="dialog">thành viên Pro ✦</Link>.
+          <Link href="/nang-cap#goi" data-pro="print" aria-haspopup="dialog">thành viên Pro</Link>.
         </p>
       )}
 
@@ -107,13 +107,13 @@ export default async function PrintPage({
 
       {pro && <section className="sheet-block">
         <h2>2. Chuẩn bị dụng cụ</h2>
-        <p className="small muted mt-0">Đánh dấu khi đã có và đã sát khuẩn bằng cồn 70%. Dấu ★ là dụng cụ tác giả ghi; còn lại là bộ an toàn tối thiểu hoặc được nhắc tới trong các bước.</p>
+        <p className="small muted mt-0">Đánh dấu khi đã có và đã sát khuẩn bằng cồn 70%. Dấu sao là dụng cụ tác giả ghi; còn lại là bộ an toàn tối thiểu hoặc được nhắc tới trong các bước.</p>
         <ul className="sheet-tools-grid">
           {tools.map((t) => (
             <li key={t.id}>
               <span className="sheet-box" aria-hidden="true" />
               <EquipIcon id={t.id} size={28} />
-              <span className="small"><strong>{t.star && '★ '}{t.name}</strong>{t.note && <span className="tiny muted block">{t.note}</span>}</span>
+              <span className="small"><strong>{t.star && <><Icon name="star" fill /> </>}{t.name}</strong>{t.note && <span className="tiny muted block">{t.note}</span>}</span>
             </li>
           ))}
         </ul>

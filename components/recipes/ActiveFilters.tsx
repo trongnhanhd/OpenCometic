@@ -15,7 +15,7 @@ export default function ActiveFilters<T>({ chips, none, apply }: { chips: Filter
           </li>
         ))}
       </ul>
-      {chips.length > 1 && <button type="button" className="link-btn small" onClick={() => apply(none)}>Xoá tất cả</button>}
+      {chips.length > 1 && <button type="button" className="small link-btn" onClick={() => apply(none)}>Bỏ lọc</button>}
     </div>
   )
 }

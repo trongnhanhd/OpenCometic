@@ -41,7 +41,7 @@ Nghiên cứu đáng chú ý nhất đăng [cuối tháng 12/2025](https://www.m
 
 ## Tự pha serum PDRN được không
 
-Được, nếu bạn mua đúng nguyên liệu mỹ phẩm để bôi. Bột natri DNA tan trong nước, liều thường dùng 0,1 đến 2%. Lời khuyên của chúng tôi:
+Được, nếu bạn mua đúng nguyên liệu mỹ phẩm để bôi. Bột natri DNA tan trong nước, liều thường dùng 0,1 đến 2%. Lời khuyên của OpenCosmetic:
 
 1. Bắt đầu từ [serum cấp ẩm natri hyaluronat](/recipes/serum-cap-am-hyaluronic). Nền này đã đủ tốt khi chưa có PDRN.
 2. Thay 0,5% nước bằng 0,5% natri DNA. Rắc từ từ, khuấy nhẹ, chờ tan hết.

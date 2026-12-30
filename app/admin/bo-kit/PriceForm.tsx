@@ -16,7 +16,7 @@ export default function PriceForm({ children, nav }: { children: ReactNode; nav:
       {children}
       {result && !busy && <p className={result.ok ? 'ok' : 'error'} role={result.ok ? 'status' : 'alert'}>{result.message}</p>}
       <div className="promo-acts">
-        <button className="btn pill" type="submit" disabled={busy}>{busy ? 'Đang lưu…' : 'Lưu các món trên trang này'}</button>
+        <button className="btn" type="submit" disabled={busy}>{busy ? 'Đang lưu…' : 'Lưu các món trên trang này'}</button>
         {nav}
       </div>
     </form>

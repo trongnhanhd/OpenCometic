@@ -72,7 +72,7 @@ Nhãn cần có tên và chức năng sản phẩm, hướng dẫn dùng, thành
 
 Không ghi “trị”, “chữa”, “đặc trị”, “kháng viêm”, “thay thế thuốc”. Quảng cáo khiến người mua hiểu nhầm mỹ phẩm là thuốc bị cấm.
 
-> Quy định đang thay đổi. Bộ Y tế đã công bố [dự thảo nghị định mới về quản lý mỹ phẩm](https://luat7s.com/quy-dinh-dieu-kien-san-xuat-my-pham) trong năm 2026. Khi bài này được viết, chúng tôi chưa thấy bản chính thức ban hành. Hãy hỏi Sở Y tế nơi bạn đặt cơ sở trước khi nộp hồ sơ.
+> Quy định đang thay đổi. Bộ Y tế đã công bố [dự thảo nghị định mới về quản lý mỹ phẩm](https://luat7s.com/quy-dinh-dieu-kien-san-xuat-my-pham) trong năm 2026. Khi bài này được viết, OpenCosmetic chưa thấy bản chính thức ban hành. Hãy hỏi Sở Y tế nơi bạn đặt cơ sở trước khi nộp hồ sơ.
 
 ## Câu hỏi thường gặp
 

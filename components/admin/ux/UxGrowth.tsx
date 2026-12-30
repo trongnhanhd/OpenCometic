@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import { shortDay } from '@/lib/reminders'
 import { pct, type Growth } from '@/lib/ux-insight'
 
@@ -16,7 +17,7 @@ export default function UxGrowth({ g }: { g: Growth }) {
         {g.back.map((b) => (
           <div key={b.week} className="stat-box">
             <span className="small muted">Còn quay lại ở tuần {b.week}</span>
-            <strong>{b.of ? pct(b.back / b.of) : '–'}</strong>
+            <strong>{b.of ? pct(b.back / b.of) : <Empty />}</strong>
             <span className="small muted">{b.of ? `${nf(b.back)} trên ${nf(b.of)} tài khoản${b.of < FEW ? ', còn ít' : ''}` : 'chưa đủ thời gian'}</span>
           </div>
         ))}

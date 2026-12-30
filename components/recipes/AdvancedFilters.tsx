@@ -42,7 +42,7 @@ export default function AdvancedFilters({ value, tags, onApply }: { value: Libra
           <p className="tiny muted">Công thức có đủ mọi tính chất bạn chọn.</p>
           <div className="check-chips roomy">{tags.map((t) => chip('tag', t.id, t.label_vi))}</div>
         </fieldset>
-        {count > 0 && <button type="button" className="link-btn small" onClick={() => onApply({ kv: [], tag: [] })}>Bỏ chọn {count} mục</button>}
+        {count > 0 && <button type="button" className="small link-btn" onClick={() => onApply({ kv: [], tag: [] })}>Bỏ chọn {count} mục</button>}
       </div>
     </>
   )

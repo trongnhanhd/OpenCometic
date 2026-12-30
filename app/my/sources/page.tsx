@@ -135,7 +135,7 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
                   <dl className="facts">
                     {s.ingredient_id && <><dt>Tương đương</dt><dd><Link href={`/ingredients/${s.ingredient_id}`}>{nameOf.get(s.ingredient_id) ?? s.ingredient_id}</Link></dd></>}
                     {s.origin_note && <><dt>Lấy ở đâu</dt><dd>{s.origin_note}</dd></>}
-                    {c != null && <><dt>Giá vốn</dt><dd className="mono">{vnd(c)} / 100 g</dd></>}
+                    {c != null && <><dt>Giá vốn</dt><dd className="mono">{vnd(c)}/100 g</dd></>}
                     {s.ingredient_id && (() => {
                       const m = market.get(s.ingredient_id)
                       if (!m) return <><dt>Trên thị trường</dt><dd className="small muted">Chưa ai báo giá · <Link href={`/ingredients/${s.ingredient_id}#noi-mua`}>nơi bán</Link></dd></>
@@ -143,7 +143,7 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
                       const diff = c != null && mk > 0 ? Math.round(((c - mk) / mk) * 100) : null
                       return (
                         <><dt>Trên thị trường</dt><dd>
-                          <span className="mono">từ {per100g(m.vndPerG)} / 100 g</span>
+                          <span className="mono">từ {per100g(m.vndPerG)}/100 g</span>
                           {diff != null && <span className={diff <= 0 ? 'ok-text' : 'warn-text'}> · nguồn của bạn {c === 0 ? 'gần như không tốn tiền' : diff <= 0 ? `rẻ hơn ${-diff} %` : `đắt hơn ${diff} %`}</span>}
                           {' · '}<Link href={`/ingredients/${s.ingredient_id}#noi-mua`}>nơi bán</Link>
                         </dd></>
@@ -185,29 +185,29 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
                   )}
                   <div className="row-actions">
                     {s.ingredient_id && (s.stage === 'researching' || s.kind === 'bought') && (
-                      <Link className="btn secondary pill small-btn" href={`/shopping?d=${encodeURIComponent(`${s.ingredient_id.replace(/^ing_/, '')}:100`)}&dg=30&dn=${encodeURIComponent(`Mua thử: ${s.name}`)}&own=0`}>
+                      <Link className="btn secondary small" href={`/shopping?d=${encodeURIComponent(`${s.ingredient_id.replace(/^ing_/, '')}:100`)}&dg=30&dn=${encodeURIComponent(`Mua thử: ${s.name}`)}&own=0`}>
                         <Icon name="shopping_cart" /> Mua thử để so sánh
                       </Link>
                     )}
                     {s.ingredient_id && (
-                      <Link className="btn secondary pill small-btn" href={`/ingredients?tray=${encodeURIComponent(trayString([s.ingredient_id]))}#khay`}>
+                      <Link className="btn secondary small" href={`/ingredients?tray=${encodeURIComponent(trayString([s.ingredient_id]))}#khay`}>
                         <Icon name="science" /> Lên công thức với nguồn này
                       </Link>
                     )}
                     {(s.method || s.research || usesOf(s.id).length > 0) && (
-                      <Link className="btn secondary pill small-btn" href={`/community/new?src=${s.id}`}><Icon name="forum" /> Chia sẻ kết quả</Link>
+                      <Link className="btn secondary small" href={`/community/new?src=${s.id}`}><Icon name="forum" /> Chia sẻ kết quả</Link>
                     )}
                     <details className="source-edit">
-                      <summary className="btn secondary pill small-btn">Sửa</summary>
+                      <summary className="btn secondary small">Sửa</summary>
                       <form action={updateSource} className="card stack mt-s">
                         <input type="hidden" name="id" value={s.id} />
                         <SourceFields s={s} nameOf={nameOf} />
-                        <button className="btn pill" type="submit">Lưu thay đổi</button>
+                        <button className="btn" type="submit">Lưu thay đổi</button>
                       </form>
                     </details>
                     <form action={deleteSource}>
                       <input type="hidden" name="id" value={s.id} />
-                      <button className="link-btn small" type="submit">Xoá</button>
+                      <button className="small link-btn" type="submit">Xoá</button>
                     </form>
                   </div>
                 </article>
@@ -219,7 +219,7 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
             <h2 id="them-h">Thêm nguồn nguyên liệu</h2>
             <form action={addSource} className="card stack">
               <SourceFields nameOf={nameOf} ing={preIng} />
-              <button className="btn pill" type="submit"><Icon name="add_circle" /> Thêm vào sổ</button>
+              <button className="btn" type="submit"><Icon name="add_circle" /> Thêm vào sổ</button>
             </form>
           </section>
         </div>
@@ -236,7 +236,7 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
             {usable.length ? (
               <>
                 <p className="small">{usable.map((id) => nameOf.get(id) ?? id).join(', ')}</p>
-                <Link className="btn pill block" href={`/ingredients?tray=${encodeURIComponent(trayString(usable))}#khay`}>Cho cả vào khay công thức</Link>
+                <Link className="btn block" href={`/ingredients?tray=${encodeURIComponent(trayString(usable))}#khay`}>Cho cả vào khay công thức</Link>
               </>
             ) : (
               <p className="small muted">Chưa có. Đặt trạng thái “Đang thử” hoặc “Đang dùng” và chọn nguyên liệu tương đương để dùng ở đây.</p>

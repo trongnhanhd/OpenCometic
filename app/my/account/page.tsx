@@ -12,9 +12,9 @@ export const metadata = { title: 'Tài khoản và bảo mật' }
 
 const PROVIDER_LABEL: Record<string, string> = { email: 'Liên kết email', google: 'Google', facebook: 'Facebook' }
 const fmt = (ts: string | null | undefined) =>
-  ts ? new Date(ts).toLocaleString('vi-VN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }) : '—'
+  ts ? new Date(ts).toLocaleString('vi-VN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }) : '–'
 const fmtDay = (ts: string | null | undefined) =>
-  ts ? new Date(ts).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '—'
+  ts ? new Date(ts).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '–'
 
 export default async function AccountPage() {
   const { supabase, user, profile, premiumUntil, isAdmin } = await getViewer()
@@ -71,10 +71,10 @@ export default async function AccountPage() {
           <form action={changeEmail} className="stack mt-s">
             <label className="field">Email mới<input name="email" type="email" required maxLength={254} autoComplete="email" placeholder="ban@vidu.com" /></label>
             <p className="small muted m-0">
-              Chúng tôi gửi liên kết xác nhận tới email mới (và có thể cả email cũ). Email chỉ đổi sau khi bạn bấm liên kết.
+              OpenCosmetic gửi liên kết xác nhận tới email mới (và có thể cả email cũ). Email chỉ đổi sau khi bạn bấm liên kết.
               {providers.some((p) => p !== 'email') && ' Đăng nhập bằng Google hoặc Facebook vẫn dùng được như cũ.'}
             </p>
-            <div><button className="btn pill" type="submit">Gửi liên kết xác nhận</button></div>
+            <div><button className="btn" type="submit">Gửi liên kết xác nhận</button></div>
           </form>
         </details>
         <p className="small muted mb-0">
@@ -98,7 +98,7 @@ export default async function AccountPage() {
         </p>
         <form action={setReminderEmails} className="row-actions">
           <span className={`chip${muted ? '' : ' mint'}`}>{muted ? 'Đang tắt' : 'Đang bật'}</span>
-          <button className="btn secondary pill" type="submit" name="on" value={muted ? '1' : '0'}>{muted ? 'Bật thư nhắc' : 'Tắt thư nhắc'}</button>
+          <button className="btn secondary" type="submit" name="on" value={muted ? '1' : '0'}>{muted ? 'Bật thư nhắc' : 'Tắt thư nhắc'}</button>
         </form>
       </section>
 
@@ -109,7 +109,7 @@ export default async function AccountPage() {
         </p>
         <form action={setNewsletter} className="row-actions">
           <span className={`chip${subscribed ? ' mint' : ''}`}>{subscribed ? 'Đang nhận' : 'Chưa đăng ký'}</span>
-          <button className="btn secondary pill" type="submit" name="on" value={subscribed ? '0' : '1'}>{subscribed ? 'Huỷ nhận bản tin' : 'Nhận bản tin'}</button>
+          <button className="btn secondary" type="submit" name="on" value={subscribed ? '0' : '1'}>{subscribed ? 'Huỷ nhận bản tin' : 'Nhận bản tin'}</button>
         </form>
       </section>
 
@@ -117,8 +117,8 @@ export default async function AccountPage() {
         <h2 id="h-phien"><Icon name="devices" /> Phiên đăng nhập</h2>
         <p className="small muted">Nếu bạn từng đăng nhập trên máy lạ hoặc làm mất điện thoại, đăng xuất mọi thiết bị khác. Phiên trên trình duyệt này vẫn giữ.</p>
         <div className="row-actions">
-          <form action={signOutOthers}><button className="btn secondary pill" type="submit">Đăng xuất các thiết bị khác</button></form>
-          <form action="/auth/signout" method="post"><button className="btn secondary pill" type="submit">Đăng xuất trên máy này</button></form>
+          <form action={signOutOthers}><button className="btn secondary" type="submit">Đăng xuất các thiết bị khác</button></form>
+          <form action="/auth/signout" method="post"><button className="btn secondary" type="submit">Đăng xuất trên máy này</button></form>
         </div>
       </section>
 
@@ -128,7 +128,7 @@ export default async function AccountPage() {
           Tải một tệp JSON gồm hồ sơ, công thức (kèm nguyên liệu và các bước), nhật ký mẻ, kết quả thử ổn định, hồ sơ PIF, hồ sơ da, tủ nguyên liệu,
           nguồn và giá riêng, bài viết, bình luận, đánh giá, đơn gói Pro và thông báo của bạn.
         </p>
-        <a className="btn secondary pill" href="/my/account/export" download><Icon name="download" /> Tải dữ liệu (JSON)</a>
+        <a className="btn secondary" href="/my/account/export" download><Icon name="download" /> Tải dữ liệu (JSON)</a>
       </section>
 
       <section className="card account-section danger-zone" id="xoa-tai-khoan" aria-labelledby="h-xoa">
@@ -154,7 +154,7 @@ export default async function AccountPage() {
             <summary>Tôi muốn xoá tài khoản</summary>
             <form action={deleteAccount} className="stack mt-s">
               <label className="field"><span>Gõ <strong>XOÁ</strong> để xác nhận</span><input name="confirm" required autoComplete="off" spellCheck={false} /></label>
-              <div><button className="btn danger pill" type="submit">Xoá vĩnh viễn tài khoản</button></div>
+              <div><button className="btn danger" type="submit">Xoá vĩnh viễn tài khoản</button></div>
             </form>
           </details>
         )}

@@ -123,7 +123,7 @@ const PUBLISHER = { '@type': 'Organization', name: 'OpenCosmetic', url: `${SITE_
 const atMorning = (day: string) => `${day}T08:00:00+07:00`
 
 /** Người phụ trách chuyên môn của blog: hiện ở đầu mỗi bài, ở trang Giới thiệu và trong dữ liệu cho Google */
-export const BLOG_EDITOR = { name: 'Nguyễn Trọng Nhàn', role: 'R&D hóa mỹ phẩm' }
+export const BLOG_EDITOR = { name: 'Nguyễn Trọng Nhàn', role: 'R&D hoá mỹ phẩm' }
 
 /** Bài blog theo schema.org/BlogPosting. Tác giả là nhóm biên tập; người phụ trách chuyên môn là editor, không ghi là đã duyệt từng bài. */
 export const articleLd = (a: { title: string; description: string; path: string; published: string; updated?: string; section: string; words: number }) => ({

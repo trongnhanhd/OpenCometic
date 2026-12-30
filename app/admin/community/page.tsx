@@ -43,8 +43,8 @@ export default async function AdminCommunityPage({ searchParams }: { searchParam
               <input type="hidden" name="id" value={p.id} />
               <input type="hidden" name="back" value="admin" />
               <input name="note" placeholder="Ghi chú (không bắt buộc)" maxLength={500} />
-              <button className="btn small-btn" type="submit" name="status" value="visible">{status === 'hidden' ? 'Hiện lại' : 'Duyệt'}</button>
-              {status !== 'hidden' && <button className="btn secondary small-btn" type="submit" name="status" value="hidden">Ẩn</button>}
+              <button className="btn small" type="submit" name="status" value="visible">{status === 'hidden' ? 'Hiện lại' : 'Duyệt'}</button>
+              {status !== 'hidden' && <button className="btn secondary small" type="submit" name="status" value="hidden">Ẩn</button>}
             </form>
           </li>
         ))}

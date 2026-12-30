@@ -85,11 +85,11 @@ export default function LabelScan({ name, action, open, onClose, onRead }: { /**
         {error && <p className="error m-0" role="alert">{error}</p>}
         <div className="formula-tools">
           {step ? (
-            <button type="button" className="btn secondary pill small-btn" onClick={() => { job.current?.abort(); setStep(null) }}>Dừng</button>
+            <button type="button" className="btn secondary small" onClick={() => { job.current?.abort(); setStep(null) }}>Dừng</button>
           ) : (
             <>
-              <label className="btn pill small-btn formula-upload scan-camera"><Icon name="photo_camera" /> {photo ? 'Chụp lại' : 'Chụp ảnh'}<input type="file" accept="image/*" capture="environment" onChange={read} className="sr-only" /></label>
-              <label className="btn secondary pill small-btn formula-upload"><Icon name="assignment" /> {photo ? 'Chọn ảnh khác' : 'Chọn ảnh có sẵn'}<input type="file" accept="image/*" onChange={read} className="sr-only" /></label>
+              <label className="btn small formula-upload scan-camera"><Icon name="photo_camera" /> {photo ? 'Chụp lại' : 'Chụp ảnh'}<input type="file" accept="image/*" capture="environment" onChange={read} className="sr-only" /></label>
+              <label className="btn secondary small formula-upload"><Icon name="assignment" /> {photo ? 'Chọn ảnh khác' : 'Chọn ảnh có sẵn'}<input type="file" accept="image/*" onChange={read} className="sr-only" /></label>
             </>
           )}
         </div>

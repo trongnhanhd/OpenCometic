@@ -79,7 +79,7 @@ export default function ProfileFit(props: {
                 {(['1', '0', '-1'] as const).map((v) => [v, FEEDBACK[v]] as const).map(([v, t]) => (
                   <button key={v} type="submit" name="verdict" value={v} className={`btn small${mine && String(mine.verdict) === v ? '' : ' secondary'}`}>{t}</button>
                 ))}
-                {mine && <button type="submit" name="verdict" value="" className="btn small danger">Xoá ghi nhận</button>}
+                {mine && <button type="submit" name="verdict" value="" className="btn secondary danger small">Xoá ghi nhận</button>}
               </div>
               <p className="muted mt-xs">Ghi nhận được tổng hợp ẩn danh theo loại da để người khác tham khảo.</p>
             </form>

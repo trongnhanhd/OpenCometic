@@ -52,7 +52,7 @@ export default function NavGroup({ group }: { group: Menu }) {
       <div className="nav-panel group-panel">
         {items.map((f) => (
           <Link key={f.key} href={f.href} onClick={() => setOpen(false)} className={hit(f.href) ? 'active' : undefined} aria-current={hit(f.href) ? 'page' : undefined}>
-            <span className="group-item-title">{f.label}{f.pro && <span className="mega-pro" title={en ? 'Pro plan' : 'Gói Pro'}> ✦</span>}</span>
+            <span className="group-item-title">{f.label}{f.pro && <span className="mega-pro">Pro</span>}</span>
             <span className="group-item-desc">{f.desc}</span>
           </Link>
         ))}

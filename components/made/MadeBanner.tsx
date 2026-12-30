@@ -34,7 +34,7 @@ export default function MadeBanner({ quote: q, slug, admin = false }: { quote: M
           <strong>{g.people} người đang đặt làm chung ở {g.maker?.name ?? 'OpenCosmetic'}</strong>
           <div className="small muted">Vào cùng thì 50 g còn {formatVnd(groupShare(g, g.price_pct, withMe(g, 50, 1), 50, 1))}, khoá đơn sau <Countdown until={g.closes_at} />{!q.open && '. Đang tắt: chỉ quản trị viên thấy ô này'}</div>
         </div>
-        <MadeLink className="btn pill small-btn" href={groupHref(g)}>Đặt chung</MadeLink>
+        <MadeLink className="btn small" href={groupHref(g)}>Đặt chung</MadeLink>
       </div>
     )
   return (
@@ -44,7 +44,7 @@ export default function MadeBanner({ quote: q, slug, admin = false }: { quote: M
         <strong>Không có thời gian pha? {q.makers.length > 0 ? 'Chọn nơi làm sẵn cho bạn' : 'OpenCosmetic làm sẵn cho bạn'}</strong>
         <div className="small muted">Từ {formatVnd(madeFrom(q))} cho 50 g, {q.makers.length > 0 ? 'cửa hàng và chuyên gia đã được xác nhận' : `làm trong khoảng ${q.lead_days} ngày`}{!q.open && '. Đang tắt: chỉ quản trị viên thấy ô này'}</div>
       </div>
-      <MadeLink className="btn pill small-btn" href={`/recipes/${slug}/dat-lam`} />
+      <MadeLink className="btn small" href={`/recipes/${slug}/dat-lam`} />
     </div>
   )
 }

@@ -1,8 +1,9 @@
+import Empty from '@/components/Empty'
+import FindBar, { FindCount } from '@/components/FindBar'
 import Link from '@/components/Link'
 import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import { Pager } from '@/components/NavIcon'
 import type { Metadata } from 'next'
-import Icon from '@/components/Icon'
 import TabStrip from '@/components/TabStrip'
 import { getViewer } from '@/lib/supabase/server'
 import { CATALOG_FN_VI, normalize } from '@/lib/analyze'
@@ -111,8 +112,6 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
     return `/giai-ma-nhan/danh-muc${s ? `?${s}` : ''}#danh-sach`
   }
   const at = (n: number) => href({ q, chu: letter, trang: n })
-  // Dãy số trang gọn: đầu, cuối và 2 trang quanh trang hiện tại
-  const nums = [...new Set([1, page - 2, page - 1, page, page + 1, page + 2, pages])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b)
 
   return (
     <>
@@ -121,26 +120,20 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
         <p className="lead">Các tên INCI mà trang Phân tích nhận ra, lấy từ thư viện và danh mục CosIng của EU; bấm một tên để xem thông tin.</p>
       </header>
 
-      <form method="get" action="/giai-ma-nhan/danh-muc#danh-sach" className="filter-panel card">
-        <div className="row wrap-row">
-          <AutoSubmitSearch className="search-pill" name="q" value={q} placeholder="Tìm tên INCI hoặc tên tiếng Việt, ví dụ niacinamide, rau má" aria-label="Tìm chất" />
-          <button className="btn pill" type="submit"><Icon name="search" /> Tìm</button>
-          {(q || letter) && <Link className="btn secondary pill" href="/giai-ma-nhan/danh-muc">Xoá lọc</Link>}
-        </div>
+      <FindBar action="/giai-ma-nhan/danh-muc"><AutoSubmitSearch value={q} placeholder="Tìm tên INCI hoặc tên tiếng Việt: niacinamide, rau má…" /></FindBar>
         <TabStrip className="chips letter-chips" label="Lọc theo chữ cái đầu" current={q ? 'q' : letter ?? ''}>
           <Link className={`chip${!letter && !q ? ' active' : ''}`} aria-current={!letter && !q ? 'page' : undefined} href={href({})}>Tất cả</Link>
           {LETTERS.map((l) => <Link key={l} className={`chip${letter === l ? ' active' : ''}`} aria-current={letter === l ? 'page' : undefined} href={href({ chu: l })}>{l}</Link>)}
           <Link className={`chip${letter === '#' ? ' active' : ''}`} aria-current={letter === '#' ? 'page' : undefined} href={href({ chu: '#' })} title="Tên bắt đầu bằng số hoặc ký hiệu">0–9</Link>
         </TabStrip>
-      </form>
 
       <div className="section-head" id="danh-sach">
         <h2>{q ? `Kết quả cho “${q}”` : letter ? `Chữ ${letter === '#' ? '0–9' : letter}` : 'Tất cả'}</h2>
-        <span className="count-pill">{list.length.toLocaleString('vi-VN')} chất</span>
       </div>
+      <FindCount total={list.length} noun="chất" on={!!(q || letter)} reset="/giai-ma-nhan/danh-muc" />
 
       {list.length === 0 ? (
-        <p className="card tonal small">Không thấy chất nào. Thử tên INCI khác, bỏ dấu gạch nối, hoặc tìm theo tên tiếng Việt.</p>
+        <p className="empty-state">Không có chất nào khớp. Thử tên INCI khác, bỏ dấu gạch nối, hoặc tìm theo tên tiếng Việt.</p>
       ) : (
         <div className="table-wrap data-table">
           <table className="small inci-list">
@@ -159,7 +152,7 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
                     <div className="muted">{r.vi ?? 'Danh mục CosIng (EU)'}</div>
                   </td>
                   <td>
-                    {r.functions.slice(0, 2).join(', ') || <span className="muted">–</span>}
+                    {r.functions.slice(0, 2).join(', ') || <Empty />}
                     {r.functions.length > 2 && <span className="muted"> +{r.functions.length - 2}</span>}
                   </td>
                   <td>
@@ -172,21 +165,7 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
         </div>
       )}
 
-      {pages > 1 && (
-        <Pager prev={page > 1 ? at(page - 1) : null} next={page < pages ? at(page + 1) : null}>
-          <span className="small muted">
-            Trang <strong>{page}</strong>/{pages} · {(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, list.length)} trong {list.length.toLocaleString('vi-VN')}
-            <span className="pager-pages">
-              {nums.map((n, i) => (
-                <span key={n}>
-                  {i > 0 && n - nums[i - 1] > 1 && <span className="muted">…</span>}
-                  {n === page ? <strong className="chip active">{n}</strong> : <Link className="chip" href={at(n)}>{n}</Link>}
-                </span>
-              ))}
-            </span>
-          </span>
-        </Pager>
-      )}
+      <Pager page={page} pages={pages} href={at} total={list.length} per={PER_PAGE} noun="chất" />
       <p className="muted small">
         Nguồn danh mục: CosIng (Uỷ ban châu Âu) qua{' '}
         <a href="https://github.com/openfoodfacts/openfoodfacts-server" target="_blank" rel="noopener noreferrer">Open Food Facts</a>. Chất trong

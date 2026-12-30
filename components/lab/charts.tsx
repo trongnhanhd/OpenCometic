@@ -1,10 +1,12 @@
 'use client'
 
+import Empty from '@/components/Empty'
 import { useState, type ReactNode } from 'react'
 import { SKIN_TYPE, label } from '@/lib/labels'
 import { verdictClass } from '@/lib/skin'
 import { EVIDENCE } from '@/lib/skin-research'
 import { skinVerdict, type ActiveDose, type Contribution, type PhBand, type SkinResult, type TraitDose } from '@/lib/lab'
+import Icon from '@/components/Icon'
 
 const vn = (x: number, d = 2) => x.toLocaleString('vi-VN', { maximumFractionDigits: d })
 const signed = (x: number) => (x > 0 ? '+' : x < 0 ? '−' : '') + vn(Math.abs(x), 1)
@@ -112,7 +114,7 @@ export function ContributionChart({ scores, initial }: { scores: SkinResult[]; i
       table={
         <table className="compare-table small">
           <thead><tr><th>Đặc tính</th><th>Từ nguyên liệu</th><th className="num">Điểm</th></tr></thead>
-          <tbody>{rows.map((r) => <tr key={r.code}><td>{r.label}</td><td>{r.names || '–'}</td><td className="num">{signed(r.pts)}</td></tr>)}</tbody>
+          <tbody>{rows.map((r) => <tr key={r.code}><td>{r.label}</td><td>{r.names || <Empty />}</td><td className="num">{signed(r.pts)}</td></tr>)}</tbody>
         </table>
       }
     >
@@ -155,7 +157,7 @@ export function TraitDoseChart({ doses, needed }: { doses: TraitDose[]; needed: 
   return (
     <Chart
       title="Mức đặc tính trong công thức"
-      sub="100% là liều cho tác dụng đầy đủ của đặc tính đó. Dấu ★ là đặc tính giúp vấn đề da trong hồ sơ."
+      sub="100% là liều cho tác dụng đầy đủ của đặc tính đó. Dấu sao là đặc tính giúp vấn đề da trong hồ sơ."
       table={
         <table className="compare-table small">
           <thead><tr><th>Đặc tính</th><th className="num">Mức</th><th>Từ nguyên liệu</th><th>Vấn đề da</th></tr></thead>
@@ -167,7 +169,7 @@ export function TraitDoseChart({ doses, needed }: { doses: TraitDose[]; needed: 
         <div className="hbars compact">
           {doses.map((d) => (
             <div key={d.code} className="hbar-row" {...tip.on(<><strong>{d.name_vi}: {Math.round(d.dose * 100)}%</strong><div>Từ: {d.names}</div>{needed[d.code] && <div>Giúp: {needed[d.code].join(', ')}</div>}</>)}>
-              <span className="hbar-label">{needed[d.code] && <span className="need" aria-label="cần cho hồ sơ">★ </span>}{d.name_vi}</span>
+              <span className="hbar-label">{needed[d.code] && <><Icon name="star" fill className="need" label="cần cho hồ sơ" /> </>}{d.name_vi}</span>
               <span className="hbar-track"><span className="hbar-fill" style={{ width: `${d.dose * 100}%` }} /></span>
               <span className="hbar-value">{Math.round(d.dose * 100)}%</span>
             </div>

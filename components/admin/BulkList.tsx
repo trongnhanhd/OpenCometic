@@ -91,7 +91,7 @@ export default function BulkList({ rows, actions, primary, run, noun }: { rows: 
           {chosen.length ? `Đã chọn ${chosen.length}` : 'Chọn cả trang'}
         </label>
         {chosen.length === 0 && ready.length > 0 && ready.length < rows.length && (
-          <button type="button" className="btn secondary small pill" onClick={() => setPicked(ready.map((r) => r.id))}>Chọn {ready.length} mục sẵn sàng</button>
+          <button type="button" className="btn secondary small" onClick={() => setPicked(ready.map((r) => r.id))}>Chọn {ready.length} mục sẵn sàng</button>
         )}
         {chosen.length > 0 && (
           <>
@@ -99,7 +99,7 @@ export default function BulkList({ rows, actions, primary, run, noun }: { rows: 
               const ok = able(chosen, a.key)
               return (
                 <button key={a.key} type="button" disabled={busy || !ok.length} onClick={() => press(a, ok)}
-                  className={`btn small pill${a.danger ? ' danger' : a.key === primary ? '' : ' secondary'}`}
+                  className={`btn small${a.danger ? ' danger' : a.key === primary ? '' : ' secondary'}`}
                   title={ok.length < chosen.length ? `${chosen.length - ok.length} mục đã chọn không làm được thao tác này` : undefined}>
                   <Icon name={a.icon} /> {a.label}{ok.length < chosen.length ? ` (${ok.length})` : ''}
                 </button>
@@ -118,7 +118,7 @@ export default function BulkList({ rows, actions, primary, run, noun }: { rows: 
               {actions.filter((a) => a.key in r.can).map((a) => {
                 const why = able([r], a.key).length ? null : (r.can[a.key] as string)
                 return a.key === primary
-                  ? <button key={a.key} type="button" className="btn small pill" disabled={busy || !!why} title={why ?? undefined} onClick={() => press(a, [r])}>{a.label}</button>
+                  ? <button key={a.key} type="button" className="btn secondary small" disabled={busy || !!why} title={why ?? undefined} onClick={() => press(a, [r])}>{a.label}</button>
                   : <button key={a.key} type="button" className={`bulk-ic${a.danger ? ' danger' : ''}`} disabled={busy || !!why} title={why ?? a.label} aria-label={`${a.label}: ${r.title}`} onClick={() => press(a, [r])}><Icon name={a.icon} /></button>
               })}
             </div>
@@ -156,8 +156,8 @@ export default function BulkList({ rows, actions, primary, run, noun }: { rows: 
               </label>
             )}
             <div className="row bulk-foot">
-              <button type="button" className="btn secondary small pill" onClick={() => dialog.current?.close()}>Thôi</button>
-              <button type="submit" className={`btn small pill${ask.action.danger ? ' danger' : ''}`}
+              <button type="button" className="btn secondary small" onClick={() => dialog.current?.close()}>Thôi</button>
+              <button type="submit" className={`btn small${ask.action.danger ? ' danger' : ''}`}
                 disabled={(!!ask.action.ask.confirm && foldVi(typed.trim()) !== foldVi(ask.action.ask.confirm)) || blocked}>{ask.action.label}</button>
             </div>
           </form>

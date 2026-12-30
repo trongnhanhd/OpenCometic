@@ -1,9 +1,12 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
 import { loadRecipePage, recipeForMeta } from '@/lib/recipe-page'
 import { RECIPE_STATUS, label } from '@/lib/labels'
 import { STAGES, evolution, loadLifecycle, stageIndex } from '@/lib/lifecycle'
 import { FeedbackChart } from '@/components/lifecycle/VersionCharts'
+import Icon, { type IconName } from '@/components/Icon'
+import { Star } from '@/components/Stars'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 const date = (s: string | null) => (s ? new Date(s).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : null)
 const days = (a: string, b: string) => Math.max(0, Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86400000))
 const pct = (x: number | null) => (x == null ? '–' : `${x.toLocaleString('vi-VN', { maximumFractionDigits: 2 })}%`)
-const STATUS_ICON: Record<string, string> = { draft: '✎', pending_review: '⏳', published: '✓', rejected: '✕', archived: '▣' }
+const STATUS_ICON: Record<string, IconName> = { draft: 'edit', pending_review: 'schedule', published: 'check', rejected: 'close', archived: 'inventory_2' }
 
 export default async function HistoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -53,7 +56,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
         <ol className="lc-track">
           {STAGES.map((s, i) => (
             <li key={s.id} className={i < stage ? 'done' : i === stage ? 'on' : ''} aria-current={i === stage ? 'step' : undefined}>
-              <span className="lc-dot" aria-hidden="true">{i < stage ? '✓' : i + 1}</span>
+              <span className="lc-dot" aria-hidden="true">{i < stage ? <Icon name="check" /> : i + 1}</span>
               <strong>{s.label}</strong>
               <span className="tiny muted">{s.hint}</span>
             </li>
@@ -79,11 +82,11 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
       <ol className="lc-timeline">
         {[...versions].reverse().map(({ recipe: v, stats, changes }) => (
           <li key={v.id} className={`lc-item st-${v.status}${v.id === r.id ? ' is-here' : ''}`}>
-            <div className="lc-node" aria-hidden="true">{STATUS_ICON[v.status] ?? '•'}</div>
+            <div className="lc-node" aria-hidden="true"><Icon name={STATUS_ICON[v.status] ?? 'edit'} /></div>
             <div className="card lc-card">
               <div className="row lc-head">
                 <Link className="version-pill mono" href={`/recipes/${v.slug}`}>v{v.version}</Link>
-                <span className={`chip status-${v.status}`}>{STATUS_ICON[v.status]} {label(RECIPE_STATUS, v.status)}</span>
+                <span className={`chip status-${v.status}`}><Icon name={STATUS_ICON[v.status] ?? 'edit'} /> {label(RECIPE_STATUS, v.status)}</span>
                 {v.id === latest.id && v.status !== 'published' && <span className="small muted">bản mới nhất</span>}
                 {current?.id === v.id && <span className="chip status-published">đang dùng</span>}
                 {v.id === r.id && <span className="small muted">(bạn đang xem)</span>}
@@ -134,7 +137,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
                 </div>
               )}
               <p className="small mb-0 lc-stats">
-                {stats.ratings > 0 ? <>★ {stats.stars?.toLocaleString('vi-VN')} từ {stats.ratings} đánh giá</> : 'Chưa có đánh giá'}
+                {stats.ratings > 0 ? <><Star /> {stats.stars?.toLocaleString('vi-VN')} từ {stats.ratings} đánh giá</> : 'Chưa có đánh giá'}
                 {' · '}{stats.makes} mẻ ghi lại bởi {stats.makers} người
               </p>
             </div>
@@ -148,7 +151,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
       {recs.length > 1 && evo.length > 0 && (
         <section className="card lc-evo">
           <h2 className="h3-size mt-0">Tiến hoá thành phần</h2>
-          <p className="small muted mt-0">Tỷ lệ gộp mọi pha của từng nguyên liệu qua các phiên bản. Màu đậm hơn là tỷ lệ cao hơn trong dòng đó; ▲ ▼ là tăng, giảm so với phiên bản trước.</p>
+          <p className="small muted mt-0">Tỷ lệ gộp mọi pha của từng nguyên liệu qua các phiên bản. Màu đậm hơn là tỷ lệ cao hơn trong dòng đó; mũi tên lên, xuống là tăng, giảm so với phiên bản trước.</p>
           <div className="table-scroll">
             <table className="lc-evo-table">
               <thead><tr><th>Nguyên liệu</th>{recs.map((v) => <th key={v.id} className="num">v{v.version}</th>)}</tr></thead>
@@ -160,10 +163,10 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
                       <th scope="row">{row.name}{row.qs && <span className="muted tiny"> (vừa đủ)</span>}</th>
                       {row.cells.map((c, i) => {
                         const prev = i > 0 ? row.cells[i - 1] : undefined
-                        const delta = i === 0 ? '' : c == null && prev != null ? ' bỏ' : c != null && prev == null ? ' mới' : c != null && prev != null && c > prev ? ' ▲' : c != null && prev != null && c < prev ? ' ▼' : ''
+                        const delta = i === 0 ? '' : c == null && prev != null ? ' bỏ' : c != null && prev == null ? ' mới' : c != null && prev != null && c > prev ? 'len' : c != null && prev != null && c < prev ? 'xuong' : ''
                         return (
                           <td key={i} className="num lc-cell" style={{ '--a': c == null ? 0 : 0.06 + 0.3 * (c / max) } as React.CSSProperties}>
-                            {c == null ? <span className="muted">–</span> : pct(c)}{delta && <span className="tiny lc-delta">{delta}</span>}
+                            {c == null ? <Empty /> : pct(c)}{delta && <span className="tiny lc-delta">{delta === 'len' ? <Icon name="arrow_upward" label="tăng" /> : delta === 'xuong' ? <Icon name="arrow_downward" label="giảm" /> : delta}</span>}
                           </td>
                         )
                       })}

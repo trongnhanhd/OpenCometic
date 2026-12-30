@@ -1,5 +1,6 @@
 'use client'
 
+import Empty from '@/components/Empty'
 import { useState } from 'react'
 import { DIFFICULTY, formatVnd } from '@/lib/labels'
 import { madePrice } from '@/lib/made'
@@ -26,14 +27,14 @@ export default function PriceTable({ prices, maxGram }: { prices: LevelPrice[]; 
                 <td><strong>{name}</strong></td>
                 <td data-label="50 g đầu (đ)"><input name={`base:${key}`} type="number" min={1000} max={50000000} step={1000} required value={v.base} onChange={(e) => set({ base: e.target.value })} aria-label={`Giá 50 g đầu, mức ${name}`} /></td>
                 <td data-label="Mỗi 50 g thêm (đ)"><input name={`step:${key}`} type="number" min={0} max={50000000} step={1000} required value={v.step} onChange={(e) => set({ step: e.target.value })} aria-label={`Giá mỗi 50 g thêm, mức ${name}`} /></td>
-                {shown.map((g) => <td key={g} className="num" data-label={`Khách trả cho ${g} g`}>{ok ? formatVnd(madePrice({ base_vnd: Number(v.base), step_vnd: Number(v.step) }, g)) : '–'}</td>)}
+                {shown.map((g) => <td key={g} className="num" data-label={`Khách trả cho ${g} g`}>{ok ? formatVnd(madePrice({ base_vnd: Number(v.base), step_vnd: Number(v.step) }, g)) : <Empty />}</td>)}
               </tr>
             )
           })}
         </tbody>
       </table></div>
       <p className="small muted">Chưa gồm phí gửi. Công thức tự phối và bản nháp được tính độ khó tự động: từ 13 nguyên liệu, hoặc phải nhũ hoá dầu với nước, là Trung bình; từ 17 nguyên liệu là Nâng cao.</p>
-      <button className="btn pill" type="submit">Lưu bảng giá</button>
+      <button className="btn" type="submit">Lưu bảng giá</button>
     </form>
   )
 }

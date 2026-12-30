@@ -1,3 +1,4 @@
+import { ShowMore } from '@/components/NavIcon'
 import Link from '@/components/Link'
 import type { Metadata } from 'next'
 import Icon from '@/components/Icon'
@@ -44,7 +45,7 @@ export default async function GentlePage({ searchParams }: { searchParams: Promi
           <div className="empty-state">
             <Icon name="search" />
             <p>Không có công thức nào khớp.</p>
-            <Link className="btn secondary" href={gentleHref()}>Xem tất cả công thức</Link>
+            <Link className="btn secondary" href={gentleHref()}>Bỏ lọc</Link>
           </div>
         )}
         <h2 className="sr-only">Danh sách công thức</h2>
@@ -54,9 +55,7 @@ export default async function GentlePage({ searchParams }: { searchParams: Promi
             : <TemplateTile key={x.slug} template={x.template} ings={ings} locked={x.pro && !isPremium} />))}
         </div>
         {shown.length < found.length && (
-          <p className="home-more">
-            <Link className="btn secondary" href={gentleHref(filters, shown.length + PAGE)} scroll={false}>Xem thêm công thức (còn {found.length - shown.length})</Link>
-          </p>
+          <ShowMore noun="công thức" left={found.length - shown.length} href={gentleHref(filters, shown.length + PAGE)} />
         )}
       </TemplateBrowser>
       <p className="muted small">

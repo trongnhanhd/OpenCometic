@@ -1,3 +1,4 @@
+import FindBar, { FindCount } from '@/components/FindBar'
 import Link from '@/components/Link'
 import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import { Pager } from '@/components/NavIcon'
@@ -6,7 +7,6 @@ import { getViewer } from '@/lib/supabase/server'
 import { readAll } from '@/lib/read-all'
 import BulkList, { type BulkAction, type BulkRow } from '@/components/admin/BulkList'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
-import Icon from '@/components/Icon'
 import { SEVERITY, WARNING_CATEGORY, WARNING_STATUS, label } from '@/lib/labels'
 import { matches } from '@/lib/review-queue'
 import { moderateWarnings } from '../actions'
@@ -90,27 +90,23 @@ export default async function AdminWarningsPage({ searchParams }: { searchParams
   return (
     <div>
       <header className="page-head"><h1>Duyệt cảnh báo an toàn</h1></header>
+      <FindBar action="/admin/warnings">
+        <input type="hidden" name="nhom" value={group.key} />
+        <AutoSubmitSearch value={q} placeholder="Tìm công thức, nguyên liệu hoặc nội dung" aria-label="Tìm cảnh báo" />
+        <AutoSubmitSelect name="muc" all="" defaultValue={muc} aria-label="Mức độ">
+          <option value="">Mọi mức độ</option>{Object.entries(SEVERITY).map(([k, t]) => <option key={k} value={k}>{t}</option>)}
+        </AutoSubmitSelect>
+      </FindBar>
       <nav className="group-tabs" aria-label="Nhóm cảnh báo">
         {GROUPS.map((g) => (
           <Link key={g.key} href={href({ nhom: g.key })} aria-current={g.key === group.key ? 'page' : undefined}>{g.label} <span>{found.filter((w) => g.status.includes(w.status)).length}</span></Link>
         ))}
       </nav>
-      <form method="get" className="review-find" key={`${group.key}|${muc}`}>
-        <input type="hidden" name="nhom" value={group.key} />
-        <AutoSubmitSearch name="q" value={q} placeholder="Tìm công thức, nguyên liệu hoặc nội dung" aria-label="Tìm cảnh báo" />
-        <AutoSubmitSelect name="muc" defaultValue={muc} aria-label="Mức độ">
-          <option value="">Mọi mức độ</option>{Object.entries(SEVERITY).map(([k, t]) => <option key={k} value={k}>{t}</option>)}
-        </AutoSubmitSelect>
-        <button className="btn secondary small pill" type="submit"><Icon name="search" /> Tìm</button>
-      </form>
+      {(q || muc) && <FindCount total={list.length} noun="cảnh báo" on reset={href({ q: '', muc: '' })} />}
       {rows.length === 0
-        ? <p className="empty-state">{q || muc ? 'Không có cảnh báo nào khớp.' : 'Không có cảnh báo nào trong nhóm này.'}{(q || muc) && <> <Link href={href({ q: '', muc: '' })}>Bỏ lọc</Link></>}</p>
+        ? <p className="empty-state">{q || muc ? 'Không có cảnh báo nào khớp.' : 'Không có cảnh báo nào trong nhóm này.'}</p>
         : <BulkList key={`${group.key}|${page}|${q}|${muc}`} rows={rows} actions={group.key === 'can-xu-ly' ? [APPROVE, CHANGES, REJECT] : [APPROVE, BACK, CHANGES, REJECT]} primary="approved" run={moderateWarnings} noun="cảnh báo" />}
-      {pages > 1 && (
-        <Pager prev={page > 1 ? href({ trang: String(page - 1) }) : null} next={page < pages ? href({ trang: String(page + 1) }) : null}>
-          <span className="muted small">Trang {page}/{pages}</span>
-        </Pager>
-      )}
+      <Pager page={page} pages={pages} href={(n) => href({ trang: n > 1 ? String(n) : '' })} total={list.length} per={PAGE} noun="cảnh báo" />
     </div>
   )
 }

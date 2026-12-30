@@ -37,6 +37,8 @@ for (const searching of [false, true]) {
 eq(ids(sortRows(rows, 'popular', { ...none, used: new Map([['b', 18], ['e', 3]]) })), 'becda', 'phổ biến trước, còn lại theo tên')
 eq(ids(sortRows(rows, 'name', none)), 'cebda', 'tên A–Z theo tiếng Việt, tên bắt đầu bằng số xuống cuối')
 eq(ids(sortRows(rows, 'price', { ...none, price: new Map([['e', 5], ['a', 2]]) })).slice(0, 2), 'ae', 'giá thấp trước, chưa có giá xuống cuối')
+eq(ids(sortRows(rows, 'name_desc', none)), 'dbeca', 'tên Z–A đảo đúng thứ tự A–Z, tên bắt đầu bằng số vẫn xuống cuối')
+eq(ids(sortRows(rows, 'price_desc', { ...none, price: new Map([['e', 5], ['a', 2]]) })).slice(0, 2), 'ea', 'giá cao trước, chưa có giá vẫn xuống cuối')
 eq(ids(rows), 'abcde', 'không sửa mảng gốc')
 if (failed) { console.log(`\n${failed} kiểm tra không đạt`); process.exit(1) }
 console.log('\nĐạt tất cả')

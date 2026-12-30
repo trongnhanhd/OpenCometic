@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import { COMEDO_SOURCES } from '@/lib/ingredient-article-refs'
 import { KIND_VI } from '@/lib/hlb'
 import Term from '@/components/Term'
@@ -35,7 +36,7 @@ import { loadHelpful } from '@/lib/helpful'
 import Warnings from '@/components/Warnings'
 import { fmtTime, forumLabel } from '@/lib/forum'
 import {
-  ING_ORIGIN, ING_PHASE, PRODUCT_SCOPE, REVIEW_CRITERIA, avg, doseRange, isBanned, fnLabel, stars,
+  ING_ORIGIN, ING_PHASE, PRODUCT_SCOPE, REVIEW_CRITERIA, avg, doseRange, isBanned, fnLabel,
   type IngredientReview, type ReviewStats, comedoText,
 } from '@/lib/ingredients'
 import { deleteReview, moderateReview, saveReview } from '../actions'
@@ -56,6 +57,7 @@ import { SKIN_PROFILE_COLUMNS, type SkinProfile } from '@/components/SkinProfile
 import { SkinScoreBars } from '@/components/lab/charts'
 import { parseTray, toggleTray, trayString, TRAY_MAX } from '@/lib/tray'
 import { SOURCE_KIND, SOURCE_STAGE } from '@/lib/sources'
+import Stars, { Star } from '@/components/Stars'
 
 export const dynamic = 'force-dynamic'
 
@@ -259,9 +261,9 @@ export default async function IngredientPage({ params, searchParams }: { params:
             {ing.allergens.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
           </div>
           <dl className="hero-stats">
-            <div><dt>Liều thường dùng</dt><dd className="mono">{banned ? 'Không dùng' : range || '—'}</dd></div>
+            <div><dt>Liều thường dùng</dt><dd className="mono">{banned ? 'Không dùng' : range || <Empty />}</dd></div>
             {guide && (guide.ph_min != null || guide.ph_max != null) && isPremium && <div><dt>pH hiệu quả</dt><dd className="mono accent">{guide.ph_min ?? '?'}–{guide.ph_max ?? '?'}</dd></div>}
-            <div><dt>Đánh giá</dt><dd className="mono">{stat?.review_count ? <>★ {avg(stat.avg_stars)}<small> ({stat.review_count})</small></> : '—'}</dd></div>
+            <div><dt>Đánh giá</dt><dd className="mono">{stat?.review_count ? <><Star /> {avg(stat.avg_stars)}<small> ({stat.review_count})</small></> : <Empty />}</dd></div>
             {hlbInfo?.hlb != null && <div><dt><Term k="hlb" /></dt><dd className="mono">{num(hlbInfo.hlb)}</dd></div>}
             {hlbInfo?.required_hlb != null && <div><dt><Term k="hlb_can" /></dt><dd className="mono">{num(hlbInfo.required_hlb)}</dd></div>}
             {ing.comedogenic_rating != null && <div><dt>Bít tắc</dt><dd className="mono">{ing.comedogenic_basis === 'estimate' ? <>~{ing.comedogenic_rating}/5 <small>ước tính</small></> : `${ing.comedogenic_rating}/5`}</dd></div>}
@@ -293,12 +295,12 @@ export default async function IngredientPage({ params, searchParams }: { params:
               <input type="hidden" name="ingredient_id" value={id} />
               <input type="hidden" name="op" value={inPantry ? 'remove' : 'add'} />
               <input type="hidden" name="back" value={`/ingredients/${id}`} />
-              <button type="submit" className={`btn pill small-btn${inPantry ? ' secondary' : ''}`}>
+              <button type="submit" className={`btn small${inPantry ? ' secondary' : ''}`}>
                 <Icon name="inventory_2" /> {inPantry ? 'Đang có trong tủ · bỏ ra' : 'Thêm vào tủ nguyên liệu'}
               </button>
             </form>
           ) : (
-            <Link className="btn secondary pill small-btn" href={`/login?next=/ingredients/${id}`}><Icon name="inventory_2" /> Đăng nhập để thêm vào tủ</Link>
+            <Link className="btn secondary small" href={`/login?next=/ingredients/${id}`}><Icon name="inventory_2" /> Đăng nhập để thêm vào tủ</Link>
           )}
           {inPantry && <Link className="small" href="/my/pantry">Xem tủ nguyên liệu</Link>}
           {user && !banned && <Link className="small" href={`/my/prices?ing=${encodeURIComponent(id)}#them-gia`}>Ghi giá mua</Link>}
@@ -345,7 +347,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
               {myFit && myProfile ? (
                 <div className={`card ing-fit-mine mtier-${myFit.tier}`}>
                   <div className="row ing-fit-head">
-                    <span className="match-tier"><span aria-hidden="true">{TIER[myFit.tier].icon}</span> {TIER[myFit.tier].label}</span>
+                    <span className="match-tier"><Icon name={TIER[myFit.tier].icon} /> {TIER[myFit.tier].label}</span>
                     <span className="small muted">với hồ sơ “{myProfile.name}” ({label(SKIN_TYPE, myProfile.skin_type).toLowerCase()})</span>
                     <span className="match-score ing-fit-score">
                       <span className="match-track" aria-hidden="true"><span className="match-fill" style={{ width: `${myFit.score}%` }} /></span>
@@ -353,9 +355,9 @@ export default async function IngredientPage({ params, searchParams }: { params:
                     </span>
                   </div>
                   <ul className="ing-fit-why small">
-                    <li><span aria-hidden="true">{myFit.flagged ? '⚑' : '✓'}</span> {myFit.reason}</li>
-                    {myFit.pros.map((x) => <li key={`p${x}`}><span aria-hidden="true">+</span> {x}</li>)}
-                    {myFit.cons.map((x) => <li key={`c${x}`}><span aria-hidden="true">−</span> {x}</li>)}
+                    <li><Icon name={myFit.flagged ? 'flag' : 'check'} /> {myFit.reason}</li>
+                    {myFit.pros.map((x) => <li key={`p${x}`}><Icon name="add" /> {x}</li>)}
+                    {myFit.cons.map((x) => <li key={`c${x}`}><Icon name="remove" /> {x}</li>)}
                     {myFit.note && <li className="muted"><span aria-hidden="true">i</span> {myFit.note}</li>}
                   </ul>
                   <p className="small mb-0">
@@ -471,7 +473,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
               </div>
             </div>
             <dl className="facts">
-              <dt>Chức năng</dt><dd>{ing.functions.map(fnLabel).join(', ') || '–'}</dd>
+              <dt>Chức năng</dt><dd>{ing.functions.map(fnLabel).join(', ') || <Empty />}</dd>
               {ing.phase_hint && <><dt>Pha thêm vào</dt><dd>{ING_PHASE[ing.phase_hint] ?? ing.phase_hint}</dd></>}
               {(banned || range) && <><dt>Liều thường dùng</dt><dd>{banned ? 'Không dùng' : range}</dd></>}
               {ing.origin && <><dt>Nguồn gốc</dt><dd>{ING_ORIGIN[ing.origin] ?? ing.origin}</dd></>}
@@ -489,11 +491,11 @@ export default async function IngredientPage({ params, searchParams }: { params:
               </p>
             )}
             {id !== 'ing_aqua' && (inTray || (!banned && tray.length < TRAY_MAX)) && (
-              <Link className="btn pill block mb-xs" href={trayHref} rel="nofollow">
+              <Link className="btn block mb-xs" href={trayHref} rel="nofollow">
                 <Icon name="science" /> {inTray ? 'Bỏ khỏi khay công thức' : tray.length ? `Thêm vào khay (đang có ${tray.length})` : 'Lên công thức với nguyên liệu này'}
               </Link>
             )}
-            <Link className="btn secondary pill block" href={`/ingredients/compare?id=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> So sánh với nguyên liệu khác</Link>
+            <Link className="btn secondary block" href={`/ingredients/compare?id=${encodeURIComponent(id)}`}><Icon name="compare_arrows" /> So sánh với nguyên liệu khác</Link>
           </div>
           <div className="card">
             <h3 className="aside-title"><Icon name="spa" /> Nguồn riêng của bạn</h3>
@@ -545,7 +547,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
             const o = otherSide(s, id)
             return (
               <li key={s.id} className="card">
-                <strong>{o ? <Link href={`/ingredients/${o.id}`}>{o.name_vi}</Link> : '–'}</strong>
+                <strong>{o ? <Link href={`/ingredients/${o.id}`}>{o.name_vi}</Link> : <Empty />}</strong>
                 {o && <Link className="chip" href={`/ingredients/compare?id=${encodeURIComponent(id)}&id=${encodeURIComponent(o.id)}`}><Icon name="compare_arrows" /> So sánh</Link>}
                 {s.status === 'pending' && <span className="chip">Chờ duyệt</span>}
                 {s.status === 'hidden' && <span className="chip danger">Đã ẩn</span>}
@@ -560,14 +562,14 @@ export default async function IngredientPage({ params, searchParams }: { params:
                         <input type="hidden" name="id" value={s.id} />
                         <input type="hidden" name="back_id" value={id} />
                         <input name="note" placeholder="Lý do (khi ẩn)" maxLength={500} />
-                        {s.status !== 'visible' && <button className="btn small-btn" type="submit" name="status" value="visible">Duyệt</button>}
-                        {s.status !== 'hidden' && <button className="btn secondary small-btn" type="submit" name="status" value="hidden">Ẩn</button>}
+                        {s.status !== 'visible' && <button className="btn small" type="submit" name="status" value="visible">Duyệt</button>}
+                        {s.status !== 'hidden' && <button className="btn secondary small" type="submit" name="status" value="hidden">Ẩn</button>}
                       </form>
                     )}
                     <form action={deleteSubstitute}>
                       <input type="hidden" name="id" value={s.id} />
                       <input type="hidden" name="back_id" value={id} />
-                      <button className="btn secondary small-btn" type="submit">Xoá</button>
+                      <button className="btn secondary small" type="submit">Xoá</button>
                     </form>
                   </div>
                 )}
@@ -619,7 +621,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
             )}
             <div className="table-wrap data-table">
               <table className="price-table">
-                <thead><tr><th>Cửa hàng</th><th className="num">Giá / 100 g</th><th className="num">Gói gần nhất</th><th>Cập nhật</th></tr></thead>
+                <thead><tr><th>Cửa hàng</th><th className="num">Giá/100 g</th><th className="num">Gói gần nhất</th><th>Cập nhật</th></tr></thead>
                 <tbody>
                   {sellers.map((x) => {
                     const st = priceOf.get(x.id)
@@ -647,7 +649,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
                           )}
                         </td>
                         <td className="num">{st ? <><strong className="mono-num">{per100g(st.median_vnd_per_g)}</strong><div className="row-sub">{st.reports} báo giá</div></> : <Link className="small" href={`/suppliers/${x.id}#nguyen-lieu`}>Báo giá</Link>}</td>
-                        <td className="num">{st ? <><span className="mono-num">{formatVnd(st.last_price_vnd)}</span><div className="row-sub">{fmtGram(st.last_pack_g)}</div></> : '–'}</td>
+                        <td className="num">{st ? <><span className="mono-num">{formatVnd(st.last_price_vnd)}</span><div className="row-sub">{fmtGram(st.last_pack_g)}</div></> : <Empty />}</td>
                         <td className="muted small">{st ? fmtDay(st.last_reported_on) : ''}</td>
                       </tr>
                     )
@@ -701,7 +703,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
                     <Link href={`/group-buys/${g.id}`}>
                       <span className="chip mint">Mua chung</span>
                       <strong className="mono">{fmtAmount(g.pack_g)}</strong>
-                      <span className="mono">{per100g(gbPerG(g))} / 100 g</span>
+                      <span className="mono">{per100g(gbPerG(g))}/100 g</span>
                       <span className="small muted">{provName.get(g.province)}{g.area ? ` · ${g.area}` : ''} · chốt {gbDay(g.deadline)}</span>
                       {area && g.province === area && <span className="chip mint small-chip">Gần bạn</span>}
                     </Link>
@@ -718,7 +720,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
         <h2>Đánh giá của thành viên</h2>
         {stat?.review_count ? (
           <p className="small">
-            <span className="stars">{stars(Number(stat.avg_stars))}</span> {avg(stat.avg_stars)} / 5 từ {stat.review_count} đánh giá
+            <Stars n={Number(stat.avg_stars)} /> {avg(stat.avg_stars)} / 5 từ {stat.review_count} đánh giá
             {REVIEW_CRITERIA.map((c) => {
               const v = stat[`avg_${c.key}` as const]
               return v != null ? <span key={c.key}> · {c.label}: {avg(v)}</span> : null
@@ -733,7 +735,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
             <div className="review-criteria">
               <label>Tổng thể
                 <select name="stars" defaultValue={String(mine?.stars ?? 5)}>
-                  {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{'★'.repeat(n)} ({n})</option>)}
+                  {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} sao</option>)}
                 </select>
               </label>
               {REVIEW_CRITERIA.map((c) => (
@@ -758,7 +760,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
         {reviews.map((r) => (
           <div key={r.id} className={`comment ${r.status === 'hidden' ? 'hidden' : ''}`}>
             <div className="small">
-              <strong><UserLink id={r.user_id} name={r.author?.display_name} /></strong> <span className="stars">{stars(r.stars)}</span>{' '}
+              <strong><UserLink id={r.user_id} name={r.author?.display_name} /></strong> <Stars n={r.stars} />{' '}
               <span className="muted">{fmtTime(r.created_at)}{r.status === 'hidden' && ' · đã ẩn'}</span>
             </div>
             {REVIEW_CRITERIA.some((c) => r[c.key] != null) && (

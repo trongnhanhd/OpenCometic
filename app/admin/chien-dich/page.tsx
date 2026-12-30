@@ -126,9 +126,9 @@ export default async function CampaignAdmin({ searchParams }: { searchParams: Pr
                     <input type="hidden" name="id" value={l.id} />
                     <select name="status" defaultValue={l.status} aria-label={`Tình trạng của ${l.name}`}>{Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
                     <input name="note" defaultValue={l.note ?? ''} maxLength={500} placeholder="Ghi chú" aria-label={`Ghi chú về ${l.name}`} />
-                    <button className="btn secondary pill small-btn" type="submit">Lưu</button>
+                    <button className="btn secondary small" type="submit">Lưu ghi chú</button>
                   </form>
-                  <ConfirmForm action={deleteLead} ask={{ title: `Xoá đăng ký của ${l.name}?`, text: 'Tên, email, số Zalo và câu trả lời của lần đăng ký này bị xoá hẳn. Dùng khi khách yêu cầu xoá.', yes: 'Xoá', danger: true }}><input type="hidden" name="id" value={l.id} /><button className="link-btn small" type="submit">Xoá theo yêu cầu</button></ConfirmForm>
+                  <ConfirmForm action={deleteLead} ask={{ title: `Xoá đăng ký của ${l.name}?`, text: 'Tên, email, số Zalo và câu trả lời của lần đăng ký này bị xoá hẳn. Dùng khi khách yêu cầu xoá.', yes: 'Xoá', danger: true }}><input type="hidden" name="id" value={l.id} /><button className="small link-btn" type="submit">Xoá theo yêu cầu</button></ConfirmForm>
                 </li>
               ))}
             </ul>
@@ -150,7 +150,7 @@ export default async function CampaignAdmin({ searchParams }: { searchParams: Pr
             Khoá Events API nằm ở biến <code>TIKTOK_EVENTS_ACCESS_TOKEN</code> trên máy chủ: {serverKey ? 'đã có' : 'chưa có, nên mới chỉ gửi được từ trình duyệt của khách'}.
             Trong TikTok Events Manager hãy tắt Automatic Advanced Matching, để Pixel không tự đọc email khách gõ.
           </p>
-          <div><button className="btn pill" type="submit">Lưu</button></div>
+          <div><button className="btn" type="submit">Lưu mã Pixel</button></div>
         </form>
       </section>
     </>

@@ -37,7 +37,7 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
   if (paid)
     return (
       <PaySuccess title="Chúc mừng, gói Pro đã kích hoạt!" text={`Đã nhận tiền. ${ask.done}`}>
-        {'go' in ask ? <Link className="btn pill" href={ask.go} onClick={onClose}>{ask.goText}</Link> : <button type="button" className="btn pill" onClick={onClose}>Mở tính năng Pro ngay</button>}
+        {'go' in ask ? <Link className="btn" href={ask.go} onClick={onClose}>{ask.goText}</Link> : <button type="button" className="btn" onClick={onClose}>Mở tính năng Pro ngay</button>}
       </PaySuccess>
     )
 
@@ -46,7 +46,7 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
       <div className="pro-pay">
         <PayGate key={order.id} amount={order.price_vnd} code={order.payment_code} onPaid={onPaid} />
         <p className="small muted m-0">Đóng hộp này vẫn không mất đơn. <Link href="/nang-cap#don" onClick={onClose}>Xem đơn của bạn</Link></p>
-        <button type="button" className="link-btn small" onClick={() => setOrder(null)}>Chọn gói khác</button>
+        <button type="button" className="small link-btn" onClick={() => setOrder(null)}>Chọn gói khác</button>
       </div>
     )
 
@@ -67,12 +67,12 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
     <>
       <p className="small muted m-0">{ask.then}</p>
       <table className="pro-table small">
-        <thead><tr><th><span className="sr-only">Quyền lợi</span></th><th>Miễn phí</th><th>Pro ✦</th></tr></thead>
+        <thead><tr><th><span className="sr-only">Quyền lợi</span></th><th>Miễn phí</th><th>Pro</th></tr></thead>
         <tbody>{proRows(why).map((r, i) => <tr key={r.label} className={i === 0 ? 'on' : undefined}><th scope="row">{r.label}</th><td>{cell(r.free)}</td><td><Icon name="check_circle" /> {cell(r.pro)}</td></tr>)}</tbody>
       </table>
 
       {!plans ? <div className="kit-skeleton" role="status"><span className="sr-only">Đang tải giá</span><span aria-hidden="true" /><span aria-hidden="true" /></div>
-        : !plans.ok ? <div className="notice" role="alert"><p className="m-0">{plans.error}.</p><button type="button" className="btn secondary pill small-btn mt-s" onClick={() => { setPlans(null); setRound((n) => n + 1) }}>Thử lại</button></div>
+        : !plans.ok ? <div className="notice" role="alert"><p className="m-0">{plans.error}.</p><button type="button" className="btn secondary small mt-s" onClick={() => { setPlans(null); setRound((n) => n + 1) }}>Thử lại</button></div>
           : !plan ? <p className="notice m-0">Gói Pro chưa mở bán.</p>
             : (
               <>
@@ -97,9 +97,9 @@ export default function ProUpgrade({ why, startPlan, loggedIn, onClose }: { why:
                 </fieldset>
                 {error && <p className="error m-0" role="alert">{error}.</p>}
                 {loggedIn
-                  ? <button type="button" className="btn pill pro-go" disabled={sending} onClick={pay}>{sending ? 'Đang tạo mã…' : `Hiện mã VietQR, ${formatVnd(plan.price)}`}</button>
+                  ? <button type="button" className="btn pro-go" disabled={sending} onClick={pay}>{sending ? 'Đang tạo mã…' : `Hiện mã VietQR, ${formatVnd(plan.price)}`}</button>
                   // LoginModal nghe data-login và mở hộp đăng nhập chồng lên hộp này; vào xong, ProModal mở lại đúng gói
-                  : <a className="btn pill pro-go" href="/login?next=/nang-cap" rel="nofollow" data-login="upgrade" onClickCapture={() => rememberPro({ ask: why, plan: plan.id, path: window.location.pathname })}>Đăng nhập và nâng cấp, {formatVnd(plan.price)}</a>}
+                  : <a className="btn pro-go" href="/login?next=/nang-cap" rel="nofollow" data-login="upgrade" onClickCapture={() => rememberPro({ ask: why, plan: plan.id, path: window.location.pathname })}>Đăng nhập và nâng cấp, {formatVnd(plan.price)}</a>}
               </>
             )}
       <p className="small muted m-0"><Link href="/nang-cap" onClick={onClose}>So sánh ba gói, nhập mã giảm giá</Link></p>

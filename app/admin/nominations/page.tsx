@@ -55,8 +55,8 @@ export default async function AdminNominationsPage() {
               <form action={decideNomination} className="row-actions">
                 <input type="hidden" name="id" value={n.id} />
                 <input name="note" maxLength={1000} placeholder="Ghi chú (bắt buộc khi từ chối)" />
-                <button className="btn small-btn" type="submit" name="decision" value="approve" disabled={!n.accepted}>Chấp nhận</button>
-                <button className="btn secondary small-btn" type="submit" name="decision" value="reject">Từ chối</button>
+                <button className="btn small" type="submit" name="decision" value="approve" disabled={!n.accepted}>Chấp nhận</button>
+                <button className="btn secondary small" type="submit" name="decision" value="reject">Từ chối</button>
               </form>
             </li>
           )

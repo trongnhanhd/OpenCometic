@@ -70,7 +70,7 @@ export default function KitForm({ action, provinces, ingredients, area, defaultB
         </label>
       )}
       <p className="small muted m-0">Đừng ghi số điện thoại trong mô tả. Người mua gửi yêu cầu đặt kèm cách liên hệ, chỉ bạn thấy.</p>
-      <button className="btn pill block" type="submit">{submit}</button>
+      <button className="btn block" type="submit">{submit}</button>
     </form>
   )
 }

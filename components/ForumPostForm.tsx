@@ -118,7 +118,7 @@ export default function ForumPostForm({
         <span>
           Nội dung
           {!editing && category && FORUM_TEMPLATE[category] && (
-            <button type="button" className="link-btn small" onClick={useTemplate}>Chèn dàn ý gợi ý</button>
+            <button type="button" className="small link-btn" onClick={useTemplate}>Chèn dàn ý gợi ý</button>
           )}
         </span>
         <textarea name="body" required maxLength={20000} rows={12} value={body} onChange={(e) => setBody(e.target.value)}
@@ -128,7 +128,7 @@ export default function ForumPostForm({
       <label className="field">
         <span>
           Mô tả cho tìm kiếm <span className="muted">(không bắt buộc, hiện dưới tiêu đề trên Google)</span>
-          {body.trim() && !desc && <button type="button" className="link-btn small" onClick={() => setDesc(suggestDescription(body))}>Lấy từ bài</button>}
+          {body.trim() && !desc && <button type="button" className="small link-btn" onClick={() => setDesc(suggestDescription(body))}>Lấy từ bài</button>}
         </span>
         <input name="seo_description" maxLength={300} value={desc} onChange={(e) => setDesc(e.target.value)} placeholder="1–2 câu tóm tắt bài, khoảng 150 ký tự" />
       </label>
@@ -157,7 +157,7 @@ export default function ForumPostForm({
 
       {editing && <p className="small muted m-0">Sửa tin luật hoặc tin tức đã duyệt thì bài sẽ chờ điều hành viên duyệt lại.</p>}
       <div className="form-foot">
-        <button className="btn pill" type="submit">{editing ? 'Lưu thay đổi' : 'Đăng bài'}</button>
+        <button className="btn" type="submit">{editing ? 'Lưu thay đổi' : 'Đăng bài'}</button>
       </div>
     </form>
   )

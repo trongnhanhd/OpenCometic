@@ -36,7 +36,7 @@ export default async function NewKitPage({ searchParams }: { searchParams: Promi
   )
 
   if (!user) {
-    return <article>{crumbs}{head}<p><Link className="btn pill" href={`/login?next=${encodeURIComponent(back)}`}>Đăng nhập để đăng bán</Link></p></article>
+    return <article>{crumbs}{head}<p><Link className="btn" href={`/login?next=${encodeURIComponent(back)}`}>Đăng nhập để đăng bán</Link></p></article>
   }
   if (!isPremium) {
     return (
@@ -45,7 +45,7 @@ export default async function NewKitPage({ searchParams }: { searchParams: Promi
         <div className="card paywall">
           <strong>Đăng bán bộ kit dành cho thành viên gói Pro.</strong>
           <p className="small">Thành viên gói Miễn phí vẫn xem và đặt mua bộ kit của người khác. Nâng cấp Pro để đăng bán bộ kit cho công thức bạn làm thành thạo.</p>
-          <Link className="btn pill" href="/nang-cap#goi" data-pro="kit" aria-haspopup="dialog">Nâng cấp Pro</Link>
+          <Link className="btn" href="/nang-cap#goi" data-pro="kit" aria-haspopup="dialog">Nâng cấp Pro</Link>
         </div>
       </article>
     )
@@ -66,8 +66,8 @@ export default async function NewKitPage({ searchParams }: { searchParams: Promi
           <strong>Bạn đang bán {selling} bộ kit, đủ mức của gói Pro.</strong>
           <p className="small">Tạm dừng một bộ kit để đăng bộ mới, hoặc lên Business để bán không giới hạn.</p>
           <div className="row">
-            <Link className="btn pill" href="/nang-cap#business">Xem gói Business</Link>
-            <Link className="btn secondary pill" href="/cua-toi/don-hang?ban=1#bo-kit">Bộ kit của tôi</Link>
+            <Link className="btn" href="/nang-cap#business">Xem gói Business</Link>
+            <Link className="btn secondary" href="/cua-toi/don-hang?ban=1#bo-kit">Bộ kit của tôi</Link>
           </div>
         </div>
       </article>

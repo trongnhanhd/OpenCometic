@@ -58,8 +58,8 @@ export default function RecipePreview({ r, buyKit, made, match }: {
     r.allergen_flags.length > 0 && { title: 'Chất gây dị ứng cần ghi nhãn', body: r.allergen_flags.join(', ') },
   ].filter((x) => !!x)
   const kitButton = buyKit
-    ? <LoginLink className="btn secondary pill" why="kit" next={`${path}?kit=1`}><Icon name="inventory_2" /> Mua bộ kit nguyên liệu</LoginLink>
-    : <LoginLink className="btn secondary pill" why="cost" next={`${path}?kit=1`}><Icon name="payments" /> Tính giá vốn &amp; Mua bộ kit</LoginLink>
+    ? <LoginLink className="btn secondary" why="kit" next={`${path}?kit=1`}><Icon name="inventory_2" /> Mua bộ kit nguyên liệu</LoginLink>
+    : <LoginLink className="btn secondary" why="cost" next={`${path}?kit=1`}><Icon name="payments" /> Tính giá vốn &amp; Mua bộ kit</LoginLink>
   return (
     <article className="recipe-preview">
       <JsonLd data={breadcrumbLd([['Công thức', '/'], [r.title_vi, path]])} />
@@ -83,7 +83,7 @@ export default function RecipePreview({ r, buyKit, made, match }: {
             <span className="chip">{label(PRODUCT_TYPE, r.product_type)}</span>
             {r.skin_types.map((s) => <span key={s} className="chip">{label(SKIN, s)}</span>)}
             {r.is_vegan && <span className="chip">Thuần chay</span>}
-            {premium && <span className="chip">Công thức Pro ✦</span>}
+            {premium && <span className="chip">Công thức Pro</span>}
           </div>
           <SkinMatchBadge match={match} category={r.category} />
           <dl className="hero-stats">
@@ -146,8 +146,8 @@ export default function RecipePreview({ r, buyKit, made, match }: {
                             {i.id === middle && (
                               <tr className="gate-row no-print"><td colSpan={3}>
                                 <div className="gate-cta">
-                                  <p className="m-0"><Icon name="lock" /> <strong>Đăng nhập miễn phí (5 giây, không cần mật khẩu) để mở khóa công cụ cân mẻ (g){r.steps.length > 0 && ` và chế độ làm theo từng bước cho ${r.steps.length} bước pha chế`}</strong></p>
-                                  <LoginLink className="btn pill" why="batch" next={`${path}?me=${GATE_SIZE}#bang-thanh-phan`}>Đăng nhập miễn phí</LoginLink>
+                                  <p className="m-0"><Icon name="lock" /> <strong>Đăng nhập miễn phí (5 giây, không cần mật khẩu) để mở khoá công cụ cân mẻ (g){r.steps.length > 0 && ` và chế độ làm theo từng bước cho ${r.steps.length} bước pha chế`}</strong></p>
+                                  <LoginLink className="btn" why="batch" next={`${path}?me=${GATE_SIZE}#bang-thanh-phan`}>Đăng nhập miễn phí</LoginLink>
                                   <div className="gate-sizes small">
                                     <span className="muted">Hoặc chọn cỡ mẻ:</span>
                                     <div className="segmented" role="group" aria-label="Quy đổi tỷ lệ ra gam theo khối lượng mẻ">
@@ -166,10 +166,10 @@ export default function RecipePreview({ r, buyKit, made, match }: {
               </div>
               <p className="muted small">Luôn cân theo khối lượng (gam), không đong theo thể tích.</p>
               <div className="row no-print formula-actions guest-actions">
-                <LoginLink className="btn secondary pill" why="lab" next={`/lab?recipe=${r.slug}`}><Icon name="science" /> Mở trong Phòng pha chế</LoginLink>
+                <LoginLink className="btn secondary" why="lab" next={`/lab?recipe=${r.slug}`}><Icon name="science" /> Mở trong Phòng pha chế</LoginLink>
                 {kitButton}
-                <LoginLink className="btn secondary pill" why="save" next={path} save={r.id}><Icon name="favorite" /> Lưu công thức</LoginLink>
-                <LoginLink className="btn secondary pill" why="skin" next={`${path}#hop-da`}><Icon name="face" /> Kiểm tra độ hợp với làn da của bạn</LoginLink>
+                <LoginLink className="btn secondary" why="save" next={path} save={r.id}><Icon name="favorite" /> Lưu công thức</LoginLink>
+                <LoginLink className="btn secondary" why="skin" next={`${path}#hop-da`}><Icon name="face" /> Kiểm tra độ hợp với làn da của bạn</LoginLink>
               </div>
             </section>
           ) : premium && (
@@ -181,8 +181,8 @@ export default function RecipePreview({ r, buyKit, made, match }: {
                 <div className="gate-cta">
                   <p className="m-0"><Icon name="lock" /> <strong>Tỷ lệ, nhiệt độ từng pha và cách làm dành cho thành viên Pro.</strong></p>
                   <div className="row">
-                    <Link className="btn pill" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Mở khóa Công thức Pro ✦</Link>
-                    <LoginLink className="btn secondary pill" why="pro" next={path}>Đã có gói Pro? Đăng nhập</LoginLink>
+                    <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Mở khoá Công thức Pro</Link>
+                    <LoginLink className="btn secondary" why="pro" next={path}>Đã có gói Pro? Đăng nhập</LoginLink>
                   </div>
                 </div>
               </div>
@@ -224,7 +224,7 @@ export default function RecipePreview({ r, buyKit, made, match }: {
             <div className="card tonal">
               <strong><Icon name="inventory_2" /> Có bộ kit cho công thức này</strong>
               <p className="small">Chọn cỡ mẻ, bỏ món đã có ở nhà, kèm dụng cụ nếu cần.</p>
-              <LoginLink className="btn pill block" why="kit" next={`${path}?kit=1`}>Mua bộ kit</LoginLink>
+              <LoginLink className="btn block" why="kit" next={`${path}?kit=1`}>Mua bộ kit</LoginLink>
             </div>
           )}
           <ShareButtons url={`${SITE_URL}${path}`} title={r.title_vi} />

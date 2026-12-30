@@ -17,7 +17,7 @@ export default function UxOptOut() {
   if (state === 'browser') return <p className="notice" role="status">Trình duyệt của bạn đã yêu cầu không theo dõi nên trang không đếm gì.</p>
   return (
     <p className="row wrap">
-      <button type="button" className="btn secondary pill small-btn" onClick={() => { setUxOff(state === 'on'); window.dispatchEvent(new Event(CHANGED)) }}>
+      <button type="button" className="btn secondary small" onClick={() => { setUxOff(state === 'on'); window.dispatchEvent(new Event(CHANGED)) }}>
         {state === 'on' ? 'Tắt đếm trên trình duyệt này' : 'Bật lại'}
       </button>
       <span className="small muted" role="status">{state === 'on' ? 'Đang đếm.' : 'Đã tắt. Trình duyệt này không gửi số đếm nào nữa.'}</span>

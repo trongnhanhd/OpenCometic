@@ -45,7 +45,7 @@ export default function SkinTexture({ p, sk, cat, profileId }: { p: ProfileInput
             <span className="opt-badge"><Icon name={LEVEL[f.level].icon} /> {LEVEL[f.level].label}</span>
             <div>
               <strong className="small">{f.role}</strong>
-              <p className="small mt-0 mb-0">{f.text}{f.fix && <> <span className="muted">→ {f.fix}</span></>}</p>
+              <p className="small mt-0 mb-0">{f.text}{f.fix && <> <span className="muted"><Icon name="arrow_forward" /> {f.fix}</span></>}</p>
             </div>
           </li>
         ))}

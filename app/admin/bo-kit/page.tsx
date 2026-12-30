@@ -1,3 +1,4 @@
+import { Pager } from '@/components/NavIcon'
 import Link from '@/components/Link'
 import { redirect } from 'next/navigation'
 import Flash from '@/components/Flash'
@@ -35,13 +36,8 @@ async function Tools({ db, sp }: { db: Db; sp: Search }) {
   return (
     <>
       <nav className="chips mb-m" aria-label="Lọc món">{SHOW.map((s) => <Link key={s.key} className={`chip${s.key === loc ? ' active' : ''}`} aria-current={s.key === loc ? 'page' : undefined} href={at({ loc: s.key })}>{s.label}</Link>)}</nav>
-      {rows.length === 0 ? <p className="muted">Không có món nào khớp.</p> : (
-        <PriceForm key={at({ trang: String(page) })} nav={(
-          <>
-            {page > 1 && <Link className="btn secondary pill" href={at({ trang: String(page - 1) })}>Trang trước</Link>}
-            {page < pages && <Link className="btn secondary pill" href={at({ trang: String(page + 1) })}>Trang sau ({page}/{pages})</Link>}
-          </>
-        )}>
+      {rows.length === 0 ? <p className="empty-state">Không có món nào khớp.</p> : (
+        <PriceForm key={at({ trang: String(page) })} nav={<Pager page={page} pages={pages} href={(n) => at({ trang: n > 1 ? String(n) : undefined })} total={Number(rows[0]?.total ?? 0)} per={PER_PAGE} noun="món" />}>
           <div className="table-wrap data-table"><table className="kit-prices">
             <thead><tr><th>Dụng cụ</th><th>Giá một món (đ)</th><th>Tồn kho (món)</th></tr></thead>
             <tbody>
@@ -81,7 +77,7 @@ async function Settings({ db }: { db: Db }) {
         <label className="field"><span>Số đơn chưa trả tiền tối đa mỗi người</span><input name="max_open_orders" type="number" min={1} max={50} step={1} required defaultValue={s.max_open_orders} /></label>
       </div>
       <p className="small muted m-0">Thay đổi áp dụng cho đơn đặt từ bây giờ.</p>
-      <div><button className="btn pill" type="submit">Lưu cài đặt</button></div>
+      <div><button className="btn" type="submit">Lưu cài đặt</button></div>
     </form>
   )
 }
@@ -100,9 +96,9 @@ export default async function AdminKits({ searchParams }: { searchParams: Promis
     <>
       <header className="page-head"><h1>Dụng cụ và phí gửi bộ kit</h1></header>
       <Flash />
-      <nav className="chips mb-l" aria-label="Mục">
-        <Link className={`chip big${settings ? '' : ' active'}`} aria-current={settings ? undefined : 'page'} href="/admin/bo-kit?muc=dung-cu"><Icon name="handyman" /> Giá dụng cụ</Link>
-        <Link className={`chip big${settings ? ' active' : ''}`} aria-current={settings ? 'page' : undefined} href="/admin/bo-kit?muc=cai-dat"><Icon name="payments" /> Phí gửi, giữ hàng</Link>
+      <nav className="hub-tabs" aria-label="Mục">
+        <Link className={settings ? undefined : 'active'} aria-current={settings ? undefined : 'page'} href="/admin/bo-kit?muc=dung-cu"><Icon name="handyman" /> Giá dụng cụ</Link>
+        <Link className={settings ? 'active' : undefined} aria-current={settings ? 'page' : undefined} href="/admin/bo-kit?muc=cai-dat"><Icon name="payments" /> Phí gửi, giữ hàng</Link>
       </nav>
       {settings ? <Settings db={supabase} /> : <Tools db={supabase} sp={sp} />}
     </>

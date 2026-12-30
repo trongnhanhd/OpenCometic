@@ -18,10 +18,10 @@ export default function GroupCard({ group: g, onEdit, onEnd }: { group: MadeGrou
   const actions: ReactNode = mine ? (
     <>
       <CopyLink url={`${SITE_URL}/dat-lam-chung#dot-${g.id}`} label="Sao chép liên kết để rủ bạn đặt cùng" text="Chép liên kết rủ bạn" />
-      {onEdit ? <button type="button" className="btn secondary pill small-btn" onClick={onEdit}>Đổi khối lượng</button> : <Link className="btn secondary pill small-btn" prefetch={false} href={groupHref(g)}>Đổi khối lượng</Link>}
+      {onEdit ? <button type="button" className="btn secondary small" onClick={onEdit}>Đổi khối lượng</button> : <Link className="btn secondary small" prefetch={false} href={groupHref(g)}>Đổi khối lượng</Link>}
       <LeaveGroup id={g.id} title={g.recipe.title} />
     </>
-  ) : <Link className="btn pill small-btn" href={groupHref(g)} prefetch={false} data-login="made" data-next={groupHref(g)} aria-label={`Đặt chung ${g.recipe.title}`}><Icon name="groups" /> Đặt chung</Link>
+  ) : <Link className="btn small" href={groupHref(g)} prefetch={false} data-login="made" data-next={groupHref(g)} aria-label={`Đặt chung ${g.recipe.title}`}><Icon name="groups" /> Đặt chung</Link>
   return (
     <article className="card group-card" id={`dot-${g.id}`}>
       <div className="order-top">

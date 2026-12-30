@@ -54,7 +54,7 @@ export default async function GentleFormulaPage({ params }: Props) {
           <p className="mt-0">Đây là bản dịu nhẹ của một Công thức Pro. Thành viên Pro xem được số gam từng chất, pH, các bước pha và mở thẳng trong phòng pha chế.</p>
           {user ? <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=${path}`}>Đăng nhập để nâng cấp Pro</Link>}
         </div>
-        <p className="small"><Link href={GENTLE_PATH}>← Xem các công thức dịu nhẹ miễn phí</Link></p>
+        <p className="small"><Link href={GENTLE_PATH}>Xem các công thức dịu nhẹ miễn phí</Link></p>
       </>
     )
   }
@@ -91,7 +91,7 @@ export default async function GentleFormulaPage({ params }: Props) {
             <span className="chip">Dùng trong {g.pao} tháng</span>
           </div>
           <div className="row wrap-row no-print template-actions">
-            <Link className="btn pill" href={gentleLabHref(g)}><Icon name="science" /> Mở trong phòng pha chế</Link>
+            <Link className="btn" href={gentleLabHref(g)}><Icon name="science" /> Mở trong phòng pha chế</Link>
             <PrintButton className="btn secondary" />
           </div>
         </div>
@@ -136,7 +136,7 @@ export default async function GentleFormulaPage({ params }: Props) {
         <p>{g.change}</p>
         {from && <p className="small no-print">{from.label}: <Link href={from.href}>{from.title}</Link></p>}
       </article>
-      <p className="small no-print mt-l"><Link href={gentleHref({ loai: g.category })}>← Công thức dịu nhẹ cùng loại</Link></p>
+      <p className="small no-print mt-l"><Link href={gentleHref({ loai: g.category })}>Xem công thức dịu nhẹ cùng loại</Link></p>
     </>
   )
   // Bản Pro: chặn sao chép, đóng dấu chìm tên người xem như mẫu gốc

@@ -13,6 +13,8 @@ export const ICON_NAMES = [
   'local_florist', 'self_care', 'arrow_back', 'arrow_forward', 'replay', 'remove',
   'thermostat', 'cake', 'directions_run', 'bar_chart', 'lightbulb', 'error',
   'save', 'add_shopping_cart', 'link', 'calendar_month', 'wb_sunny', 'bedtime', 'timeline', 'stop_circle', 'star', 'sell', 'flag', 'photo_camera', 'schedule', 'print', 'image', 'more_horiz',
+  'check', 'arrow_upward', 'arrow_downward', 'thumb_down', 'radio_button_unchecked', 'priority_high',
+  'chevron_left', 'chevron_right', 'expand_more', 'expand_less', 'swap_vert', 'unfold_more',
 ] as const
 export type IconName = (typeof ICON_NAMES)[number]
 

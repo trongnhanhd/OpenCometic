@@ -26,7 +26,7 @@ export default function SimilarRecipes({ recipes, names }: { recipes: SimilarRec
             <div className="sim-bar" aria-hidden="true"><span style={{ width: `${r.match_pct}%` }} /></div>
             <p className="small"><span className="muted">Có:</span> {r.matched_names.join(', ')}</p>
             {r.missing_ids.length > 0 && <p className="small muted">Không có: {r.missing_ids.map((id) => names[id] ?? id).join(', ')}</p>}
-            <Link className="btn pill small-btn sim-open" href={`/lab?recipe=${encodeURIComponent(r.slug)}`} prefetch={false}><Icon name="science" /> Mở trong Phòng pha chế</Link>
+            <Link className="btn small sim-open" href={`/lab?recipe=${encodeURIComponent(r.slug)}`} prefetch={false}><Icon name="science" /> Mở trong Phòng pha chế</Link>
           </li>
         ))}
       </ul>

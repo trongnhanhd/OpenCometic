@@ -53,11 +53,11 @@ export default function CodeForm({ verify, resend, onDone, label = 'Xác nhận'
         <span>Mã số trong thư</span>
         <input ref={input} name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={16} required value={code} onChange={(e) => setCode(e.target.value)} aria-describedby="ma-bao" aria-invalid={!!error} />
       </label>
-      <button className="btn pill" type="submit" disabled={busy}>{busy ? 'Đang kiểm tra…' : label}</button>
+      <button className="btn" type="submit" disabled={busy}>{busy ? 'Đang kiểm tra…' : label}</button>
       <p id="ma-bao" className={`small m-0${error ? ' error' : ' muted'}`} role={error ? 'alert' : 'status'}>
         {error ?? (note || 'Chưa thấy thư? Xem cả mục Spam và Quảng cáo.')}
       </p>
-      <button type="button" className="link-btn small" disabled={waiting} onClick={again}>{waiting ? `Gửi lại mã sau ${left} giây` : 'Gửi lại mã'}</button>
+      <button type="button" className="small link-btn" disabled={waiting} onClick={again}>{waiting ? `Gửi lại mã sau ${left} giây` : 'Gửi lại mã'}</button>
     </form>
   )
 }

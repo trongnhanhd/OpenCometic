@@ -1,5 +1,6 @@
 'use client'
 
+import { ShowMore } from '@/components/NavIcon'
 import Link from '@/components/Link'
 import { useEffect, useState } from 'react'
 import Icon from '@/components/Icon'
@@ -59,11 +60,11 @@ export default function FormulaSuggest({ profile, profileName, pt, category, fir
               {f.href && f.rows && <Link className="mini-act" href={f.href} target="_blank" rel="noopener" title="Xem công thức" aria-label={`Xem ${f.name} (mở thẻ mới)`}><Icon name="visibility" /></Link>}
               {f.rows
                 ? <button type="button" className="btn small" aria-label={`Dùng ${f.name}`} onClick={() => { setOpen(false); onUse({ ...f, rows: f.rows! }) }}>Dùng</button>
-                : <Link className="btn small secondary" href={f.href!} target="_blank" rel="noopener" aria-label={`Xem ${f.name}, công thức dành cho thành viên Pro`}>Xem Pro</Link>}
+                : <Link className="btn secondary small" href={f.href!} target="_blank" rel="noopener" aria-label={`Xem ${f.name}, công thức dành cho thành viên Pro`}>Xem Pro</Link>}
             </li>
           ))}
         </ul>
-        {list.length > FIRST && <button type="button" className="link-btn small" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Thu gọn' : `Xem thêm ${list.length - FIRST} công thức`}</button>}
+        {list.length > FIRST && <ShowMore small noun="công thức" left={list.length - FIRST} open={all} onClick={() => setAll(!all)} />}
       </div>
       {got?.list && !profile.concerns.some((c) => c !== 'other') && <p className="muted small m-0">Chọn ít nhất một vấn đề da ở phần 1 để có thêm công thức dựng riêng cho bạn.</p>}
     </details>

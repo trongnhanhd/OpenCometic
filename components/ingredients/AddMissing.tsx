@@ -34,7 +34,7 @@ export default function AddMissing() {
   const load = () => { if (!options) loadFullList().then((list) => setOptions(list.map(toMatchable)), () => {}) }
   return (
     <details className="lib-missing" onToggle={(e) => { if (e.currentTarget.open) load() }}>
-      <summary className="btn pill lib-missing-btn"><Icon name="add_circle" /> Thêm nguyên liệu còn thiếu vào tủ</summary>
+      <summary className="btn lib-missing-btn"><Icon name="add_circle" /> Thêm nguyên liệu còn thiếu vào tủ</summary>
       <form action={action} className="card panel pantry-names">
         {options
           ? <IngredientNamesBox id="lib-missing-names" name="names" rows={2} options={options} value={text} onChange={setText} label={LABEL} placeholder={SAMPLE} />
@@ -45,7 +45,7 @@ export default function AddMissing() {
             </div>
           )}
         <div className="lib-missing-foot">
-          <button className="btn pill small-btn" type="submit" disabled={busy}>{busy ? 'Đang thêm…' : 'Thêm vào tủ'}</button>
+          <button className="btn small" type="submit" disabled={busy}>{busy ? 'Đang thêm…' : 'Thêm vào tủ'}</button>
           <Link className="small" href="/ingredients/propose" prefetch={false}>Đề xuất đưa vào thư viện chung</Link>
         </div>
         <Result result={result} />
@@ -60,7 +60,7 @@ export function AddThisToPantry({ name }: { name: string }) {
   return (
     <form action={action}>
       <input type="hidden" name="names" value={name} />
-      {!result?.ok && <button className="btn pill small-btn mt-s" type="submit" disabled={busy}><Icon name="inventory_2" /> {busy ? 'Đang thêm…' : `Thêm “${name}” vào tủ`}</button>}
+      {!result?.ok && <button className="btn small mt-s" type="submit" disabled={busy}><Icon name="inventory_2" /> {busy ? 'Đang thêm…' : `Thêm “${name}” vào tủ`}</button>}
       <Result result={result} />
     </form>
   )

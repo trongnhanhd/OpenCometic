@@ -31,7 +31,7 @@ export default function ListingForm({ supplierId, listing }: { supplierId: numbe
       <label className="field"><span>Ghi chú</span><input name="note" maxLength={200} defaultValue={val('note')} placeholder="Xuất xứ, hãng, có COA…" /></label>
       <label className="small"><input type="checkbox" name="in_stock" defaultChecked={state ? state.values.in_stock === 'on' : listing ? listing.in_stock : true} /> Còn hàng</label>
       {state && <p className="error m-0" role="alert">{state.error}</p>}
-      <button className="btn pill small-btn" type="submit" disabled={pending}>{listing ? 'Lưu' : 'Thêm dòng giá'}</button>
+      <button className="btn small" type="submit" disabled={pending}>{listing ? 'Lưu' : 'Thêm dòng giá'}</button>
     </form>
   )
 }

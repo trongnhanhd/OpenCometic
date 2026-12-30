@@ -15,7 +15,7 @@ export default function CopyList({ text }: { text: string }) {
     }
     setTimeout(() => setState('idle'), 2500)
   }
-  const label = state === 'ok' ? 'Đã chép danh sách' : state === 'err' ? 'Trình duyệt không cho chép' : 'Chép danh sách để gửi tin nhắn'
+  const label = state === 'ok' ? 'Đã sao chép danh sách' : state === 'err' ? 'Trình duyệt không cho chép' : 'Sao chép danh sách để gửi tin nhắn'
   return (
     <>
       <button type="button" className="nav-ico" onClick={copy} title={label} aria-label={label}><Icon name={state === 'ok' ? 'check_circle' : state === 'err' ? 'warning' : 'content_copy'} /></button>

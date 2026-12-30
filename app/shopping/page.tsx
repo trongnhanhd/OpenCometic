@@ -247,7 +247,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                 <>
                   <Form prefetch={false} action="/shopping" scroll={false} replace className="add-line" key={`i${items.map((p) => p.key).join()}`}>
                     {keep}
-                    <IngredientField name="addi" label="Nguyên liệu cần mua" placeholder="Gõ tên nguyên liệu" required />
+                    <IngredientField name="addi" label="Nguyên liệu cần mua" placeholder="Gõ tên nguyên liệu hoặc INCI" required />
                     <input className="add-g" name="g" inputMode="numeric" defaultValue="50" aria-label="Số gam" title="Số gam" />
                     <button className="cand-add" type="submit" title="Thêm vào giỏ" aria-label="Thêm nguyên liệu vào giỏ"><Icon name="add" /></button>
                   </Form>
@@ -421,7 +421,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
                 <h2 className="aside-title"><Icon name="check_circle" /> Mua xong rồi?</h2>
                 {toBuy.map((n) => <input key={n.id} type="hidden" name="ing" value={`${n.id}:${buyG(n)}`} />)}
                 <input type="hidden" name="back" value={here} />
-                <button className="btn secondary pill block" type="submit"><Icon name="inventory_2" /> Đưa cả {toBuy.length} món vào tủ</button>
+                <button className="btn secondary block" type="submit"><Icon name="inventory_2" /> Đưa cả {toBuy.length} món vào tủ</button>
                 <p className="small muted m-0 mt-s"><Link prefetch={false} href="/my/prices">Ghi giá đã mua</Link> để tính chi phí mỗi mẻ.</p>
               </form>
             )}

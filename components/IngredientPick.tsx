@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
+import Icon from '@/components/Icon'
 import { findOptions, pickOptions, type PickOption } from '@/lib/ingredient-pick'
 import type { LabIngredient } from '@/lib/lab'
 
@@ -105,7 +106,7 @@ export function usePick(options: PickOption[], limits: { exclude?: string[]; ski
 
 /** Ô chọn nguyên liệu bằng cách gõ tên (tiếng Việt có hoặc không dấu, tiếng Anh, INCI): thư viện có hàng nghìn chất, quá dài cho một danh sách thả xuống */
 export default function IngredientPick({
-  options, value, name, onPick, onOpen, exclude, skip, required, status, placeholder = 'Gõ tên nguyên liệu', label = 'Nguyên liệu',
+  options, value, name, onPick, onOpen, exclude, skip, required, status, find, placeholder = 'Gõ tên nguyên liệu hoặc INCI', label = 'Nguyên liệu',
 }: {
   options: PickOption[]
   value: string
@@ -120,6 +121,8 @@ export default function IngredientPick({
   required?: boolean
   /** thay cho "không tìm thấy" khi danh sách chưa có */
   status?: string
+  /** nằm trong thanh tìm: cùng dáng với ô tìm (kính lúp, nút xoá chữ) */
+  find?: boolean
   placeholder?: string
   label?: string
 }) {
@@ -131,7 +134,8 @@ export default function IngredientPick({
     close()
   }
   return (
-    <div className="ing-pick">
+    <div className={find ? 'ing-pick search-pill' : 'ing-pick'}>
+      {find && <Icon name="search" />}
       <input
         {...inputProps} aria-label={label} placeholder={placeholder} required={required} value={text ?? name}
         onFocus={(e) => e.target.select()}
@@ -147,6 +151,7 @@ export default function IngredientPick({
           }
         }}
       />
+      {find && value && <button type="button" className="search-x" title="Xoá chữ đã gõ" aria-label="Xoá chữ đã gõ" onClick={() => { close(); onPick('', '') }}><Icon name="close" /></button>}
       {open && <PickList {...list} onPick={pick} status={status} />}
     </div>
   )
@@ -193,7 +198,7 @@ export function IngredientName({ options, value, onType, onPick, onOpen, onFocus
   return (
     <div className="ing-pick">
       <input
-        {...inputProps} aria-label="Tên nguyên liệu" placeholder="Gõ tên nguyên liệu" className={className} maxLength={maxLength} value={value}
+        {...inputProps} aria-label="Tên nguyên liệu" placeholder="Gõ tên nguyên liệu hoặc INCI" className={className} maxLength={maxLength} value={value}
         onFocus={onFocus}
         onClick={begin}
         onChange={(e) => { begin(); type(e.target.value); onType(e.target.value) }}
@@ -210,11 +215,13 @@ export function IngredientName({ options, value, onType, onPick, onOpen, onFocus
 }
 
 /** IngredientPick cho form gửi lên máy chủ: gửi id trong trường `name`, tải danh sách khi người dùng bấm vào ô */
-export function IngredientField({ name, defaultId = '', defaultName = '', onChange, ...rest }: {
+export function IngredientField({ name, defaultId = '', defaultName = '', onChange, find, ...rest }: {
   name: string
   defaultId?: string
   defaultName?: string
   onChange?: (id: string) => void
+  /** nằm trong thanh tìm: chọn hoặc xoá xong thì gửi form ngay */
+  find?: boolean
   exclude?: string[]
   required?: boolean
   placeholder?: string
@@ -223,6 +230,7 @@ export function IngredientField({ name, defaultId = '', defaultName = '', onChan
   const [sel, setSel] = useState({ id: defaultId, name: defaultName })
   const [options, setOptions] = useState<PickOption[] | null>(null)
   const [failed, setFailed] = useState(false)
+  const sent = useRef<HTMLInputElement>(null)
   const load = () => {
     if (options) return
     setFailed(false)
@@ -230,9 +238,16 @@ export function IngredientField({ name, defaultId = '', defaultName = '', onChan
   }
   return (
     <>
-      <input type="hidden" name={name} value={sel.id} />
+      <input ref={sent} type="hidden" name={name} value={sel.id} />
       <IngredientPick
-        {...rest} options={options ?? []} value={sel.id} name={sel.name} onOpen={load} onPick={(id, n) => { setSel({ id, name: n }); onChange?.(id) }}
+        {...rest} options={options ?? []} value={sel.id} name={sel.name} onOpen={load} find={find}
+        onPick={(id, n) => {
+          setSel({ id, name: n })
+          onChange?.(id)
+          if (!find || !sent.current) return
+          sent.current.value = id
+          sent.current.form?.requestSubmit()
+        }}
         status={options ? undefined : failed ? 'Chưa tải được danh sách. Bấm ra ngoài rồi bấm lại để thử lại.' : 'Đang tải danh sách…'}
       />
     </>

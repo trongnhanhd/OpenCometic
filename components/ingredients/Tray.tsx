@@ -14,7 +14,7 @@ const KEY = 'oc-khay'
 const withTray = (href: string, q: string) => (q ? `${href}${href.includes('?') ? '&' : '?'}tray=${encodeURIComponent(q)}` : href)
 
 /**
- * Giữ khay công thức của trang thư viện. Bấm "+ Khay" đổi ngay trên trình duyệt, không tải lại trang;
+ * Giữ khay công thức của trang thư viện. Bấm "Khay" đổi ngay trên trình duyệt, không tải lại trang;
  * địa chỉ trang được ghi kèm ?tray= để lưu hoặc gửi được. Mở trang bằng địa chỉ có ?tray= thì lấy khay trong địa chỉ.
  */
 export function TrayProvider({ initial, children }: { initial: TrayIngredient[]; children: ReactNode }) {
@@ -66,10 +66,10 @@ export function TrayButton({ item }: { item: TrayIngredient }) {
   const on = items.some((i) => i.id === item.id)
   const full = !on && items.length >= TRAY_MAX
   return (
-    <button type="button" className={`btn pill small-btn tray-btn${on ? '' : ' secondary'}`} aria-pressed={on} disabled={full} onClick={() => toggle(item)}
+    <button type="button" className={`btn small tray-btn${on ? '' : ' secondary'}`} aria-pressed={on} disabled={full} onClick={() => toggle(item)}
       aria-label={on ? `Đã thêm ${item.name_vi} vào khay, bấm để bỏ ra` : `Thêm ${item.name_vi} vào khay công thức`}
       title={full ? `Khay đã đủ ${TRAY_MAX} nguyên liệu` : on ? 'Bấm để bỏ khỏi khay' : 'Thêm vào khay công thức'}>
-      {on ? '✓ Đã thêm' : '+ Khay'}
+      <Icon name={on ? 'check' : 'add'} /> {on ? 'Trong khay' : 'Khay'}
     </button>
   )
 }
@@ -110,10 +110,10 @@ export function TrayDock({ pantry }: { pantry: TrayIngredient[] }) {
           {n === 0 ? (
             <div className="tray-body">
               <p className="small">
-                Bấm <strong>+ Khay</strong> ở nguyên liệu bạn muốn dùng. Khay dựng tỷ lệ khởi điểm theo liều thường dùng, thêm nước nếu cần,
+                Bấm nút <strong>Khay</strong> ở nguyên liệu bạn muốn dùng. Khay dựng tỷ lệ khởi điểm theo liều thường dùng, thêm nước nếu cần,
                 rồi bạn mở trong Phòng pha chế để chỉnh và xem cảnh báo.
               </p>
-              {pantry.length > 0 && <button type="button" className="btn secondary pill block" onClick={() => set(pantry)}><Icon name="inventory_2" /> Bắt đầu từ tủ nguyên liệu</button>}
+              {pantry.length > 0 && <button type="button" className="btn secondary block" onClick={() => set(pantry)}><Icon name="inventory_2" /> Bắt đầu từ tủ nguyên liệu</button>}
             </div>
           ) : (
             <>
@@ -133,11 +133,11 @@ export function TrayDock({ pantry }: { pantry: TrayIngredient[] }) {
                 {draft.notes.length > 0 && <ul className="tray-notes small">{draft.notes.map((x) => <li key={x.text} className={x.level === 'warn' ? 'warn-text' : 'muted'}>{x.text}</li>)}</ul>}
               </div>
               <footer>
-                {draft.rows.length > 0 && <Link className="btn pill block" href={`/lab?pt=leave_on&f=${f}&src=tray`}><Icon name="science" /> Mở trong Phòng pha chế</Link>}
+                {draft.rows.length > 0 && <Link className="btn block" href={`/lab?pt=leave_on&f=${f}&src=tray`}><Icon name="science" /> Mở trong Phòng pha chế</Link>}
                 <div className="row">
-                  {n >= 2 && <Link className="btn secondary pill small-btn" href={`/ingredients/compare?${items.slice(0, 4).map((i) => `id=${encodeURIComponent(i.id)}`).join('&')}`}><Icon name="compare_arrows" /> So sánh</Link>}
-                  {draft.rows.length > 0 && <Link className="btn secondary pill small-btn" href={`/shopping?d=${f}&dg=50&dn=${encodeURIComponent('Bản nháp từ khay')}`}><Icon name="shopping_cart" /> Đi chợ cho bản nháp</Link>}
-                  <button type="button" className="btn secondary pill small-btn" onClick={() => set([])}><Icon name="delete" /> Xoá khay</button>
+                  {n >= 2 && <Link className="btn secondary small" href={`/ingredients/compare?${items.slice(0, 4).map((i) => `id=${encodeURIComponent(i.id)}`).join('&')}`}><Icon name="compare_arrows" /> So sánh</Link>}
+                  {draft.rows.length > 0 && <Link className="btn secondary small" href={`/shopping?d=${f}&dg=50&dn=${encodeURIComponent('Bản nháp từ khay')}`}><Icon name="shopping_cart" /> Đi chợ cho bản nháp</Link>}
+                  <button type="button" className="btn secondary small" onClick={() => set([])}><Icon name="delete" /> Xoá khay</button>
                 </div>
                 <p className="tiny muted m-0">Tỷ lệ chỉ là điểm xuất phát. Khay nằm trong đường dẫn nên bạn có thể lưu hoặc gửi trang này.</p>
               </footer>

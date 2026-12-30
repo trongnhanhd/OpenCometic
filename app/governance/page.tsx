@@ -7,6 +7,7 @@ import { fmtTime } from '@/lib/forum'
 import { NOMINATION_SELECT, NOMINATION_STATUS, VOTE_SELECT, tally, type Nomination, type NominationVote } from '@/lib/nominations'
 import { acceptNomination, nominate, vote, withdrawNomination } from './actions'
 import DocLayout from '@/components/DocLayout'
+import Icon from '@/components/Icon'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
@@ -98,7 +99,7 @@ export default async function GovernancePage({ searchParams }: { searchParams: P
                 {t.votes.some((v) => v.comment) && (
                   <ul className="small">
                     {t.votes.filter((v) => v.comment).map((v) => (
-                      <li key={v.voter_id}>{v.support ? '👍' : '👎'} <UserLink id={v.voter_id} name={v.voter?.display_name} />: {v.comment}</li>
+                      <li key={v.voter_id}><Icon name={v.support ? 'thumb_up' : 'thumb_down'} label={v.support ? 'Đồng ý' : 'Không đồng ý'} /> <UserLink id={v.voter_id} name={v.voter?.display_name} />: {v.comment}</li>
                     ))}
                   </ul>
                 )}
@@ -106,21 +107,21 @@ export default async function GovernancePage({ searchParams }: { searchParams: P
                   <form action={vote} className="row-actions">
                     <input type="hidden" name="id" value={n.id} />
                     <input name="comment" maxLength={500} placeholder="Nhận xét (không bắt buộc)" defaultValue={mine?.comment ?? ''} />
-                    <button className={mine?.support === true ? 'btn small-btn' : 'btn secondary small-btn'} type="submit" name="support" value="yes">Ủng hộ</button>
-                    <button className={mine?.support === false ? 'btn small-btn' : 'btn secondary small-btn'} type="submit" name="support" value="no">Phản đối</button>
-                    {mine && <button className="btn secondary small-btn" type="submit" name="support" value="remove">Rút phiếu</button>}
+                    <button className={mine?.support === true ? 'btn small' : 'btn secondary small'} type="submit" name="support" value="yes">Ủng hộ</button>
+                    <button className={mine?.support === false ? 'btn small' : 'btn secondary small'} type="submit" name="support" value="no">Phản đối</button>
+                    {mine && <button className="btn secondary small" type="submit" name="support" value="remove">Rút phiếu</button>}
                   </form>
                 )}
                 {user?.id === n.nominee_id && !n.accepted && (
                   <form action={acceptNomination} className="row-actions">
                     <input type="hidden" name="id" value={n.id} />
-                    <button className="btn small-btn" type="submit">Nhận lời đề cử</button>
+                    <button className="btn small" type="submit">Nhận lời đề cử</button>
                   </form>
                 )}
                 {user && (user.id === n.nominee_id || user.id === n.nominated_by) && (
                   <form action={withdrawNomination} className="row-actions">
                     <input type="hidden" name="id" value={n.id} />
-                    <button className="btn secondary small-btn" type="submit">{user.id === n.nominee_id && !self ? 'Từ chối đề cử' : 'Rút đề cử'}</button>
+                    <button className="btn secondary small" type="submit">{user.id === n.nominee_id && !self ? 'Từ chối đề cử' : 'Rút đề cử'}</button>
                   </form>
                 )}
               </li>

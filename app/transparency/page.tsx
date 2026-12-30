@@ -96,7 +96,7 @@ export default async function TransparencyPage() {
           </li>
         </ul>
         <h3>Lớp 2: Rà soát Chuyên môn Thủ công (R&amp;D Review)</h3>
-        <p>Kiểm duyệt viên trực tiếp rà soát các yếu tố hóa lý trước khi cấp nhãn duyệt:</p>
+        <p>Kiểm duyệt viên trực tiếp rà soát các yếu tố hoá lý trước khi cấp nhãn duyệt:</p>
         <ul>
           <li>Tính tương thích giữa các pha (không gây tách lớp, kết tủa hoặc xung đột điện tích ion).</li>
           <li>Khoảng pH hoạt động tối ưu của các hoạt chất chính trong công thức.</li>

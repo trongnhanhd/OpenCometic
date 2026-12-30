@@ -20,8 +20,8 @@ export default async function RankStrip() {
   type Row = { key: string; href: string; name: string; sub: string; value: string; pct: number; /** Liên kết nhỏ cạnh tên */ buy?: string }
   const boards: { key: string; title: string; hint: string; icon: 'favorite' | 'biotech'; rows: Row[] }[] = [
     {
-      key: 'cong-thuc', title: 'Hạng công thức', hint: 'Điểm ★ trung bình', icon: 'favorite',
-      rows: rated.map(({ recipe: r, ...s }) => ({ key: r.id, href: `/recipes/${r.slug}`, name: r.title_vi, sub: `${s.rating_count} đánh giá`, value: `${vn1(Number(s.rating_avg))} ★`, pct: (Number(s.rating_avg) / 5) * 100 })),
+      key: 'cong-thuc', title: 'Hạng công thức', hint: 'Điểm sao trung bình', icon: 'favorite',
+      rows: rated.map(({ recipe: r, ...s }) => ({ key: r.id, href: `/recipes/${r.slug}`, name: r.title_vi, sub: `${s.rating_count} đánh giá`, value: `${vn1(Number(s.rating_avg))} sao`, pct: (Number(s.rating_avg) / 5) * 100 })),
     },
     {
       key: 'nguyen-lieu', title: 'Hạng nguyên liệu', hint: 'Số công thức có dùng', icon: 'biotech',

@@ -26,7 +26,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 34, color: BRAND.accent }}><BrandMark size={48} rounded />OpenCosmetic</div>
         <div style={{ display: 'flex', fontSize: 50, lineHeight: 1.15 }}>{title}</div>
         <div style={{ display: 'flex', gap: 28 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', width: 440, padding: '28px 32px', borderRadius: 28, background: '#fff' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', width: 440, padding: '28px 32px', borderRadius: 28, background: '#FFFFFF' }}>
             <div style={{ display: 'flex', fontSize: 26, color: BRAND.muted }}>{note}</div>
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, fontSize: 104, lineHeight: 1.1, color: BRAND.accent }}>{score}<span style={{ fontSize: 34, color: BRAND.muted, paddingBottom: 18 }}>/100</span></div>
             <div style={{ display: 'flex', fontSize: 30 }}>{verdict}</div>

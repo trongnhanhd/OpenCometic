@@ -11,7 +11,7 @@ export default function Term({ k, children }: { k: TermKey; children?: ReactNode
       <span id={id} popover="auto" className="term-pop" role="note">
         <strong>{t.title}</strong>
         <span>{t.text}</span>
-        <button type="button" className="btn small secondary pill" popoverTarget={id} popoverTargetAction="hide">Đóng</button>
+        <button type="button" className="btn secondary small" popoverTarget={id} popoverTargetAction="hide">Đóng</button>
       </span>
     </>
   )

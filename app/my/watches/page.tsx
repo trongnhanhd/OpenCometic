@@ -70,7 +70,7 @@ export default async function WatchesPage() {
           ) : (
             <div className="table-wrap data-table">
               <table>
-                <thead><tr><th>Nguyên liệu</th><th className="num">Rẻ nhất / 100 g</th><th className="num">Gần bạn</th><th>Báo khi</th><th><span className="sr-only">Bỏ</span></th></tr></thead>
+                <thead><tr><th>Nguyên liệu</th><th className="num">Rẻ nhất/100 g</th><th className="num">Gần bạn</th><th>Báo khi</th><th><span className="sr-only">Bỏ</span></th></tr></thead>
                 <tbody>
                   {watches.map((w) => {
                     const b = best.get(w.ingredient_id)
@@ -96,7 +96,7 @@ export default async function WatchesPage() {
                                 <input type="hidden" name="field" value={f} />
                                 <input type="hidden" name="on" value={w[f] ? '0' : '1'} />
                                 <input type="hidden" name="back" value={back} />
-                                <button className={`chip-toggle${w[f] ? ' on' : ''}`} type="submit" aria-pressed={w[f]}>{w[f] ? '✓ ' : ''}{f === 'price_alerts' ? 'Giá giảm' : 'Nguồn gần bạn'}</button>
+                                <button className={`chip${w[f] ? ' active' : ''}`} type="submit" aria-pressed={w[f]}>{w[f] && <Icon name="check" />}{f === 'price_alerts' ? 'Giá giảm' : 'Nguồn gần bạn'}</button>
                               </form>
                             ))}
                           </div>
@@ -105,7 +105,7 @@ export default async function WatchesPage() {
                           <form action={unwatchIngredient}>
                             <input type="hidden" name="ingredient_id" value={w.ingredient_id} />
                             <input type="hidden" name="back" value={back} />
-                            <button className="btn secondary pill small-btn" type="submit">Bỏ</button>
+                            <button className="btn secondary small" type="submit">Bỏ theo dõi</button>
                           </form>
                         </td>
                       </tr>
@@ -123,7 +123,7 @@ export default async function WatchesPage() {
             <form action={watchIngredient} className="stack">
               <input type="hidden" name="back" value={back} />
               <IngredientField name="ingredient_id" required exclude={['ing_aqua', ...watched]} />
-              <button className="btn pill block" type="submit">Theo dõi</button>
+              <button className="btn block" type="submit">Theo dõi</button>
             </form>
           </div>
           {lowStock.length > 0 && (

@@ -38,7 +38,7 @@ export default function FixPanel({ problem, ready, only, onApply, onClose }: {
     return (
       <div className="fix-panel">
         <p className="small m-0" role="status">{single ? 'Lỗi này chưa sửa được chỉ bằng cách đổi bảng thành phần mà không sinh lỗi khác.' : 'Chưa có cách đổi bảng thành phần nào tốt hơn bảng đang có.'} Hãy làm theo phần “Cách sửa” ghi ở cảnh báo.</p>
-        <button type="button" className="btn small secondary" onClick={onClose}>Đóng</button>
+        <button type="button" className="btn secondary small" onClick={onClose}>Đóng</button>
       </div>
     )
   }
@@ -85,7 +85,7 @@ export default function FixPanel({ problem, ready, only, onApply, onClose }: {
       )}
       <div className="fix-acts">
         <button type="button" className="btn small" onClick={() => onApply(plan, `Đã sửa theo mức ${name}: ${count} thay đổi.`)}>Áp dụng mức {name}</button>
-        <button type="button" className="btn small secondary" onClick={onClose}>Đóng</button>
+        <button type="button" className="btn secondary small" onClick={onClose}>Đóng</button>
         <span className="small muted">Kết quả tính trên giấy, hãy pha mẻ nhỏ thử trước.</span>
       </div>
     </div>

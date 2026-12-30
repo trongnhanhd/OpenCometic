@@ -1,5 +1,6 @@
 import { SKIN_TYPE, label } from '@/lib/labels'
 import { SKIN_METHOD_VI, verdictClass, type SkinReason, type SkinScore } from '@/lib/skin'
+import Icon from '@/components/Icon'
 
 function Reasons({ items, sign }: { items: SkinReason[]; sign: '+' | '−' }) {
   if (!items.length) return null
@@ -37,7 +38,7 @@ export default function SkinCompat({ scores, declared, feedback = [] }: { scores
               <span className="fit-score">{s.score}</span>
               <span className={`fit-verdict ${verdictClass(s.score)}`}>
                 {s.verdict}
-                {fb.get(s.skin_type) && <span className="muted"> · 👤 {fb.get(s.skin_type)!.good}/{fb.get(s.skin_type)!.good + fb.get(s.skin_type)!.neutral + fb.get(s.skin_type)!.bad} hợp</span>}
+                {fb.get(s.skin_type) && <span className="muted"> · <Icon name="person" /> {fb.get(s.skin_type)!.good}/{fb.get(s.skin_type)!.good + fb.get(s.skin_type)!.neutral + fb.get(s.skin_type)!.bad} hợp</span>}
               </span>
             </summary>
             {fb.get(s.skin_type) && (

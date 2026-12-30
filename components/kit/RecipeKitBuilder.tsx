@@ -184,16 +184,16 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
         </fieldset>}
 
         {error ? (
-          <div className="notice" role="alert"><p className="m-0">{error}.</p><button type="button" className="btn secondary pill small-btn mt-s" onClick={reload}>Thử lại</button></div>
+          <div className="notice" role="alert"><p className="m-0">{error}.</p><button type="button" className="btn secondary small mt-s" onClick={reload}>Thử lại</button></div>
         ) : !kit ? (
           loading && <Skeleton text="Đang tính bộ kit" />
         ) : (
           <div className={loading ? 'kit-stale' : undefined}>
             {!open && (
               <div className="notice mt-s">
-                <p className="m-0"><strong>{basket ? 'Các món này chưa mở bán.' : 'Bộ kit cho công thức này chưa mở bán.'}</strong> Chúng tôi chưa có đủ giá và hàng, nên chưa nhận đơn. Bảng dưới là quy cách lẻ nên tìm khi tự mua.</p>
-                {admin && <p className="m-0 mt-s"><Link className="btn pill small-btn" href="/admin/kho?loc=chua-gia" prefetch={false}><Icon name="payments" /> Nhập giá và số lượng để mở bán</Link></p>}
-                {selfBuyHref && <p className="m-0 mt-s"><Link className="btn pill small-btn" href={selfBuyHref} prefetch={false}><Icon name="shopping_cart" /> Tự đi chợ mua từng món</Link></p>}
+                <p className="m-0"><strong>{basket ? 'Các món này chưa mở bán.' : 'Bộ kit cho công thức này chưa mở bán.'}</strong> OpenCosmetic chưa có đủ giá và hàng, nên chưa nhận đơn. Bảng dưới là quy cách lẻ nên tìm khi tự mua.</p>
+                {admin && <p className="m-0 mt-s"><Link className="btn small" href="/admin/kho?loc=chua-gia" prefetch={false}><Icon name="payments" /> Nhập giá và số lượng để mở bán</Link></p>}
+                {selfBuyHref && <p className="m-0 mt-s"><Link className="btn small" href={selfBuyHref} prefetch={false}><Icon name="shopping_cart" /> Tự đi chợ mua từng món</Link></p>}
               </div>
             )}
             <h3 className="kit-head">Nguyên liệu {open && <span className="small muted">Bỏ tick món bạn đã có ở nhà</span>}</h3>
@@ -222,7 +222,7 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
           <fieldset className="kit-ship-form">
             <legend>Giao hàng</legend>
             {!info ? <Skeleton text="Đang tải" />
-              : !info.ok ? <div className="notice" role="alert"><p className="m-0">{info.error}.</p><button type="button" className="btn secondary pill small-btn mt-s" onClick={() => { setInfo(null); setInfoRound((n) => n + 1) }}>Thử lại</button></div>
+              : !info.ok ? <div className="notice" role="alert"><p className="m-0">{info.error}.</p><button type="button" className="btn secondary small mt-s" onClick={() => { setInfo(null); setInfoRound((n) => n + 1) }}>Thử lại</button></div>
                 : <ShipFields info={info.data} pays={PAYS} pay={pay} onPay={setChosen} saved={saved} />}
           </fieldset>
         )}
@@ -241,7 +241,7 @@ export default function RecipeKitBuilder({ source, grams: first = KIT_DEFAULT_G,
               {failed.lost && <> Hãy xem <Link href="/cua-toi/don-hang">Đơn bộ kit</Link> trước khi đặt lại.</>}
             </p>
           )}
-          <button type="submit" className="btn pill" disabled={sending || loading || !info?.ok || !picked.length}>
+          <button type="submit" className="btn" disabled={sending || loading || !info?.ok || !picked.length}>
             {sending ? 'Đang đặt…' : loading ? 'Đang tính lại giá…' : pay === 'VIETQR' ? (basket ? 'Đặt mua & hiện mã VietQR' : 'Đặt Bộ Kit & Hiện mã VietQR') : basket ? 'Đặt mua, trả tiền khi nhận' : 'Đặt Bộ Kit, trả tiền khi nhận'}
           </button>
         </footer>

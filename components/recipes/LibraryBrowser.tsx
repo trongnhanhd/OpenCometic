@@ -1,7 +1,8 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import Icon from '@/components/Icon'
+import { SortBox } from '@/components/FindBar'
+import SearchField from '@/components/SearchField'
 import AdvancedFilters, { type TagOption } from '@/components/recipes/AdvancedFilters'
 import LibrarySkeleton from '@/components/recipes/LibrarySkeleton'
 import { CATEGORY, DIFFICULTY, SKIN_TYPE, label } from '@/lib/labels'
@@ -35,23 +36,19 @@ export default function LibraryBrowser({ filters, tags, hasSkin, children }: {
 
   return (
     <section aria-label="Thư viện công thức">
-      <form className="lib-bar" method="get" action="/" role="search" onSubmit={submit}>
-        <label className="search-pill">
-          <Icon name="search" />
-          <input type="search" name="q" placeholder="Tìm công thức, nguyên liệu…" value={f.q} onChange={(e) => type(e.target.value)} maxLength={MAX_Q} aria-label="Tìm công thức và nguyên liệu" enterKeyHint="search" />
-        </label>
+      <form className="find-bar" method="get" action="/" role="search" onSubmit={submit}>
+        <SearchField name="q" placeholder="Tìm công thức, nguyên liệu…" value={f.q} onChange={(e) => type(e.target.value)} onClear={() => apply({ q: '' })} maxLength={MAX_Q} aria-label="Tìm công thức và nguyên liệu" busy={pending} />
         {pick('category', 'Nhóm sản phẩm', CATEGORY, 'Nhóm sản phẩm')}
         {pick('da', 'Loại da', SKIN_TYPE, 'Loại da')}
         {pick('difficulty', 'Độ khó', DIFFICULTY, 'Độ khó')}
         <AdvancedFilters value={f} tags={tags} onApply={apply} />
-        <label className="lib-sort small">
-          <span className="muted">Sắp xếp</span>
+        <SortBox>
           <select name="sort" value={f.sort} onChange={(e) => apply({ sort: e.target.value as LibraryFilters['sort'] })}>
-            <option value="">{f.da ? 'Độ hợp da' : 'Tên'}</option>
+            <option value="">{f.da ? 'Hợp da nhất trước' : 'Tên A–Z'}</option>
             {(hasSkin || f.sort === 'da') && <option value="da">Hợp da của tôi trước</option>}
-            <option value="diem">Điểm ★ cao trước</option>
+            <option value="diem">Đánh giá cao trước</option>
           </select>
-        </label>
+        </SortBox>
       </form>
 
       <ActiveFilters chips={chips} apply={apply} none={{ ...NO_FILTERS, sort: f.sort }} />

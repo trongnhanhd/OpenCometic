@@ -28,7 +28,7 @@ export default function KitQuote({ kitId, price, ship, quantity, initial }: { ki
         <label className="field"><span>Mã giảm giá của cửa hàng</span>
           <input name="promo_code" value={code} maxLength={24} autoComplete="off" autoCapitalize="characters" placeholder="Nhập mã nếu có" onChange={(e) => setCode(e.target.value)} />
         </label>
-        <button className="btn secondary pill" type="button" disabled={busy || !qty} onClick={() => refresh(qty, code)}>Áp dụng</button>
+        <button className="btn secondary" type="button" disabled={busy || !qty} onClick={() => refresh(qty, code)}>Áp dụng</button>
       </div>
       {quote.error && <p className="error m-0" role="alert">{quote.error}.</p>}
       <dl className="kv" aria-live="polite" aria-busy={busy}>

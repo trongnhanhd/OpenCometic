@@ -94,12 +94,12 @@ export default function FormulaInput({ name = 'f', defaultValue, maxLength, labe
         required
       />
       <div className={`label-tools small${scan ? ' has-scan' : ''}`}>
-        {scan && <button type="button" className="btn secondary pill small-btn" aria-expanded={scanning} onClick={() => setScanning(true)}><Icon name="photo_camera" /> Quét ảnh nhãn</button>}
-        <label className="btn secondary pill small-btn formula-upload" title="Tải tệp .csv hoặc .txt, tối đa 100 KB">
+        {scan && <button type="button" className="btn secondary small" aria-expanded={scanning} onClick={() => setScanning(true)}><Icon name="photo_camera" /> Quét ảnh nhãn</button>}
+        <label className="btn secondary small formula-upload" title="Tải tệp .csv hoặc .txt, tối đa 100 KB">
           <Icon name="assignment" /> Tải tệp
           <input ref={fileRef} type="file" accept=".csv,.txt,.tsv,text/csv,text/plain" onChange={onFile} hidden />
         </label>
-        <button type="button" className="btn secondary pill small-btn" onClick={clean} disabled={!text.trim()} title="Bỏ số thứ tự và phần chữ thừa, chỉ giữ tên thành phần"><Icon name="brush" /> Làm sạch chữ</button>
+        <button type="button" className="btn secondary small" onClick={clean} disabled={!text.trim()} title="Bỏ số thứ tự và phần chữ thừa, chỉ giữ tên thành phần"><Icon name="brush" /> Làm sạch chữ</button>
       </div>
       {scan && (
         <LabelScan name={label} action={action} open={scanning} onClose={() => setScanning(false)} onRead={(r) => {

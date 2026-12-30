@@ -19,7 +19,7 @@ export default function AreaPicker({ provinces, current, back }: { provinces: Pr
           ))}
         </select>
       </label>
-      <button className="btn secondary pill small-btn" type="submit">Lưu</button>
+      <button className="btn secondary small" type="submit">Lưu khu vực</button>
     </form>
   )
 }

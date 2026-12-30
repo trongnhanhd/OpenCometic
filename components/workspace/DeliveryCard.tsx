@@ -22,7 +22,7 @@ export default function DeliveryCard({ delivery: d, on }: { delivery: Delivery; 
         </table>
       </div>
       {d.steps.length > 0 && <ol className="cp-steps">{d.steps.map((x, i) => <li key={i}>{x}</li>)}</ol>}
-      {lab && <Link className="btn secondary pill" href={lab}><Icon name="science" /> Mở ở phòng pha chế</Link>}
+      {lab && <Link className="btn secondary" href={lab}><Icon name="science" /> Mở ở phòng pha chế</Link>}
     </details>
   )
 }

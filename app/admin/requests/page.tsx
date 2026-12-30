@@ -124,7 +124,7 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
                       {(drafts ?? []).map((r) => <option key={r.id} value={r.id}>{r.title_vi} ({label(RECIPE_STATUS, r.status)})</option>)}
                     </select>
                     <button className="btn small" type="submit">Gắn công thức</button>
-                    <Link className="small" href="/recipes/new">+ Soạn công thức mới</Link>
+                    <Link className="small" href="/recipes/new">Soạn công thức mới</Link>
                   </form>
                 )}
                 {q.recipe?.status === 'published' && q.request_type === 'recipe' && (

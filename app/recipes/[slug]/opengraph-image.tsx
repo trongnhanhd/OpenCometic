@@ -71,7 +71,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           {chips.length > 0 && (
             <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
               {chips.map((c) => (
-                <div key={c} style={{ display: 'flex', fontSize: 28, padding: '8px 22px', borderRadius: 999, background: '#ffffff' }}>{c}</div>
+                <div key={c} style={{ display: 'flex', fontSize: 28, padding: '8px 22px', borderRadius: 999, background: '#FFFFFF' }}>{c}</div>
               ))}
             </div>
           )}

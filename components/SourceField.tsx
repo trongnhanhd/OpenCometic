@@ -72,7 +72,7 @@ export default function SourceField({ value, onChange, query, auto }: {
         )}
         {others.length > 0 && (
           <ul aria-label="Nguồn khác">
-            {others.map((h) => <li key={h.url}><button type="button" className="link-btn small" title={h.title} onClick={() => type(h.url)}><Icon name="link" /><span>{h.title}</span></button></li>)}
+            {others.map((h) => <li key={h.url}><button type="button" className="small link-btn" title={h.title} onClick={() => type(h.url)}><Icon name="link" /><span>{h.title}</span></button></li>)}
           </ul>
         )}
         {state === 'failed' && <p className="muted m-0">Chưa tìm được, bạn bấm Tìm nguồn để thử lại.</p>}

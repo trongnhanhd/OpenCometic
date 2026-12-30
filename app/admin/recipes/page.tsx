@@ -1,3 +1,4 @@
+import FindBar, { FindCount, SortBox } from '@/components/FindBar'
 import Link from '@/components/Link'
 import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import { Pager } from '@/components/NavIcon'
@@ -216,45 +217,43 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
   return (
     <div>
       <header className="page-head"><h1>Kiểm duyệt công thức</h1></header>
+      <FindBar action="/admin/recipes">
+        <input type="hidden" name="nhom" value={group.key} />
+        {active && <input type="hidden" name="loc" value={active} />}
+        {group.key === 'cho-duyet' && !single && <input type="hidden" name="xem" value="nhieu" />}
+        <AutoSubmitSearch value={q} placeholder="Tìm tên công thức, tác giả hoặc mã" />
+        <AutoSubmitSelect name="loai" all="" defaultValue={loai} aria-label="Loại công thức">
+          <option value="">Mọi loại</option><option value="public">Mở</option><option value="premium">Pro</option><option value="exclusive">Độc quyền</option>
+        </AutoSubmitSelect>
+        <SortBox>
+          <AutoSubmitSelect name="sx" defaultValue={sx}>
+            <option value="">{waiting ? 'Chờ lâu trước' : 'Mới cập nhật trước'}</option><option value="ten">Tên A–Z</option>
+          </AutoSubmitSelect>
+        </SortBox>
+      </FindBar>
       <nav className="group-tabs" aria-label="Nhóm công thức">
         {RECIPE_GROUPS.map((g) => (
           <Link key={g.key} href={href({ nhom: g.key, loc: '' })} aria-current={g.key === group.key ? 'page' : undefined}>{g.label} <span>{count.get(g.key) ?? 0}</span></Link>
         ))}
       </nav>
-      <form method="get" className="review-find" key={`${group.key}|${loai}|${sx}`}>
-        <input type="hidden" name="nhom" value={group.key} />
-        {active && <input type="hidden" name="loc" value={active} />}
-        {group.key === 'cho-duyet' && !single && <input type="hidden" name="xem" value="nhieu" />}
-        <AutoSubmitSearch name="q" value={q} placeholder="Tìm tên, tác giả hoặc mã" aria-label="Tìm công thức" />
-        <AutoSubmitSelect name="loai" defaultValue={loai} aria-label="Loại công thức">
-          <option value="">Mọi loại</option><option value="public">Mở</option><option value="premium">Pro</option><option value="exclusive">Độc quyền</option>
-        </AutoSubmitSelect>
-        <AutoSubmitSelect name="sx" defaultValue={sx} aria-label="Sắp xếp">
-          <option value="">{waiting ? 'Chờ lâu trước' : 'Mới cập nhật'}</option><option value="ten">Theo tên</option>
-        </AutoSubmitSelect>
-        <button className="btn secondary small pill" type="submit"><Icon name="search" /> Tìm</button>
-      </form>
       {flagged && inGroup.length > 0 && (
         <div className="chips review-flags">
           <Link className={`chip${active ? '' : ' active'}`} href={href({ loc: '' })}>Tất cả {inGroup.length}</Link>
           {FLAGS.map(([k, t]) => <Link key={k} className={`chip${active === k ? ' active' : ''}`} href={href({ loc: k })}>{t} {inGroup.filter(flags[k]).length}</Link>)}
         </div>
       )}
+      {(q || loai || active) && <FindCount total={list.length} noun="công thức" on reset={href({ q: '', loai: '', loc: '' })} />}
       {group.key === 'cho-duyet' && shown.length > 0 && (
         <p className="small m-s">{single ? <Link href={href({ xem: 'nhieu' })}>Duyệt nhiều bài một lúc</Link> : <Link href={href({ xem: '' })}>Duyệt từng bài kèm bảng đối chiếu</Link>}</p>
       )}
       {shown.length === 0 ? (
-        <p className="empty-state">{q || loai || active ? 'Không có công thức nào khớp trong nhóm này.' : group.empty}{(q || loai || active) && <> <Link href={href({ q: '', loai: '', loc: '' })}>Bỏ lọc</Link></>}</p>
+        <p className="empty-state">{q || loai || active ? 'Không có công thức nào khớp trong nhóm này.' : group.empty}</p>
       ) : single ? (
         <RecipesModeration key={`${page}|${active}|${q}|${loai}|${sx}`} cards={cards} first={detail} confirms={ACTIONS.publish.ask!.approve!} quickNotes={NOTES} />
       ) : (
         <BulkList key={`${group.key}|${page}|${active}|${q}|${loai}`} rows={rows} actions={actions[group.key]} primary={group.key === 'dang-dang' ? 'pending_review' : 'published'} run={moderateRecipes} noun="công thức" />
       )}
-      {pages > 1 && (
-        <Pager prev={page > 1 ? href({ trang: String(page - 1) }) : null} next={page < pages ? href({ trang: String(page + 1) }) : null}>
-          <span className="muted small">Trang {page}/{pages}</span>
-        </Pager>
-      )}
+      <Pager page={page} pages={pages} href={(n) => href({ trang: n > 1 ? String(n) : '' })} total={list.length} per={PAGE} noun="công thức" />
     </div>
   )
 }

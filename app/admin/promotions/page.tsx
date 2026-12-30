@@ -30,7 +30,7 @@ function Toggle({ id, field, on, text }: { id: number; field: 'active' | 'featur
   return (
     <form action={updateCode}>
       <input type="hidden" name="id" value={id} /><input type="hidden" name="field" value={field} /><input type="hidden" name="on" value={on ? '1' : '0'} />
-      <button className="btn secondary pill small-btn" type="submit">{text}</button>
+      <button className="btn secondary small" type="submit">{text}</button>
     </form>
   )
 }
@@ -83,8 +83,8 @@ export default async function AdminPromotions() {
                 <form action={processPayout} className="promo-form">
                   <input type="hidden" name="id" value={p.id} />
                   <label className="field"><span>Mã giao dịch hoặc lý do từ chối</span><input name="note" maxLength={300} /></label>
-                  <button className="btn pill" type="submit" name="action" value="paid">Đã chuyển</button>
-                  <button className="btn secondary pill" type="submit" name="action" value="rejected">Từ chối</button>
+                  <button className="btn" type="submit" name="action" value="paid">Đã chuyển</button>
+                  <button className="btn secondary" type="submit" name="action" value="rejected">Từ chối</button>
                 </form>
               </div>
             ))}
@@ -140,7 +140,7 @@ export default async function AdminPromotions() {
           </div>
           <label className="check-line"><input type="checkbox" name="featured" /> Quảng bá trên trang chủ và trang Nâng cấp</label>
           <p className="small muted m-0">Mức giảm không vượt nửa giá gói. Mỗi đơn dùng một ưu đãi.</p>
-          <button className="btn pill" type="submit">Tạo mã</button>
+          <button className="btn" type="submit">Tạo mã</button>
         </form>
 
         <form id="gioi-thieu" action={saveSettings} className="card panel stack">
@@ -156,7 +156,7 @@ export default async function AdminPromotions() {
             <label className="field"><span>Rút tối thiểu (đ)</span><input name="min_payout_vnd" type="number" min={1000} step={1000} defaultValue={s.min_payout_vnd} required /></label>
           </div>
           <p className="small muted m-0">Người thuộc nhiều nhóm hưởng mức hoa hồng cao nhất. Ban quản trị đã dùng Pro miễn phí nên không cần chiết khấu. Danh hiệu chuyên gia cấp ở trang Tổng quan.</p>
-          <button className="btn pill" type="submit">Lưu</button>
+          <button className="btn" type="submit">Lưu mức thưởng</button>
         </form>
       </div>
 
@@ -178,7 +178,7 @@ export default async function AdminPromotions() {
                         <form action={voidCommission} className="stack">
                           <input type="hidden" name="id" value={c.id} />
                           <input name="reason" required maxLength={300} placeholder="Lý do, ví dụ hoàn tiền" aria-label="Lý do huỷ" />
-                          <button className="btn secondary pill small-btn danger-btn" type="submit">Huỷ khoản này</button>
+                          <button className="btn secondary danger small" type="submit">Huỷ khoản này</button>
                         </form>
                       </details>
                     )}</td>

@@ -1,5 +1,6 @@
 'use client'
 
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import { useRouter } from 'next/navigation'
 import { useState, useTransition, type FormEvent } from 'react'
@@ -68,11 +69,11 @@ export default function MadeForm({ source, quote: q, info, grams: first, admin }
       <footer className="kit-foot kit-foot-order">
         <div aria-live="polite">
           <span className="small">Tổng tiền</span>
-          <strong className="kit-sum">{qty ? formatVnd(sums.total) : '–'}</strong>
+          <strong className="kit-sum">{qty ? formatVnd(sums.total) : <Empty />}</strong>
           <span className="small muted">{qty ? <>{qty} × {fmtG(grams)} là {formatVnd(sums.goods)}, {sums.ship ? `phí gửi ${formatVnd(sums.ship)}` : 'miễn phí gửi'}</> : `Số lượng từ 1 đến ${MADE_MAX_QTY}`}</span>
         </div>
         {failed && !sending && <p className="error m-0" role="alert">{failed.text}.{failed.lost && <> Hãy xem <Link href="/cua-toi/don-hang">đơn của bạn</Link> trước khi đặt lại.</>}</p>}
-        <button type="submit" className="btn pill" disabled={sending || !qty}>{sending ? 'Đang đặt…' : pay === 'VIETQR' ? 'Đặt làm và hiện mã VietQR' : 'Đặt làm, trả tiền khi nhận'}</button>
+        <button type="submit" className="btn" disabled={sending || !qty}>{sending ? 'Đang đặt…' : pay === 'VIETQR' ? 'Đặt làm và hiện mã VietQR' : 'Đặt làm, trả tiền khi nhận'}</button>
       </footer>
     </form>
   )

@@ -1,3 +1,5 @@
+import AutoSubmitSelect from '@/components/AutoSubmitSelect'
+import FindBar, { FindCount } from '@/components/FindBar'
 import type { Metadata } from 'next'
 import { IngredientField } from '@/components/IngredientPick'
 import Link from '@/components/Link'
@@ -80,34 +82,29 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
         </header>
         <Flash />
 
-        <form method="get" action="/group-buys" className="filter-panel">
-          <div className="filter-selects">
-            <select name="tinh" defaultValue={tinh || 'all'} aria-label="Tỉnh, thành phố">
+        <FindBar action="/group-buys">
+            <IngredientField key={sp.ing ?? ''} find name="ing" defaultId={sp.ing && ingName.has(sp.ing) ? sp.ing : ''} defaultName={ingName.get(sp.ing ?? '')} placeholder="Tìm theo nguyên liệu" label="Tìm theo nguyên liệu" />
+            <AutoSubmitSelect name="tinh" all="all" defaultValue={tinh || 'all'} aria-label="Tỉnh, thành phố">
               <option value="all">Mọi tỉnh thành</option>
               {Object.keys(REGION).map((r) => (
                 <optgroup key={r} label={REGION[r]}>
                   {provinces.filter((p) => p.region === r).map((p) => <option key={p.code} value={p.code}>{p.name_vi}{p.code === area ? ' (khu vực của tôi)' : ''}</option>)}
                 </optgroup>
               ))}
-            </select>
-            <IngredientField name="ing" defaultId={sp.ing && ingName.has(sp.ing) ? sp.ing : ''} defaultName={ingName.get(sp.ing ?? '')} placeholder="Mọi nguyên liệu" />
-            <select name="ncc" defaultValue={presetSup} aria-label="Cửa hàng">
+            </AutoSubmitSelect>
+            <AutoSubmitSelect all="" name="ncc" defaultValue={presetSup} aria-label="Cửa hàng">
               <option value="">Mọi cửa hàng</option>
               {sups.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-            </select>
-            <select name="xong" defaultValue={showDone ? '1' : ''} aria-label="Trạng thái">
+            </AutoSubmitSelect>
+            <AutoSubmitSelect all="" name="xong" defaultValue={showDone ? '1' : ''} aria-label="Trạng thái">
               <option value="">Đang nhận đăng ký</option>
               <option value="1">Đã đặt hàng, đã chia</option>
-            </select>
-            <button className="btn" type="submit">Lọc</button>
-          </div>
-          <p className="small muted m-0 mt-s">
-            {list.length} đợt{tinh ? ` ở ${provName.get(tinh)}` : ' trên cả nước'}
-            {sp.ing && ingName.has(sp.ing) ? ` · ${ingName.get(sp.ing)}` : ''}
-            {supplierFilter && supName.has(supplierFilter) ? ` · ${supName.get(supplierFilter)}` : ''}
-            {tinh && <> · <Link href={href({ tinh: 'all' })}>Xem mọi tỉnh thành</Link></>}
-          </p>
-        </form>
+            </AutoSubmitSelect>
+        </FindBar>
+        <FindCount total={list.length} noun={`đợt${tinh ? ` ở ${provName.get(tinh)}` : ' trên cả nước'}`} on={!!(tinh || (sp.ing && ingName.has(sp.ing)) || supplierFilter || showDone)} reset="/group-buys?tinh=all">
+          {sp.ing && ingName.has(sp.ing) ? ` · ${ingName.get(sp.ing)}` : ''}
+          {supplierFilter && supName.has(supplierFilter) ? ` · ${supName.get(supplierFilter)}` : ''}
+        </FindCount>
 
         {list.length === 0 ? (
           <div className="empty-state">
@@ -138,7 +135,7 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
                     </div>
                     <div className="offer-facts">
                       <span className="small">{g.status === 'open' ? `Còn ${fmtAmount(left)}` : `Đủ ${fmtAmount(g.pack_g)}`}</span>
-                      <strong className="mono">{per100g(gbPerG(g))}<span className="small muted"> /100 g</span></strong>
+                      <strong className="mono">{per100g(gbPerG(g))}<span className="small muted">/100 g</span></strong>
                     </div>
                     <div className="offer-foot small">
                       <span className="muted">{g.organizer?.display_name ?? 'Thành viên'}<TrustBadge t={trust.get(g.user_id)} /> · {t?.members ?? 0} người</span>
@@ -236,7 +233,7 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
                 <span>Tôi chia đúng giá mua, không lấy lời; chiết vào chai sạch, dán nhãn tên INCI, số lô và hạn dùng.</span>
               </label>
               <p className="small muted m-0">Giá và khối lượng gói không sửa được sau khi mở, để người tham gia yên tâm.</p>
-              <button className="btn pill block" type="submit">Mở đợt</button>
+              <button className="btn block" type="submit">Mở đợt</button>
             </form>
           ) : (
             <p className="small"><Link href="/login?next=/group-buys%23mo-dot">Đăng nhập</Link> để mở đợt hoặc đăng ký phần.</p>

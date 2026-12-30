@@ -89,7 +89,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
         <span>Bạn đã đọc và đồng ý với quy tắc trên?</span>
         <input name="body" required maxLength={200} autoComplete="off" placeholder="Gõ: Đồng ý" />
       </label>
-      <button className="btn pill" type="submit"><Icon name="check_circle" /> Gửi</button>
+      <button className="btn" type="submit"><Icon name="check_circle" /> Đồng ý với quy tắc</button>
     </form>
   ) : user && !agreed ? (
     <RulesGate next={`/community/${p.id}#tra-loi`} to="trả lời bài viết" />
@@ -102,7 +102,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
       </label>
       <div className="reply-form-foot">
         <span className="small muted">Giữ lịch sự, ghi nguồn khi nói về tác dụng hay liều dùng.</span>
-        <button className="btn pill" type="submit"><Icon name="chat_bubble_outline" /> Gửi trả lời</button>
+        <button className="btn" type="submit"><Icon name="chat_bubble_outline" /> Gửi trả lời</button>
       </div>
     </form>
   ) : (
@@ -240,27 +240,27 @@ export default async function PostPage({ params, searchParams }: { params: Promi
           <div className="card panel">
             <h3 className="aside-title"><Icon name={isStaff ? 'gavel' : 'edit'} /> {isStaff ? 'Quản lý bài' : 'Bài của bạn'}</h3>
             <div className="manage-grid">
-              {isAuthor && <Link className="btn secondary pill" href={`/community/${p.id}/edit`}><Icon name="edit" /> Sửa bài</Link>}
+              {isAuthor && <Link className="btn secondary" href={`/community/${p.id}/edit`}><Icon name="edit" /> Sửa bài</Link>}
               {isStaff && p.status !== 'visible' && (
-                <form action={moderatePost}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="visible" /><button className="btn pill" type="submit"><Icon name="verified" /> Duyệt / hiện bài</button></form>
+                <form action={moderatePost}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="visible" /><button className="btn" type="submit"><Icon name="verified" /> Duyệt / hiện bài</button></form>
               )}
               {isStaff && p.status !== 'hidden' && !rules && (
-                <form action={moderatePost}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="hidden" /><button className="btn secondary pill" type="submit">Ẩn bài</button></form>
+                <form action={moderatePost}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value="hidden" /><button className="btn secondary" type="submit">Ẩn bài</button></form>
               )}
               {isStaff && (
                 <>
                   <form action={setPostFlags}>
                     <input type="hidden" name="id" value={p.id} /><input type="hidden" name="pinned" value={String(!p.pinned)} /><input type="hidden" name="locked" value={String(p.locked)} />
-                    <button className="btn secondary pill" type="submit">{p.pinned ? 'Bỏ ghim' : 'Ghim bài'}</button>
+                    <button className="btn secondary" type="submit">{p.pinned ? 'Bỏ ghim' : 'Ghim bài'}</button>
                   </form>
                   {!rules && <form action={setPostFlags}>
                     <input type="hidden" name="id" value={p.id} /><input type="hidden" name="pinned" value={String(p.pinned)} /><input type="hidden" name="locked" value={String(!p.locked)} />
-                    <button className="btn secondary pill" type="submit">{p.locked ? 'Mở khoá' : 'Khoá trả lời'}</button>
+                    <button className="btn secondary" type="submit">{p.locked ? 'Mở khoá' : 'Khoá trả lời'}</button>
                   </form>}
                 </>
               )}
               {/* Ẩn, khoá hay xoá bài quy tắc thì không ai đồng ý được nữa */}
-              {!rules && <form action={deletePost}><input type="hidden" name="id" value={p.id} /><button className="btn secondary pill danger-btn" type="submit"><Icon name="delete" /> Xoá bài</button></form>}
+              {!rules && <form action={deletePost}><input type="hidden" name="id" value={p.id} /><button className="btn secondary danger" type="submit"><Icon name="delete" /> Xoá bài</button></form>}
             </div>
           </div>
         )}

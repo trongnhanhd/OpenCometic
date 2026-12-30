@@ -8,6 +8,7 @@ import type { RecipeCard } from '@/lib/api/recipes.service'
 import MadeLink from '../made/MadeLink'
 import SkinMatchBadge from '../skin/SkinMatchBadge'
 import Vial from './Vial'
+import { Star } from '@/components/Stars'
 
 /** Thẻ công thức trong thư viện: hình lọ phân lớp và tên dẫn vào công thức, hai nút dưới cùng để mua. */
 export default function RecipeTile({ recipe: r, art, skinType }: { recipe: RecipeCard; /** Lớp chất và cây trong hình */ art?: VialArt; /** Loại da đã dùng để chấm: của bộ lọc hoặc của người xem */ skinType?: string }) {
@@ -21,7 +22,7 @@ export default function RecipeTile({ recipe: r, art, skinType }: { recipe: Recip
         {r.description && <p className="tile-desc">{r.description}</p>}
         {(r.rating.average !== null || r.makeCount > 0) && (
           <p className="tile-meta">
-            {r.rating.average !== null && <><span className="stars">★</span> {r.rating.average.toFixed(1).replace('.', ',')} ({r.rating.count} đánh giá)</>}
+            {r.rating.average !== null && <><Star /> {r.rating.average.toFixed(1).replace('.', ',')} ({r.rating.count} đánh giá)</>}
             {r.rating.average !== null && r.makeCount > 0 && ' · '}
             {r.makeCount > 0 && <>{r.makeCount} lượt làm thử</>}
           </p>

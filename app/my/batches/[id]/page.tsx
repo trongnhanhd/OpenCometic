@@ -169,7 +169,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
             <div className="batch-fields">
               <label className="field"><span>Ngày bắt đầu</span><input name="started_on" type="date" max={today} defaultValue={m.made_on} /></label>
               <label className="field"><span>Khối lượng mỗi lọ (g)</span><input name="weight" inputMode="decimal" className="input-xs" placeholder="20" /></label>
-              <button className="btn pill" type="submit"><Icon name="add_circle" /> Tạo bộ mẫu</button>
+              <button className="btn" type="submit"><Icon name="add_circle" /> Tạo bộ mẫu</button>
             </div>
           </form>
         ) : (
@@ -187,7 +187,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                     <span><span className={`verdict ${LEVEL[f.level].cls}`}>{LEVEL[f.level].text}</span> <strong>{f.title}</strong></span>
                     <span>{f.why}</span>
                     {f.fix && <span className="muted">Cách sửa: {f.fix}</span>}
-                    {f.lab && (f.level === 'fail' || f.level === 'warn') && <Link className="small" href={labHref}>Sửa trong phòng pha chế →</Link>}
+                    {f.lab && (f.level === 'fail' || f.level === 'warn') && <Link className="small" href={labHref}>Sửa trong phòng pha chế <Icon name="arrow_forward" /></Link>}
                   </li>
                 ))}
               </ul>
@@ -243,7 +243,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                         </div>
                         <div className="batch-fields">
                           <label className="field grow"><span>Ghi chú</span><input name="note" maxLength={500} /></label>
-                          <button className="btn pill small-btn" type="submit">Lưu</button>
+                          <button className="btn small" type="submit">Lưu số đo</button>
                         </div>
                       </form>
                     </details>
@@ -276,7 +276,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
             <p className="muted small">Thử tự làm tại nhà, không thay kiểm nghiệm độ ổn định và thử hiệu lực bảo quản tại phòng thí nghiệm.</p>
             <form action={deletePlan}>
               <input type="hidden" name="make_id" value={m.id} />
-              <button className="btn secondary pill small-btn danger-btn" type="submit"><Icon name="delete" /> Xoá bộ mẫu</button>
+              <button className="btn secondary danger small" type="submit"><Icon name="delete" /> Xoá bộ mẫu</button>
             </form>
           </>
         )}
@@ -317,7 +317,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
               <label className="check-chip"><input type="checkbox" name="smell_changed" /><span>Đổi mùi</span></label>
               <label className="check-chip"><input type="checkbox" name="color_changed" /><span>Đổi màu</span></label>
               <label className="check-chip"><input type="checkbox" name="mold" /><span>Có mốc</span></label>
-              <button className="btn pill small-btn" type="submit">Lưu</button>
+              <button className="btn small" type="submit">Lưu kết quả</button>
             </div>
           </form>
         </details>

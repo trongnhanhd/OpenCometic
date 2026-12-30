@@ -1,9 +1,9 @@
+import { BackLink } from '@/components/NavIcon'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import { notFound, redirect } from 'next/navigation'
 import PrintButton from '@/app/recipes/[slug]/print/PrintButton'
 import PackingSlip from '@/components/admin/PackingSlip'
-import Icon from '@/components/Icon'
 import { formatVnd } from '@/lib/labels'
 import { KIT_REQUEST_SELECT, orderTotal, type KitRequest } from '@/lib/kits'
 import { weighList } from '@/lib/my-orders'
@@ -33,7 +33,7 @@ export default async function WeighSlip({ searchParams }: { searchParams: Promis
   return (
     <>
       <div className="promo-acts no-print">
-        <Link className="btn secondary pill" href={`/cua-toi/don-hang?ban=1&don=${o.id}#don-${o.id}`}><Icon name="arrow_back" /> Về đơn bán</Link>
+        <BackLink href={`/cua-toi/don-hang?ban=1&don=${o.id}#don-${o.id}`} to="đơn bán" />
         {items.length > 0 && <PrintButton />}
       </div>
       {items.length === 0 ? <p className="notice">Bạn chưa xem được bảng tỷ lệ của công thức này, có thể vì gói Pro đã hết hạn. <Link href="/nang-cap#goi" data-pro="recipe">Gia hạn Pro</Link> để in phiếu cân.</p> : (

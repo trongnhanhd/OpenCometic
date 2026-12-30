@@ -83,7 +83,7 @@ Vì vậy một chất đứng gần cuối có thể có rất ít, dù tên n�
 
 Nhãn không ghi phần trăm, nhưng có vài chất giúp bạn đoán. **Phenoxyethanol** là chất bảo quản hay gặp và chỉ được dùng tối đa 1%. Chất nào đứng sau nó thường cũng từ 1% trở xuống.
 
-Thử với một nhãn chúng tôi tự soạn:
+Thử với một nhãn OpenCosmetic tự soạn:
 
 | Vị trí | Chất | Nói lên điều gì |
 | 1 | Aqua | Nước, phần nhiều nhất |

@@ -28,13 +28,13 @@ export default async function ProposePage() {
       <div className="layout-side">
       <div>
       {!user ? (
-        <div className="empty-state"><Icon name="science" /><p><Link className="btn pill" href="/login?next=/ingredients/propose">Đăng nhập để đề xuất</Link></p></div>
+        <div className="empty-state"><Icon name="science" /><p><Link className="btn" href="/login?next=/ingredients/propose">Đăng nhập để đề xuất</Link></p></div>
       ) : (
         <form action={proposeIngredient} className="card post-form">
           <ProposeNames>
             <label className="field"><span>Ghi chú: công dụng, lưu ý an toàn, nơi mua</span><textarea name="notes" maxLength={2000} rows={4} /></label>
           </ProposeNames>
-          <div className="form-foot"><button className="btn pill" type="submit">Gửi đề xuất</button></div>
+          <div className="form-foot"><button className="btn" type="submit">Gửi đề xuất</button></div>
         </form>
       )}
 
@@ -55,7 +55,7 @@ export default async function ProposePage() {
                   <td className="small">{fmtTime(p.created_at)}</td>
                   <td>
                     {p.status === 'pending' && (
-                      <form action={withdrawProposal}><input type="hidden" name="id" value={p.id} /><button className="linkish" type="submit">Rút</button></form>
+                      <form action={withdrawProposal}><input type="hidden" name="id" value={p.id} /><button className="linkish" type="submit">Rút đề xuất</button></form>
                     )}
                   </td>
                 </tr>

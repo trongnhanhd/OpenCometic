@@ -46,7 +46,7 @@ export default async function MyPublicPage() {
           <section className="card panel stack">
             <h2>Địa chỉ của bạn</h2>
             <p className="ref-code page-url">{domain}/@{page.handle}</p>
-            {isPremium && <p className="m-0"><a className="btn pill small-btn" href={`/@${page.handle}`}><Icon name="visibility" /> Xem trang</a></p>}
+            {isPremium && <p className="m-0"><a className="btn small" href={`/@${page.handle}`}><Icon name="visibility" /> Xem trang</a></p>}
             <p className="small muted m-0">Mỗi kênh dùng một địa chỉ riêng để biết khách tới từ đâu. Lượt mở tính trong 30 ngày, tổng {total}.</p>
             <ul className="link-rows">
               {(Object.keys(CHANNELS) as Channel[]).map((c) => (
@@ -73,7 +73,7 @@ export default async function MyPublicPage() {
             </div>
             <label className="check-line"><input type="checkbox" name="show_promo" defaultChecked={page?.show_promo ?? true} /> <span>Hiện mã giới thiệu và bộ kit của cửa hàng tôi đang tiếp thị</span></label>
             <p className="small muted m-0">Trang công khai cho mọi người, có tên hiển thị của bạn và tự ghi rõ bạn được hưởng hoa hồng.</p>
-            <button className="btn pill" type="submit" disabled={!isPremium}>Lưu</button>
+            <button className="btn" type="submit" disabled={!isPremium}>Lưu trang riêng</button>
           </form>
         )}
       </div>

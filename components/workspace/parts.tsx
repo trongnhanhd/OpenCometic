@@ -18,5 +18,5 @@ export const Words = ({ text }: { text: string }) => (
 )
 
 export const ZaloLink = ({ phone }: { phone: string }) => (
-  <a className="btn pill" href={zaloHref(phone)} target="_blank" rel="noopener"><Icon name="chat_bubble_outline" /> Nhắn Zalo{zaloText(phone)}</a>
+  <a className="btn" href={zaloHref(phone)} target="_blank" rel="noopener"><Icon name="chat_bubble_outline" /> Nhắn Zalo{zaloText(phone)}</a>
 )

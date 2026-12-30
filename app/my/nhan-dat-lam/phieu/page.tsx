@@ -1,9 +1,8 @@
+import { BackLink } from '@/components/NavIcon'
 import type { Metadata } from 'next'
-import Link from '@/components/Link'
 import { notFound, redirect } from 'next/navigation'
 import PrintButton from '@/app/recipes/[slug]/print/PrintButton'
 import { MadeSlip } from '@/components/admin/PackingSlip'
-import Icon from '@/components/Icon'
 import GroupSheet from '@/components/made/GroupSheet'
 import { KIT_ORDER_SELECT, PAY_LABEL, type KitOrder } from '@/lib/kit-orders'
 import type { MadeLine } from '@/lib/made'
@@ -23,7 +22,7 @@ export default async function MakerSlip({ searchParams }: { searchParams: Promis
   if (dot)
     return (
       <>
-        <div className="promo-acts no-print"><Link className="btn secondary pill" href="/my/nhan-dat-lam"><Icon name="arrow_back" /> Về đơn đặt làm</Link><PrintButton /></div>
+        <div className="promo-acts no-print"><BackLink href="/my/nhan-dat-lam" to="đơn đặt làm" /><PrintButton /></div>
         <GroupSheet db={supabase} id={dot} />
       </>
     )
@@ -37,7 +36,7 @@ export default async function MakerSlip({ searchParams }: { searchParams: Promis
   return (
     <>
       <div className="promo-acts no-print">
-        <Link className="btn secondary pill" href={`/my/nhan-dat-lam#don-${o.id}`}><Icon name="arrow_back" /> Về đơn đặt làm</Link>
+        <BackLink href={`/my/nhan-dat-lam#don-${o.id}`} to="đơn đặt làm" />
         <PrintButton />
       </div>
       <MadeSlip order={{ ...o, items: [] }} lines={o.lines} heading={`Phiếu làm ${showCode(o.payment_code)}`} payment={{ label: 'Thanh toán', text: PAY_LABEL.VIETQR }} province={provinces.find((p) => p.code === o.province)?.name_vi ?? o.province} />

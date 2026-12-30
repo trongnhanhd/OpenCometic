@@ -7,7 +7,7 @@ export function BuyButtons({ kind = 'ingredient', id, name, links, source, label
   return (
     <span className="buy-links">
       {links.map((l) => (
-        <a key={`${l.platform}-${l.seller}`} className="btn secondary pill small-btn" href={buyHref(kind, id, l, source)} target="_blank" rel="sponsored nofollow noopener"
+        <a key={`${l.platform}-${l.seller}`} className="btn secondary small" href={buyHref(kind, id, l, source)} target="_blank" rel="sponsored nofollow noopener"
           aria-label={`Mua ${name} ở ${PLATFORM[l.platform]}, ${l.seller}`}>
           <Icon name="shopping_cart" /> {label ?? <>{PLATFORM[l.platform]} <span className="buy-seller">{l.seller}</span></>}
         </a>

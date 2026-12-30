@@ -83,12 +83,12 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
         <section className="card pif-preview" id="xem-truoc">
           <div className="section-head">
             <h2 className="mt-0">{preview.recipe.title_vi} <span className="muted small">phiên bản {preview.dossier?.recipe_version ?? preview.recipe.version}</span></h2>
-            {preview.dossier && <Link className="btn pill" href={`/my/pif/${preview.dossier.id}#san-sang`}>Mở hồ sơ để bổ sung</Link>}
+            {preview.dossier && <Link className="btn" href={`/my/pif/${preview.dossier.id}#san-sang`}>Mở hồ sơ để bổ sung</Link>}
             {!preview.dossier && isPremium && preview.rules.length > 0 && !preview.makes.some(hasSamples) && (
               <form action={createDossier} id="luu-ho-so">
                 <input type="hidden" name="recipe_id" value={preview.recipe.id} />
                 <input type="hidden" name="slug" value={preview.recipe.slug} />
-                <button className="btn pill" type="submit"><Icon name="add_circle" /> Lưu hồ sơ</button>
+                <button className="btn" type="submit"><Icon name="add_circle" /> Lưu hồ sơ</button>
               </form>
             )}
           </div>
@@ -104,20 +104,20 @@ export default async function PifListPage({ searchParams }: { searchParams: Prom
                   : 'Chưa lập hồ sơ nên mục cần nhập hoặc tải tệp đều đang thiếu.'}
               </p>
               <PifChecklist rules={preview.rules} action={(x) => (preview!.dossier ? (
-                <Link className="btn secondary small pill" href={`/my/pif/${preview!.dossier.id}#muc-${x.no}`}>{x.status === 'fail' ? 'Sửa' : 'Bổ sung'}</Link>
+                <Link className="btn secondary small" href={`/my/pif/${preview!.dossier.id}#muc-${x.no}`}>{x.status === 'fail' ? 'Sửa' : 'Bổ sung'}</Link>
               ) : canCreate && x.no > 2 ? (
                 <form action={createDossier}>
                   <input type="hidden" name="recipe_id" value={preview!.recipe.id} />
                   <input type="hidden" name="slug" value={preview!.recipe.slug} />
                   <input type="hidden" name="focus" value={x.no} />
-                  <button className="btn secondary small pill" type="submit">Lập hồ sơ và bổ sung</button>
+                  <button className="btn secondary small" type="submit">Lập hồ sơ và bổ sung</button>
                 </form>
               ) : null)} />
               {preview.dossier && preview.dossier.recipe_version === preview.recipe.version ? null : canCreate ? (
                 <form action={createDossier} className="row">
                   <input type="hidden" name="recipe_id" value={preview.recipe.id} />
                   <input type="hidden" name="slug" value={preview.recipe.slug} />
-                  <button className="btn pill" type="submit"><Icon name="add_circle" /> Lập hồ sơ từ phiên bản {preview.recipe.version}</button>
+                  <button className="btn" type="submit"><Icon name="add_circle" /> Lập hồ sơ từ phiên bản {preview.recipe.version}</button>
                   <span className="small muted">Hồ sơ chụp lại công thức lúc này; sửa công thức sau đó không đổi hồ sơ.</span>
                 </form>
               ) : full ? (

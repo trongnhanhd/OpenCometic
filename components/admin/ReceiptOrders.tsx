@@ -28,12 +28,12 @@ export default function ReceiptOrders({ orders, photos, back }: { orders: Receip
                 {r.status === 'pending' && (
                   <>
                     <ConfirmForm action={decideReceipt} ask={{ title: `Duyệt ${formatVnd(r.amount_vnd)} của đơn ${showCode(r.payment_code)}?`, text: 'Đơn được ghi là đã thanh toán và khách được báo ngay.', yes: 'Duyệt', check: 'Tôi đã thấy khoản tiền này trong sao kê' }}>
-                      {key}<input type="hidden" name="ok" value="1" /><button className="btn pill small-btn" type="submit">Đã thấy tiền, duyệt</button>
+                      {key}<input type="hidden" name="ok" value="1" /><button className="btn small" type="submit">Đã thấy tiền, duyệt</button>
                     </ConfirmForm>
                     <details><summary className="small">Từ chối</summary>
                       <form action={decideReceipt} className="promo-form mt-s">{key}<input type="hidden" name="ok" value="0" />
                         <label className="field"><span>Lý do, khách sẽ đọc được</span><input name="reply" required maxLength={300} placeholder="Chưa thấy khoản tiền này, bạn kiểm tra lại giúp" /></label>
-                        <button className="btn secondary pill small-btn danger-btn" type="submit">Từ chối biên lai</button>
+                        <button className="btn secondary danger small" type="submit">Từ chối biên lai</button>
                       </form>
                     </details>
                   </>

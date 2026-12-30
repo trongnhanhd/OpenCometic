@@ -24,7 +24,7 @@ function Profile({ value: v, first }: { value: Partial<MakerInput>; first: boole
       </div>
       <label className="field"><span>Giới thiệu, hiện cho khách</span><textarea name="intro" rows={3} required minLength={20} maxLength={600} defaultValue={v.intro} placeholder="Bạn đã làm loại sản phẩm nào, nhận việc gì, số lượng tối thiểu bao nhiêu" /></label>
       {first && <label className="check-line small"><input type="checkbox" required /> <span>Thông tin trên là thật. Tôi chỉ dùng yêu cầu và cách liên hệ của khách để làm công thức cho họ.</span></label>}
-      <div><button className="btn pill" type="submit">{first ? 'Gửi hồ sơ' : 'Lưu hồ sơ'}</button></div>
+      <div><button className="btn" type="submit">{first ? 'Gửi hồ sơ' : 'Lưu hồ sơ'}</button></div>
     </form>
   )
 }
@@ -50,7 +50,7 @@ function Offer({ order, value: v }: { order: string; value?: SentItem }) {
         <label className="field"><span>Giá, đồng</span><input name="price" type="number" inputMode="numeric" min={0} max={1000000000} step={1} defaultValue={v?.price_vnd ?? ''} placeholder="Chưa báo" /></label>
         <label className="field"><span>Số ngày làm</span><input name="days" type="number" inputMode="numeric" min={1} max={180} step={1} defaultValue={v?.days ?? ''} /></label>
       </div>
-      <div><button className="btn pill" type="submit">{v ? 'Lưu đề xuất' : 'Gửi đề xuất'}</button></div>
+      <div><button className="btn" type="submit">{v ? 'Lưu đề xuất' : 'Gửi đề xuất'}</button></div>
     </form>
   )
 }
@@ -75,7 +75,7 @@ function Sent({ x, recipes }: { x: SentItem; recipes: { id: string; title_vi: st
                 <label className="field"><span>{x.delivered ? 'Giao bản mới' : 'Bàn giao công thức'}</span>
                   <select name="recipe" required defaultValue=""><option value="" disabled>Chọn công thức bạn đã soạn</option>{recipes.map((r) => <option key={r.id} value={r.id}>{r.title_vi}</option>)}</select>
                 </label>
-                <button className={`btn pill${x.delivered ? ' secondary' : ''}`} type="submit">Bàn giao</button>
+                <button className={`btn${x.delivered ? ' secondary' : ''}`} type="submit">Bàn giao</button>
               </form>
             ) : <p className="small m-0">Soạn công thức ở <Link href="/recipes/new">trang Tạo công thức</Link>, để bản nháp cũng được, rồi quay lại đây bàn giao.</p>}
           </>

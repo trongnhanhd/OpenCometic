@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
@@ -144,8 +145,8 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
             <ActiveSearch items={actives} current={picked} qs={keep.toString()} popular={POPULAR} />
           </fieldset>
           <div className="row">
-            <button className="btn pill" type="submit"><Icon name="monitoring" /> Gợi ý nền cho tôi</button>
-            {(manual || picked) && <Link className="btn secondary pill" href="/nen">Xoá lựa chọn</Link>}
+            <button className="btn" type="submit"><Icon name="monitoring" /> Gợi ý nền cho tôi</button>
+            {(manual || picked) && <Link className="btn secondary" href="/nen">Xoá lựa chọn</Link>}
           </div>
         </form>
         {saved && <p className="small muted m-0">Đang theo hồ sơ da “{saved.name}”. <Link href="/my/skin">Sửa hồ sơ</Link> hoặc chọn tay bên trên.</p>}
@@ -250,8 +251,8 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
                     {fit.length === 0 && 'không có hoạt chất nào trong thư viện'}.
                   </p>
                   <p className="row wrap-row m-xs">
-                    {href && <Link className="btn pill small-btn" href={href} rel="nofollow"><Icon name="blender" /> Mở khung trong Phòng pha chế</Link>}
-                    {t && <Link className="btn secondary pill small-btn" href={`/mau-cong-thuc/${t.slug}`}><Icon name="layers" /> Mẫu: {t.name}</Link>}
+                    {href && <Link className="btn small" href={href} rel="nofollow"><Icon name="blender" /> Mở khung trong Phòng pha chế</Link>}
+                    {t && <Link className="btn secondary small" href={`/mau-cong-thuc/${t.slug}`}><Icon name="layers" /> Mẫu: {t.name}</Link>}
                   </p>
                   {list.length > 0 && (
                     <p className="tiny muted m-0">Mẫu khác dùng nền này: {list.map((x, i) => <span key={x.slug}>{i > 0 && ', '}<Link href={`/mau-cong-thuc/${x.slug}`}>{x.name}</Link></span>)}.</p>
@@ -279,8 +280,8 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
                   <tr key={a.id}>
                     <td><Link href={`/nen?hc=${a.id}#ket-qua`}>{a.name}</Link></td>
                     <td className="small">{PHASE_NAME[a.phase]}</td>
-                    <td className="num">{a.phMin != null ? `${num(a.phMin)}–${num(a.phMax ?? 7)}` : <span className="muted">–</span>}</td>
-                    <td className="num">{a.max != null ? `${vn(a.min ?? a.max)}–${vn(a.max)}%` : <span className="muted">–</span>}</td>
+                    <td className="num">{a.phMin != null ? `${num(a.phMin)}–${num(a.phMax ?? 7)}` : <Empty />}</td>
+                    <td className="num">{a.max != null ? `${vn(a.min ?? a.max)}–${vn(a.max)}%` : <Empty />}</td>
                     <td className="num">{n > 0 ? n : <span className="muted">cần sản phẩm riêng</span>}</td>
                   </tr>
                 )
@@ -385,8 +386,8 @@ function PickCard({ rank, base, score, row, href, templates }: {
         <ul className="small tight-list base-cons">{score.cons.slice(0, 2).map((r) => <li key={r}><Icon name="warning" /> {r}</li>)}</ul>
       )}
       <p className="row wrap-row m-0">
-        {href && <Link className="btn pill small-btn" href={href} rel="nofollow"><Icon name="blender" /> Mở khung trong Phòng pha chế</Link>}
-        {t && <Link className="btn secondary pill small-btn" href={`/mau-cong-thuc/${t.slug}`}><Icon name="layers" /> Xem mẫu đầy đủ</Link>}
+        {href && <Link className="btn small" href={href} rel="nofollow"><Icon name="blender" /> Mở khung trong Phòng pha chế</Link>}
+        {t && <Link className="btn secondary small" href={`/mau-cong-thuc/${t.slug}`}><Icon name="layers" /> Xem mẫu đầy đủ</Link>}
       </p>
       {templates.length > 1 && <p className="tiny muted m-0">{templates.length} mẫu công thức trong thư viện dùng nền này.</p>}
     </li>

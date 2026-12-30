@@ -1,7 +1,7 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import Icon from '@/components/Icon'
+import SearchField from '@/components/SearchField'
 import type { TemplateCategory } from '@/lib/formula-templates'
 import { MAX_TEMPLATE_Q, NO_TEMPLATE_FILTERS, TEMPLATE_KINDS, TEMPLATE_LEVELS, gentleHref, parseTemplateFilters, proFiltersHref, templatesHref, type TemplateFilters } from '@/lib/template-filters'
 import ActiveFilters, { type FilterChip } from './ActiveFilters'
@@ -13,7 +13,7 @@ type Kind = 'mau' | 'pro' | 'diu'
 const PLACE: Record<Kind, { path: string; href: typeof templatesHref; label: string; find: string; hint: string }> = {
   mau: { path: '/mau-cong-thuc', href: templatesHref, label: 'Mẫu công thức', find: 'Tìm mẫu công thức', hint: 'Tìm mẫu: kem dưỡng, dầu gội, da dầu…' },
   pro: { path: '/', href: proFiltersHref, label: 'Công thức Pro', find: 'Tìm công thức Pro', hint: 'Tìm công thức Pro: serum, son, dầu gội…' },
-  diu: { path: '/mau-cong-thuc/ban-diu', href: gentleHref, label: 'Công thức dịu nhẹ', find: 'Tìm công thức dịu nhẹ', hint: 'Tìm: serum, son dưỡng, dầu gội…' },
+  diu: { path: '/mau-cong-thuc/ban-diu', href: gentleHref, label: 'Công thức dịu nhẹ', find: 'Tìm công thức dịu nhẹ', hint: 'Tìm công thức dịu nhẹ: serum, son dưỡng, dầu gội…' },
 }
 
 /** Tìm và lọc mẫu công thức, cùng thanh công cụ với thư viện mở. `pro`: danh sách trong tab Công thức Pro. `gentle`: trang Công thức dịu nhẹ, chỉ lọc theo loại. */
@@ -34,12 +34,9 @@ export default function TemplateBrowser({ filters, categories, pro, gentle, chil
   )
   return (
     <section aria-label={place.label}>
-      <form className={gentle ? 'lib-bar one' : pro ? 'lib-bar two' : 'lib-bar'} method="get" action={place.path} role="search" onSubmit={submit}>
+      <form className="find-bar" method="get" action={place.path} role="search" onSubmit={submit}>
         {pro && <input type="hidden" name="tab" value="pro" />}
-        <label className="search-pill">
-          <Icon name="search" />
-          <input type="search" name="q" placeholder={place.hint} value={f.q} onChange={(e) => type(e.target.value)} maxLength={MAX_TEMPLATE_Q} aria-label={place.find} enterKeyHint="search" />
-        </label>
+        <SearchField name="q" placeholder={place.hint} value={f.q} onChange={(e) => type(e.target.value)} onClear={() => apply({ q: '' })} maxLength={MAX_TEMPLATE_Q} aria-label={place.find} busy={pending} />
         {pick('loai', 'Loại sản phẩm', categories.map((c) => [c.key, c.label]))}
         {!gentle && pick('muc', 'Độ khó', Object.entries(TEMPLATE_LEVELS))}
         {!pro && !gentle && pick('xem', 'Kiểu mẫu', Object.entries(TEMPLATE_KINDS))}

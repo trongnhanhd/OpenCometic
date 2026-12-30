@@ -86,7 +86,7 @@ export default async function EditGuidePage({ params }: { params: Promise<{ id: 
       {guide && isAdmin && (
         <form action={deleteGuide} className="row-actions">
           <input type="hidden" name="ingredient_id" value={id} />
-          <button className="btn secondary small-btn" type="submit">Xoá hướng dẫn</button>
+          <button className="btn secondary small" type="submit">Xoá hướng dẫn</button>
         </form>
       )}
 
@@ -103,8 +103,8 @@ export default async function EditGuidePage({ params }: { params: Promise<{ id: 
             <input name="position" inputMode="numeric" size={3} placeholder="Thứ tự" defaultValue={x?.position ?? ranges.length} />
             <input name="note_vi" maxLength={1000} placeholder="Ghi chú" defaultValue={x?.note_vi ?? ''} />
             <input name="source_url" placeholder="Nguồn https://…" defaultValue={x?.source_url ?? ''} />
-            <button className="btn small-btn" type="submit">{x ? 'Lưu' : 'Thêm'}</button>
-            {x && <button className="btn secondary small-btn" type="submit" formAction={deleteRange}>Xoá</button>}
+            <button className="btn small" type="submit">{x ? 'Lưu' : 'Thêm'}</button>
+            {x && <button className="btn secondary small" type="submit" formAction={deleteRange}>Xoá</button>}
           </fieldset>
         </form>
       ))}
@@ -121,7 +121,7 @@ export default async function EditGuidePage({ params }: { params: Promise<{ id: 
               <form action={restoreRevision} className="inline">
                 <input type="hidden" name="ingredient_id" value={id} />
                 <input type="hidden" name="rev" value={h.id} />{' '}
-                <button className="btn secondary small-btn" type="submit">Khôi phục về trước lần này</button>
+                <button className="btn secondary small" type="submit">Khôi phục về trước lần này</button>
               </form>
             )}
           </li>

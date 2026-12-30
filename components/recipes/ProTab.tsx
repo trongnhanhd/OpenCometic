@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import { getViewer } from '@/lib/supabase/server'
 import Icon, { type IconName } from '@/components/Icon'
@@ -63,20 +64,20 @@ export default async function ProTab({ params }: { params: RawParams }) {
           Ai cũng xem được tên và tóm tắt. Thành viên Pro xem đủ % từng pha, cách làm, bản in, và đặt thiết kế công thức riêng theo làn da.
         </p>
         <div className="pro-bar-actions">
-          {!isPremium && <Link className="btn pill secondary" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>}
-          <Link className={`btn pill${dat ? ' secondary' : ''}`} href={dat ? '/?tab=pro' : '/?tab=pro&dat=1#dat-thiet-ke'} aria-expanded={!!dat}>
+          {!isPremium && <Link className="btn secondary" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>}
+          <Link className={`btn${dat ? ' secondary' : ''}`} href={dat ? '/?tab=pro' : '/?tab=pro&dat=1#dat-thiet-ke'} aria-expanded={!!dat}>
             <Icon name="design_services" /> {dat ? 'Đóng biểu mẫu' : 'Đặt thiết kế'}
           </Link>
         </div>
       </div>
 
       {dat && (!user ? (
-        <div className="card paywall" id="dat-thiet-ke"><strong>Đăng nhập để đặt thiết kế công thức riêng.</strong> <Link className="btn pill" href="/login?next=/exclusive">Đăng nhập</Link></div>
+        <div className="card paywall" id="dat-thiet-ke"><strong>Đăng nhập để đặt thiết kế công thức riêng.</strong> <Link className="btn" href="/login?next=/exclusive">Đăng nhập</Link></div>
       ) : !isPremium ? (
         <div className="card paywall" id="dat-thiet-ke">
           <strong><Icon name="lock" /> Đặt thiết kế dành cho thành viên Pro.</strong>
           <p className="small">Nâng cấp để đặt công thức thiết kế riêng theo hồ sơ da, đồng thời xem đủ công thức Pro và pháp lý từng công thức. Yêu cầu đã gửi trước đây vẫn được xử lý.</p>
-          <Link className="btn pill" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>
+          <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>
         </div>
       ) : (
         <DesignForm skins={skins} skin={skin} />
@@ -94,7 +95,7 @@ export default async function ProTab({ params }: { params: RawParams }) {
                   <td>{label(REQUEST_TYPE, q.request_type)}</td>
                   <td><span className={`chip ${REQ_CHIP[q.status] ?? ''}`}>{label(REQUEST_STATUS, q.status)}</span></td>
                   <td className="num mono-num">{formatVnd(q.price_vnd)}</td>
-                  <td>{['shipped', 'delivered'].includes(q.status) && q.recipe ? <Link href={`/recipes/${q.recipe.slug}`}>{q.recipe.title_vi}</Link> : <span className="muted">–</span>}</td>
+                  <td>{['shipped', 'delivered'].includes(q.status) && q.recipe ? <Link href={`/recipes/${q.recipe.slug}`}>{q.recipe.title_vi}</Link> : <Empty />}</td>
                   <td className="muted">{new Date(q.created_at).toLocaleDateString('vi-VN')}</td>
                 </tr>
               ))}

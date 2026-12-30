@@ -1,5 +1,6 @@
 'use client'
 
+import Empty from '@/components/Empty'
 import { useMemo, useState } from 'react'
 import { loadFullList } from '@/components/IngredientPick'
 import { makeMatcher, toMatchable, type Matchable } from '@/lib/ingredient-names'
@@ -45,7 +46,7 @@ export default function PriceBulkBox({ custom }: { custom: Matchable[] }) {
       <textarea id="price-bulk-text" rows={5} maxLength={60000} value={text} onFocus={load} onChange={(e) => { load(); setText(e.target.value) }}
         placeholder={'Glycerin; 45.000; 500g; Shop A\nDầu dừa; 120k; 1kg\nNiacinamide; 95000; 100'} />
       <div className="row wrap-row gap-s">
-        <label className="btn secondary pill small-btn file-btn">
+        <label className="btn secondary small file-btn">
           Tải tệp .csv / .txt
           <input type="file" accept=".csv,.txt,.tsv,text/csv,text/plain" className="sr-only" onChange={(e) => onFile(e.target.files?.[0])} />
         </label>
@@ -68,8 +69,8 @@ export default function PriceBulkBox({ custom }: { custom: Matchable[] }) {
                         : !library ? <span className="chip">{l.name} · {failed ? 'sẽ khớp khi lưu' : 'đang khớp…'}</span>
                         : <span className="chip names-new" title="Chưa có trong thư viện: lưu là nguyên liệu tự nhập">{l.name} · tự nhập</span>}
                     </td>
-                    <td className="num">{l.price_vnd != null ? vnd(l.price_vnd) : '—'}</td>
-                    <td className="num">{l.pack_g != null ? `${l.pack_g.toLocaleString('vi-VN')} g` : '—'}</td>
+                    <td className="num">{l.price_vnd != null ? vnd(l.price_vnd) : <Empty />}</td>
+                    <td className="num">{l.pack_g != null ? `${l.pack_g.toLocaleString('vi-VN')} g` : '–'}</td>
                     <td className="small">{l.supplier}</td>
                   </tr>
                 )
@@ -85,7 +86,7 @@ export default function PriceBulkBox({ custom }: { custom: Matchable[] }) {
           {' '}Nguyên liệu đã có giá sẽ được cập nhật giá mới.
         </p>
       )}
-      <div><button className="btn pill small-btn" type="submit" disabled={good.length === 0}>Lưu {good.length || ''} giá</button></div>
+      <div><button className="btn small" type="submit" disabled={good.length === 0}>Lưu {good.length || ''} giá</button></div>
     </div>
   )
 }

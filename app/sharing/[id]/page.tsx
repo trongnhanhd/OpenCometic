@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
@@ -58,7 +59,7 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
           <div><dt>Lượng</dt><dd className="mono-num">{fmtAmount(o.amount_g)}</dd></div>
           <div><dt>{o.kind === 'share' ? 'Giá' : 'Hình thức'}</dt><dd className="mono-num">{offerPrice(o)}</dd></div>
           <div><dt>Ở</dt><dd className="small-dd">{prov?.name_vi ?? o.province}{o.area && <small> · {o.area}</small>}</dd></div>
-          <div><dt>Hạn dùng</dt><dd className="small-dd">{o.expires_on ? fmtDay(o.expires_on) : '–'}</dd></div>
+          <div><dt>Hạn dùng</dt><dd className="small-dd">{o.expires_on ? fmtDay(o.expires_on) : <Empty />}</dd></div>
         </dl>
 
         <section className="detail-section">
@@ -66,7 +67,7 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
           <dl className="kv">
             <dt>Nguyên liệu</dt><dd><Link href={`/ingredients/${o.ingredient_id}`}>{o.ingredient?.name_vi}</Link> <span className="muted small mono">{o.ingredient?.inci_name}</span></dd>
             <dt>Giao nhận</dt><dd>{HANDOVER[o.handover]}</dd>
-            {o.kind === 'share' && o.price_vnd != null && <><dt>Quy ra</dt><dd>{per100g(o.price_vnd / Number(o.amount_g))} / 100 g · <Link href={`/ingredients/${o.ingredient_id}#noi-mua`}>so với giá cửa hàng</Link></dd></>}
+            {o.kind === 'share' && o.price_vnd != null && <><dt>Quy ra</dt><dd>{per100g(o.price_vnd / Number(o.amount_g))}/100 g · <Link href={`/ingredients/${o.ingredient_id}#noi-mua`}>so với giá cửa hàng</Link></dd></>}
           </dl>
           {o.note && <p className="prewrap">{o.note}</p>}
         </section>
@@ -80,7 +81,7 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
               <input type="hidden" name="offer_id" value={o.id} />
               <label className="field"><span>Lời nhắn</span><textarea name="message" required rows={3} maxLength={500} placeholder="Bạn cần bao nhiêu, nhận ở đâu, khi nào…" /></label>
               <label className="field"><span>Cách liên hệ <span className="muted">(chỉ người đăng thấy)</span></span><input name="contact" maxLength={120} placeholder="Zalo, Messenger hoặc số điện thoại" /></label>
-              <button className="btn pill" type="submit">Gửi yêu cầu</button>
+              <button className="btn" type="submit">Gửi yêu cầu</button>
             </form>
           )}
           {user && !isOwner && !mine && o.status !== 'open' && <p className="muted">Tin này không còn nhận yêu cầu.</p>}
@@ -95,7 +96,7 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
               {mine.status === 'pending' && (
                 <form action={withdrawRequest} className="mt-s">
                   <input type="hidden" name="offer_id" value={o.id} />
-                  <button className="btn secondary pill small-btn" type="submit">Rút yêu cầu</button>
+                  <button className="btn secondary small" type="submit">Rút yêu cầu</button>
                 </form>
               )}
             </div>
@@ -122,8 +123,8 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
                       <input type="hidden" name="offer_id" value={o.id} />
                       <label className="field"><span className="sr-only">Trả lời</span><input name="owner_reply" maxLength={500} defaultValue={r.owner_reply ?? ''} placeholder="Hẹn giờ, địa điểm, cách liên hệ của bạn…" /></label>
                       <div className="row-actions">
-                        <button className="btn pill small-btn" type="submit" name="status" value="accepted">Đồng ý</button>
-                        <button className="btn secondary pill small-btn" type="submit" name="status" value="declined">Từ chối</button>
+                        <button className="btn small" type="submit" name="status" value="accepted">Đồng ý</button>
+                        <button className="btn secondary small" type="submit" name="status" value="declined">Từ chối</button>
                       </div>
                     </form>
                   )}
@@ -140,13 +141,13 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
             <h2 className="aside-title"><Icon name="edit" /> Quản lý tin</h2>
             <form action={setOfferStatus} className="row-actions">
               <input type="hidden" name="id" value={o.id} />
-              {o.status !== 'open' && <button className="btn pill small-btn" type="submit" name="status" value="open">Nhận yêu cầu lại</button>}
-              {o.status === 'open' && <button className="btn secondary pill small-btn" type="submit" name="status" value="reserved">Đã hẹn được người</button>}
-              {o.status !== 'closed' && <button className="btn secondary pill small-btn" type="submit" name="status" value="closed">Đã xong, đóng tin</button>}
+              {o.status !== 'open' && <button className="btn small" type="submit" name="status" value="open">Nhận yêu cầu lại</button>}
+              {o.status === 'open' && <button className="btn secondary small" type="submit" name="status" value="reserved">Đã hẹn được người</button>}
+              {o.status !== 'closed' && <button className="btn secondary small" type="submit" name="status" value="closed">Đã xong, đóng tin</button>}
             </form>
             <form action={deleteOffer} className="mt-s">
               <input type="hidden" name="id" value={o.id} />
-              <button className="btn secondary pill small-btn" type="submit"><Icon name="delete" /> Xoá tin</button>
+              <button className="btn secondary small" type="submit"><Icon name="delete" /> Xoá tin</button>
             </form>
           </div>
         )}
@@ -156,11 +157,11 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
             <form action={hideOffer} className="stack">
               <input type="hidden" name="id" value={o.id} />
               {o.status === 'hidden' ? (
-                <button className="btn secondary pill block" type="submit" name="show" value="1">Hiện lại tin</button>
+                <button className="btn secondary block" type="submit" name="show" value="1">Hiện lại tin</button>
               ) : (
                 <>
                   <label className="field"><span>Lý do ẩn</span><input name="reason" maxLength={300} required /></label>
-                  <button className="btn secondary pill block" type="submit">Ẩn tin</button>
+                  <button className="btn secondary block" type="submit">Ẩn tin</button>
                 </>
               )}
             </form>

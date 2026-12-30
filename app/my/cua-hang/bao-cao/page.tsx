@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import { redirect } from 'next/navigation'
@@ -31,9 +32,9 @@ export default async function ShopReportPage({ searchParams }: { searchParams: P
         <p className="lead">Khách tới từ đâu và kênh nào ra đơn.</p>
       </header>
 
-      <div className="tabs-row mb-m">
-        {SPANS.map((n) => <Link key={n} className={`btn pill small-btn${n === span ? '' : ' secondary'}`} href={`/my/cua-hang/bao-cao?tuan=${n}`} aria-current={n === span ? 'page' : undefined}>{n} tuần</Link>)}
-      </div>
+      <nav className="ux-filter mb-m" aria-label="Khoảng thời gian"><span className="segmented">
+        {SPANS.map((n) => <Link key={n} href={`/my/cua-hang/bao-cao?tuan=${n}`} aria-current={n === span ? 'true' : undefined}>{n} tuần</Link>)}
+      </span></nav>
 
       <dl className="hero-stats mb-l">
         <div><dt>Lượt mở</dt><dd>{num(sum.visits)}</dd></div>
@@ -58,7 +59,7 @@ export default async function ShopReportPage({ searchParams }: { searchParams: P
               <tbody>{channels.map((c) => (
                 <tr key={c.key}>
                   <td><strong>{c.name}</strong><div className="row-sub">{c.group}</div></td>
-                  <td className="num" data-label="Lượt mở">{c.tracked ? num(c.visits) : '–'}</td>
+                  <td className="num" data-label="Lượt mở">{c.tracked ? num(c.visits) : <Empty />}</td>
                   <td className="num" data-label="Đơn">{num(c.orders)}{c.returned > 0 && <div className="row-sub">{c.returned} hoàn hàng</div>}</td>
                   <td className="num" data-label="Doanh thu">{formatVnd(c.revenue_vnd)}</td>
                   <td className="num" data-label="Hoa hồng">{formatVnd(c.commission_vnd)}</td>

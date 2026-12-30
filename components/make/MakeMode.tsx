@@ -2,7 +2,7 @@
 
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
-import { IconButton, IconLink, StepNav } from '@/components/NavIcon'
+import { BackLink, IconLink, StepNav, IconButton } from '@/components/NavIcon'
 import { useEffect, useMemo, useState } from 'react'
 import { analyzeStep, type PhaseKind } from '@/lib/process'
 import { EQUIP_GUIDE, techniqueById } from '@/lib/equipment-guide'
@@ -66,7 +66,7 @@ function Timer({ seconds, label }: { seconds: number; label: string }) {
       </div>
       <div className="row">
         {left > 0 && <button type="button" className="btn small" onClick={() => setRunning((r) => !r)}>{running ? 'Tạm dừng' : 'Bắt đầu'}</button>}
-        <button type="button" className="btn small secondary" onClick={() => { setRunning(false); setLeft(seconds) }}>Đặt lại</button>
+        <button type="button" className="btn secondary small" onClick={() => { setRunning(false); setLeft(seconds) }}>Đặt lại</button>
       </div>
     </div>
   )
@@ -165,7 +165,7 @@ export default function MakeMode(props: {
           {steps.map((s, i) => (
             <li key={s.step_no} className={cur === i + 1 ? 'on' : done.has(i + 1) ? 'ok' : ''}>
               <button type="button" onClick={() => go(i + 1)}>
-                <span className="make-n">{done.has(i + 1) ? '✓' : i + 1}</span> {s.text_vi.length > 48 ? `${s.text_vi.slice(0, 46)}…` : s.text_vi}
+                <span className="make-n">{done.has(i + 1) ? <Icon name="check" label="Đã xong" /> : i + 1}</span> {s.text_vi.length > 48 ? `${s.text_vi.slice(0, 46)}…` : s.text_vi}
               </button>
             </li>
           ))}
@@ -177,19 +177,19 @@ export default function MakeMode(props: {
           <div className="card make-card">
             <div className="make-head"><div className="make-eyebrow">Bước 0 · Chuẩn bị</div>{helpers}</div>
             <h2 className="mt-0">Chuẩn bị và sát khuẩn</h2>
-            <p className="small muted">Đánh dấu khi đã có và đã sát khuẩn. Dụng cụ có dấu ★ do tác giả ghi; còn lại là dụng cụ an toàn nên có hoặc được nhắc tới trong các bước.{props.owned.length > 0 ? ' Dụng cụ trong bộ của bạn đã được đánh dấu sẵn.' : ''}</p>
+            <p className="small muted">Đánh dấu khi đã có và đã sát khuẩn. Dụng cụ có dấu sao do tác giả ghi; còn lại là dụng cụ an toàn nên có hoặc được nhắc tới trong các bước.{props.owned.length > 0 ? ' Dụng cụ trong bộ của bạn đã được đánh dấu sẵn.' : ''}</p>
             <ul className="tool-grid">
               {tools.map((t) => (
                 <li key={t.id}>
                   <label className={`tool${ready.has(t.id) ? ' on' : ''}`}>
                     <input type="checkbox" checked={ready.has(t.id)} onChange={() => toggle(ready, setReady, t.id)} />
                     <EquipIcon id={t.id} size={44} />
-                    <span className="small"><strong>{t.fromRecipe && '★ '}{t.name}</strong>{owned.has(t.id) && <span className="tiny accent block">có trong bộ dụng cụ của bạn</span>}{(t.note || EQUIP_GUIDE[t.id]?.use[0]) && <span className="tiny muted block">{t.note ?? EQUIP_GUIDE[t.id]?.use[0]}</span>}</span>
+                    <span className="small"><strong>{t.fromRecipe && <><Icon name="star" fill /> </>}{t.name}</strong>{owned.has(t.id) && <span className="tiny accent block">có trong bộ dụng cụ của bạn</span>}{(t.note || EQUIP_GUIDE[t.id]?.use[0]) && <span className="tiny muted block">{t.note ?? EQUIP_GUIDE[t.id]?.use[0]}</span>}</span>
                   </label>
                 </li>
               ))}
             </ul>
-            <StepNav back={<IconLink href={`/recipes/${props.slug}`} icon="arrow_back" label="Về trang công thức" />}>
+            <StepNav back={<BackLink href={`/recipes/${props.slug}`} to="công thức" />}>
               <button type="button" className="btn" onClick={() => go(1)}>{ready.size >= tools.length ? 'Đủ dụng cụ, bắt đầu' : 'Bắt đầu'} <Icon name="arrow_forward" /></button>
             </StepNav>
           </div>

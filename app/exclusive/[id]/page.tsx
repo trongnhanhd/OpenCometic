@@ -85,7 +85,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
             <div className="card req-card">
               <h2><Icon name="inventory_2" /> {q.request_type === 'kit' ? 'Bộ nguyên liệu đã được gửi' : 'Sản phẩm đã được gửi'}</h2>
               <p>Gửi ngày {q.shipped_at && new Date(q.shipped_at).toLocaleDateString('vi-VN')}{q.tracking_code && <>, mã vận đơn <code>{q.tracking_code}</code></>}.</p>
-              {q.request_type === 'kit' && q.recipe && <p><Link className="btn pill" href={`/recipes/${q.recipe.slug}`}>Mở công thức: {q.recipe.title_vi}</Link></p>}
+              {q.request_type === 'kit' && q.recipe && <p><Link className="btn" href={`/recipes/${q.recipe.slug}`}>Mở công thức: {q.recipe.title_vi}</Link></p>}
               <p className="muted small">
                 {q.request_type === 'kit'
                   ? 'Khi nhận hàng, đối chiếu từng gói nguyên liệu với công thức, sát khuẩn dụng cụ trước khi làm, và thử sản phẩm trên một vùng da nhỏ 24–48 giờ.'
@@ -102,7 +102,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
           {q.status === 'delivered' && q.request_type === 'recipe' && q.recipe && (
             <div className="card req-card">
               <h2><Icon name="science" /> Công thức của bạn</h2>
-              <p><Link className="btn pill" href={`/recipes/${q.recipe.slug}`}>{q.recipe.title_vi}</Link></p>
+              <p><Link className="btn" href={`/recipes/${q.recipe.slug}`}>{q.recipe.title_vi}</Link></p>
               <p className="muted small">Chỉ bạn xem được công thức này. Hãy thử trên một vùng da nhỏ 24–48 giờ trước khi dùng.</p>
             </div>
           )}
@@ -141,7 +141,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                 <label className="field"><span>Tên người nhận</span><input name="ship_name" required maxLength={120} defaultValue={q.ship_name ?? ''} /></label>
                 <label className="field"><span>Số điện thoại</span><input name="ship_phone" type="tel" required maxLength={20} defaultValue={q.ship_phone ?? ''} /></label>
                 <label className="field"><span>Địa chỉ</span><textarea name="ship_address" required minLength={10} maxLength={500} rows={2} defaultValue={q.ship_address ?? ''} /></label>
-                <div className="form-foot"><button className="btn pill small-btn" type="submit">Lưu</button></div>
+                <div className="form-foot"><button className="btn small" type="submit">Lưu địa chỉ</button></div>
               </form>
             </details>
           )}
@@ -150,7 +150,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
             <form action={cancelRequest} className="card side-panel">
               <input type="hidden" name="id" value={q.id} />
               <p className="small muted">Bạn có thể huỷ khi yêu cầu chưa được thanh toán.</p>
-              <button className="btn secondary pill small-btn danger-btn" type="submit">Huỷ yêu cầu</button>
+              <button className="btn secondary danger small" type="submit">Huỷ yêu cầu</button>
             </form>
           )}
         </aside>

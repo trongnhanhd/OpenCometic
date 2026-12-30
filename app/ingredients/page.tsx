@@ -1,5 +1,6 @@
+import Empty from '@/components/Empty'
+import FindBar, { FindCount, SortBox, SortHead } from '@/components/FindBar'
 import type { Metadata } from 'next'
-import Form from 'next/form'
 import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import Link from '@/components/Link'
 import NavPending from '@/components/NavPending'
@@ -15,7 +16,7 @@ import AddMissing, { AddThisToPantry } from '@/components/ingredients/AddMissing
 import PantryButton from '@/components/ingredients/PantryButton'
 import { TrayButton, TrayDock, TrayLink, TrayProvider } from '@/components/ingredients/Tray'
 import { cheapestByIngredient, per100g } from '@/lib/suppliers'
-import { DEFAULT_SORT, GROUPS, SORTS, countRows, groupOf, groupOfFn, parseSort, sortRows, viewRows } from '@/lib/ingredient-library'
+import { DEFAULT_SORT, GROUPS, SORTS, countRows, groupOf, groupOfFn, parseSort, sortRows, viewRows, type Sort } from '@/lib/ingredient-library'
 import { withExtraFns } from '@/lib/catalog-functions'
 import { fnOfQuery, mergeByFn } from '@/lib/function-search'
 import { EXTRA_FUNCTION, ING_FUNCTION, ING_PHASE, avg, doseRange, fnLabel, isBanned, type LibraryIngredient } from '@/lib/ingredients'
@@ -25,6 +26,7 @@ import { BENEFITS, benefitOfFn, benefitOfQuery, isBenefit, levelOf, scoresFor, t
 import Flash from '@/components/Flash'
 import { TRAY_MAX, parseTray, type TrayIngredient } from '@/lib/tray'
 import { functionIcon } from '@/lib/tile-icons'
+import { Star } from '@/components/Stars'
 
 export const dynamic = 'force-dynamic'
 const META: Metadata = {
@@ -143,7 +145,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
   const page = Math.min(pageNo, pages)
   const shown = items.slice((page - 1) * PER_PAGE, page * PER_PAGE)
   // Cột giá chỉ có ích khi đang tìm nơi mua; ngoài ra giá nằm ở dòng phụ của nguyên liệu đã có giá
-  const showPrice = sold || sort === 'price' || sort === 'sellers'
+  const showPrice = sold || sort === 'price' || sort === 'price_desc' || sort === 'sellers'
   const pantryItems = main.data.filter((i) => pantry.has(i.id) && i.id !== 'ing_aqua' && !isBanned(i)).slice(0, TRAY_MAX).map(trayItem)
 
   // Khay do trình duyệt giữ (components/ingredients/Tray) nên các liên kết trong trang không cần mang theo
@@ -157,6 +159,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
     return `/ingredients${u.size ? `?${u}` : ''}${hash}`
   }
   const tab = (over: Partial<Record<keyof SP, string>>) => href({ grp: undefined, fn: undefined, ban: undefined, cd: undefined, ...over })
+  const by = (s: Sort) => href({ sort: s === DEFAULT_SORT ? undefined : s, page: undefined })
   const isAll = !group && !ban
 
   return (
@@ -168,22 +171,17 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
         </header>
         <Flash />
         {user ? <AddMissing /> : (
-          <p className="lib-missing"><LoginLink className="btn pill lib-missing-btn" why="pantry"><Icon name="add_circle" /> Thêm nguyên liệu còn thiếu vào tủ</LoginLink></p>
+          <p className="lib-missing"><LoginLink className="btn lib-missing-btn" why="pantry"><Icon name="add_circle" /> Thêm nguyên liệu còn thiếu vào tủ</LoginLink></p>
         )}
 
         <div className="lib-filter" id="thu-vien">
-          <Form action="/ingredients" scroll={false} className="filter-top">
+          <FindBar action="/ingredients">
             {fn ? <input type="hidden" name="fn" value={fn} /> : group && <input type="hidden" name="grp" value={group.id} />}
             {cd && <input type="hidden" name="cd" value={cd} />}
             {ban && <input type="hidden" name="ban" value="1" />}
             {sold && <input type="hidden" name="sold" value="1" />}
             {mine && <input type="hidden" name="mine" value="1" />}
-            <label className="search-pill">
-              <Icon name="search" />
-              <AutoSubmitSearch name="q" value={q} maxLength={100} placeholder="Tên, INCI hoặc chức năng" aria-label="Tìm nguyên liệu theo tên, INCI hoặc chức năng" />
-              <NavPending />
-            </label>
-            <div className="lib-toggles">
+            <AutoSubmitSearch value={q} maxLength={100} placeholder="Tìm tên, INCI hoặc chức năng" aria-label="Tìm nguyên liệu theo tên, INCI hoặc chức năng" />
               <Link className={`chip${sold ? ' active' : ''}`} href={href({ sold: sold ? undefined : '1' })} scroll={false} aria-current={sold || undefined}>
                 <Icon name="storefront" /> Có nơi bán<NavPending />
               </Link>
@@ -192,16 +190,13 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                   <Icon name="inventory_2" /> Tôi đang có<NavPending />
                 </Link>
               )}
-              <label className="fn-select">
-                <span className="small muted">Sắp xếp:</span>
-                <AutoSubmitSelect key={sort} name="sort" defaultValue={sort}>
-                  {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                </AutoSubmitSelect>
-              </label>
-            </div>
-            <noscript><button className="btn pill small-btn" type="submit">Lọc</button></noscript>
+            <SortBox>
+              <AutoSubmitSelect name="sort" defaultValue={sort}>
+                {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </AutoSubmitSelect>
+            </SortBox>
             <NavPending />
-          </Form>
+          </FindBar>
 
           <TabStrip className="lib-tabs" label="Nhóm nguyên liệu" current={ban ? 'ban' : group?.id ?? ''}>
             <Link className={isAll ? 'on' : undefined} href={tab({})} scroll={false} aria-current={isAll ? 'page' : undefined}>Tất cả <span className="mono">{nf(count.all)}</span><NavPending /></Link>
@@ -245,9 +240,9 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
             </p>
           )}
           {(q || sold || mine) && (
-            <p className="small muted lib-note">
-              {[q ? (byStudy && !meant ? `“${q}”: công dụng ${BENEFITS[byStudy].name}` : meant ? `“${q}”: chức năng ${fnLabel(meant.fn)}${named.length ? ' hoặc khớp tên' : ''}` : `khớp “${q}”`) : '', sold ? 'có nơi bán' : '', mine ? 'trong tủ hoặc sổ nguồn của tôi' : ''].filter(Boolean).join(' · ')} · <Link href="/ingredients" scroll={false}>Bỏ lọc<NavPending /></Link>
-            </p>
+            <FindCount total={items.length} noun="nguyên liệu" on reset="/ingredients">
+              {[q ? (byStudy && !meant ? ` cho “${q}”, công dụng ${BENEFITS[byStudy].name}` : meant ? ` cho “${q}”, chức năng ${fnLabel(meant.fn)}${named.length ? ' hoặc khớp tên' : ''}` : ` khớp “${q}”`) : '', sold ? ' · có nơi bán' : '', mine ? ' · trong tủ hoặc sổ nguồn của tôi' : ''].join('')}
+            </FindCount>
           )}
         </div>
 
@@ -271,7 +266,11 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
           <div className="table-wrap data-table ing-lib">
             <table>
               <thead>
-                <tr><th>Nguyên liệu</th><th>Chức năng</th><th className="num">Liều</th><th>Pha</th>{showPrice && <th className="num">Giá / 100 g</th>}<th><span className="sr-only">Thêm vào tủ hoặc khay</span></th></tr>
+                <tr>
+                  <SortHead now={sort === 'name' ? 'up' : sort === 'name_desc' ? 'down' : null} up={by('name')} down={by('name_desc')}>Nguyên liệu</SortHead>
+                  <th>Chức năng</th><th className="num">Liều</th><th>Pha</th>
+                  {showPrice && <SortHead num now={sort === 'price' ? 'up' : sort === 'price_desc' ? 'down' : null} up={by('price')} down={by('price_desc')}>Giá/100 g</SortHead>}
+                  <th><span className="sr-only">Thêm vào tủ hoặc khay</span></th></tr>
               </thead>
               <tbody>
                 {shown.map((i) => {
@@ -288,7 +287,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                         {topScore.has(i.id) && <span className="chip fit-high ml-xs" title="Điểm hợp da, thang 100">{topScore.get(i.id)} điểm</span>}
                         {banned && <span className="chip danger ml-xs">Không dùng</span>}
                         {sourced.has(i.id) && <span className="chip ml-xs">Nguồn riêng</span>}
-                        {s?.review_count ? <span className="row-rating mono">★ {avg(s.avg_stars)}</span> : null}
+                        {s?.review_count ? <span className="row-rating mono"><Star /> {avg(s.avg_stars)}</span> : null}
                         <div className="row-sub">
                           {byStudy && evidence?.has(i.id) && <span className={`chip fit-${levelOf(evidence.get(i.id)!).tone} mr-xs`} title={`Điểm bằng chứng ${evidence.get(i.id)}/100`}>{evidence.get(i.id)} · {levelOf(evidence.get(i.id)!).name}</span>}
                           {i.inci_name}{!showPrice && c && <> · từ {per100g(c.vndPerG)}/100 g</>}
@@ -298,8 +297,8 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                         {fns.slice(0, 2).map(fnLabel).join(', ')}{fns.length > 2 && <span className="muted" title={fns.slice(2).map(fnLabel).join(', ')}> +{fns.length - 2}</span>}
                         {!banned && tagsOf(i.id).length > 0 && <div className="lib-cds">{tagsOf(i.id).filter((t) => t.benefit !== byStudy).slice(0, 3).map((t) => <Link key={t.benefit} href={`/ingredients?cd=${t.benefit}`} prefetch={false}>{BENEFITS[t.benefit].name}</Link>)}</div>}
                       </td>
-                      <td className="num dose-cell">{banned ? <span className="muted">0%</span> : doseRange(i.typical_use_min, i.typical_use_max) || <span className="muted">—</span>}</td>
-                      <td className="phase-cell" title={i.phase_hint ? ING_PHASE[i.phase_hint] : undefined}>{i.phase_hint ? PHASE_SHORT[i.phase_hint] ?? i.phase_hint : <span className="muted">—</span>}</td>
+                      <td className="num dose-cell">{banned ? <span className="muted">0%</span> : doseRange(i.typical_use_min, i.typical_use_max) || <Empty />}</td>
+                      <td className="phase-cell" title={i.phase_hint ? ING_PHASE[i.phase_hint] : undefined}>{i.phase_hint ? PHASE_SHORT[i.phase_hint] ?? i.phase_hint : <Empty />}</td>
                       {showPrice && (
                         <td className="num price-cell">
                           {c ? <><span className="mono">từ {per100g(c.vndPerG)}</span><div className="row-sub">{n} nơi bán</div></>
@@ -310,7 +309,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                         {banned ? <TrayLink className="small" href={`/ingredients/${i.id}`}>Xem cảnh báo</TrayLink> : i.id !== 'ing_aqua' && (
                           <div className="lib-actions">
                             {user ? <PantryButton id={i.id} name={i.name_vi} initial={pantry.has(i.id)} />
-                              : <LoginLink className="btn pill small-btn secondary" why="pantry"><Icon name="inventory_2" /> + Tủ</LoginLink>}
+                              : <LoginLink className="btn secondary small" why="pantry"><Icon name="add" /> Tủ</LoginLink>}
                             <TrayButton item={trayItem(i)} />
                           </div>
                         )}
@@ -321,11 +320,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
               </tbody>
             </table>
           </div>
-          {pages > 1 && (
-            <Pager prev={page > 1 ? href({ page: page > 2 ? String(page - 1) : undefined }, '#thu-vien') : null} next={page < pages ? href({ page: String(page + 1) }, '#thu-vien') : null}>
-              <span className="small muted">Trang <strong>{page}</strong>/{pages} · {nf((page - 1) * PER_PAGE + 1)}–{nf(Math.min(page * PER_PAGE, items.length))} trong {nf(items.length)}</span>
-            </Pager>
-          )}
+          <Pager page={page} pages={pages} href={(n) => href({ page: n > 1 ? String(n) : undefined }, '#thu-vien')} total={items.length} per={PER_PAGE} noun="nguyên liệu" />
           </>
         )}
         <p className="muted small">

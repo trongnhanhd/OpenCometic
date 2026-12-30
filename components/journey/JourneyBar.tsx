@@ -38,7 +38,7 @@ const onPage = (task: Task, path: string) => {
 }
 
 /** Nút làm một việc của bản đồ: gửi biểu mẫu trong trang, làm ngay trong trình soạn, hoặc mở trang cần tới. */
-function TaskButton({ task, path, className = 'btn pill small', onAct, onDone }: { task: Task; path: string; className?: string; onAct?: (a: Act) => void; onDone: () => void }) {
+function TaskButton({ task, path, className = 'btn small', onAct, onDone }: { task: Task; path: string; className?: string; onAct?: (a: Act) => void; onDone: () => void }) {
   if (!task.cta || onPage(task, path)) return null
   if (task.form) return <button type="submit" form={task.form} className={className} onClick={onDone}>{task.cta}</button>
   if (task.act) return onAct ? <button type="button" className={className} onClick={() => { onDone(); onAct(task.act!) }}>{task.cta}</button> : null
@@ -48,7 +48,7 @@ function TaskButton({ task, path, className = 'btn pill small', onAct, onDone }:
 /**
  * Bản đồ công thức: một thanh luôn hiện ở cuối màn hình, trả lời ngay ba câu bằng chữ: đang làm bước nào, làm tiếp việc gì, còn mấy việc chưa làm (lib/board.ts).
  * Bấm “Chưa làm” thì mở bảng việc: 9 bước xếp ba nhóm, mỗi bước ghi rõ từng việc còn lại kèm nút làm ngay.
- * Đỏ: đang làm. Viền vàng: làm tiếp. Vàng: còn thiếu. Xanh: xong (nhạt: xong từ trước, lần này chưa mở lại). Xám: chưa làm.
+ * Hồng cánh sen đậm: đang làm. Viền cam: làm tiếp. Cam nhạt: còn thiếu. Xanh lá: xong (nhạt: xong từ trước, lần này chưa mở lại). Xám: chưa làm.
  * Bước chưa có nơi để mở (chưa lưu công thức, đang soạn ở thẻ khác) thì bấm vào mở bảng việc, chỉ ngay bước đó và nói cần làm gì trước.
  * Sang trang ngoài luồng (lib/site-map.ts) thì thanh vẫn giữ nơi vừa dừng, bấm vào là quay lại.
  */
@@ -149,9 +149,9 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
   const goStop = (i: number) => { onGo!(i); close() }
   const skip = next?.soft && onSkip
   const second = skip
-    ? <button type="button" className="link-btn small" onClick={() => onSkip!(next!)}>Bỏ qua</button>
-    : alt?.end ? <FinishForm slug={alt.end} text={alt.text} className="link-btn small" />
-    : alt && alt.href !== path && <Link prefetch={false} className="link-btn small" href={alt.href} onClick={close}>{alt.text}</Link>
+    ? <button type="button" className="small link-btn" onClick={() => onSkip!(next!)}>Bỏ qua</button>
+    : alt?.end ? <FinishForm slug={alt.end} text={alt.text} className="small link-btn" />
+    : alt && alt.href !== path && <Link prefetch={false} className="small link-btn" href={alt.href} onClick={close}>{alt.text}</Link>
 
   const dot = (i: number, row: Row) => (
     <span className={`jdot ${idle ? 'off' : row.tone}${row.next ? ' next' : ''}${row.seen ? ' seen' : ''}`} aria-hidden="true"><Icon name={row.tone === 'done' && !idle ? 'check_circle' : ICONS[STOPS[i].key]} /></span>
@@ -179,12 +179,12 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
             </div>
             <div className="jboard-act">
               {canFile && (guest
-                ? <Link prefetch={false} className="btn pill small" href={loginHref(path)}>Lưu hồ sơ</Link>
-                : <button type="button" className="btn pill small" disabled={busy || filing} title="Lưu lại rồi làm mới bản đồ" onClick={file}>{busy || filing ? 'Đang lưu…' : 'Lưu hồ sơ'}</button>)}
-              {!idle && journey.mode !== 'new' && alt?.href !== '/recipes/new' && <Link prefetch={false} className="link-btn small" href="/recipes/new" target={unsaved ? '_blank' : undefined} onClick={close}>Tạo công thức mới</Link>}
-              {journey.fix && !guest && !onGo && journey.fix.href !== path && <Link prefetch={false} className="link-btn small" href={journey.fix.href} onClick={close}>{journey.fix.text}</Link>}
+                ? <Link prefetch={false} className="btn small" href={loginHref(path)}>Lưu hồ sơ</Link>
+                : <button type="button" className="btn small" disabled={busy || filing} title="Lưu lại rồi làm mới bản đồ" onClick={file}>{busy || filing ? 'Đang lưu…' : 'Lưu hồ sơ'}</button>)}
+              {!idle && journey.mode !== 'new' && alt?.href !== '/recipes/new' && <Link prefetch={false} className="small link-btn" href="/recipes/new" target={unsaved ? '_blank' : undefined} onClick={close}>Tạo công thức mới</Link>}
+              {journey.fix && !guest && !onGo && journey.fix.href !== path && <Link prefetch={false} className="small link-btn" href={journey.fix.href} onClick={close}>{journey.fix.text}</Link>}
               {second}
-              {trip && trip.seen.length > 1 && journey.mode !== 'new' && !onGo && <button type="button" className="link-btn small" onClick={() => updateTrips((t) => record(restart(t, key)))}>Đi lại từ đầu</button>}
+              {trip && trip.seen.length > 1 && journey.mode !== 'new' && !onGo && <button type="button" className="small link-btn" onClick={() => updateTrips((t) => record(restart(t, key)))}>Đi lại từ đầu</button>}
               <button type="button" className="icon-btn" aria-label="Đóng bảng việc" onClick={() => { close(); more.current?.focus() }}><Icon name="close" /></button>
             </div>
           </header>
@@ -214,7 +214,7 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
                               return (
                                 <li key={t.text} className={mark ? 'next' : undefined}>
                                   <span>{mark && <Icon name="flag" />}{t.text}{t.soft && !soft && <span className="muted"> (tuỳ chọn)</span>}</span>
-                                  {!idle && <TaskButton task={t} path={path} className="link-btn small" onAct={onAct} onDone={close} />}
+                                  {!idle && <TaskButton task={t} path={path} className="small link-btn" onAct={onAct} onDone={close} />}
                                 </li>
                               )
                             })}
@@ -244,12 +244,12 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
           // Khách chưa theo công thức nào: trình soạn cần tài khoản, nên mời việc làm được ngay
           <>
             <div className="jcell"><span className="jcap"><Icon name="spa" /> Miễn phí</span><strong>Công thức hợp da</strong></div>
-            <Link className="btn pill small" href={campaignHref('personal_user')} prefetch={false}>Nhận<NavPending /></Link>
+            <Link className="btn small" href={campaignHref('personal_user')} prefetch={false}>Nhận<NavPending /></Link>
           </>
         ) : idle ? (
           <>
             <div className="jcell"><span className="jcap"><Icon name="explore" /> {alt ? 'Đang làm dở' : rest ? 'Sẵn sàng làm công thức mới' : 'Chưa làm công thức nào'}</span><strong>{alt ? alt.text.replace(/^Làm tiếp /, '') : 'Tạo công thức theo 9 bước'}</strong></div>
-            {alt ? <Link className="btn pill small" href={alt.href}>Làm tiếp<NavPending /></Link> : <Link className="btn pill small" href="/recipes/new">Bắt đầu<NavPending /></Link>}
+            {alt ? <Link className="btn small" href={alt.href}>Làm tiếp<NavPending /></Link> : <Link className="btn small" href="/recipes/new">Bắt đầu<NavPending /></Link>}
           </>
         ) : (
           <>
@@ -261,7 +261,7 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
                 ? <><span className="jcap"><i className="done" /> {finished ? 'Đã xong hết' : 'Đã xong phần chính'}</span><strong>{title}</strong></>
                 : <>
                     <span className="jcap"><i className="now" /> {standing ? rows[at].text : 'Đang dừng ở'}<span className="jstepno"> · bước {at + 1}/{STOPS.length}</span>{stops.some((s) => s.changed) && <span className="warn-text"> · chưa lưu</span>}</span>
-                    {standing || !trip ? <strong>{doing}</strong> : <span className="jback"><strong>{doing}</strong><Link prefetch={false} className="link-btn small" href={trip.url}>Quay lại</Link></span>}
+                    {standing || !trip ? <strong>{doing}</strong> : <span className="jback"><strong>{doing}</strong><Link prefetch={false} className="small link-btn" href={trip.url}>Quay lại</Link></span>}
                   </>}
             </div>
             <div className="jcell then">

@@ -32,7 +32,7 @@ function PayoutForm({ s, submit }: { s: Shop; submit: string }) {
     <form action={joinShop} className="promo-form m-0">
       <input type="hidden" name="owner_id" value={s.owner_id} />
       <label className="field"><span>Nhận hoa hồng qua</span><input name="payout_info" required minLength={8} maxLength={200} defaultValue={s.payout_info ?? ''} autoComplete="off" placeholder="Ngân hàng, số tài khoản, tên chủ" /></label>
-      <button className="btn secondary pill" type="submit">{submit}</button>
+      <button className="btn secondary" type="submit">{submit}</button>
     </form>
   )
 }
@@ -95,8 +95,8 @@ export default async function AffiliatePage() {
                           : !p.denied && `Không trả lời thì tự xác nhận ngày ${vnDate(autoConfirmAt(p.paid_at))}.`}
                       </p>
                       <div className="promo-acts">
-                        {!p.received && <button className="btn pill small-btn" type="submit" name="received" value="1">Đã nhận</button>}
-                        <button className="btn secondary pill small-btn" type="submit" name="received" value="0">Chưa nhận</button>
+                        {!p.received && <button className="btn small" type="submit" name="received" value="1">Đã nhận</button>}
+                        <button className="btn secondary small" type="submit" name="received" value="0">Chưa nhận</button>
                       </div>
                     </form>
                   ))}

@@ -1,3 +1,4 @@
+import { ShowMore } from '@/components/NavIcon'
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { SKIN_TYPE, label } from '@/lib/labels'
@@ -101,9 +102,7 @@ export default async function LibraryResults({ filters, size, mine }: { filters:
           : <RecipeTile key={r.id} recipe={r} art={vials[r.id]} skinType={skin || viewer?.skin_type} />))}
       </div>
       {shown.length < total && (
-        <p className="home-more">
-          <Link className="btn secondary" href={filtersHref(filters, shown.length + LIBRARY_PAGE)} scroll={false}>Xem thêm công thức (còn {total - shown.length})</Link>
-        </p>
+        <ShowMore noun="công thức" left={total - shown.length} href={filtersHref(filters, shown.length + LIBRARY_PAGE)} />
       )}
     </div>
   )

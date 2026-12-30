@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
@@ -45,7 +46,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         <div className="card paywall">
           <strong>Danh sách mua cho công thức Pro dành cho thành viên Pro.</strong>
           <p className="small">Đăng ký để xem tỷ lệ chi tiết, danh sách nguyên liệu cần mua và ước tính chi phí theo cửa hàng.</p>
-          <Link className="btn pill" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>
+          <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>
         </div>
       </article>
     )
@@ -139,14 +140,14 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
             <Link key={g} className={`chip big${batch === g ? ' active' : ''}`} href={`/recipes/${r.slug}/mua?g=${g}`}>{g} g</Link>
           ))}
           <label className="field inline-field"><span className="sr-only">Khối lượng khác (g)</span><input name="g" inputMode="decimal" defaultValue={[50, 100, 250, 500].includes(batch) ? '' : batch} placeholder="Khác (g)" className="input-xs" /></label>
-          <button className="btn secondary pill small-btn" type="submit">Tính</button>
+          <button className="btn secondary small" type="submit">Tính lại giá</button>
         </form>
       </header>
 
       {anyShop && <dl className="hero-stats">
         <div><dt>Cần mua</dt><dd>{toBuy.length}<small> / {rows.length}</small></dd></div>
-        <div><dt>Chi phí theo lượng dùng</dt><dd className="mono-num">{priced.length ? formatVnd(roundVnd(total)) : '–'}</dd></div>
-        <div><dt>Nếu mua mỗi thứ một gói</dt><dd className="mono-num">{priced.length ? formatVnd(packTotal) : '–'}</dd></div>
+        <div><dt>Chi phí theo lượng dùng</dt><dd className="mono-num">{priced.length ? formatVnd(roundVnd(total)) : <Empty />}</dd></div>
+        <div><dt>Nếu mua mỗi thứ một gói</dt><dd className="mono-num">{priced.length ? formatVnd(packTotal) : <Empty />}</dd></div>
         <div><dt>Chưa có giá</dt><dd>{toBuy.length - priced.length}</dd></div>
       </dl>}
 
@@ -161,7 +162,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
               ))}
             </ul>
           </div>
-          <Link className="btn pill small-btn" href={`/kits/${kits[0].id}/mua`}>Mua bộ rẻ nhất</Link>
+          <Link className="btn small" href={`/kits/${kits[0].id}/mua`}>Mua bộ rẻ nhất</Link>
         </div>
       )}
 
@@ -197,13 +198,13 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
                       {x.best ? (
                         <>
                           <Link href={`/suppliers/${x.best.supplier_id}`}>{shopName(x.best.supplier_id)}</Link>
-                          <div className="row-sub">{per100g(x.best.median_vnd_per_g)} / 100 g · gói {fmtGram(x.best.last_pack_g)} {formatVnd(x.best.last_price_vnd)}</div>
+                          <div className="row-sub">{per100g(x.best.median_vnd_per_g)}/100 g · gói {fmtGram(x.best.last_pack_g)} {formatVnd(x.best.last_price_vnd)}</div>
                         </>
                       ) : x.listing ? (
                         <>
                           <Link href={`/suppliers/${x.listing.supplier_id}`}>{shopName(x.listing.supplier_id)}</Link>
                           <div className="row-sub">
-                            Giá niêm yết {per100g(listingVndPerG(x.listing))} / 100 g · gói {fmtGram(x.listing.pack_g)} {formatVnd(x.listing.price_vnd)}
+                            Giá niêm yết {per100g(listingVndPerG(x.listing))}/100 g · gói {fmtGram(x.listing.pack_g)} {formatVnd(x.listing.price_vnd)}
                             {x.listing.product_url && <> · <a href={goHref(x.listing.supplier_id, x.listing.id)} rel="nofollow noopener" target="_blank">Mua</a></>}
                           </div>
                         </>
@@ -213,7 +214,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
                         !x.have && <a className="small nowrap" href={webSearch(x.ingredient.name_vi, x.ingredient.inci_name)} target="_blank" rel="noopener noreferrer" title="Tìm trên Google">Tìm nơi bán</a>
                       )}
                     </td>
-                    {anyShop && <td className="num mono-num">{x.have ? <span className="muted">–</span> : x.cost != null ? formatVnd(Math.max(100, roundVnd(x.cost))) : '–'}</td>}
+                    {anyShop && <td className="num mono-num">{x.have ? <Empty /> : x.cost != null ? formatVnd(Math.max(100, roundVnd(x.cost))) : <Empty />}</td>}
                   </tr>
                 ))}
               </tbody>
@@ -261,7 +262,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
           <div className="card side-panel">
             <h2 className="aside-title"><Icon name="science" /> Làm nhiều công thức?</h2>
             <p className="small">Gộp công thức này với các công thức khác để mua một lần{anyShop && ', chia theo từng cửa hàng'}.</p>
-            <Link className="btn pill block" href={`/shopping?r=${r.slug}:${batch}`}>Thêm vào giỏ đi chợ</Link>
+            <Link className="btn secondary block" href={`/shopping?r=${r.slug}:${batch}`}>Thêm vào giỏ đi chợ</Link>
           </div>
           {anyShop && <div className="card side-panel tonal small">
             <h2 className="aside-title"><Icon name="payments" /> Giúp giá chính xác hơn</h2>

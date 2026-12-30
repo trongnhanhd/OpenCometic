@@ -187,7 +187,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           )}
         </LabelFields>
         <div className="form-foot">
-          <button className="btn pill" type="submit"><Icon name="search" /> Phân tích</button>
+          <button className="btn" type="submit"><Icon name="search" /> Phân tích</button>
           <span className="muted small">
             {!user ? `Kết quả chỉ hiện sau khi đăng nhập, miễn phí ${FREE_LIMIT} nhãn mỗi ngày. Nhãn mẫu xem được ngay.` : isPremium ? 'Mở lại nhãn đã phân tích không tính lượt.' : `Gói Miễn phí ${FREE_LIMIT} nhãn mỗi ngày; mở lại hoặc phân tích lại đúng nhãn cũ không tính lượt.`}
           </span>
@@ -202,8 +202,8 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           {quota && quota.limit !== null && quota.used >= quota.limit && (
             <p className="small">
               {isPremium
-                ? <Link className="btn pill" href="/nang-cap#business">Xem gói Business</Link>
-                : <Link className="btn pill" href="/nang-cap#goi" data-pro="label" aria-haspopup="dialog">Nâng cấp Pro</Link>}
+                ? <Link className="btn" href="/nang-cap#business">Xem gói Business</Link>
+                : <Link className="btn" href="/nang-cap#goi" data-pro="label" aria-haspopup="dialog">Nâng cấp Pro</Link>}
             </p>
           )}
         </div>
@@ -212,7 +212,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
         <div className="card paywall" id="ket-qua">
           <strong id="khoang-toi-uu">Đăng nhập miễn phí để xem kết quả phân tích nhãn này.</strong>
           <p className="small">Nhãn vừa dán được giữ nguyên, đăng nhập xong là kết quả hiện ra ngay.</p>
-          <p className="m-0"><LoginLink className="btn pill" why="label" next={labelNext(cleanLabel(text), productType, claim)}>Đăng nhập để xem kết quả</LoginLink></p>
+          <p className="m-0"><LoginLink className="btn" why="label" next={labelNext(cleanLabel(text), productType, claim)}>Đăng nhập để xem kết quả</LoginLink></p>
         </div>
       )}
 
@@ -231,8 +231,8 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           {!user && <Invite />}
           <div className="row wrap-row decode-actions">
             <ShareCard key={from && 'id' in from ? from.id : ''} data={cardOf(view)} from={from} />
-            <Link className="btn secondary pill" href={`/giai-ma-nhan/so-sanh${savedId ? `?a=${savedId}` : ''}`} prefetch={false}>
-              <Icon name={isPremium ? 'compare_arrows' : 'lock'} /> So sánh với nhãn khác · Pro ✦
+            <Link className="btn secondary" href={`/giai-ma-nhan/so-sanh${savedId ? `?a=${savedId}` : ''}`} prefetch={false}>
+              <Icon name={isPremium ? 'compare_arrows' : 'lock'} /> So sánh với nhãn khác{!isPremium && <span className="mega-pro">Pro</span>}
             </Link>
           </div>
 
@@ -245,18 +245,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           </p>
           <IngredientTable rows={view.rows} from={(page - 1) * PER_PAGE} to={page * PER_PAGE} oneLine={view.oneLine} buy={buyLinks} />
           {hasBuy && <BuyNote />}
-          {pages > 1 && (
-            <Pager prev={page > 1 ? pageHref(page - 1) : null} next={page < pages ? pageHref(page + 1) : null}>
-              <span className="small muted">
-                Trang <strong>{page}</strong>/{pages} · {(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, rowCount)} trong {rowCount} thành phần
-                <span className="pager-pages">
-                  {Array.from({ length: pages }, (_, i) => i + 1).map((n) =>
-                    n === page ? <strong key={n} className="chip active">{n}</strong> : <Link key={n} className="chip" href={pageHref(n)}>{n}</Link>,
-                  )}
-                </span>
-              </span>
-            </Pager>
-          )}
+          <Pager page={page} pages={pages} href={pageHref} total={rowCount} per={PER_PAGE} noun="thành phần" />
 
           <div className="section-head" id="tu-pha"><h2>Bạn có thể tự pha sản phẩm tương tự tại nhà</h2></div>
           {view.banned ? (
@@ -266,8 +255,8 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
               <SimilarRecipes recipes={similar} names={view.nameById} />
               {view.labRows > 0 && (
                 <div className="row wrap-row decode-actions">
-                  <Link className="btn secondary pill" href={view.labHref}><Icon name="science" /> {view.estimated ? 'Mở bản ước lượng của nhãn này' : 'Mở bảng này để chỉnh tỷ lệ'}</Link>
-                  <Link className="btn secondary pill" href={view.trayHref}><Icon name="add" /> Nhặt nguyên liệu vào khay</Link>
+                  <Link className="btn secondary" href={view.labHref}><Icon name="science" /> {view.estimated ? 'Mở bản ước lượng của nhãn này' : 'Mở bảng này để chỉnh tỷ lệ'}</Link>
+                  <Link className="btn secondary" href={view.trayHref}><Icon name="add" /> Nhặt nguyên liệu vào khay</Link>
                   <span className="muted small">{view.labRows}/{view.rows.length} chất có trong thư viện sẽ được mở.</span>
                 </div>
               )}

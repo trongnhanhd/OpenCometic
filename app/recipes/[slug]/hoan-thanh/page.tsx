@@ -57,8 +57,8 @@ export default async function FinishPage({ params }: { params: Promise<{ slug: s
       {!journey.finished && <NextCard journey={journey} />}
       {journey.finished && (
         <div className="row mb-m">
-          <Link className="btn pill" href="/recipes/new"><Icon name="add_circle" /> Tạo công thức mới</Link>
-          {journey.closed && <FinishForm slug={r.slug} open text="Mở lại công thức này" className="btn secondary pill" />}
+          <Link className="btn" href="/recipes/new"><Icon name="add_circle" /> Tạo công thức mới</Link>
+          {journey.closed && <FinishForm slug={r.slug} open text="Mở lại công thức này" className="btn secondary" />}
         </div>
       )}
 

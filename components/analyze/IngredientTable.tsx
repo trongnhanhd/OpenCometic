@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import { Fragment } from 'react'
 import { BuyButtons } from '@/components/BuyLinks'
@@ -51,7 +52,7 @@ export default function IngredientTable({ rows, from, to, oneLine, buy }: { rows
                     )}
                     {r.est?.conflict && r.stated === null && <div className="muted">Thứ tự trên nhãn lệch liều thường dùng</div>}
                   </td>
-                  <td>{r.role || <span className="muted">–</span>}</td>
+                  <td>{r.role || <Empty />}</td>
                   <td className="decode-bar-col"><Pct r={r} x={x} /></td>
                   {hasBuy && <td>{links && r.ingId && <Buy id={r.ingId} name={r.nameVi ?? r.name} links={links} />}</td>}
                 </tr>
@@ -94,7 +95,7 @@ function Buy({ id, name, links }: { id: string; name: string; links: BuyMap[stri
   if (links.length === 1) return <BuyButtons id={id} name={name} links={links} source="inci" label="Mua lẻ" />
   return (
     <details className="buy-pick">
-      <summary className="btn secondary pill small-btn"><Icon name="shopping_cart" /> Mua lẻ ({links.length} nơi)</summary>
+      <summary className="btn secondary small"><Icon name="shopping_cart" /> Mua lẻ ({links.length} nơi)</summary>
       <BuyButtons id={id} name={name} links={links} source="inci" />
     </details>
   )

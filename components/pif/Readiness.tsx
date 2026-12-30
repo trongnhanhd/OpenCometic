@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 import Link from '@/components/Link'
-import Icon from '@/components/Icon'
+import Icon, { type IconName } from '@/components/Icon'
 import { PART_VI, STATUS_VI, progress, type Rule, type Status } from '@/lib/pif'
 
 const CLS: Record<Status, string> = { ok: 'pass', missing: 'warn', fail: 'fail' }
-const GLYPH: Record<Status, string> = { ok: '✓', missing: '○', fail: '✕' }
+const MARK: Record<Status, IconName> = { ok: 'check', missing: 'radio_button_unchecked', fail: 'close' }
 
 const ORDER: Status[] = ['fail', 'missing', 'ok']
 const sortRules = (rules: Rule[]) => [...rules].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || a.no - b.no)
@@ -46,7 +46,7 @@ export function PifChecklist({ rules, panel, action, booked }: { rules: Rule[]; 
     <ul className="pif-rules">
       {sortRules(rules).map((r) => {
         const open = r.status !== 'ok'
-        const badge = <span className={`verdict ${CLS[r.status]}`}><span aria-hidden>{GLYPH[r.status]}</span> {STATUS_VI[r.status]}</span>
+        const badge = <span className={`verdict ${CLS[r.status]}`}><Icon name={MARK[r.status]} /> {STATUS_VI[r.status]}</span>
         const text = (
           <>
             <strong>{r.title}</strong> <span className="muted small">· Phần {r.part}</span>

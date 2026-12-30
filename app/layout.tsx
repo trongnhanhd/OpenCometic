@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 
 // Playfair Display chỉ cho tên: tên trang, tên công thức, tên nguyên liệu, như chữ in trên nhãn. Be Vietnam Pro cho mọi chữ còn lại, Red Hat Mono cho mã và ô dán INCI
 const playfair = Playfair_Display({ subsets: ['latin', 'vietnamese'], weight: ['600'], variable: '--font-playfair', display: 'swap' })
-const vietnam = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600', '700'], variable: '--font-vietnam', display: 'swap' })
+const vietnam = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600'], variable: '--font-vietnam', display: 'swap' })
 const redHatMono = Red_Hat_Mono({ subsets: ['latin'], weight: ['500'], variable: '--font-redhat-mono', display: 'swap', preload: false })
 
 // Logo theo bộ nhận diện: ô vuông bo góc chứa biểu tượng, tên Playfair và dòng phụ nhỏ
@@ -114,7 +114,7 @@ async function Nav({ market }: { market: MarketOpen }) {
                 <summary><Icon name="manage_accounts" /><span className="nav-account-name">{viewer?.profile?.display_name ?? <T vi="Tài khoản" en="Account" />}</span></summary>
                 <div className="nav-panel right">
                   <Link className={`nav-plan${viewer?.isPremium ? ' pro' : ''}`} href="/nang-cap">
-                    {viewer?.isPremium ? <><T vi="Gói Pro" en="Pro plan" /> <span aria-hidden="true">✦</span></> : <T vi={<>Gói Miễn phí · <strong>Nâng cấp Pro</strong></>} en={<>Free plan · <strong>Upgrade to Pro</strong></>} />}
+                    {viewer?.isPremium ? <><T vi="Gói Pro" en="Pro plan" /></> : <T vi={<>Gói Miễn phí · <strong>Nâng cấp Pro</strong></>} en={<>Free plan · <strong>Upgrade to Pro</strong></>} />}
                   </Link>
                   <hr />
                   <Link href="/my/account"><T vi="Tài khoản và bảo mật" en="Account and security" /></Link>
@@ -127,7 +127,7 @@ async function Nav({ market }: { market: MarketOpen }) {
               </details>
             </>
           ) : (
-            <LoginLink className="btn pill" why="hello"><T vi="Đăng nhập" en="Sign in" /></LoginLink>
+            <LoginLink className="btn" why="hello"><T vi="Đăng nhập" en="Sign in" /></LoginLink>
           )}
         </div>
       </nav>

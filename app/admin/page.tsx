@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import { redirect } from 'next/navigation'
 import { loadMarketOpen } from '@/lib/market-open'
@@ -147,8 +148,8 @@ export default async function AdminPage() {
             <tr key={e.id} className="small">
               <td>{new Date(e.created_at).toLocaleString('vi-VN')}</td>
               <td>{e.entity_type} {e.entity_id}</td>
-              <td>{e.from_status ?? '–'} → {e.to_status}</td>
-              <td>{e.actor?.display_name ?? '–'}</td>
+              <td>{e.from_status ?? <Empty />} → {e.to_status}</td>
+              <td>{e.actor?.display_name ?? <Empty />}</td>
               <td>{e.note}</td>
             </tr>
           ))}
@@ -175,14 +176,14 @@ export default async function AdminPage() {
                         <option value="moderator">Điều hành viên</option>
                         <option value="admin">Quản trị viên</option>
                       </select>
-                      <button className="btn secondary small" type="submit">Lưu</button>
+                      <button className="btn secondary small" type="submit">Lưu vai trò</button>
                     </form>
                   </td>
                   <td>
                     <form action={setExpert} className="row">
                       <input type="hidden" name="id" value={p.id} />
                       <input name="expert_title" defaultValue={(p as { expert_title?: string | null }).expert_title ?? ''} maxLength={80} placeholder="Ví dụ: Dược sĩ (để trống = không)" />
-                      <button className="btn secondary small" type="submit">Lưu</button>
+                      <button className="btn secondary small" type="submit">Lưu danh hiệu</button>
                     </form>
                   </td>
                 </tr>

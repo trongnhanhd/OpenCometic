@@ -41,10 +41,10 @@ export default function ShareButtons({ url, title, text, label = 'Chia sẻ côn
   return (
     <div className="share small" role="group" aria-label={label}>
       <span className="muted">Chia sẻ:</span>
-      <button type="button" className="btn secondary small-btn" onClick={zalo}>Chia sẻ Zalo</button>
-      <button type="button" className="btn secondary small-btn" onClick={() => copy('copied')}>{note === 'copied' ? 'Đã sao chép' : 'Sao chép liên kết'}</button>
-      <a className="btn secondary small-btn" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">Facebook</a>
-      {note === 'zalo' && <span className="muted share-note" role="status">Đã chép liên kết. Dán vào cuộc trò chuyện trên <a href="https://chat.zalo.me/" target="_blank" rel="noopener noreferrer">Zalo</a>.</span>}
+      <button type="button" className="btn secondary small" onClick={zalo}>Chia sẻ Zalo</button>
+      <button type="button" className="btn secondary small" onClick={() => copy('copied')}>{note === 'copied' ? 'Đã sao chép' : 'Sao chép liên kết'}</button>
+      <a className="btn secondary small" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`} target="_blank" rel="noopener noreferrer">Facebook</a>
+      {note === 'zalo' && <span className="muted share-note" role="status">Đã sao chép liên kết. Dán vào cuộc trò chuyện trên <a href="https://chat.zalo.me/" target="_blank" rel="noopener noreferrer">Zalo</a>.</span>}
       {note === 'fail' && <input readOnly value={url} onFocus={(e) => e.target.select()} autoFocus aria-label="Liên kết" className="input-l" />}
     </div>
   )

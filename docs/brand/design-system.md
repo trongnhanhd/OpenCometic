@@ -2,6 +2,8 @@
 
 Tài liệu này nói cách dùng. Trị số của từng màu, cỡ chữ và góc bo nằm ở khối `:root` trong `app/globals.css`, đó là nguồn duy nhất cho trang web: đổi màu thì đổi ở đó, không chép lại sang đây.
 
+Mỗi lần đưa mã lên, `node scripts/check-brand.mts` tự kiểm cả trang theo tài liệu này: màu viết tay, góc bo, bóng, cỡ chữ, phông, nhịp chuyển động, nút sai dáng, ký tự thay biểu tượng, tên thương hiệu và cách đặt dấu. Chỗ nào buộc phải khác thì ghi vào danh sách miễn trong tệp đó, kèm lý do.
+
 OpenCosmetic giúp người mua mỹ phẩm **biết rõ mình đang bôi gì**. Mọi thứ mang tên thương hiệu đều phải làm một việc: cho người xem nhìn thấy bên trong hũ có gì, bằng lời dễ hiểu và con số có nguồn.
 
 Viết tên đúng một cách: **OpenCosmetic**, liền một chữ, hoa chữ O và chữ C. Địa chỉ trang là **opencometic.com**, không có chữ s. Khi nói hay viết địa chỉ trong video, luôn kèm chữ hiện trên màn hình để người xem gõ đúng.
@@ -34,6 +36,9 @@ Người nghe là phụ nữ dưới 45 tuổi mua mỹ phẩm thường xuyên,
 - `ok`, `warn`, `danger`, `info` chỉ để báo tình trạng, luôn đi kèm chữ, không dùng để trang trí.
 - `la` là việc đã xong. `coral` là việc đang chờ người xem.
 - Sáu màu `lop-nuoc`, `lop-nen`, `lop-nhu-hoa`, `lop-hoat-chat`, `lop-bao-quan`, `lop-huong-mau` chỉ dùng cho lọ nhìn thấu, giữ đúng nghĩa ở mọi nơi.
+- Biểu đồ dùng `viz-1` tới `viz-7` theo đúng thứ tự đó, không quay vòng; tăng và giảm dùng `viz-pos`, `viz-neg`. Bảy màu này đã kiểm cho người mù màu ở cả nền sáng và nền tối.
+- Chấm, vạch và biểu tượng báo tình trạng dùng `st-good`, `st-warning`, `st-serious`, `st-critical`. Sao đánh giá dùng `sao`.
+- Ảnh dựng trên máy chủ, email và ảnh chia sẻ không đọc được biến CSS nên được viết mã màu, nhưng phải là một màu có trong bảng.
 - Không dùng dải chuyển màu nào khác ngoài `dem` sang `dem-sang`.
 
 ## Chữ
@@ -41,6 +46,8 @@ Người nghe là phụ nữ dưới 45 tuổi mua mỹ phẩm thường xuyên,
 - **Playfair Display 600** cho tên và câu lớn: tên trang, tên công thức, tên chất, câu mở đầu. Không dùng cho đoạn văn, nút, bảng.
 - **Be Vietnam Pro** cho mọi chữ còn lại, và cho **mọi con số**, kể cả số nằm giữa câu Playfair.
 - **Red Hat Mono** cho bảng thành phần chép từ nhãn và mã lô.
+- Trên trang chỉ có ba độ đậm: 400 cho chữ đọc, 500 cho nhãn, tab và mục trong menu, 600 cho tên, nút và phần nhấn. Cỡ chữ lấy từ tám bậc `t-xs` tới `t-4xl`.
+- Đặt dấu theo kiểu "xoá", "khoá", "huỷ", "hoá", "thuỷ".
 - Viết hoa chữ đầu câu, không viết hoa cả dòng. Không gạch chân để nhấn.
 - Trong ảnh và video rộng 1080, chữ nhỏ nhất là 28px.
 
@@ -69,15 +76,62 @@ Hoa và cây trong `public/hoa.svg` chỉ xuất hiện khi chất đó có mặ
 
 ## Biểu tượng
 
-Dùng bộ Material Symbols nét viền từ `public/icons.svg`, gọi qua `components/Icon.tsx`, cỡ 20px trong nút, 19px trong tab, luôn đứng trước chữ. Không dùng biểu tượng cảm xúc thay cho biểu tượng.
+Dùng bộ Material Symbols nét viền từ `public/icons.svg`, gọi qua `components/Icon.tsx`, cỡ 20px trong nút, 19px trong tab, luôn đứng trước chữ. Ngoại lệ duy nhất là mũi tên `arrow_forward` ở cuối nút dẫn sang bài đọc tiếp. Ký hiệu đầu tiêu đề màu `accent`. Không dùng biểu tượng cảm xúc hay ký tự gõ tay (✓ ✕ ★ ▲ + ×) thay cho biểu tượng. Điểm sao dùng `components/Stars.tsx`. Mũi tên "→" chỉ dùng giữa hai con số trước và sau.
 
 ## Hình dạng và khoảng cách
 
-- **Ba dáng, ba nghĩa.** Chữ nhật bo góc `radius` là nút bấm. Viên thuốc là bộ lọc. Chữ trên nền nhạt là nhãn chỉ để đọc.
+- **Ba dáng, ba nghĩa.** Chữ nhật bo góc `radius` là nút bấm. Viên thuốc là bộ lọc và lựa chọn bật tắt. Chữ trên nền nhạt không viền, bo `radius-xs`, là nhãn chỉ để đọc.
+- Nút chỉ có biểu tượng là hình tròn 36px, luôn có tên cho trình đọc màn hình.
+- Chọn một trong vài mức (kỳ, khối lượng mẻ) dùng `.segmented`. Khối gập có mũi nhọn nhỏ sau chữ, xoay lên khi mở.
 - Thẻ và khung lớn bo `radius-lg`, ô nhập và khung báo bo `radius-sm`.
 - Thứ bấm được có viền `vien`. Đường kẻ `line` chỉ để ngăn khu. Thẻ không đổ bóng, chỉ bảng nổi lên trên trang dùng `shadow-pop`.
 - Khung chọn bằng bàn phím: viền liền 2px màu `accent`, cách 2px.
 - Lề trang trên điện thoại 1rem, bài đăng rộng 1080 để lề 84px, video dọc để lề trái 60px.
+
+## Nút
+
+| Loại | Lớp | Khi nào |
+| --- | --- | --- |
+| Chính | `btn` | Việc quan trọng nhất của màn hình, mỗi màn hình một nút |
+| Phụ | `btn secondary` | Mọi việc còn lại, kể cả nút lặp lại trên từng dòng của bảng |
+| Xoá, huỷ | `btn secondary danger` | Mở hộp hỏi lại. Nút tô đỏ `btn danger` chỉ nằm trong hộp hỏi lại |
+| Gọn | thêm `small` | Trong bảng, trong thẻ |
+
+- Chữ trên nút là động từ kèm thứ được làm: "Lưu địa chỉ", "Rút đề xuất", không viết trống "Lưu", "Gửi", "OK". Trong bảng, nút của từng dòng được viết gọn ("Ẩn", "Xoá") vì tên dòng đã nằm cạnh.
+- Rời đi mà không làm gì là "Thôi". Đóng khung chỉ để đọc là "Đóng". "Huỷ" chỉ dùng khi thật sự huỷ một thứ, như "Huỷ đơn".
+- Chép vào bộ nhớ tạm là "Sao chép", xong thì "Đã sao chép".
+- Đang chạy thì nút tự nói: "Đang lưu…", và mờ đi còn 45%.
+
+## Tìm, lọc, sắp xếp
+
+Mọi danh sách dùng chung `components/FindBar.tsx`. Không viết ô tìm hay nút "Tìm", "Lọc" riêng cho từng trang.
+
+- **Thứ tự trong trang:** tab đổi khu, thanh tìm, hàng lọc viên thuốc, dòng đếm "34 mẫu · Bỏ lọc", danh sách, chuyển trang.
+- **Thứ tự trong thanh tìm:** ô tìm, các ô lọc, ô sắp xếp ở cuối. Mọi ô cao 44px, dáng viên thuốc. Trên điện thoại ô tìm chiếm cả dòng, các ô còn lại chia đôi dòng, ô sắp xếp chỉ hiện ký hiệu và cách đang chọn.
+- **Ô tìm** (`AutoSubmitSearch`, `SearchField`): kính lúp đứng trước, dấu xoá hiện khi đã gõ, vòng xoay thay kính lúp khi đang chờ. Lời gợi ý bắt đầu bằng "Tìm". Gõ xong là danh sách tự đổi.
+- **Ô lọc** (`AutoSubmitSelect`): mức chưa lọc viết "Mọi tỉnh thành", đang lọc thì viền và chữ `accent`. 
+- **Dòng đếm** (`FindCount`): "34 mẫu · Bỏ lọc". "Bỏ lọc" chỉ hiện khi đang lọc, và luôn viết đúng hai chữ đó. Danh sách trống thì hiện khung `empty-state`.
+- **Ô sắp xếp** (`SortBox`): ký hiệu `swap_vert`, chữ "Sắp xếp", cách đang chọn.
+- **Đầu cột sắp xếp được** (`SortHead`): `unfold_more` nhạt là chưa xếp, `arrow_upward` hồng là từ thấp tới cao, `arrow_downward` hồng là từ cao tới thấp. Cột không sắp xếp được thì không có ký hiệu.
+- Ô để **điền** tên nguyên liệu vào biểu mẫu là ô chữ nhật, gợi ý bắt đầu bằng "Gõ". Chỉ ô để tìm mới có dáng viên thuốc và kính lúp.
+- Mọi ô chọn dùng chung mũi nhọn `--caret`. Đổi nền ô chọn thì viết `background-color`, viết `background` sẽ mất mũi nhọn.
+
+## Chuyển trang
+
+Dùng `components/NavIcon.tsx`.
+
+- **Đổi trang** (`Pager`): `chevron_left`, dãy số, `chevron_right`, mỗi nút tròn 36px, trang đang xem tô kín. Dòng dưới ghi "41–80 trong 195 chất".
+- **Hiện thêm** (`ShowMore`): nút phụ có `expand_more`, ghi "Xem thêm công thức (còn 12)". Khi mở hết thì đổi thành "Thu gọn" với `expand_less`.
+- **Trở về** (`BackLink`): nút phụ gọn có `arrow_back`, ghi rõ nơi tới: "Về công thức". `arrow_back` chỉ dùng cho việc trở về.
+- **Tab** (`hub-tabs`, `group-tabs`) là chữ nhật, dùng để đổi khu. Viên thuốc chỉ để lọc trong một khu.
+
+## Ký hiệu trong ô bảng
+
+- Chưa có số liệu: dùng `components/Empty.tsx`, hiện "–" màu nhạt và có lời cho trình đọc màn hình. Không gõ "—" hay "N/A".
+- Khoảng số viết liền: "1–5%", "4,8–5,5".
+- Đơn giá viết liền: "12.000 ₫/100 g".
+- Cột số canh phải, cột chữ canh trái.
+- Khung bên: tiêu đề dùng `aside-title`, ký hiệu đứng trước chữ, một cỡ `t-md`.
 
 ## Chuyển động
 

@@ -16,7 +16,7 @@ export default async function PromoBanner({ always = false }: { always?: boolean
             <strong>{p.title_vi}</strong>
             <span className="small">{discountText(p)} gói Pro{p.audience === 'new' && ' cho lần mua đầu tiên'}{p.ends_at && `, đến hết ${vnDate(p.ends_at)}`}</span>
           </span>
-          {user ? <Link className="btn pill small-btn" href="/nang-cap#goi" prefetch={false}>Xem giá đã giảm</Link> : <span className="chip mint">Tự trừ khi thanh toán</span>}
+          {user ? <Link className="btn small" href="/nang-cap#goi" prefetch={false}>Xem giá đã giảm</Link> : <span className="chip mint">Tự trừ khi thanh toán</span>}
         </li>
       ))}
     </ul>

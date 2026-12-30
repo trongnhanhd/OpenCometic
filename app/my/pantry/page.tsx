@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { TRAY_MAX, trayString } from '@/lib/tray'
@@ -79,15 +80,15 @@ export default async function PantryPage() {
           <h2 id="them-theo-ten-h" className="aside-title"><Icon name="add_circle" /> Thêm nguyên liệu</h2>
           <form action={togglePantryItem} className="inline-add row">
             <input type="hidden" name="back" value={BACK} />
-            <IngredientField key={rows.length} name="ingredient_id" required exclude={['ing_aqua', ...have]} placeholder="Gõ tên tiếng Việt, tiếng Anh hoặc INCI" label="Nguyên liệu cần thêm" />
-            <button className="btn pill" type="submit">Thêm</button>
+            <IngredientField key={rows.length} name="ingredient_id" required exclude={['ing_aqua', ...have]} placeholder="Gõ tên nguyên liệu hoặc INCI" label="Nguyên liệu cần thêm" />
+            <button className="btn" type="submit">Thêm vào tủ</button>
           </form>
           {common.length > 0 && (
             <div>
               <p className="small muted m-0">Hay dùng trong công thức, bấm để thêm:</p>
               <form action={togglePantryItem} className="chips">
                 <input type="hidden" name="back" value={BACK} />
-                {common.map((id) => <button key={id} className="chip" type="submit" name="ingredient_id" value={id}>+ {nameOf.get(id)}</button>)}
+                {common.map((id) => <button key={id} className="chip" type="submit" name="ingredient_id" value={id}><Icon name="add" /> {nameOf.get(id)}</button>)}
               </form>
             </div>
           )}
@@ -109,9 +110,9 @@ export default async function PantryPage() {
               Ngoài các công thức có sẵn bên dưới, bạn có thể tự dựng công thức mới từ những gì đang có: nhặt vào khay, khay tự đề xuất tỷ lệ khởi điểm.
             </p>
             <div className="row wrap-row mt-s">
-              <Link className="btn secondary pill small-btn" href="/ingredients?mine=1#thu-vien">Chọn từ đồ trong tủ</Link>
+              <Link className="btn secondary small" href="/ingredients?mine=1#thu-vien">Chọn từ đồ trong tủ</Link>
               {soon.length > 0 && (
-                <Link className="btn pill small-btn" href={`/ingredients?mine=1&tray=${trayString(soon.map((r) => r.ingredient_id).filter((id) => id !== 'ing_aqua').slice(0, TRAY_MAX))}#khay`}>
+                <Link className="btn small" href={`/ingredients?mine=1&tray=${trayString(soon.map((r) => r.ingredient_id).filter((id) => id !== 'ing_aqua').slice(0, TRAY_MAX))}#khay`}>
                   Dùng {soon.length} thứ sắp hết hạn trước
                 </Link>
               )}
@@ -141,7 +142,7 @@ export default async function PantryPage() {
             <input type="hidden" name="back" value="/my/pantry" />
             <input type="hidden" name="on" value={areaRow.wanted_alerts ? '0' : '1'} />
             {areaRow.wanted_alerts ? 'Bạn nhận thông báo khi người cùng tỉnh cần nguyên liệu có trong tủ.' : 'Bạn đã tắt thông báo tin cần nguyên liệu.'}{' '}
-            <button className="link-btn" type="submit">{areaRow.wanted_alerts ? 'Tắt' : 'Bật lại'}</button>
+            <button className="link-btn" type="submit">{areaRow.wanted_alerts ? 'Tắt thông báo' : 'Bật lại thông báo'}</button>
           </form>
         )}
         {rows.length > 0 && (
@@ -160,22 +161,22 @@ export default async function PantryPage() {
                         {r.note && <div className="row-sub">{r.note}</div>}
                       </td>
                       <td className="num">{r.amount_g != null ? <span className={Number(r.amount_g) < 10 ? 'low-stock' : undefined}>{Number(r.amount_g) === 0 ? 'Hết' : fmtG(r.amount_g)}</span> : <span className="muted small">Không theo dõi</span>}</td>
-                      <td className="small">{fmtD(r.opened_on) || <span className="muted">—</span>}</td>
+                      <td className="small">{fmtD(r.opened_on) || <Empty />}</td>
                       <td className="small">
                         {r.expires_on ? (
                           <>
                             {fmtD(r.expires_on)}
                             <div className={`row-sub${r.left! < 0 ? ' price-up' : r.left! <= 30 ? ' warn-text' : ''}`}>{r.left! < 0 ? `quá hạn ${-r.left!} ngày` : `còn ${r.left} ngày`}</div>
                           </>
-                        ) : <span className="muted">—</span>}
+                        ) : <Empty />}
                       </td>
                       <td className="price-actions right">
                         <div className="price-actions-inner">
                         {listed.has(r.ingredient_id) && (r.amount_g == null || Number(r.amount_g) >= 5) && (r.left == null || r.left >= 0) && (
-                          <Link prefetch={false} className="btn secondary pill small-btn" href={`/sharing?post=${encodeURIComponent(r.ingredient_id)}#dang-tin`}>Chia lẻ</Link>
+                          <Link prefetch={false} className="btn secondary small" href={`/sharing?post=${encodeURIComponent(r.ingredient_id)}#dang-tin`}>Chia lẻ</Link>
                         )}
                         <details className="price-pop">
-                          <summary className="btn secondary pill small-btn" aria-label={`Sửa ${r.name}`}>Sửa</summary>
+                          <summary className="btn secondary small" aria-label={`Sửa ${r.name}`}>Sửa</summary>
                           <form action={updatePantryItem} className="card pop-form price-form">
                             <input type="hidden" name="ingredient_id" value={r.ingredient_id} />
                             <label className="field"><span>Còn lại (g)</span><input name="amount_g" inputMode="decimal" defaultValue={r.amount_g ?? ''} placeholder="Để trống nếu không theo dõi" /></label>
@@ -188,8 +189,8 @@ export default async function PantryPage() {
                             <input type="hidden" name="op" value="remove" />
                             <input type="hidden" name="back" value="/my/pantry#chi-tiet" />
                             <div className="row wrap-row pantry-actions">
-                              <button className="btn pill small-btn" type="submit">Lưu</button>
-                              <button className="link-btn small" type="submit" formAction={togglePantryItem} formNoValidate>Bỏ khỏi tủ</button>
+                              <button className="btn small" type="submit">Lưu tồn kho</button>
+                              <button className="small link-btn" type="submit" formAction={togglePantryItem} formNoValidate>Bỏ khỏi tủ</button>
                             </div>
                           </form>
                         </details>

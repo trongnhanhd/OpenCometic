@@ -1,5 +1,7 @@
 'use client'
 
+import SearchField from '@/components/SearchField'
+import Empty from '@/components/Empty'
 import { useMemo, useState } from 'react'
 import Link from '@/components/Link'
 import { useRouter } from 'next/navigation'
@@ -23,23 +25,19 @@ export function ActiveSearch({ items, current, qs, popular = [] }: { items: Acti
   const quick = popular.map((id) => items.find((a) => a.id === id)).filter((a): a is ActiveInfo => !!a)
   return (
     <div className="act-search">
-      <label className="act-field">
-        <Icon name="search" />
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          onKeyDown={(e) => {
-            // Gõ xong bấm Enter là đi thẳng tới hoạt chất khớp đầu tiên, không gửi biểu mẫu hồ sơ da
-            if (e.key !== 'Enter') return
-            e.preventDefault()
-            if (found[0]) router.push(href(found[0].id))
-          }}
-          placeholder={`Tìm trong ${items.length} hoạt chất: niacinamide, BHA, retinol, ceramide…`}
-          aria-label="Tìm hoạt chất để so sánh giữa các dạng nền"
-        />
-        {q && <button type="button" className="link-btn small" onClick={() => setQ('')}>Xoá</button>}
-      </label>
+      <SearchField
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        onClear={() => setQ('')}
+        onKeyDown={(e) => {
+          // Gõ xong bấm Enter là đi thẳng tới hoạt chất khớp đầu tiên, không gửi biểu mẫu hồ sơ da
+          if (e.key !== 'Enter') return
+          e.preventDefault()
+          if (found[0]) router.push(href(found[0].id))
+        }}
+        placeholder={`Tìm trong ${items.length} hoạt chất: niacinamide, BHA, retinol, ceramide…`}
+        aria-label="Tìm hoạt chất để so sánh giữa các dạng nền"
+      />
 
       {q.trim() ? (
         found.length === 0 ? (
@@ -134,11 +132,11 @@ export function BaseActiveChart({ cmp, fit = [] }: { cmp: ActiveCompare; fit?: s
             {rows.map((r) => (
               <tr key={r.base.id}>
                 <td>{r.base.name}</td>
-                <td className="num">{r.ok ? (r.index ?? 'bề mặt') : '–'}</td>
+                <td className="num">{r.ok ? (r.index ?? 'bề mặt') : <Empty />}</td>
                 <td className="num">{r.ok ? `${vn(r.dose, 2)}%` : '–'}</td>
                 <td className="num">{!r.ok ? '–' : r.ph == null ? 'không đo' : vn(r.ph)}</td>
-                <td className="num">{r.ok ? pct1(r.freeAcid) : '–'}</td>
-                <td className="num">{r.ok ? `×${vn(r.vehicle, 2)}` : '–'}</td>
+                <td className="num">{r.ok ? pct1(r.freeAcid) : <Empty />}</td>
+                <td className="num">{r.ok ? `×${vn(r.vehicle, 2)}` : <Empty />}</td>
                 <td>{r.ok ? r.keep.text : r.why}</td>
               </tr>
             ))}

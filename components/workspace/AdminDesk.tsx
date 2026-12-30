@@ -36,8 +36,8 @@ export default async function AdminDesk({ db }: { db: Awaited<ReturnType<typeof 
                 <form action={reviewMaker} className="ws-review">
                   <input type="hidden" name="id" value={m.user_id} />
                   <input name="reply" maxLength={300} placeholder="Lý do, khi chưa xác nhận hoặc tạm dừng" aria-label={`Trả lời ${m.name}`} />
-                  {m.status !== 'approved' && <button className="btn pill small-btn" name="status" value="approved" type="submit">Xác nhận</button>}
-                  <button className="btn secondary pill small-btn" name="status" value={m.status === 'approved' ? 'paused' : 'declined'} type="submit">{m.status === 'approved' ? 'Tạm dừng' : 'Chưa xác nhận'}</button>
+                  {m.status !== 'approved' && <button className="btn small" name="status" value="approved" type="submit">Xác nhận</button>}
+                  <button className="btn secondary small" name="status" value={m.status === 'approved' ? 'paused' : 'declined'} type="submit">{m.status === 'approved' ? 'Tạm dừng' : 'Chưa xác nhận'}</button>
                 </form>
               </li>
             ))}
@@ -56,7 +56,7 @@ export default async function AdminDesk({ db }: { db: Awaited<ReturnType<typeof 
                   <div className="row wrap-row"><strong>{o.member?.display_name ?? 'Thành viên'}</strong><span className="chip">{CLIENT_TAG[o.segment]}</span><span className={`chip${o.status === 'matched' ? ' mint' : ''}`}>{given ? 'Đã bàn giao' : ORDER[o.status]}</span><span className="small muted">Gửi {day(o.created_at)}, {n ? `${n} đề xuất` : 'chưa có đề xuất'}</span></div>
                   <Words text={o.note} />
                   <p className="small muted m-0">{answerLabels(o.segment, o.answers).join('. ')}.</p>
-                  {o.status === 'pending_match' && <ConfirmForm action={closeAnyOrder} ask={{ title: 'Đóng yêu cầu này?', text: 'Dùng khi nội dung không phù hợp. Chuyên gia không còn thấy yêu cầu, khách gửi được yêu cầu khác.', yes: 'Đóng yêu cầu', danger: true }}><input type="hidden" name="id" value={o.id} /><button className="link-btn small" type="submit">Đóng yêu cầu</button></ConfirmForm>}
+                  {o.status === 'pending_match' && <ConfirmForm action={closeAnyOrder} ask={{ title: 'Đóng yêu cầu này?', text: 'Dùng khi nội dung không phù hợp. Chuyên gia không còn thấy yêu cầu, khách gửi được yêu cầu khác.', yes: 'Đóng yêu cầu', danger: true }}><input type="hidden" name="id" value={o.id} /><button className="small link-btn" type="submit">Đóng yêu cầu</button></ConfirmForm>}
                 </li>
               )
             })}

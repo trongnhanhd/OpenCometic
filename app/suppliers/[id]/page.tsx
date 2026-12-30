@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import { IngredientField } from '@/components/IngredientPick'
 import Link from '@/components/Link'
@@ -8,13 +9,13 @@ import RulesGate from '@/components/RulesGate'
 import Icon from '@/components/Icon'
 import UserLink from '@/components/UserLink'
 import { fmtTime, initials } from '@/lib/forum'
-import { stars } from '@/lib/ingredients'
 import { LISTING_SELECT, PRICE_STAT_SELECT, SUPPLIER_SELECT, SUPPLIER_STATUS, cheapestByIngredient, fmtDay, fmtGram, goHref, host, isStale, loadActivePartners, listingVndPerG, per100g, type Listing, type PriceStat, type Supplier } from '@/lib/suppliers'
 import { formatVnd } from '@/lib/labels'
 import { addSupplierIngredient, deleteSupplierPrice, deleteSupplierReview, hideSupplierPrice, hideSupplierReview, moderateSupplier, removeSupplierIngredient, saveSupplierPrice, saveSupplierReview } from '../actions'
 import ShopOffers from '@/components/ShopOffers'
 import { loadOffers } from '@/lib/shops'
 import { hideListing } from '../partner-actions'
+import Stars from '@/components/Stars'
 
 export const dynamic = 'force-dynamic'
 
@@ -108,7 +109,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           </div>
         </header>
         <dl className="hero-stats">
-          <div><dt>Điểm trung bình</dt><dd>{avgStars != null ? <>{avgStars.toFixed(1)} <small className="stars">{stars(avgStars)}</small></> : '–'}</dd></div>
+          <div><dt>Điểm trung bình</dt><dd>{avgStars != null ? <>{avgStars.toFixed(1)} <Stars n={avgStars} /></> : <Empty />}</dd></div>
           <div><dt>Đánh giá</dt><dd>{visible.length}</dd></div>
           <div><dt>Nguyên liệu có bán</dt><dd>{ings.length}</dd></div>
           <div><dt>Rẻ nhất cho</dt><dd>{cheapestHere}<small> món</small></dd></div>
@@ -127,14 +128,14 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
             <div className="section-head">
               <h2 id="bang-gia">Bảng giá niêm yết</h2>
               <span className="count-pill">{listings.length}</span>
-              {isPartnerOwner && <Link className="btn secondary pill small-btn" href={`/suppliers/${s.id}/quan-ly#bang-gia`}><Icon name="edit" /> Cập nhật</Link>}
+              {isPartnerOwner && <Link className="btn secondary small" href={`/suppliers/${s.id}/quan-ly#bang-gia`}><Icon name="edit" /> Cập nhật</Link>}
             </div>
             {listings.length === 0 ? (
               <p className="muted small">Bạn chưa đăng dòng giá nào. <Link href={`/suppliers/${s.id}/quan-ly#bang-gia`}>Thêm bảng giá</Link>.</p>
             ) : (
               <div className="table-wrap data-table">
                 <table className="price-table">
-                  <thead><tr><th>Nguyên liệu</th><th className="num">Gói</th><th className="num">Giá / 100 g</th><th><span className="sr-only">Mua</span></th></tr></thead>
+                  <thead><tr><th>Nguyên liệu</th><th className="num">Gói</th><th className="num">Giá/100 g</th><th><span className="sr-only">Mua</span></th></tr></thead>
                   <tbody>
                     {listings.map((l) => (
                       <tr key={l.id} className={l.status === 'hidden' ? 'hidden-item' : undefined}>
@@ -150,7 +151,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
                         <td className="num"><span className="mono-num">{formatVnd(l.price_vnd)}</span><div className="row-sub">{fmtGram(l.pack_g)}</div></td>
                         <td className="num mono-num per-100">{per100g(listingVndPerG(l))}</td>
                         <td className="price-actions"><div className="price-actions-inner">
-                          {l.product_url && l.in_stock && <a className="btn pill small-btn" href={goHref(s.id, l.id)} rel="nofollow noopener" target="_blank"><Icon name="shopping_cart" /> Mua</a>}
+                          {l.product_url && l.in_stock && <a className="btn small" href={goHref(s.id, l.id)} rel="nofollow noopener" target="_blank"><Icon name="shopping_cart" /> Mua</a>}
                           {isStaff && (
                             <form action={hideListing} className="inline">
                               <input type="hidden" name="supplier_id" value={s.id} />
@@ -175,7 +176,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           {ings.length > 0 && (
             <div className="table-wrap data-table">
               <table className="price-table">
-                <thead><tr><th>Nguyên liệu</th><th className="num">Giá / 100 g</th><th className="num">Gói gần nhất</th><th>Cập nhật</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
+                <thead><tr><th>Nguyên liệu</th><th className="num">Giá/100 g</th><th className="num">Gói gần nhất</th><th>Cập nhật</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
                 <tbody>
                   {ings.map((i) => {
                     const st = statOf.get(i.ingredient_id)
@@ -202,12 +203,12 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
                             </>
                           ) : <span className="muted">Chưa có giá</span>}
                         </td>
-                        <td className="num">{st ? <><span className="mono-num">{formatVnd(st.last_price_vnd)}</span><div className="row-sub">{fmtGram(st.last_pack_g)}</div></> : '–'}</td>
+                        <td className="num">{st ? <><span className="mono-num">{formatVnd(st.last_price_vnd)}</span><div className="row-sub">{fmtGram(st.last_pack_g)}</div></> : <Empty />}</td>
                         <td className="muted small">{st ? fmtDay(st.last_reported_on) : ''}</td>
                         <td className="price-actions"><div className="price-actions-inner">
                           {user && s.status === 'visible' && !isPartnerOwner && (
                             <details className="price-pop">
-                              <summary className="btn secondary pill small-btn">{mineP ? 'Sửa giá' : 'Báo giá'}</summary>
+                              <summary className="btn secondary small">{mineP ? 'Sửa giá' : 'Báo giá'}</summary>
                               <form action={saveSupplierPrice} className="card pop-form price-form">
                                 <input type="hidden" name="supplier_id" value={s.id} />
                                 <input type="hidden" name="ingredient_id" value={i.ingredient_id} />
@@ -217,8 +218,8 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
                                 </div>
                                 <label className="field"><span>Ghi chú <span className="muted">(tuỳ chọn)</span></span><input name="note" maxLength={200} defaultValue={mineP?.note ?? ''} placeholder="Loại, xuất xứ, có COA không…" /></label>
                                 <div className="form-foot">
-                                  {mineP && <button className="btn secondary pill small-btn danger-btn" type="submit" formAction={deleteSupplierPrice}>Xoá giá của tôi</button>}
-                                  <button className="btn pill small-btn" type="submit">Lưu giá</button>
+                                  {mineP && <button className="btn secondary danger small" type="submit" formAction={deleteSupplierPrice}>Xoá giá của tôi</button>}
+                                  <button className="btn small" type="submit">Lưu giá</button>
                                 </div>
                                 <p className="small muted m-0">Giá bạn thấy gần đây. Mỗi người một giá cho mỗi nguyên liệu, báo lại sẽ thay bản cũ.</p>
                               </form>
@@ -228,7 +229,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
                             <form action={removeSupplierIngredient} className="inline">
                               <input type="hidden" name="supplier_id" value={s.id} />
                               <input type="hidden" name="ingredient_id" value={i.ingredient_id} />
-                              <button className="icon-btn small" type="submit" aria-label={`Gỡ ${i.ingredient?.name_vi ?? ''} khỏi cửa hàng`} title="Gỡ khỏi cửa hàng"><Icon name="delete" /></button>
+                              <button className="small icon-btn" type="submit" aria-label={`Gỡ ${i.ingredient?.name_vi ?? ''} khỏi cửa hàng`} title="Gỡ khỏi cửa hàng"><Icon name="delete" /></button>
                             </form>
                           )}
                           {staffRows.length > 0 && (
@@ -262,8 +263,8 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           {user && s.status === 'visible' && (
             <form action={addSupplierIngredient} className="inline-add">
               <input type="hidden" name="supplier_id" value={s.id} />
-              <IngredientField name="ingredient_id" required exclude={[...listed]} placeholder="Gõ tên nguyên liệu cửa hàng có bán" />
-              <button className="btn secondary pill" type="submit"><Icon name="add_circle" /> Thêm</button>
+              <IngredientField name="ingredient_id" required exclude={[...listed]} placeholder="Gõ tên nguyên liệu hoặc INCI" />
+              <button className="btn secondary" type="submit"><Icon name="add_circle" /> Thêm nguyên liệu</button>
             </form>
           )}
         </section>
@@ -281,7 +282,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
                       <Link href={`/group-buys/${g.id}`}>
                         <strong>{g.ingredient?.name_vi ?? g.ingredient_id}</strong>
                         <span className="mono">{fmtGram(g.pack_g)} · {formatVnd(g.pack_price_vnd)}</span>
-                        <span className="mono">{per100g((g.pack_price_vnd + g.shipping_vnd) / Number(g.pack_g))} / 100 g</span>
+                        <span className="mono">{per100g((g.pack_price_vnd + g.shipping_vnd) / Number(g.pack_g))}/100 g</span>
                         <span className="small muted">chốt {new Date(g.deadline + 'T00:00:00Z').toLocaleDateString('vi-VN', { timeZone: 'UTC' })}</span>
                       </Link>
                     </li>
@@ -305,7 +306,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
                 <div className="reply-main">
                   <div className="reply-meta small">
                     <UserLink id={r.user_id} name={r.author?.display_name} />
-                    <span className="stars">{stars(r.stars)}</span>
+                    <Stars n={r.stars} />
                     <span className="muted">{fmtTime(r.updated_at)}</span>
                     {r.status === 'hidden' && <span className="chip danger">Đã ẩn</span>}
                   </div>
@@ -347,7 +348,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
             {partner
               ? <p className="small">Cập nhật thông tin, bảng giá niêm yết và xem lượt bấm.</p>
               : <p className="small">Gói Pro của bạn đã hết hạn nên huy hiệu và bảng giá đang tạm ẩn. <Link href="/nang-cap#goi">Gia hạn Pro</Link> để hiện lại.</p>}
-            <Link className="btn pill block" href={`/suppliers/${s.id}/quan-ly`}>Trang quản lý</Link>
+            <Link className="btn block" href={`/suppliers/${s.id}/quan-ly`}>Trang quản lý</Link>
           </div>
         )}
         {isStaff && s.owner_id && !isPartnerOwner && (
@@ -369,7 +370,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
               <span>Số sao</span>
               <select name="stars" required defaultValue={mine?.stars ?? ''}>
                 <option value="" disabled>Chọn số sao</option>
-                {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{stars(n)} {n}</option>)}
+                {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} sao</option>)}
               </select>
             </label>
             <label className="field">
@@ -377,8 +378,8 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
               <textarea name="body" rows={4} maxLength={1000} defaultValue={mine?.body ?? ''} placeholder="Chất lượng hàng, đóng gói, thời gian giao, có COA không…" />
             </label>
             <div className="manage-grid">
-              <button className="btn pill" type="submit">Lưu đánh giá</button>
-              {mine && <button className="btn secondary pill danger-btn" type="submit" formAction={deleteSupplierReview}>Xoá đánh giá</button>}
+              <button className="btn" type="submit">Lưu đánh giá</button>
+              {mine && <button className="btn secondary danger" type="submit" formAction={deleteSupplierReview}>Xoá đánh giá</button>}
             </div>
           </form>
         )}
@@ -395,8 +396,8 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
             <input type="hidden" name="back" value="detail" />
             <label className="field"><span>Lý do <span className="muted">(bắt buộc khi ẩn)</span></span><input name="note" maxLength={1000} /></label>
             <div className="manage-grid">
-              {s.status !== 'visible' && <button className="btn pill" type="submit" name="status" value="visible">Duyệt / hiện</button>}
-              {s.status !== 'hidden' && <button className="btn secondary pill" type="submit" name="status" value="hidden">Ẩn cửa hàng</button>}
+              {s.status !== 'visible' && <button className="btn" type="submit" name="status" value="visible">Duyệt / hiện</button>}
+              {s.status !== 'hidden' && <button className="btn secondary" type="submit" name="status" value="hidden">Ẩn cửa hàng</button>}
             </div>
           </form>
         )}

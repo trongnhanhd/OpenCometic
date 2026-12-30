@@ -1,3 +1,4 @@
+import FindBar, { FindCount, SortBox } from '@/components/FindBar'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import AutoSubmitSearch from '@/components/AutoSubmitSearch'
@@ -142,7 +143,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
     <>
       <span className="avatar"><Icon name="edit" /></span>
       <span className="ask-field">Đặt câu hỏi về công thức, chia sẻ mẻ thử nghiệm hoặc hỏi đáp quy định mỹ phẩm...</span>
-      <span className="btn pill"><Icon name="add_circle" /> Đăng bài viết</span>
+      <span className="btn"><Icon name="add_circle" /> Đăng bài viết</span>
     </>
   )
 
@@ -159,19 +160,18 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
         )}
 
         <div className="forum-filter">
-          <form method="get" action="/community" className="forum-find">
+          <FindBar action="/community">
             {cat && <input type="hidden" name="c" value={cat} />}
             {sp.recipe && <input type="hidden" name="recipe" value={sp.recipe} />}
             {sp.ingredient && <input type="hidden" name="ingredient" value={sp.ingredient} />}
             {sp.mine && <input type="hidden" name="mine" value={sp.mine} />}
-            <div className="search-pill">
-              <button type="submit" title="Tìm bài" aria-label="Tìm bài"><Icon name="search" /></button>
-              <AutoSubmitSearch name="q" value={q} placeholder="Tìm bài viết" aria-label="Tìm theo tiêu đề hoặc nội dung" />
-            </div>
-            <AutoSubmitSelect key={sort} name="s" defaultValue={sort} aria-label="Sắp xếp">
-              {FORUM_SORTS.map((x) => <option key={x} value={x}>{FORUM_SORT[x].label}</option>)}
-            </AutoSubmitSelect>
-          </form>
+            <AutoSubmitSearch value={q} placeholder="Tìm bài viết theo tiêu đề hoặc nội dung" />
+            <SortBox>
+              <AutoSubmitSelect name="s" defaultValue={sort}>
+                {FORUM_SORTS.map((x) => <option key={x} value={x}>{FORUM_SORT[x].label}</option>)}
+              </AutoSubmitSelect>
+            </SortBox>
+          </FindBar>
           <TabStrip className="topic-row" label="Chủ đề" current={sp.mine ? 'mine' : cat ?? ''}>
             <Link className={`chip${!cat && !sp.mine ? ' active' : ''}`} href={href({ c: undefined, mine: undefined, p: undefined })} aria-current={!cat && !sp.mine ? 'page' : undefined}>Tất cả</Link>
             {FORUM_CATEGORIES.map((c) => (
@@ -181,11 +181,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
             ))}
             {user && <Link className={`chip${sp.mine ? ' active' : ''}`} href={href({ mine: sp.mine ? undefined : '1', c: undefined, p: undefined })} aria-current={sp.mine ? 'page' : undefined} title="Bài bạn đã đăng, cả bài chờ duyệt"><Icon name="person" /> Bài của tôi</Link>}
           </TabStrip>
-          {(sp.recipe || sp.ingredient) && (
-            <p className="small muted mt-s">
-              Đang lọc {sp.recipe ? 'theo công thức' : 'theo nguyên liệu'} · <Link href={href({ recipe: undefined, ingredient: undefined, p: undefined })}>Bỏ lọc</Link>
-            </p>
-          )}
+          {(q || sp.recipe || sp.ingredient) && <FindCount total={count ?? 0} noun={`bài viết${sp.recipe ? ' về công thức này' : sp.ingredient ? ' về nguyên liệu này' : ''}`} on reset={href({ q: undefined, recipe: undefined, ingredient: undefined, p: undefined })} />}
         </div>
 
         {user
@@ -242,18 +238,14 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
                   </span>
                   <span className="post-go">
                     {recipe && <Link className="post-source" href={`/recipes/${recipe.slug}`}><Icon name="science" /> Công thức gốc</Link>}
-                    <Link className={recipe ? 'btn pill small' : undefined} href={`/community/${p.id}`}>{recipe ? 'Xem thảo luận & Đánh giá' : 'Đọc bài'}</Link>
+                    <Link className={recipe ? 'btn small' : undefined} href={`/community/${p.id}`}>{recipe ? 'Xem thảo luận & Đánh giá' : 'Đọc bài'}</Link>
                   </span>
                 </div>
               </li>
             )
           })}
         </ul>
-        {pages > 1 && (
-          <Pager prev={page > 1 ? href({ p: String(page - 1) }) : null} next={page < pages ? href({ p: String(page + 1) }) : null}>
-            <span className="mono small">Trang {page}/{pages}</span>
-          </Pager>
-        )}
+        <Pager page={page} pages={pages} href={(n) => href({ p: n > 1 ? String(n) : undefined })} total={count ?? 0} per={PAGE_SIZE} noun="bài" />
       </div>
 
       <aside className="side-panel">

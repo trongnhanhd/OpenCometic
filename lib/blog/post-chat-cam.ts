@@ -109,7 +109,7 @@ Trên trang của Cục Quản lý Dược (dav.gov.vn) và trang của ASEAN. B
     ['ASEAN: Phụ lục III, bản 22/6/2026 (tiếng Anh)', 'https://asean.org/wp-content/uploads/2026/07/Annex-III_Release_22nd-June-2026-clean.pdf'],
     ['Cisema: hạn áp dụng của từng chất, theo thông báo của Malaysia', 'https://cisema.com/news/malaysia-cosmetic-ingredient-updates'],
     ['Thanh Niên: thêm 4 chất cấm dùng trong mỹ phẩm', 'https://thanhnien.vn/them-4-chat-cam-dung-trong-my-pham-185260606144655269.htm'],
-    ['Ủy ban châu Âu: hỏi đáp về TPO trong sản phẩm móng', 'https://single-market-economy.ec.europa.eu/sectors/cosmetics/tpo-nail-products-questions-answers_en'],
+    ['Uỷ ban châu Âu: hỏi đáp về TPO trong sản phẩm móng', 'https://single-market-economy.ec.europa.eu/sectors/cosmetics/tpo-nail-products-questions-answers_en'],
   ],
   next: ['ban-my-pham-handmade-can-giay-to-gi', 'hoat-chat-cho-da-tham-nam', 'nguyen-lieu-my-pham-moi-2026'],
 }

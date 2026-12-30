@@ -34,8 +34,8 @@ export default function NameNudge({ name }: { name: string }) {
     <form className="name-nudge no-print" onSubmit={submit}>
       <label htmlFor="ten-moi">Mọi người sẽ thấy bạn với tên này, lấy từ email của bạn.</label>
       <input id="ten-moi" name="name" defaultValue={name} required maxLength={80} autoComplete="nickname" />
-      <button className="btn small pill" type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Đổi tên'}</button>
-      <button className="btn small secondary pill" type="button" onClick={keep}>Giữ tên này</button>
+      <button className="btn secondary small" type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Đổi tên'}</button>
+      <button className="btn secondary small" type="button" onClick={keep}>Giữ tên này</button>
       {error && <span className="error-text small" role="alert">{error}</span>}
     </form>
   )

@@ -67,7 +67,7 @@ export default function LabFeel({ inp, ctx, onCtx, findings, ingredients, onAppl
           {findings.map((c) => (
             <li key={c.id} className={LEVEL[c.level].cls}>
               <span className="opt-badge"><Icon name={LEVEL[c.level].icon} /> {LEVEL[c.level].label}</span>
-              <div><strong className="small">{c.role}</strong><p className="small mt-0 mb-0">{c.text}{c.fix && <> <span className="muted">→ {c.fix}</span></>}</p></div>
+              <div><strong className="small">{c.role}</strong><p className="small mt-0 mb-0">{c.text}{c.fix && <> <span className="muted"><Icon name="arrow_forward" /> {c.fix}</span></>}</p></div>
             </li>
           ))}
         </ul>
@@ -83,7 +83,7 @@ export default function LabFeel({ inp, ctx, onCtx, findings, ingredients, onAppl
           <ul className="plain-list pro-sugg">
             {sugg.map((s) => <li key={s.id}><div><strong>{s.title}</strong><p className="small muted m-0">{s.why}</p></div><a className="btn small" href="/nang-cap#goi" data-pro="optimize" aria-haspopup="dialog" aria-label={`Áp dụng 1 chạm: ${s.title} (gói Pro)`}><Icon name="lock" /> Áp dụng 1 chạm</a></li>)}
           </ul>
-          <p className="small muted mb-0">Thay đổi cụ thể, xem trước trên biểu đồ và áp dụng một chạm dành cho thành viên Pro ✦.</p>
+          <p className="small muted mb-0">Thay đổi cụ thể, xem trước trên biểu đồ và áp dụng một chạm dành cho thành viên Pro.</p>
         </section>
       )}
       {sugg.length > 0 && pro && (
@@ -97,12 +97,12 @@ export default function LabFeel({ inp, ctx, onCtx, findings, ingredients, onAppl
                 <ul className="small opt-changes">{s.changes.map((c) => <li key={c}>{c}</li>)}</ul>
                 {moved.length > 0 && (
                   <ul className="tiny opt-moves">
-                    {moved.map((k) => <li key={k.key}>{k.label}: <span className="mono">{vn(s.before[k.key])} → {vn(s.after[k.key])}</span> {s.after[k.key] > s.before[k.key] ? '▲' : '▼'}</li>)}
+                    {moved.map((k) => <li key={k.key}>{k.label}: <span className="mono">{vn(s.before[k.key])} → {vn(s.after[k.key])}</span> <Icon name={s.after[k.key] > s.before[k.key] ? 'arrow_upward' : 'arrow_downward'} label={s.after[k.key] > s.before[k.key] ? 'tăng' : 'giảm'} /></li>)}
                   </ul>
                 )}
                 <div className="row small">
                   <button type="button" className="btn small" onClick={() => { onApply(s.items); setPreview(null) }}>Áp dụng</button>
-                  <button type="button" className="btn small secondary" aria-pressed={preview === s.id} onClick={() => setPreview(preview === s.id ? null : s.id)}>{preview === s.id ? 'Bỏ xem trước' : 'Xem trước trên biểu đồ'}</button>
+                  <button type="button" className="btn secondary small" aria-pressed={preview === s.id} onClick={() => setPreview(preview === s.id ? null : s.id)}>{preview === s.id ? 'Bỏ xem trước' : 'Xem trước trên biểu đồ'}</button>
                 </div>
               </div>
             )

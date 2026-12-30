@@ -1,5 +1,6 @@
 'use client'
 
+import { ShowMore } from '@/components/NavIcon'
 import Link from '@/components/Link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent } from 'react'
@@ -57,7 +58,7 @@ const MANUAL: ProfileInput = {
 const START_KIT: BatchInput['kit'] = { sets: 1, packaging: DEFAULT_KIT.packaging, labor: DEFAULT_KIT.labor, margin: DEFAULT_KIT.margin, waste: DEFAULT_KIT.waste, ship: DEFAULT_KIT.ship, buy: DEFAULT_KIT.buy }
 type UndoAt = { at: 'formula' } | { at: 'warnings' | 'tech'; before: Checkup }
 type Undo = { rows: { id: string; pct: number }[]; phText: string; after: LabRow[]; note: string; prev: Undo | null } & UndoAt
-const SEV_GLYPH: Record<Warning['severity'], string> = { critical: '✕', serious: '!', warning: '▲', info: 'i' }
+const SEV_ICON: Record<Warning['severity'], IconName> = { critical: 'close', serious: 'priority_high', warning: 'warning', info: 'lightbulb' }
 
 export default function FormulaLab(props: {
   /** Kèm các nguyên liệu cần ngay khi mở trang; phần còn lại tải sau */
@@ -350,6 +351,7 @@ export default function FormulaLab(props: {
 
   const extraCount = profile.preferences.length + (profile.allergies?.trim() ? 1 : 0) + (profile.pregnant_or_nursing ? 1 : 0)
   const shownConcerns = Object.entries(CONCERN_SHORT).filter(([k], i) => k !== 'other' && (allConcerns || i < FIRST_CONCERNS || profile.concerns.includes(k)))
+  const moreConcerns = Object.keys(CONCERN_SHORT).filter((k) => k !== 'other').length - shownConcerns.length
   const profileSummary = [
     label(SKIN_TYPE, profile.skin_type),
     label(SENSITIVITY, profile.sensitivity).toLowerCase(),
@@ -380,8 +382,8 @@ export default function FormulaLab(props: {
               <input type="checkbox" checked={profile.concerns.includes(k)} onChange={() => toggle('concerns', k)} /><span>{v}</span>
             </label>
           ))}
-          {!allConcerns && <button type="button" className="link-btn small" onClick={() => setAllConcerns(true)}>Xem thêm</button>}
         </div>
+        {!allConcerns && moreConcerns > 0 && <ShowMore small noun="vấn đề da" left={moreConcerns} onClick={() => setAllConcerns(true)} />}
       </div>
       <details className="lab-more">
         <summary className="small">Dị ứng, mang thai, ưu tiên{extraCount > 0 && ` (đã chọn ${extraCount})`}</summary>
@@ -427,7 +429,7 @@ export default function FormulaLab(props: {
               {saveError && <p className="error small m-0" role="alert">{saveError}</p>}
               <div className="row wrap">
                 <button type="submit" className="btn small" disabled={saving}>{saving ? 'Đang lưu…' : 'Lưu hồ sơ da'}</button>
-                <button type="button" className="btn small secondary" onClick={cancelNew} disabled={saving}>Huỷ</button>
+                <button type="button" className="btn secondary small" onClick={cancelNew} disabled={saving}>Thôi</button>
               </div>
             </form>
           ) : (<>
@@ -503,7 +505,7 @@ export default function FormulaLab(props: {
                       {hint && <div className="muted tiny">{hint}</div>}
                     </td>
                     <td className="num"><input className="pct" inputMode="decimal" value={pctText[r.key] ?? ''} onChange={(e) => setPct(r.key, e.target.value)} aria-label="Tỷ lệ phần trăm" /></td>
-                    <td><button type="button" className="icon-btn" onClick={() => removeRow(r.key)} aria-label="Xoá dòng">×</button></td>
+                    <td><button type="button" className="icon-btn" onClick={() => removeRow(r.key)} aria-label="Xoá dòng"><Icon name="close" /></button></td>
                   </tr>
                 )
               })}
@@ -528,7 +530,7 @@ export default function FormulaLab(props: {
                 ? <button type="button" className="ico-tool" data-kit-open aria-haspopup="dialog" aria-label="Đi chợ cho mẻ thử"><IconFace icon="shopping_cart" text="Đi chợ cho mẻ thử" /></button>
                 : <LoginLink className="ico-tool" why="kit" next={`/lab?${query}&kit=1`} label="Đi chợ cho mẻ thử"><IconFace icon="shopping_cart" text="Đi chợ cho mẻ thử" /></LoginLink>)}
               {items.length > 0 && <MadeLink className="ico-tool" href={`/lab/dat-lam?${query}`}><span className="ico-tip">Đặt làm mẻ này</span></MadeLink>}
-              <button type="button" className="ico-tool" aria-label="Chép liên kết phân tích" onClick={copyLink}><IconFace icon={copied ? 'check_circle' : 'link'} text={copied ? 'Đã chép liên kết' : 'Chép liên kết phân tích'} /></button>
+              <button type="button" className="ico-tool" aria-label="Sao chép liên kết phân tích" onClick={copyLink}><IconFace icon={copied ? 'check_circle' : 'link'} text={copied ? 'Đã chép liên kết' : 'Chép liên kết phân tích'} /></button>
             </div>
           )}
         </fieldset>
@@ -557,15 +559,15 @@ export default function FormulaLab(props: {
                     const add = w.add && ingById.has(w.add.id) && !rows.some((r) => r.id === w.add!.id) ? w.add : null
                     return (
                       <li key={w.key} className={`sev sev-${w.severity}`}>
-                        <span className="sev-icon" aria-hidden>{SEV_GLYPH[w.severity]}</span>
+                        <span className="sev-icon" aria-hidden><Icon name={SEV_ICON[w.severity]} /></span>
                         <div>
                           <div><span className="sev-label">{SEVERITY_LABEL[w.severity]}</span> <strong>{w.title}</strong></div>
                           <div className="small">{w.why}</div>
                           {(w.fix || !w.advice) && (
                             <div className="small sev-fix">
                               {w.fix && <span>Cách sửa: {w.fix}</span>}
-                              {add ? <button type="button" className="btn small secondary" onClick={() => addRow(add.id, add.pct)}>Thêm {vn(add.pct)}%</button>
-                                : !w.advice && <button type="button" className="btn small secondary" aria-expanded={fixing === w.key} onClick={() => openFix(w.key)}>Tính cách sửa</button>}
+                              {add ? <button type="button" className="btn secondary small" onClick={() => addRow(add.id, add.pct)}>Thêm {vn(add.pct)}%</button>
+                                : !w.advice && <button type="button" className="btn secondary small" aria-expanded={fixing === w.key} onClick={() => openFix(w.key)}>Tính cách sửa</button>}
                             </div>
                           )}
                           {fixing === w.key && fixPanel(w.key)}

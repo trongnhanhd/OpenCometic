@@ -38,7 +38,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
   // Gõ mã hoặc bấm liên kết trong thư xong đều về đây. Chỉ chủ tài khoản đọc được đăng ký của mình, nên chưa xác nhận email thì không thấy công thức
   if (sp.xong && mine?.segment === 'maker') redirect(MAKER_DESK)
   const got = sp.xong && mine?.formula && isClient(mine.segment) ? { segment: mine.segment, name: mine.name as string, skin: (mine.answers as { da?: string }).da, gift: await loadGift(mine.formula, SEGMENTS.personal_user.questions[0].options.find((o) => o.code === (mine.answers as { da?: string }).da && o.code !== 'chua-ro')?.code) } : null
-  const zaloLine = settings.zalo && <a className="btn secondary pill" href={zaloHref(settings.zalo)} target="_blank" rel="noopener"><Icon name="chat_bubble_outline" /> Nhắn Zalo{zaloText(settings.zalo)}</a>
+  const zaloLine = settings.zalo && <a className="btn secondary" href={zaloHref(settings.zalo)} target="_blank" rel="noopener"><Icon name="chat_bubble_outline" /> Nhắn Zalo{zaloText(settings.zalo)}</a>
 
   if (got?.gift) {
     return (
@@ -87,7 +87,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
         {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
       </section>}
       <div className="cp-end">
-        <a className="btn pill" href="#nhan">{maker ? 'Đăng ký nhận yêu cầu' : 'Nhận công thức của tôi'}</a>
+        <a className="btn" href="#nhan">{maker ? 'Đăng ký nhận yêu cầu' : 'Nhận công thức của tôi'}</a>
         {!arrival.zalo && zaloLine}
       </div>
     </div>

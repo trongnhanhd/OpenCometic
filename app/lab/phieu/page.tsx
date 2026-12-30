@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import { redirect } from 'next/navigation'
 import PrintButton from '@/app/recipes/[slug]/print/PrintButton'
-import { IconLink } from '@/components/NavIcon'
+import { BackLink } from '@/components/NavIcon'
 import { grams } from '@/lib/basket'
 import { DEFAULT_KIT } from '@/lib/costing'
 import { indexLimits, OPEN_AREAS } from '@/lib/design'
@@ -48,7 +48,7 @@ export default async function LabSheetPage({ searchParams }: { searchParams: Pro
   return (
     <article className="sheet">
       <div className="no-print row mb-m sheet-tools">
-        <IconLink href={`/lab?${query}`} icon="arrow_back" label="Quay lại Phòng pha chế" />
+        <BackLink href={`/lab?${query}`} to="Phòng pha chế" />
         <PrintButton />
         <Link className="btn secondary push-end" href={`/recipes/new?lab=${encodeURIComponent(sp.f ?? '')}&pt=${pt}${ph != null ? `&ph=${ph}` : ''}`}>Lưu công thức</Link>
       </div>

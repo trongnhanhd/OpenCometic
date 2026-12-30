@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import { formatVnd } from '@/lib/labels'
 import { per100g, webSearch } from '@/lib/suppliers'
@@ -55,7 +56,7 @@ export default function SelfKit({ slug, batch, rows, inciOnly, equipment, locked
           </p>
           <div className="table-wrap data-table mt-s">
             <table>
-              <thead><tr><th>Pha</th><th>Nguyên liệu</th><th className="num">Cân</th><th>Mua ở đâu</th>{hasPrice && <th className="num">Giá / 100 g</th>}</tr></thead>
+              <thead><tr><th>Pha</th><th>Nguyên liệu</th><th className="num">Cân</th><th>Mua ở đâu</th>{hasPrice && <th className="num">Giá/100 g</th>}</tr></thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.key}>
@@ -71,7 +72,7 @@ export default function SelfKit({ slug, batch, rows, inciOnly, equipment, locked
                         : <a className="muted nowrap" href={webSearch(r.name, r.inci)} target="_blank" rel="noopener noreferrer" title="Tìm trên Google">Tìm nơi bán</a>}
                       {r.shop?.city && <span className="muted"> · {r.shop.city}</span>}
                     </td>
-                    {hasPrice && <td className="num mono small">{r.vndPerG != null ? per100g(r.vndPerG) : '–'}</td>}
+                    {hasPrice && <td className="num mono small">{r.vndPerG != null ? per100g(r.vndPerG) : <Empty />}</td>}
                   </tr>
                 ))}
               </tbody>
@@ -94,9 +95,9 @@ export default function SelfKit({ slug, batch, rows, inciOnly, equipment, locked
         </p>
       )}
       <p className="row-actions mt-s">
-        <Link className="btn pill small-btn" href={`/recipes/${slug}/mua`}>Đi chợ cho bộ kit này</Link>
-        <Link className="btn secondary pill small-btn" href={`/shopping?r=${encodeURIComponent(`${slug}:${Math.round(batch)}`)}`}>Thêm vào giỏ đi chợ</Link>
-        {sharing && <Link className="btn secondary pill small-btn" href="/sharing">Tìm người chia lẻ</Link>}
+        <Link className="btn small" href={`/recipes/${slug}/mua`}>Đi chợ cho bộ kit này</Link>
+        <Link className="btn secondary small" href={`/shopping?r=${encodeURIComponent(`${slug}:${Math.round(batch)}`)}`}>Thêm vào giỏ đi chợ</Link>
+        {sharing && <Link className="btn secondary small" href="/sharing">Tìm người chia lẻ</Link>}
       </p>
       <p className="small muted m-0">{hasPrice && 'Giá từ báo giá của cộng đồng, có thể đã đổi. '}Trang đi chợ trừ phần bạn đã có trong tủ nguyên liệu{sharing && ' và gợi ý tin chia lẻ gần bạn'}.</p>
     </div>

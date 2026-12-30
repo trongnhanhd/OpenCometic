@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
@@ -99,7 +100,7 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
             <dt>Nguyên liệu</dt><dd><Link href={`/ingredients/${g.ingredient_id}`}>{g.ingredient?.name_vi}</Link> <span className="muted small mono">{g.ingredient?.inci_name}</span></dd>
             <dt>Cửa hàng</dt><dd>{g.supplier ? <Link href={`/suppliers/${g.supplier.id}`}>{g.supplier.name}</Link> : 'Người tổ chức sẽ ghi trong ghi chú'}</dd>
             <dt>Mỗi phần</dt><dd>Tối thiểu {fmtAmount(g.min_join_g)}, ví dụ {[1, 2].map((n) => `${fmtAmount(g.min_join_g * n)} ≈ ${formatVnd(gbShareVnd(g, g.min_join_g * n))}`).join(', ')}</dd>
-            {retailPerG && <><dt>Mua lẻ</dt><dd>{per100g(retailPerG)} / 100 g (trung vị báo giá gói nhỏ hơn ở các cửa hàng) · <Link href={`/ingredients/${g.ingredient_id}#noi-mua`}>xem giá</Link></dd></>}
+            {retailPerG && <><dt>Mua lẻ</dt><dd>{per100g(retailPerG)}/100 g (trung vị báo giá gói nhỏ hơn ở các cửa hàng) · <Link href={`/ingredients/${g.ingredient_id}#noi-mua`}>xem giá</Link></dd></>}
             <dt>Tổng tiền</dt><dd>{formatVnd(gbTotalVnd(g))} chia theo gam, làm tròn lên nghìn đồng</dd>
           </dl>
           {g.note && <p className="prewrap">{g.note}</p>}
@@ -117,7 +118,7 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
                 <label className="field"><span>Cách liên hệ <span className="muted">(chỉ người tổ chức thấy)</span></span><input name="contact" maxLength={120} placeholder="Zalo, Messenger…" /></label>
               </div>
               <p className="small muted m-0">Tối thiểu {fmtAmount(g.min_join_g)}, còn {fmtAmount(left)}. Mỗi 100 g khoảng {formatVnd(gbShareVnd(g, 100))}.</p>
-              <button className="btn pill" type="submit">Đăng ký phần</button>
+              <button className="btn" type="submit">Đăng ký phần</button>
             </form>
           ) : (
             <p className="muted">Đợt này không còn nhận đăng ký.</p>
@@ -135,11 +136,11 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
                     <input type="hidden" name="id" value={g.id} />
                     <label className="field"><span>Đổi số gam</span><input name="amount_g" inputMode="decimal" defaultValue={String(Number(mine.amount_g))} /></label>
                     <label className="field"><span>Liên hệ</span><input name="contact" maxLength={120} defaultValue={mine.contact ?? ''} /></label>
-                    <button className="btn secondary pill small-btn gb-save-btn" type="submit">Lưu</button>
+                    <button className="btn secondary small gb-save-btn" type="submit">Lưu phần của tôi</button>
                   </form>
                   <form action={leaveGroupBuy} className="mt-s">
                     <input type="hidden" name="id" value={g.id} />
-                    <button className="btn secondary pill small-btn" type="submit">Rút khỏi đợt</button>
+                    <button className="btn secondary small" type="submit">Rút khỏi đợt</button>
                   </form>
                 </>
               )}
@@ -160,13 +161,13 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
                       <td><UserLink id={j.user_id} name={j.member?.display_name} /><TrustBadge t={trust.get(j.user_id)} /><div className="row-sub">{fmtTime(j.created_at)}</div></td>
                       <td className="num mono-num">{fmtAmount(j.amount_g)}</td>
                       <td className="num mono-num">{formatVnd(gbShareVnd(g, Number(j.amount_g)))}</td>
-                      <td className="small">{j.contact ?? <span className="muted">–</span>}</td>
+                      <td className="small">{j.contact ?? <Empty />}</td>
                       <td>
                         <form action={markPaid}>
                           <input type="hidden" name="id" value={g.id} />
                           <input type="hidden" name="user_id" value={j.user_id} />
                           <input type="hidden" name="paid" value={j.paid ? '0' : '1'} />
-                          <button className={`btn pill small-btn${j.paid ? '' : ' secondary'}`} type="submit">{j.paid ? 'Đã trả' : 'Chưa'}</button>
+                          <button className={`btn small${j.paid ? '' : ' secondary'}`} type="submit">{j.paid ? 'Đã trả tiền' : 'Đánh dấu đã trả'}</button>
                         </form>
                       </td>
                     </tr>
@@ -195,10 +196,10 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
             <h2 className="aside-title"><Icon name="edit" /> Quản lý đợt</h2>
             <form action={setGroupBuyStatus} className="row-actions">
               <input type="hidden" name="id" value={g.id} />
-              {['open', 'full'].includes(g.status) && <button className="btn pill small-btn" type="submit" name="status" value="ordered">Đã đặt hàng</button>}
-              {g.status === 'ordered' && <button className="btn pill small-btn" type="submit" name="status" value="done">Đã chia xong</button>}
-              {g.status === 'cancelled' && !past && <button className="btn pill small-btn" type="submit" name="status" value="open">Mở lại</button>}
-              {['open', 'full', 'ordered'].includes(g.status) && <button className="btn secondary pill small-btn" type="submit" name="status" value="cancelled">Huỷ đợt</button>}
+              {['open', 'full'].includes(g.status) && <button className="btn small" type="submit" name="status" value="ordered">Đã đặt hàng</button>}
+              {g.status === 'ordered' && <button className="btn small" type="submit" name="status" value="done">Đã chia xong</button>}
+              {g.status === 'cancelled' && !past && <button className="btn small" type="submit" name="status" value="open">Mở lại</button>}
+              {['open', 'full', 'ordered'].includes(g.status) && <button className="btn secondary small" type="submit" name="status" value="cancelled">Huỷ đợt</button>}
             </form>
             {g.status === 'open' && <p className="small muted m-0 mt-s">Chưa đủ gói vẫn đặt được nếu bạn chịu phần còn lại.</p>}
             {['open', 'full'].includes(g.status) && (
@@ -207,13 +208,13 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
                 <label className="field"><span>Hạn chốt</span><input type="date" name="deadline" defaultValue={g.deadline} /></label>
                 <label className="field"><span>Khu vực</span><input name="area" maxLength={80} defaultValue={g.area ?? ''} /></label>
                 <label className="field"><span>Ghi chú</span><textarea name="note" rows={3} maxLength={800} defaultValue={g.note ?? ''} /></label>
-                <button className="btn secondary pill small-btn gb-save-btn" type="submit">Lưu</button>
+                <button className="btn secondary small gb-save-btn" type="submit">Lưu đợt mua</button>
               </form>
             )}
             {joins.length === 0 && (
               <form action={deleteGroupBuy} className="mt-s">
                 <input type="hidden" name="id" value={g.id} />
-                <button className="btn secondary pill small-btn" type="submit"><Icon name="delete" /> Xoá đợt</button>
+                <button className="btn secondary small" type="submit"><Icon name="delete" /> Xoá đợt</button>
               </form>
             )}
           </div>
@@ -224,11 +225,11 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
             <form action={hideGroupBuy} className="stack">
               <input type="hidden" name="id" value={g.id} />
               {g.status === 'hidden' ? (
-                <button className="btn secondary pill block" type="submit" name="show" value="1">Hiện lại</button>
+                <button className="btn secondary block" type="submit" name="show" value="1">Hiện lại</button>
               ) : (
                 <>
                   <label className="field"><span>Lý do ẩn</span><input name="reason" maxLength={300} required /></label>
-                  <button className="btn secondary pill block" type="submit">Ẩn đợt</button>
+                  <button className="btn secondary block" type="submit">Ẩn đợt</button>
                 </>
               )}
             </form>

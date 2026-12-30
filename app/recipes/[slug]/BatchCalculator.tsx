@@ -1,5 +1,6 @@
 'use client'
 
+import Empty from '@/components/Empty'
 import { viNumber } from '@/lib/labels'
 import Link from '@/components/Link'
 import { useState, type ReactNode } from 'react'
@@ -109,7 +110,7 @@ export default function BatchCalculator({ slug, phases, defaultBatch, startBatch
               <td><strong>Tổng</strong></td>
               <td className="num"><strong>{fmt(total)}</strong></td>
               <td className="num"><strong>{g(total)}</strong></td>
-              {showCost && <td className="num"><strong>{priced.length ? vnd(totalCost) : '–'}</strong></td>}
+              {showCost && <td className="num"><strong>{priced.length ? vnd(totalCost) : <Empty />}</strong></td>}
             </tr>
           </tbody>
         </table>
@@ -122,7 +123,7 @@ export default function BatchCalculator({ slug, phases, defaultBatch, startBatch
       )}
       {showCost && (
         <p className="small no-print">
-          {priced.length > 0 && valid && <>Ước tính chi phí nguyên liệu mẻ {batch} g: <strong>{vnd(totalCost)}</strong> ({vnd(totalCost / batch * 100)} / 100 g). </>}
+          {priced.length > 0 && valid && <>Ước tính chi phí nguyên liệu mẻ {batch} g: <strong>{vnd(totalCost)}</strong> ({vnd(totalCost / batch * 100)}/100 g). </>}
           {fromCommunity.size > 0 && (
             <span className="muted">
               {prices ? 'Giá có dấu * là' : 'Chi phí tính theo'} giá rẻ nhất cộng đồng báo ở các cửa hàng{prices ? ', vì bạn chưa ghi giá riêng' : ''}.{' '}
@@ -140,7 +141,7 @@ export default function BatchCalculator({ slug, phases, defaultBatch, startBatch
       <div className="row no-print formula-actions">
         {editor}
         {tools.main}
-        <a className={editor ? 'btn secondary pill' : 'btn pill'} href={`/recipes/${slug}/mua?g=${size}`}>Đi chợ nguyên liệu</a>
+        <a className={editor ? 'btn secondary' : 'btn'} href={`/recipes/${slug}/mua?g=${size}`}>Đi chợ nguyên liệu</a>
         {tools.buy}
         <div className="icon-tools">
           {tools.save}

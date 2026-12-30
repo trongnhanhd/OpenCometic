@@ -109,7 +109,7 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
               <input type="hidden" name="author_id" value={p.id} />
               <input type="hidden" name="on" value={isFollowing ? '0' : '1'} />
               <input type="hidden" name="back" value={`/u/${p.id}`} />
-              <button className={isFollowing ? 'btn secondary pill' : 'btn pill'} type="submit">{isFollowing ? 'Đang theo dõi ✓' : '+ Theo dõi'}</button>
+              <button className={isFollowing ? 'btn secondary' : 'btn'} type="submit">{isFollowing ? <><Icon name="check" /> Đang theo dõi</> : <><Icon name="add" /> Theo dõi</>}</button>
             </form>
           )}
           {user && user.id !== p.id && p.role === 'member' && (
@@ -143,11 +143,11 @@ export default async function UserPage({ params }: { params: Promise<Params> }) 
                       <input type="hidden" name="id" value={f.id} />
                       <input type="hidden" name="back" value={`/u/${p.id}#uy-tin`} />
                       {f.status === 'hidden' ? (
-                        <button className="btn secondary pill small-btn" type="submit" name="show" value="1">Hiện lại</button>
+                        <button className="btn secondary small" type="submit" name="show" value="1">Hiện lại</button>
                       ) : (
                         <>
                           <input name="reason" maxLength={300} placeholder="Lý do ẩn" aria-label="Lý do ẩn" />
-                          <button className="btn secondary pill small-btn" type="submit">Ẩn</button>
+                          <button className="btn secondary small" type="submit">Ẩn</button>
                         </>
                       )}
                     </form>

@@ -1,7 +1,7 @@
 import type { SampleCode } from '@/lib/stability'
 
 /** Màu cố định theo lọ (theo lọ, không theo thứ hạng): R, C, H, F, L */
-export const SAMPLE_COLOR: Record<SampleCode, string> = { R: 'var(--series-1)', C: 'var(--series-2)', H: 'var(--series-3)', F: 'var(--series-4)', L: 'var(--series-5)' }
+export const SAMPLE_COLOR: Record<SampleCode, string> = { R: 'var(--viz-1)', C: 'var(--viz-2)', H: 'var(--viz-3)', F: 'var(--viz-4)', L: 'var(--viz-5)' }
 
 type Series = { code: SampleCode; name: string; points: { day: number; value: number }[] }
 

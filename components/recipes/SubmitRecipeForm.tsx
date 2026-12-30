@@ -161,9 +161,9 @@ export default function SubmitRecipeForm({ initial, slug: firstSlug, fromLab = f
             <strong>Phòng pha chế của tôi</strong>
             <div className="small muted">{imported ?? (lab ? `${labRows.length} nguyên liệu, lưu lúc ${labWhen}` : 'Chưa có công thức nào trên trình duyệt này.')}</div>
           </div>
-          {before && <button type="button" className="btn secondary small pill" onClick={() => { setS(before); setBefore(null); setImported(null) }}>Hoàn tác</button>}
-          {lab ? <button type="button" className="btn small pill" onClick={importLab}>Nhập nhanh từ Phòng pha chế của tôi</button>
-            : <Link className="btn secondary small pill" href="/lab">Mở phòng pha chế</Link>}
+          {before && <button type="button" className="btn secondary small" onClick={() => { setS(before); setBefore(null); setImported(null) }}>Hoàn tác</button>}
+          {lab ? <button type="button" className="btn small" onClick={importLab}>Nhập nhanh từ Phòng pha chế của tôi</button>
+            : <Link className="btn secondary small" href="/lab">Mở phòng pha chế</Link>}
         </div>
 
         <fieldset>
@@ -229,8 +229,8 @@ export default function SubmitRecipeForm({ initial, slug: firstSlug, fromLab = f
             </div>
           ))}
           <div className="wide sf-foot">
-            {s.phases.length < MAX_PHASES && <button type="button" className="btn secondary pill small" onClick={() => set('phases', [...s.phases, emptyPhase(`Pha ${phaseCode(s.phases.length)}`)])}><Icon name="layers" /> Thêm pha</button>}
-            {!items.some((i) => i.ingredient_id === WATER) && <button type="button" className="btn secondary pill small" onClick={addWater}><Icon name="water_drop" /> Nước cất, tự bù đủ 100%</button>}
+            {s.phases.length < MAX_PHASES && <button type="button" className="btn secondary small" onClick={() => set('phases', [...s.phases, emptyPhase(`Pha ${phaseCode(s.phases.length)}`)])}><Icon name="layers" /> Thêm pha</button>}
+            {!items.some((i) => i.ingredient_id === WATER) && <button type="button" className="btn secondary small" onClick={addWater}><Icon name="water_drop" /> Nước cất, tự bù đủ 100%</button>}
             <div className={`total-meter${Math.abs(total - 100) <= 0.001 ? ' ok' : total > 100 ? ' over' : ''}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, total)} aria-label="Tổng tỷ lệ">
               <span style={{ width: `${Math.min(100, total)}%` }} /><strong>Tổng {String(total).replace('.', ',')}%</strong>
             </div>
@@ -270,7 +270,7 @@ export default function SubmitRecipeForm({ initial, slug: firstSlug, fromLab = f
 
       <aside className="editor-side">
         <div className="panel sf-send">
-          <h2>Gửi kiểm duyệt</h2>
+          <h2 className="aside-title">Gửi kiểm duyệt</h2>
           {gaps.length > 0 ? (
             <ul className="live-checks">
               {gaps.map((g) => <li key={g.text} className={tried ? 'fail' : 'info'}><Icon name={tried ? 'error' : 'edit'} /> <button type="button" className="link-btn" onClick={() => goTo(g.at)}>{g.text}</button></li>)}
@@ -288,8 +288,8 @@ export default function SubmitRecipeForm({ initial, slug: firstSlug, fromLab = f
             </div>
           )}
           {result?.ok && s === cleanState && <p className="ok small" role="status">Đã lưu nháp. <Link href={`/recipes/${slug}`}>Xem trang công thức</Link></p>}
-          <button className="btn pill block" type="submit" disabled={busy || sent || left === 0}>{busy || sent ? 'Đang gửi…' : 'Gửi kiểm duyệt'}</button>
-          <button className="btn secondary pill block" type="button" disabled={busy || sent} onClick={() => send(false)}>Lưu nháp</button>
+          <button className="btn block" type="submit" disabled={busy || sent || left === 0}>{busy || sent ? 'Đang gửi…' : 'Gửi kiểm duyệt'}</button>
+          <button className="btn secondary block" type="button" disabled={busy || sent} onClick={() => send(false)}>Lưu nháp</button>
           {left !== null && <p className={`small ${left ? 'muted' : 'quota-out'}`}>{left ? `Hôm nay còn ${left}/${quota!.max_per_day} lượt gửi.` : 'Hôm nay đã hết lượt gửi. Lưu nháp rồi mai gửi tiếp.'}</p>}
         </div>
       </aside>

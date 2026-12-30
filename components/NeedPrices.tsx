@@ -27,8 +27,8 @@ export default function NeedPrices({ slug, items }: { slug: string; items: Item[
         </fieldset>
       ))}
       <div className="row">
-        <button className="btn pill" type="submit" disabled={!Object.values(started).some(Boolean)}>Lưu giá</button>
-        <Link className="btn secondary pill" href={`/recipes/${slug}/mua`}>Xem danh sách đi chợ</Link>
+        <button className="btn" type="submit" disabled={!Object.values(started).some(Boolean)}>Lưu giá</button>
+        <Link className="btn secondary" href={`/recipes/${slug}/mua`}>Xem danh sách đi chợ</Link>
       </div>
     </form>
   )

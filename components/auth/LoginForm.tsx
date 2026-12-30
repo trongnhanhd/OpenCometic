@@ -26,7 +26,7 @@ export default function LoginForm({ next, onSignedIn }: { next: string; /** Đã
           <form action={signInWith} className="auth-providers">
             <input type="hidden" name="next" value={next} />
             {ENABLED.map((p) => (
-              <button key={p} className="btn secondary pill" type="submit" name="provider" value={p}>
+              <button key={p} className="btn secondary" type="submit" name="provider" value={p}>
                 Tiếp tục với {PROVIDERS[p]}
               </button>
             ))}
@@ -54,9 +54,9 @@ export default function LoginForm({ next, onSignedIn }: { next: string; /** Đã
           <span>Email</span>
           <input ref={email} name="email" type="email" required autoComplete="email" placeholder="ban@vidu.com" defaultValue={state.sentTo} onChange={(e) => setHint(emailHint(e.target.value))} />
         </label>
-        {hint && <button type="button" className="link-btn small" onClick={() => { email.current!.value = hint; setHint(null) }}>Có phải là {hint}? Bấm để sửa</button>}
+        {hint && <button type="button" className="small link-btn" onClick={() => { email.current!.value = hint; setHint(null) }}>Có phải là {hint}? Bấm để sửa</button>}
         {state.error && <p className="error small m-0" role="alert">{state.error}</p>}
-        <button className={`btn pill${sent ? ' secondary' : ''}`} type="submit" disabled={pending}>{pending ? 'Đang gửi…' : sent ? 'Gửi tới email khác' : 'Gửi mã đăng nhập'}</button>
+        <button className={`btn${sent ? ' secondary' : ''}`} type="submit" disabled={pending}>{pending ? 'Đang gửi…' : sent ? 'Gửi tới email khác' : 'Gửi mã đăng nhập'}</button>
         <p className="small muted m-0">Không cần mật khẩu. Tài khoản mới được tạo tự động khi bạn xác nhận email.</p>
       </form>
     </>

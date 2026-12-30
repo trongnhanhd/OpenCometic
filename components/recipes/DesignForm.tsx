@@ -142,7 +142,7 @@ export default function DesignForm({ skins, skin }: { skins: SkinProfile[]; skin
         <label className="small consent-line">
           <input type="checkbox" name="consent" required /> Đồng ý để OpenCosmetic lưu hồ sơ da (và địa chỉ nếu có) để thiết kế; chỉ bạn và ban quản trị xem được (<Link href="/privacy">quyền riêng tư</Link>).
         </label>
-        <button className="btn pill" type="submit"><Icon name="design_services" /> Gửi yêu cầu thiết kế</button>
+        <button className="btn" type="submit"><Icon name="design_services" /> Gửi yêu cầu thiết kế</button>
       </div>
       <p className="tiny muted mb-0"><Icon name="warning" /> Mỹ phẩm tự làm, không phải tư vấn y khoa. Da đang tổn thương hoặc bệnh da nên gặp bác sĩ da liễu. Luôn thử trên vùng da nhỏ 24–48 giờ.</p>
     </form>

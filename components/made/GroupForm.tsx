@@ -1,5 +1,6 @@
 'use client'
 
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useState, useTransition, type FormEvent } from 'react'
@@ -102,12 +103,12 @@ export default function GroupForm({ recipeId, quote: q, info, grams: first, at }
       <footer className="kit-foot kit-foot-order">
         <div aria-live="polite">
           <span className="small">Tạm tính, chưa phải trả tiền</span>
-          <strong className="kit-sum">{qty ? formatVnd(goods + ship) : '–'}</strong>
+          <strong className="kit-sum">{qty ? formatVnd(goods + ship) : <Empty />}</strong>
           <span className="small muted">{qty ? <>{qty} × {fmtG(grams)} là {formatVnd(goods)}{goods < solo && <> <s>{formatVnd(solo)}</s></>}, {ship ? `phí gửi ${formatVnd(ship)}` : 'miễn phí gửi'}</> : `Số lượng từ 1 đến ${GROUP_MAX_QTY}`}</span>
         </div>
         {failed && !sending && <p className="error m-0" role="alert">{failed}.</p>}
-        <button type="submit" className="btn pill" disabled={sending || !qty}>{sending ? 'Đang gửi…' : mine ? 'Lưu thay đổi' : group ? 'Vào đợt đặt chung' : `Mở đợt, gom ${q.group_hours} giờ`}</button>
-        {mine && <button type="button" className="btn secondary pill" onClick={() => setEditing(false)}>Thôi</button>}
+        <button type="submit" className="btn" disabled={sending || !qty}>{sending ? 'Đang gửi…' : mine ? 'Lưu thay đổi' : group ? 'Vào đợt đặt chung' : `Mở đợt, gom ${q.group_hours} giờ`}</button>
+        {mine && <button type="button" className="btn secondary" onClick={() => setEditing(false)}>Thôi</button>}
       </footer>
     </form>
   )

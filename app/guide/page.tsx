@@ -37,13 +37,13 @@ export default function GuidePage() {
     <>
     <DocLayout title={TITLE} toc={TOC}>
       <p className="lead">
-        Tự làm mỹ phẩm tại nhà không phải là nấu ăn theo cảm tính, đó là hóa học ứng dụng trên làn da. Để đảm bảo sản phẩm bạn làm ra an toàn,
+        Tự làm mỹ phẩm tại nhà không phải là nấu ăn theo cảm tính, đó là hoá học ứng dụng trên làn da. Để đảm bảo sản phẩm bạn làm ra an toàn,
         không nhiễm khuẩn và phát huy đúng công dụng, hãy tuân thủ nghiêm ngặt 5 nguyên tắc cốt lõi dưới đây trước khi bắt tay vào mẻ pha đầu tiên.
       </p>
 
       <h2 id="ty-le">1. Luôn tính toán theo Tỷ lệ Phần trăm (%), không dùng thìa/muỗng</h2>
       <ul>
-        <li><strong>Quy tắc 100%:</strong> Mọi công thức trên OpenCosmetic đều được chuẩn hóa theo tỷ lệ phần trăm khối lượng (<code>%&nbsp;w/w</code>) và tổng các thành phần luôn bằng 100%.</li>
+        <li><strong>Quy tắc 100%:</strong> Mọi công thức trên OpenCosmetic đều được chuẩn hoá theo tỷ lệ phần trăm khối lượng (<code>%&nbsp;w/w</code>) và tổng các thành phần luôn bằng 100%.</li>
         <li><strong>Đo bằng Gram (<code>g</code>), không dùng Mililit (<code>ml</code>):</strong> Mỗi nguyên liệu có tỷ trọng khác nhau: 10 ml dầu nhẹ hơn 10 ml nước, còn 10 ml glycerin lại nặng hơn. Vì vậy, mọi chất lỏng và chất rắn đều phải được cân chính xác bằng gram.</li>
         <li><strong>Mẹo nhanh:</strong> Sử dụng <Link href="/lab">Phòng pha chế</Link> trên OpenCosmetic để tự động quy đổi tỷ lệ <code>%</code> sang số <code>gram</code> thực tế cho quy mô mẻ bạn muốn làm (khuyên dùng mẻ thử 50 g – 100 g cho lần đầu).</li>
       </ul>
@@ -51,7 +51,7 @@ export default function GuidePage() {
       <h2 id="ve-sinh">2. Vệ sinh &amp; Tiệt trùng Dụng cụ (Phòng chống Nhiễm khuẩn)</h2>
       <p>Vi khuẩn và nấm mốc là kẻ thù lớn nhất của mỹ phẩm handmade. Trước khi pha chế:</p>
       <ol>
-        <li><strong>Rửa sạch</strong> toàn bộ cốc thủy tinh, thìa khuấy, đầu máy đánh trứng và chai chiết bằng nước rửa chén, tráng lại bằng nước cất.</li>
+        <li><strong>Rửa sạch</strong> toàn bộ cốc thuỷ tinh, thìa khuấy, đầu máy đánh trứng và chai chiết bằng nước rửa chén, tráng lại bằng nước cất.</li>
         <li><strong>Xịt đẫm Cồn Y tế 70%</strong> (Isopropyl Alcohol hoặc Ethanol 70°) lên toàn bộ bề mặt dụng cụ, mặt bàn thao tác và để khô tự nhiên hoàn toàn trước khi đong nguyên liệu. (Lưu ý: Dùng cồn 70° thay vì cồn 90° vì cồn 70° bay hơi chậm hơn, đủ thời gian phá vỡ màng tế bào vi khuẩn).</li>
         <li><strong>Đeo găng tay y tế, khẩu trang</strong> và buộc gọn tóc trong suốt quá trình thao tác.</li>
       </ol>
@@ -59,7 +59,7 @@ export default function GuidePage() {
       <h2 id="bao-quan">3. Quy tắc Bảo quản Bắt buộc</h2>
       <ul>
         <li><strong>Sản phẩm có chứa nước</strong> (Kem dưỡng, Gel, Toner, Sữa rửa mặt): <strong>BẮT BUỘC phải dùng chất bảo quản phổ rộng</strong> (như Phenoxyethanol + Ethylhexylglycerin, Liquid Germall Plus, hoặc hệ Sodium Benzoate + Potassium Sorbate ở pH thấp). Nước tinh khiết hay nước cất không có khả năng tự bảo quản; sản phẩm có nước không chất bảo quản có thể nhiễm khuẩn chỉ sau 2–3 ngày ngay cả khi bảo quản trong tủ lạnh.</li>
-        <li><strong>Sản phẩm khan, không chứa nước</strong> (Dầu dưỡng, Sáp dưỡng môi, Bơ dưỡng thể): Không cần chất bảo quản chống vi khuẩn, nhưng cần bổ sung <strong>Chất chống oxy hóa</strong> (như Vitamin E / Tocopherol ở mức <code>0,2%–0,5%</code>) để ngăn dầu nền bị ôi khét.</li>
+        <li><strong>Sản phẩm khan, không chứa nước</strong> (Dầu dưỡng, Sáp dưỡng môi, Bơ dưỡng thể): Không cần chất bảo quản chống vi khuẩn, nhưng cần bổ sung <strong>Chất chống oxy hoá</strong> (như Vitamin E / Tocopherol ở mức <code>0,2%–0,5%</code>) để ngăn dầu nền bị ôi khét.</li>
       </ul>
 
       <h2 id="chon-he-bao-quan">Chọn hệ bảo quản theo pH</h2>

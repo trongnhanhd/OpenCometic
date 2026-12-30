@@ -29,12 +29,12 @@ function ProposalCard({ p, open, premium, phone }: { p: Proposal; /** yêu cầu
             <ConfirmForm action={acceptProposal} className="ws-pick" ask={{ title: `Chọn ${name}?`, text: `${name} sẽ thấy tên, email và số Zalo bạn điền. Các đề xuất khác được đóng lại. OpenCosmetic chưa thu tiền hộ: hai bên tự thoả thuận giá và cách trả.`, yes: `Chọn ${name}` }}>
               <input type="hidden" name="id" value={p.id} />
               <label className="field"><span>Số Zalo của bạn, có thể bỏ trống</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" pattern={PHONE} title="10 chữ số, ví dụ 0912 345 678" maxLength={20} defaultValue={phone ?? ''} /></label>
-              <button className="btn pill" type="submit">Chọn {name}</button>
+              <button className="btn" type="submit">Chọn {name}</button>
             </ConfirmForm>
           ) : (
-            <Link className="btn pill" href="/nang-cap?ky=12#goi" data-pro="pro" aria-haspopup="dialog">Lấy Pro để chọn {name}</Link>
+            <Link className="btn" href="/nang-cap?ky=12#goi" data-pro="pro" aria-haspopup="dialog">Lấy Pro để chọn {name}</Link>
           )}
-          <form action={declineProposal}><input type="hidden" name="id" value={p.id} /><button className="link-btn small" type="submit">Bỏ đề xuất này</button></form>
+          <form action={declineProposal}><input type="hidden" name="id" value={p.id} /><button className="small link-btn" type="submit">Bỏ đề xuất này</button></form>
         </div>
       )}
     </li>
@@ -61,7 +61,7 @@ function OrderCard({ order: o, premium, phone }: { order: Order; premium: boolea
       {open && !premium && shown.length > 0 && <p className="small m-0">Bạn đọc mọi đề xuất miễn phí. Chọn chuyên gia để nhận công thức riêng là quyền lợi của gói Pro.</p>}
       {open && (
         <ConfirmForm action={closeOrder} ask={{ title: 'Đóng yêu cầu này?', text: 'Chuyên gia không gửi thêm đề xuất được nữa. Bạn gửi được yêu cầu mới sau đó.', yes: 'Đóng yêu cầu' }}>
-          <input type="hidden" name="id" value={o.id} /><button className="link-btn small" type="submit">Đóng yêu cầu</button>
+          <input type="hidden" name="id" value={o.id} /><button className="small link-btn" type="submit">Đóng yêu cầu</button>
         </ConfirmForm>
       )}
     </article>
@@ -78,7 +78,7 @@ function AskForm({ segment, anyMaker }: { segment: Client; anyMaker: boolean }) 
         Chuyên gia đọc được phần bạn viết và các câu bạn đã trả lời, không thấy tên hay cách liên hệ. Xem đề xuất miễn phí; chọn chuyên gia để nhận công thức riêng là quyền lợi của gói Pro.
         {!anyMaker && ' Trang đang xác nhận những chuyên gia đầu tiên, nên ban quản trị đọc yêu cầu của bạn trước.'}
       </p>
-      <div><button className="btn pill" type="submit">Gửi yêu cầu</button></div>
+      <div><button className="btn" type="submit">Gửi yêu cầu</button></div>
     </form>
   )
 }

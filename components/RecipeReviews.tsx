@@ -5,6 +5,7 @@ import { deleteRating, moderateRating, rate } from '@/app/recipes/[slug]/actions
 import ReportButton from './ReportButton'
 import HelpfulButton from './HelpfulButton'
 import type { Helpful } from '@/lib/helpful'
+import Stars from '@/components/Stars'
 
 export type RecipeReview = {
   user_id: string
@@ -23,7 +24,6 @@ export type RecipeReview = {
 export type MyReview = Pick<RecipeReview, 'stars' | 'ease' | 'feel' | 'stability' | 'used_weeks' | 'skin_type' | 'body' | 'status'>
 export type ReviewSummary = { avg_ease: number | null; avg_feel: number | null; avg_stability: number | null; review_count: number | null }
 
-const starText = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n)
 const one = (n: number | null | undefined) => (n == null ? null : Number(n).toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 }))
 
 /**
@@ -72,7 +72,7 @@ export default function RecipeReviews(props: {
       <h3>Đánh giá</h3>
       {ratingCount > 0 ? (
         <p className="small">
-          <span className="stars">{starText(Math.round(avgStars ?? 0))}</span> {one(avgStars)} / 5 từ {ratingCount} đánh giá
+          <Stars n={avgStars ?? 0} /> {one(avgStars)} / 5 từ {ratingCount} đánh giá
           {criteria.map((c) => {
             const v = summary?.[`avg_${c.key}` as const]
             return v != null ? <span key={c.key}> · {c.label}: {one(v)}</span> : null
@@ -86,7 +86,7 @@ export default function RecipeReviews(props: {
           <Link className={`chip${!filter ? ' active' : ''}`} href={`/recipes/${slug}#danh-gia`}>Mọi loại da</Link>
           {[...skinCounts.entries()].map(([s, n]) => (
             <Link key={s} className={`chip${filter === s ? ' active' : ''}`} href={`/recipes/${slug}?rv=${s}#danh-gia`}>
-              {SKIN_TYPE[s]}: {one(skinAvg(s))}★ ({n})
+              {SKIN_TYPE[s]}: {one(skinAvg(s))}/5 ({n})
             </Link>
           ))}
         </div>
@@ -101,7 +101,7 @@ export default function RecipeReviews(props: {
           <div className="review-criteria">
             <label>Tổng thể
               <select name="stars" defaultValue={String(mine?.stars ?? 5)}>
-                {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{'★'.repeat(n)} ({n})</option>)}
+                {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} sao</option>)}
               </select>
             </label>
             {criteria.map((c) => (
@@ -145,7 +145,7 @@ export default function RecipeReviews(props: {
       {sorted.filter((r) => r.body || r.ease || r.feel || r.stability || r.user_id === userId || isStaff).map((r) => (
         <div key={r.user_id} className={`comment ${r.status === 'hidden' ? 'hidden' : ''}`}>
           <div className="small">
-            <strong><UserLink id={r.user_id} name={r.author?.display_name} /></strong> <span className="stars">{starText(r.stars)}</span>
+            <strong><UserLink id={r.user_id} name={r.author?.display_name} /></strong> <Stars n={r.stars} />
             {makers.has(r.user_id) && <span className="chip ml-s">Đã làm thử</span>}
             {r.skin_type && <span className="muted"> · {SKIN_TYPE[r.skin_type] ?? r.skin_type}</span>}
             {r.used_weeks != null && <span className="muted"> · dùng {r.used_weeks} tuần</span>}
