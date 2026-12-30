@@ -120,3 +120,6 @@ export function cheapest(rows: { code: string | null; quotes: Quote[] }[]): Map<
     for (const q of quotes) if (!q.error && q.price_vnd < (best.get(q.plan_id)?.price_vnd ?? Infinity)) best.set(q.plan_id, { ...q, code })
   return best
 }
+
+/** Gói còn bán cho người đang xem: chưa dùng gói này và chưa ở gói cao hơn. Hết hạn thì bán lại (create_premium_order chặn cùng luật). */
+export const onSale = (t: { until: string | null; included: boolean }) => !t.until && !t.included
