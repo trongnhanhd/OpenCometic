@@ -4,7 +4,8 @@ import type { Metadata, Viewport } from 'next'
 import Link from '@/components/Link'
 import { Be_Vietnam_Pro, Playfair_Display, Red_Hat_Mono } from 'next/font/google'
 import './globals.css'
-import { getViewer, loadUnread } from '@/lib/supabase/server'
+import { workTotal } from '@/lib/admin-work'
+import { getViewer, loadUnread, loadWork } from '@/lib/supabase/server'
 import { LICENSE_NAME, LICENSE_URL } from '@/lib/labels'
 import { isNewAccount, nameFromEmail } from '@/lib/login-prompt'
 import { SITE_DESCRIPTION, SITE_TITLE } from '@/lib/seo'
@@ -76,13 +77,20 @@ const THEME_SCRIPT = `try{var t=localStorage.getItem('theme');var r=document.doc
 
 /** Số thông báo chưa đọc hiện sau: đếm phải soát cả lịch nhắc nên có lúc lâu, không bắt mọi trang chờ */
 async function Bell() {
-  return <BellLink unread={await loadUnread()} />
+  const [unread, work] = await Promise.all([loadUnread(), loadWork()])
+  return <BellLink unread={unread} work={workTotal(work ?? [])} />
 }
-const BellLink = ({ unread = 0 }: { unread?: number }) => (
-  <TLink className="nav-icon" href="/notifications" label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'} labelEn={unread ? `Notifications, ${unread} unread` : 'Notifications'} title="Thông báo" titleEn="Notifications">
-    <Icon name="notifications" />{unread > 0 && <span className="count-badge">{unread > 99 ? '99+' : unread}</span>}
-  </TLink>
-)
+/** Ban quản trị: số trên chuông gồm cả việc đang chờ xử lý */
+const BellLink = ({ unread = 0, work = 0 }: { unread?: number; work?: number }) => {
+  const n = unread + work
+  const vi = [unread && `${unread} chưa đọc`, work && `${work} việc quản trị đang chờ`].filter(Boolean)
+  const en = [unread && `${unread} unread`, work && `${work} admin tasks waiting`].filter(Boolean)
+  return (
+    <TLink className="nav-icon" href="/notifications" label={['Thông báo', ...vi].join(', ')} labelEn={['Notifications', ...en].join(', ')} title="Thông báo" titleEn="Notifications">
+      <Icon name="notifications" />{n > 0 && <span className="count-badge">{n > 99 ? '99+' : n}</span>}
+    </TLink>
+  )
+}
 
 async function Nav({ market }: { market: MarketOpen }) {
   // Chưa cấu hình Supabase (vd. lần build đầu): hiện menu tối thiểu

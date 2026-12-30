@@ -1,5 +1,7 @@
 import { redirect } from 'next/navigation'
-import { getViewer } from '@/lib/supabase/server'
+import Link from '@/components/Link'
+import { workTotal } from '@/lib/admin-work'
+import { getViewer, loadWork } from '@/lib/supabase/server'
 import Flash from '@/components/Flash'
 import Icon, { type IconName } from '@/components/Icon'
 import { fmtTime } from '@/lib/forum'
@@ -28,11 +30,16 @@ function dayMarks() {
 export default async function NotificationsPage() {
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/notifications')
-  const { data } = await supabase
-    .from('notifications')
-    .select('id, kind, title, body, link, read_at, created_at')
-    .order('created_at', { ascending: false })
-    .limit(100)
+  const [{ data }, work] = await Promise.all([
+    supabase
+      .from('notifications')
+      .select('id, kind, title, body, link, read_at, created_at')
+      .order('created_at', { ascending: false })
+      .limit(100),
+    loadWork(),
+  ])
+  // Chỉ ban quản trị có: việc đang chờ, xử lý xong là tự mất khỏi đây
+  const todo = (work ?? []).filter((w) => w.count > 0)
   const items = (data ?? []) as N[]
   const unread = items.filter((n) => !n.read_at).length
 
@@ -58,7 +65,25 @@ export default async function NotificationsPage() {
         )}
       </header>
       <Flash />
-      {items.length === 0 && (
+      {!work && <p className="error">Chưa đọc được việc quản trị đang chờ. Tải lại trang để thử lại.</p>}
+      {todo.length > 0 && (
+        <section className="notif-group" id="viec-can-lam">
+          <h2>Việc quản trị cần làm ({workTotal(todo)})</h2>
+          <ul className="notif-list notif-work">
+            {todo.map((w) => (
+              <li key={w.key} className="notif">
+                <span className="notif-icon k-moderation" aria-hidden="true"><Icon name={w.icon} /></span>
+                <div className="notif-main">
+                  <Link className="notif-title" prefetch={false} href={w.href}>{w.title}</Link>
+                  <div className="small notif-body">{w.count} {w.hint}</div>
+                </div>
+                <Icon name="chevron_right" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {items.length === 0 && todo.length === 0 && (
         <div className="empty-state">
           <Icon name="notifications" />
           <p>

@@ -1532,6 +1532,11 @@ label.field input, label.field textarea { font-weight: 400; background: var(--su
 .notif .notif-title, .notif button.linkish.notif-title { font-weight: 600; text-align: left; color: var(--ink); font-size: var(--t-md); padding: 0; text-decoration: none; }
 button.notif-title:hover { color: var(--accent); }
 .notif:not(.unread) .notif-title { font-weight: 500; }
+/* Việc quản trị đang chờ: cả ô là đường dẫn tới trang xử lý */
+.notif-work .notif { align-items: center; }
+.notif-work a.notif-title::before { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.notif-work .notif:has(a.notif-title:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.notif-work .notif > .icon { flex: none; font-size: 20px; color: var(--muted); }
 .notif-body { color: var(--muted); margin-top: 0.2rem; }
 .narrow-page { max-width: 760px; }
 .narrow-page .page-head { display: grid; gap: 0.75rem; }
@@ -1690,6 +1695,8 @@ label.field select { font-weight: 400; background-color: var(--surface-lowest); 
 .admin-tabs a { display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.55rem 0.75rem; border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; font-size: var(--t-md); font-weight: 600; transition: background-color var(--ease-state); }
 .admin-tabs a:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .admin-tabs a.active { background: var(--accent); color: var(--accent-ink); }
+.admin-tabs .count-badge, .section-tabs .count-badge { position: relative; margin-left: 0; }
+.admin-tabs a.active .count-badge, .section-tabs a[aria-current] .count-badge { background: var(--accent-ink); color: var(--accent); }
 .admin-sublinks { margin-top: 0; }
 .queue-grid .shortcut { position: relative; }
 .queue-count { position: absolute; top: 0.6rem; right: 0.7rem; min-width: 24px; height: 24px; padding: 0 0.4rem; border-radius: var(--radius-pill); background: var(--tertiary); color: var(--on-tertiary); font-variant-numeric: tabular-nums; font-size: var(--t-xs); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
@@ -1767,7 +1774,8 @@ a.chip.danger:hover { border-color: var(--danger); }
 .chip.status-published { background: var(--la-nhat); color: var(--on-la); border-color: transparent; }
 .chip.status-rejected { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
 @media (max-width: 640px) {
-  .admin-tabs a { flex-direction: column; gap: 0.15rem; padding: 0.5rem 0.25rem; font-size: var(--t-xs); font-weight: 500; }
+  .admin-tabs a { position: relative; flex-direction: column; gap: 0.15rem; padding: 0.5rem 0.25rem; font-size: var(--t-xs); font-weight: 500; }
+  .admin-tabs .count-badge { position: absolute; top: 0.2rem; left: calc(50% + 0.5rem); font-size: var(--t-xs); }
 }
 /* .warning.warning khớp mọi khối cảnh báo nên đè màu "Nguy hiểm"; tăng độ ưu tiên cho mức nguy hiểm và thông tin */
 .queue-grid .shortcut.has-count { padding-right: 2.6rem; }
