@@ -11,22 +11,21 @@
 
 ```mermaid
 flowchart TD
-  A[Quảng cáo, bài đăng<br>ttclid, utm, nhom] --> B[/dat-cong-thuc-mien-phi<br>4 thẻ, 3 câu hỏi/]
-  B --> C[Họ tên, Zalo, email]
-  C -->|gửi biểu mẫu| D[(campaign_leads<br>chưa xác nhận)]
-  D --> E[Mã trong thư]
-  E -->|gõ đúng mã: có tài khoản, đăng nhập luôn| F[(campaign_leads.user_id)]
-  F -->|khách| G[Công thức mở ra, giữ trong tài khoản]
-  F -->|chuyên gia, xưởng| H[Bàn làm việc: hồ sơ điền sẵn]
-  G -->|một nút bấm| I[(formula_orders: pending_match)]
-  H --> J[Ban quản trị xác nhận maker_profiles]
-  J --> K[(order_proposals)]
-  I --> K
-  K -->|khách Pro chọn| L[Hai bên thấy cách liên hệ, bàn giao công thức]
-  C -.SubmitForm.-> T{Khách đã bấm Cho phép?}
-  E -.CompleteRegistration, value theo nhóm.-> T
-  T -.trình duyệt: Pixel.-> U[TikTok gộp theo event + event_id]
-  T -.máy chủ: Events API v1.3.-> U
+  A["Quảng cáo, bài đăng<br>ttclid, utm, nhom"] --> B["/dat-cong-thuc-mien-phi<br>4 thẻ, 3 câu hỏi"]
+  B --> C["Họ tên, Zalo, email"]
+  C -->|"gửi biểu mẫu"| D[("campaign_leads<br>chưa xác nhận")]
+  D --> E["Gõ mã trong thư<br>có tài khoản, đăng nhập luôn"]
+  E -->|"khách"| G["Mở công thức,<br>giữ trong tài khoản"]
+  E -->|"chuyên gia, xưởng"| H["/workspace: hồ sơ điền sẵn"]
+  G -->|"một nút bấm ở /workspace"| I[("formula_orders<br>pending_match")]
+  H -->|"quản trị xác nhận"| J[("maker_profiles<br>approved")]
+  I --> K[("order_proposals")]
+  J --> K
+  K -->|"khách Pro chọn"| L["Hai bên thấy cách liên hệ,<br>bàn giao công thức"]
+  C -.->|"SubmitForm"| T{"Khách đã bấm<br>Cho phép?"}
+  E -.->|"CompleteRegistration<br>kèm giá trị theo nhóm"| T
+  T -.->|"trình duyệt: Pixel"| U["TikTok gộp theo<br>tên sự kiện + event_id"]
+  T -.->|"máy chủ: Events API v1.3"| U
 ```
 
 Tầng sự kiện:
