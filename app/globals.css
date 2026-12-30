@@ -200,6 +200,9 @@ html, body { overflow-x: clip; } /* body cắt hình trang trí rộng hơn màn
 .btn.secondary > .icon { color: var(--accent); }
 .btn.secondary:hover { border-color: var(--accent); color: var(--accent); background: var(--surface-low); }
 .btn.danger { background: var(--danger); border-color: var(--danger); color: var(--danger-ink); }
+/* Đang bật (đã trong tủ, đã trong khay, đã chọn): nền hồng nhạt, không tô kín để cả bảng không rực lên */
+.btn.secondary.on { background: var(--surface); color: var(--accent); }
+.btn.secondary.on:hover { background: var(--canh); }
 .btn.secondary.danger { background: var(--card); color: var(--danger); }
 .btn.secondary.danger > .icon { color: inherit; }
 .btn.secondary.danger:hover { background: var(--danger-bg); }

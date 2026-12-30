@@ -11,7 +11,7 @@ export default function HelpfulButton(props: { type: 'rating' | 'ingredient_revi
       <input type="hidden" name="entity_id" value={id} />
       <input type="hidden" name="back" value={back} />
       <input type="hidden" name="on" value={voted ? '0' : '1'} />
-      <button className={`btn ${voted ? '' : 'secondary '}small`} type="submit" aria-pressed={voted}>
+      <button className={`btn secondary small${voted ? ' on' : ''}`} type="submit" aria-pressed={voted}>
         <Icon name="thumb_up" fill={voted} /> Hữu ích{count > 0 ? ` (${count})` : ''}
       </button>
     </form>

@@ -94,6 +94,7 @@ Dùng bộ Material Symbols nét viền từ `public/icons.svg`, gọi qua `comp
 | --- | --- | --- |
 | Chính | `btn` | Việc quan trọng nhất của màn hình, mỗi màn hình một nút |
 | Phụ | `btn secondary` | Mọi việc còn lại, kể cả nút lặp lại trên từng dòng của bảng |
+| Đang bật | `btn secondary on` | Nút bật tắt lặp trên từng dòng, khi đã bật: "Trong tủ", "Trong khay". Nền hồng nhạt, có dấu tích hoặc biểu tượng tô đặc |
 | Xoá, huỷ | `btn secondary danger` | Mở hộp hỏi lại. Nút tô đỏ `btn danger` chỉ nằm trong hộp hỏi lại |
 | Gọn | thêm `small` | Trong bảng, trong thẻ |
 

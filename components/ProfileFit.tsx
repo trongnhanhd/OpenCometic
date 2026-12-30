@@ -77,7 +77,7 @@ export default function ProfileFit(props: {
               <input name="note" maxLength={500} defaultValue={mine?.note ?? ''} placeholder="Ghi chú riêng (chỉ bạn xem), ví dụ: dùng 2 tuần, da mềm hơn" className="w-full mb-s" />
               <div className="row wrap-row">
                 {(['1', '0', '-1'] as const).map((v) => [v, FEEDBACK[v]] as const).map(([v, t]) => (
-                  <button key={v} type="submit" name="verdict" value={v} className={`btn small${mine && String(mine.verdict) === v ? '' : ' secondary'}`}>{t}</button>
+                  <button key={v} type="submit" name="verdict" value={v} className={`btn secondary small${mine && String(mine.verdict) === v ? ' on' : ''}`}>{t}</button>
                 ))}
                 {mine && <button type="submit" name="verdict" value="" className="btn secondary danger small">Xoá ghi nhận</button>}
               </div>

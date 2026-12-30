@@ -89,6 +89,7 @@ for (const f of files) {
     if (/(Xoá|Xóa) (bộ )?lọc|Bỏ (hết|tất cả) (bộ )?lọc|Xoá tất cả lọc/.test(code)) bad('bỏ điều kiện lọc luôn ghi là "Bỏ lọc"')
     if (/(\?\?|\|\||:)\s*['"`]—['"`]|>—</.test(code)) bad('ô trống dùng <Empty/>')
     if (/ \/ ?(100 ?g|kg|ml|lít)\b|\/ (100 ?g|kg|ml|lít)\b/.test(code) && !/\bper\b/.test(code)) bad('đơn giá viết liền "/100 g"')
+    if (/\bbtn\b[^`]*\$\{[^}]*\? '' : ' ?secondary ?'\}/.test(code) && /aria-pressed/.test(code)) bad('nút bật tắt tô kín, dùng "btn secondary on"')
     if (/\b(small-btn|danger-btn)\b|\bbtn\b[^'"`]*\bpill\b|\bpill\b[^'"`]*\bbtn\b/.test(code)) bad('lớp nút cũ')
   })
 }

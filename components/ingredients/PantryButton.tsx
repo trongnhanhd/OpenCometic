@@ -23,7 +23,7 @@ export default function PantryButton({ id, name, initial }: { id: string; name: 
   }
   return (
     <>
-      <button type="button" className={`btn small${on ? '' : ' secondary'}`} aria-pressed={on} disabled={busy} onClick={press}
+      <button type="button" className={`btn secondary small${on ? ' on' : ''}`} aria-pressed={on} disabled={busy} onClick={press}
         aria-label={on ? `Bỏ ${name} khỏi tủ nguyên liệu` : `Thêm ${name} vào tủ nguyên liệu`}
         title={on ? 'Đang có trong tủ. Bấm để bỏ ra.' : 'Thêm vào tủ nguyên liệu của tôi'}>
         <Icon name={on ? 'check' : 'add'} /> {on ? 'Trong tủ' : 'Tủ'}

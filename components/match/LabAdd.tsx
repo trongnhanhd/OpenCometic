@@ -14,7 +14,7 @@ export function LabAdd({ id, name, pct }: { id: string; name: string; pct: numbe
   const lab = useLab()
   const on = inLab(lab, id)
   return (
-    <button type="button" className={`btn small${on ? '' : ' secondary'} rank-add`} aria-pressed={on} aria-label={on ? `Bỏ ${name} khỏi Phòng pha chế` : `Thêm ${name} vào Phòng pha chế`}
+    <button type="button" className={`btn secondary small${on ? ' on' : ''} rank-add`} aria-pressed={on} aria-label={on ? `Bỏ ${name} khỏi Phòng pha chế` : `Thêm ${name} vào Phòng pha chế`}
       onClick={() => save(on ? removeFromLab(lab!, id) : addToLab(lab, id, pct))}>
       <Icon name={on ? 'check_circle' : 'science'} /> {on ? 'Đã thêm' : 'Thêm vào Phòng pha chế'}
     </button>
