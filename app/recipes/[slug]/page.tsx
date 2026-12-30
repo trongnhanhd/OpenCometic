@@ -68,6 +68,7 @@ import { recipePlants } from '@/lib/plants'
 import { vialLayers, vialShape } from '@/lib/vial'
 import RecipeJourney from '@/components/journey/RecipeJourney'
 import IconTool, { IconFace } from '@/components/recipes/IconTool'
+import MakeLink from '@/components/recipes/MakeLink'
 import MoreTools from '@/components/recipes/MoreTools'
 import ProtectedContent from '@/components/ProtectedContent'
 import { viewerMark } from '@/lib/protect'
@@ -349,7 +350,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
   const buyTools = (
     <>
       {listed && !locked && <button type="button" className="btn secondary pill" data-kit-open aria-haspopup="dialog">Tính giá vốn &amp; Mua bộ kit</button>}
-      {canMake && <Link className="btn secondary pill" href={`/recipes/${r.slug}/make`}>Làm từng bước</Link>}
+      {canMake && <MakeLink className="btn secondary pill" href={`/recipes/${r.slug}/make`}>Làm từng bước</MakeLink>}
     </>
   )
   const saveTool = (published || archived) && (user ? (
@@ -543,7 +544,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
                 </div>
                 <div className="row">
                   <Link className="btn secondary small pill" href={`/recipes/${r.slug}/mua`}>Đi chợ nguyên liệu</Link>
-                  <Link className={`btn small pill${r.status === 'draft' ? ' secondary' : ''}`} href={`/recipes/${r.slug}/make`}>Làm mẻ thử</Link>
+                  <MakeLink className={`btn small pill${r.status === 'draft' ? ' secondary' : ''}`} href={`/recipes/${r.slug}/make`}>Làm mẻ thử</MakeLink>
                 </div>
               </div>
             )}
@@ -719,7 +720,7 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         </ul>
       )}
       <ol className="recipe-steps">{r.steps.map((s) => <li key={s.step_no}>{s.text_vi}</li>)}</ol>
-      {canMake && <StepNav className="no-print" back={<span className="muted small">Có lượng cân theo mẻ, nhiệt độ và hẹn giờ.</span>}><Link className="btn pill" href={`/recipes/${r.slug}/make`}>Bắt đầu làm từng bước <Icon name="arrow_forward" /></Link></StepNav>}
+      {canMake && <StepNav className="no-print" back={<span className="muted small">Có lượng cân theo mẻ, nhiệt độ và hẹn giờ.</span>}><MakeLink className="btn pill" href={`/recipes/${r.slug}/make`}>Bắt đầu làm từng bước <Icon name="arrow_forward" /></MakeLink></StepNav>}
 
       <h2>Dụng cụ</h2>
       {myKit && myKit.size > 0 && r.equipment.length > 0 && (

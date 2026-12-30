@@ -4,6 +4,7 @@ import { viNumber } from '@/lib/labels'
 import Link from '@/components/Link'
 import { useState, type ReactNode } from 'react'
 import IconTool from '@/components/recipes/IconTool'
+import { usePublishBatch } from '@/components/recipes/batch-size'
 
 type Item = {
   id: number
@@ -35,6 +36,7 @@ export default function BatchCalculator({ slug, phases, defaultBatch, startBatch
   const [batch, setBatch] = useState<number>(startBatch)
   const valid = Number.isFinite(batch) && batch > 0 && batch <= 100000
   const size = valid ? batch : defaultBatch
+  usePublishBatch(slug, size === defaultBatch ? null : size)
   const g = (pct: number) => (valid ? (Math.round(pct * batch) / 100).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '–')
   const total = phases.flatMap((p) => p.items).reduce((s, i) => s + i.percentage, 0)
   // Lượng dưới 1 g (thường là chất bảo quản, tinh dầu): cân bếp sai số 1 g không đủ chính xác
