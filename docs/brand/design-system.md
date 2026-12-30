@@ -46,7 +46,7 @@ Người nghe là phụ nữ dưới 45 tuổi mua mỹ phẩm thường xuyên,
 - **Playfair Display 600** cho tên và câu lớn: tên trang, tên công thức, tên chất, câu mở đầu. Không dùng cho đoạn văn, nút, bảng.
 - **Be Vietnam Pro** cho mọi chữ còn lại, và cho **mọi con số**, kể cả số nằm giữa câu Playfair.
 - **Red Hat Mono** cho bảng thành phần chép từ nhãn và mã lô.
-- Trên trang chỉ có ba độ đậm: 400 cho chữ đọc, 500 cho nút và nhãn, 600 cho tên và phần nhấn. Cỡ chữ lấy từ tám bậc `t-xs` tới `t-4xl`.
+- Trên trang chỉ có ba độ đậm: 400 cho chữ đọc, 500 cho nhãn, tab và mục trong menu, 600 cho tên, nút và phần nhấn. Cỡ chữ lấy từ tám bậc `t-xs` tới `t-4xl`.
 - Đặt dấu theo kiểu "xoá", "khoá", "huỷ", "hoá", "thuỷ".
 - Viết hoa chữ đầu câu, không viết hoa cả dòng. Không gạch chân để nhấn.
 - Trong ảnh và video rộng 1080, chữ nhỏ nhất là 28px.
