@@ -1,3 +1,4 @@
+import { loadApproved } from './approved-ingredients'
 import type { LibraryIngredient, ReviewStats } from './ingredients'
 import { readAll } from './read-all'
 import { plainPatterns } from './search'
@@ -7,35 +8,33 @@ import { createPublicClient } from './supabase/server'
 
 export type LibraryFilter = { q: string; /** chỉ lấy chất cấm; bỏ qua khi đang tìm */ ban: boolean }
 
-/** Một khúc tối đa 1000 dòng của thư viện nguyên liệu đã duyệt (dữ liệu công khai) */
-async function readChunk({ q, ban }: LibraryFilter, from: number, to: number): Promise<LibraryIngredient[]> {
-  let query = createPublicClient()
+/** Một khúc tối đa 1000 dòng nguyên liệu đã duyệt khớp từ khoá (dữ liệu công khai) */
+async function searchChunk(q: string, from: number, to: number): Promise<LibraryIngredient[]> {
+  const { data, error } = await createPublicClient()
     .from('ingredients')
     .select('id, name_vi, name_en, inci_name, functions, phase_hint, typical_use_min, typical_use_max, allergens, is_vegan')
     .eq('status', 'approved')
+    .ilikeAnyOf('search_plain', plainPatterns(q))
     .order('name_vi')
     .order('id')
-  if (q) query = query.ilikeAnyOf('search_plain', plainPatterns(q))
-  else if (ban) query = query.eq('typical_use_max', 0)
-  else query = query.or('typical_use_max.is.null,typical_use_max.gt.0')
-  const { data, error } = await query.range(from, to)
-  if (error) throw new Error(error.message) // lỗi thì không được lưu đệm
+    .range(from, to)
+  if (error) throw new Error(error.message)
   return (data ?? []) as LibraryIngredient[]
 }
 
-// Lưu đệm theo từng khúc vì mỗi mục đệm tối đa 2 MB
-const cachedChunk = sharedCache(readChunk, ['library-chunk-2'], { revalidate: 3600, tags: ['ingredients'] })
-
 /**
- * Danh sách nguyên liệu cho trang thư viện; lọc theo nhóm và chức năng làm sau trong bộ nhớ (lib/ingredient-library.ts),
- * nên chuyển tab luôn dùng lại cùng một bản đệm. Khi duyệt (không gõ tìm kiếm) thì dùng bản đệm chung 1 giờ (sửa nguyên liệu thì đọc lại ngay nhờ refreshTag);
- * từ khoá tìm kiếm là vô hạn nên luôn đọc thẳng.
+ * Danh sách nguyên liệu cho trang thư viện; lọc theo nhóm và chức năng làm sau trong bộ nhớ (lib/ingredient-library.ts).
+ * Khi duyệt (không gõ tìm kiếm) thì lọc từ bản đệm chung của loadApproved (cùng thứ tự, đủ các cột ở đây), để cả trang chỉ tải thư viện
+ * về một lần; từ khoá tìm kiếm là vô hạn nên luôn đọc thẳng.
  */
-export async function readLibrary(f: LibraryFilter) {
-  const read = f.q ? readChunk : cachedChunk
+export async function readLibrary({ q, ban }: LibraryFilter): Promise<{ data: LibraryIngredient[]; error: Error | null }> {
+  if (!q) {
+    const { data, error } = await loadApproved()
+    return { data: data.filter((i) => (i.typical_use_max === 0) === ban) as unknown as LibraryIngredient[], error }
+  }
   const { data, error } = await readAll<LibraryIngredient>(async (from, to) => {
     try {
-      return { data: await read(f, from, to), error: null }
+      return { data: await searchChunk(q, from, to), error: null }
     } catch (error) {
       return { data: null, error }
     }

@@ -3,7 +3,6 @@ import Link from '@/components/Link'
 import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import { Pager } from '@/components/NavIcon'
 import UserLink from '@/components/UserLink'
-import { RULES_POST_ID } from '@/lib/rules'
 import { getViewer } from '@/lib/supabase/server'
 import { plainPatterns } from '@/lib/search'
 import Flash from '@/components/Flash'
@@ -13,7 +12,8 @@ import {
   FORUM_CATEGORIES, FORUM_CATEGORY, FORUM_POST_SELECT, FORUM_SORT, FORUM_SORTS, FORUM_STATUS, PAGE_SIZE,
   SUBJECT_KIND, forumLabel, initials, reviewStats, starText, type ForumPost,
 } from '@/lib/forum'
-import { activeMembers, excerpt, hotPosts, isLibraryPost, libraryIntro, libraryTitle, type FeedPost, type FeedReply } from '@/lib/forum-feed'
+import { activeMembers, excerpt, hotPosts, isLibraryPost, libraryIntro, libraryTitle } from '@/lib/forum-feed'
+import { loadCommunitySide } from '@/lib/community-load'
 import { CATEGORY, DIFFICULTY } from '@/lib/labels'
 import { categoryIcon, forumIcon } from '@/lib/tile-icons'
 import LoginLink from '@/components/auth/LoginLink'
@@ -62,10 +62,6 @@ function RecipeFacts({ r }: { r: NonNullable<ForumPost['recipe']> }) {
   )
 }
 
-const FEED_POST = 'id, author_id, category, title, recipe_id, reply_count, created_at, last_activity_at, pinned, author:profiles(display_name), recipe:recipes(category)'
-/** Khoảng ngày xét chủ đề đang được quan tâm */
-const HOT_DAYS = 30
-
 export default async function CommunityPage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams
   const { supabase, user, isStaff } = await getViewer()
@@ -91,39 +87,20 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
   // Bài chờ duyệt / bị ẩn chỉ hiện trong danh sách cho tác giả (RLS) và điều hành viên khi lọc "của tôi"
   if (!sp.mine) query = query.eq('status', 'visible')
 
-  const hotSince = new Date(new Date().getTime() - HOT_DAYS * 86_400_000).toISOString()
-  const [{ data, count, error }, { count: pending }, { data: reviewRows }, { data: feedPosts }, { data: feedReplies }] = await Promise.all([
+  const [{ data, count, error }, { count: pending }, side] = await Promise.all([
     query,
     isStaff ? supabase.from('forum_posts').select('id', { count: 'exact', head: true }).eq('status', 'pending') : Promise.resolve({ count: 0 }),
-    supabase
-      .from('forum_posts')
-      .select('id, rating, subject_kind, subject_name')
-      .eq('category', 'review')
-      .eq('status', 'visible')
-      .order('created_at', { ascending: false })
-      .limit(300),
-    supabase.from('forum_posts').select(FEED_POST).eq('status', 'visible').order('last_activity_at', { ascending: false }).limit(100),
-    supabase
-      .from('forum_replies')
-      .select('post_id, author_id, created_at, author:profiles(display_name), post:forum_posts(author_id)')
-      .eq('status', 'visible')
-      // Lời đồng ý ở bài quy tắc không phải là tham gia thảo luận
-      .neq('post_id', RULES_POST_ID)
-      .gte('created_at', hotSince)
-      .order('created_at', { ascending: false })
-      .limit(500),
+    loadCommunitySide(),
   ])
-  const stats = reviewStats((reviewRows ?? []) as { id: number; rating: number | null; subject_kind: string | null; subject_name: string | null }[]).slice(0, 4)
+  const stats = reviewStats(side.reviews).slice(0, 4)
   const posts = (data ?? []) as unknown as ForumPost[]
   const recipeIds = [...new Set(posts.filter((p) => p.category === 'recipe' && p.recipe_id).map((p) => p.recipe_id!))]
   const { data: ratingRows } = recipeIds.length
     ? await supabase.from('recipe_stats').select('recipe_id, avg_stars, rating_count').in('recipe_id', recipeIds)
     : { data: [] }
   const ratingOf = new Map((ratingRows ?? []).map((x) => [x.recipe_id as string, { avg: x.rating_count ? Number(x.avg_stars) : null, n: Number(x.rating_count) }]))
-  const feed = (feedPosts ?? []) as unknown as FeedPost[]
-  const recentReplies = (feedReplies ?? []) as unknown as FeedReply[]
-  const hot = hotPosts(feed, recentReplies)
-  const members = activeMembers(feed, recentReplies)
+  const hot = hotPosts(side.posts, side.replies)
+  const members = activeMembers(side.posts, side.replies)
   const pages = Math.max(1, Math.ceil((count ?? 0) / PAGE_SIZE))
   const href = (over: Partial<SP>) => {
     const u = new URLSearchParams()
