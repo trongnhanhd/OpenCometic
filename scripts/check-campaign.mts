@@ -88,7 +88,7 @@ const words = [
   ...Object.values(CONSENT), ...FAQ.flat(), ...['TikTok', 'YouTube', 'Zalo', 'Trợ lý AI', ''].map((c) => arrivalOf(c).lead),
   ...GIFT_SLUGS.flatMap((s) => { const g = gentleBySlug(s)!; return [g.name, g.summary, g.use, g.caution ?? '', ...g.steps] }),
 ]
-const screens = ['app/dat-cong-thuc-mien-phi/page.tsx', 'app/dat-cong-thuc-mien-phi/actions.tsx', 'components/campaign/LeadForm.tsx', 'components/campaign/Gift.tsx', 'components/campaign/NextSteps.tsx', 'components/campaign/AdConsent.tsx', 'components/campaign/Invite.tsx', 'components/campaign/SkinStart.tsx', 'components/auth/CodeForm.tsx'].map(file)
+const screens = ['app/dat-cong-thuc-mien-phi/page.tsx', 'app/dat-cong-thuc-mien-phi/actions.ts', 'components/campaign/LeadForm.tsx', 'components/campaign/Gift.tsx', 'components/campaign/NextSteps.tsx', 'components/campaign/AdConsent.tsx', 'components/campaign/Invite.tsx', 'components/campaign/SkinStart.tsx', 'components/auth/CodeForm.tsx'].map(file)
 for (const w of words) { ok(!BANNED.test(w), `từ không dùng trong quảng cáo: ${w.match(BANNED)?.[0]} trong "${w}"`); ok(!PROMISES.test(w), `hứa thứ chưa có: ${w}`) }
 for (const s of screens) { const t = s.replaceAll('100%`', '').replace(/\* 100\}%/g, ''); ok(!BANNED.test(t), `từ không dùng trong giao diện: ${t.match(BANNED)?.[0]}`); ok(!PROMISES.test(t), `hứa thứ chưa có: ${t.match(PROMISES)?.[0]}`) }
 
@@ -125,6 +125,10 @@ const sql = file('supabase/migrations/20270220000000_campaign_leads.sql')
 ok(sql.includes(SEGMENT_KEYS.map((k) => `'${k}'`).join(', ')), 'nhóm khách trong CSDL khác lib/campaign.ts')
 ok(file('next.config.ts').includes(`source: '${CAMPAIGN_PATH}'`), 'next.config.ts chưa cho trang này tải Pixel')
 for (const p of ['magic-link', 'confirm-signup']) ok(/\{\{ \.Token \}\}/.test(file(`supabase/email-templates/${p}.html`)) && file(`supabase/email-templates/${p}.html`).includes('{{ .ConfirmationURL }}'), `mẫu thư ${p} phải có cả mã và liên kết`)
+// Công thức chỉ mở ở máy chủ, cho tài khoản đã xác nhận email: biểu mẫu và câu trả lời của nó không được mang công thức xuống trình duyệt
+for (const f of ['app/dat-cong-thuc-mien-phi/actions.ts', 'components/campaign/LeadForm.tsx']) ok(!/campaign\/Gift'|<Gift/.test(file(f)), `${f} đưa công thức xuống trước khi xác nhận email`)
+// Ô bẫy là ô chữ thì trình duyệt tự điền vào, và khách thật bị chặn
+ok(/ref=\{trap\} type="checkbox"/.test(file('components/campaign/LeadForm.tsx')), 'ô bẫy phải là ô đánh dấu')
 ok(!/^import /m.test(file('lib/campaign.ts')), 'lib/campaign.ts phải không import gì, vì trình duyệt tải cùng biểu mẫu')
 
 if (failed) { console.log(`${failed} lỗi`); process.exit(1) }

@@ -181,9 +181,9 @@ export const nextStep = (segment: Segment, caps: { labels: number; pif: number; 
 
 // ---- Lời mở đầu theo nơi khách vừa rời đi. Tên kênh khớp với lib/ux-events.ts.
 export type Arrival = { lead: string; /** mở sẵn công thức ví dụ cho người muốn đọc kỹ trước */ sample?: true; /** đưa nút Zalo lên trước biểu mẫu */ zalo?: true }
-const LEAD = 'Trả lời vài câu, xem ngay một công thức có đủ tỷ lệ, số gam và cách làm.'
+const LEAD = 'Trả lời vài câu, nhận một công thức có đủ tỷ lệ, số gam và cách làm.'
 const ARRIVALS: Record<string, Arrival> = {
-  TikTok: { lead: 'Xem ngay trong TikTok, không cần tải ứng dụng: đủ tỷ lệ, số gam và cách làm.' },
+  TikTok: { lead: 'Nhận ngay trong TikTok, không cần tải ứng dụng: đủ tỷ lệ, số gam và cách làm.' },
   YouTube: { lead: 'Công thức có đủ tỷ lệ, số gam và cách làm, để bạn làm theo ngay sau video.' },
   Zalo: { lead: `${LEAD} Ngại điền thì nhắn Zalo cho chúng tôi.`, zalo: true },
   'Trợ lý AI': { lead: 'Công thức mở, ghi rõ tỷ lệ, pH và từng bước. Bạn xem trước một công thức mẫu ở bên dưới rồi hãy điền.', sample: true },
@@ -198,7 +198,7 @@ export const FAQ: [string, string][] = [
   ['Có mất tiền không?', 'Không. Công thức này miễn phí và bạn không cần nhập thẻ. Trang có gói Pro trả phí cho người muốn dùng nhiều công cụ hơn.'],
   ['Công thức đã được pha thử chưa?', 'Chưa. Đây là bản trên giấy, đã đối chiếu tỷ lệ và giới hạn pháp lý, chưa qua kiểm nghiệm. Hãy làm mẻ nhỏ và thử ở mặt trong cánh tay 48 giờ trước khi dùng.'],
   ['Tôi có bán sản phẩm làm theo công thức này được không?', 'Chưa được. Muốn bán, bạn cần pha thử, kiểm nghiệm, sản xuất ở nơi đủ điều kiện và có số tiếp nhận phiếu công bố.'],
-  ['Email và số Zalo của tôi dùng để làm gì?', 'Email để gửi mã xác nhận và giữ công thức trong tài khoản. Số Zalo chỉ dùng để nhắn tư vấn khi bạn đồng ý. Chúng tôi không bán và không hiện công khai.'],
+  ['Email và số Zalo của tôi dùng để làm gì?', 'Email để gửi mã đăng nhập. Nhập mã xong thì công thức mở ra và được giữ trong tài khoản của bạn. Số Zalo chỉ dùng để nhắn tư vấn khi bạn đồng ý. Chúng tôi không bán và không hiện công khai.'],
 ]
 
 // ---- Đo quảng cáo TikTok

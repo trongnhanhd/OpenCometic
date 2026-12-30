@@ -1,9 +1,10 @@
 'use client'
 
-import { useActionState, useEffect, useRef, useState } from 'react'
+import { useActionState, useRef, useState } from 'react'
 import CodeForm from './CodeForm'
 import MailLink from './MailLink'
-import { isSignedIn, sendLink, signInWith, verifyLoginCode } from '@/app/login/actions'
+import { useSignedInElsewhere } from './useSignedInElsewhere'
+import { sendLink, signInWith, verifyLoginCode } from '@/app/login/actions'
 import Icon from '@/components/Icon'
 import { ENABLED, PROVIDERS } from '@/lib/auth-providers'
 import { emailHint } from '@/lib/email-hint'
@@ -16,20 +17,7 @@ export default function LoginForm({ next, onSignedIn }: { next: string; /** Đã
   const email = useRef<HTMLInputElement>(null)
   const [hint, setHint] = useState<string | null>(null)
 
-  // Liên kết trong email mở ở thẻ khác: khi người dùng quay lại thẻ này thì làm tiếp việc đang dở
-  useEffect(() => {
-    if (!sent || !onSignedIn) return
-    let busy = false
-    const check = async () => {
-      if (busy || document.visibilityState !== 'visible') return
-      busy = true
-      if (await isSignedIn().catch(() => false)) onSignedIn()
-      busy = false
-    }
-    window.addEventListener('focus', check)
-    document.addEventListener('visibilitychange', check)
-    return () => { window.removeEventListener('focus', check); document.removeEventListener('visibilitychange', check) }
-  }, [sent, onSignedIn])
+  useSignedInElsewhere(sent, onSignedIn)
 
   return (
     <>
