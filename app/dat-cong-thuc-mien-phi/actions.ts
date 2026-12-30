@@ -31,6 +31,13 @@ async function reportAds(step: keyof typeof TIKTOK_EVENT, leadId: string, rawAds
   })
 }
 
+/** Xác nhận email xong: chỉ báo cho đăng ký thật sự thuộc tài khoản đang đăng nhập, đọc bằng quyền của chính họ */
+async function reportJoin(supabase: Awaited<ReturnType<typeof createClient>>, leadId: unknown, ads: unknown) {
+  if (typeof leadId !== 'string' || !UUID.test(leadId) || !ads) return
+  const { data } = await supabase.from('campaign_leads').select('id').eq('id', leadId).maybeSingle()
+  if (data) await reportAds('join', leadId, ads)
+}
+
 const sendCode = async (supabase: Awaited<ReturnType<typeof createClient>>, email: string, name?: string): Promise<string | null> => {
   const { error } = await supabase.auth.signInWithOtp({
     email,
@@ -55,10 +62,11 @@ export async function submitLead(raw: unknown, trap: boolean, ads: unknown): Pro
   // Đang đăng nhập thì công thức vào thẳng tài khoản đó
   const lead = cleanLead(auth.user?.email ? { ...(raw as object), email: auth.user.email } : raw)
   if (isLeadError(lead)) return { ok: false, ...lead }
-  const slug = pickSlug(lead.segment, lead.answers)
+  // Chuyên gia, xưởng không nhận công thức
+  const slug = lead.segment === 'maker' ? null : pickSlug(lead.segment, lead.answers)
   const skin = skinOf(lead.answers.da) ?? null
   // Không mở được công thức thì báo ngay, đừng để khách xác nhận email xong mới biết
-  if (!(await loadGift(slug, skin ?? undefined))) return { ok: false, field: '', error: 'Chưa mở được công thức. Hãy thử lại sau ít phút.' }
+  if (slug && !(await loadGift(slug, skin ?? undefined))) return { ok: false, field: '', error: 'Chưa mở được công thức. Hãy thử lại sau ít phút.' }
   const { data: id, error } = await supabase.rpc('save_campaign_lead', {
     p_key: emailOutboxKey(),
     p_lead: { segment: lead.segment, answers: lead.answers, formula: slug, name: lead.name, email: lead.email, phone: lead.phone, contact_ok: lead.contactOk, wording: lead.wording, channel: lead.channel },
@@ -74,9 +82,14 @@ export async function submitLead(raw: unknown, trap: boolean, ads: unknown): Pro
 }
 
 export async function confirmLead(email: string, code: string, leadId: string, ads: unknown): Promise<string | null> {
-  const error = await signInWithCode(await createClient(), String(email), String(code))
-  if (!error && UUID.test(leadId)) await reportAds('join', leadId, ads)
+  const supabase = await createClient()
+  const error = await signInWithCode(supabase, String(email), String(code))
+  if (!error) await reportJoin(supabase, leadId, ads)
   return error
+}
+/** Khách xác nhận bằng liên kết trong thư ở thẻ khác: cũng là một lượt đăng ký, chỉ khác cách xác nhận */
+export async function confirmedByLink(leadId: string, ads: unknown): Promise<void> {
+  await reportJoin(await createClient(), leadId, ads)
 }
 
 export async function resendCode(email: string, name: string): Promise<string | null> {

@@ -23,9 +23,13 @@ export default function Privacy() {
           <li>Nếu bạn đặt làm sản phẩm hoặc mua bộ kit: tên người nhận, số điện thoại, địa chỉ, ghi chú và công thức của đơn. Khi bạn chọn một cửa hàng hoặc chuyên gia làm sản phẩm, nơi đó xem được các thông tin này sau khi bạn trả tiền, để làm và gửi hàng.</li>
           <li>Nếu bạn tạo liên kết chia sẻ kết quả phân tích: điểm, độ hợp với loại da, số chất cần chú ý và tên các chất nổi bật. Ai có liên kết cũng xem được phần này;
             bảng thành phần bạn dán và tên bạn không hiện. Bạn thu hồi liên kết ngay ở nút Chia sẻ kết quả.</li>
-          <li>Nếu bạn nhận công thức ở trang <a href="/dat-cong-thuc-mien-phi">Nhận công thức miễn phí</a>: tên, email, các câu trả lời, công thức đã nhận, kênh đã đưa bạn tới và đúng câu bạn đã đồng ý; chủ Spa hoặc thương hiệu có thêm số Zalo.
+          <li>Nếu bạn nhận công thức ở trang <a href="/dat-cong-thuc-mien-phi">Nhận công thức miễn phí</a>: tên, email, các câu trả lời, công thức đã nhận, kênh đã đưa bạn tới và đúng câu bạn đã đồng ý; chủ Spa, thương hiệu, chuyên gia và xưởng có thêm số Zalo.
             Quản trị viên xem được. Chúng tôi chỉ nhắn tư vấn khi bạn đã đồng ý riêng về việc đó. Chưa xác nhận email thì thông tin được xoá sau 180 ngày; muốn xoá sớm hơn, xem mục Xoá dữ liệu.
             Trình duyệt nhớ công thức vừa nhận trong một giờ, để bạn mở thư lấy mã rồi quay lại vẫn thấy.</li>
+          <li>Nếu bạn gửi yêu cầu ở <a href="/workspace">Bàn làm việc</a>: nhóm, câu trả lời và lời mô tả của bạn. Chuyên gia và xưởng đã được trang xác nhận đọc được phần này, không thấy tên hay cách liên hệ.
+            Khi bạn chọn một đề xuất, riêng người đó thấy tên hiển thị, email và số Zalo bạn điền lúc chọn; bạn thấy số Zalo của họ.</li>
+          <li>Nếu bạn là chuyên gia hoặc xưởng gửi hồ sơ: tên, lĩnh vực, kinh nghiệm, nơi làm việc, lời giới thiệu, liên kết và số Zalo. Khi hồ sơ được xác nhận, thành viên thấy mọi mục trừ số Zalo; số Zalo chỉ khách đã chọn bạn và quản trị viên thấy.
+            Công thức bạn bàn giao được chép lại cho khách, nên khách vẫn giữ khi bạn xoá bản gốc hoặc xoá tài khoản.</li>
           <li>Nếu bạn đăng ký bản tin: thời điểm, nơi đăng ký và câu bạn đã đồng ý.</li>
           <li>Nếu bạn nâng cấp gói Pro: gói đã chọn, số tiền, mã chuyển khoản, thời điểm thanh toán và hạn gói Pro. Hạn gói Pro chỉ bạn và ban quản trị xem được.</li>
           <li>Khi bạn đã đăng nhập và mở hộp nâng cấp từ một tính năng Pro: tính năng đó và ngày bấm, giữ 180 ngày. Ban quản trị chỉ thấy có bao nhiêu người bấm vào từng tính năng, để chỉnh giới hạn của các gói.</li>

@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { ConfirmForm } from '@/components/admin/ConfirmDialog'
 import PostLink from '@/components/admin/ux/PostLink'
+import AdminDesk from '@/components/workspace/AdminDesk'
 import Flash from '@/components/Flash'
 import Link from '@/components/Link'
 import { CAMPAIGN_PATH, SEGMENTS, SEGMENT_KEYS, answerLabels, isSegment, zaloHref, type Answers, type Segment } from '@/lib/campaign'
@@ -17,7 +18,7 @@ export const metadata = { title: 'Khách đăng ký' }
 
 type Channel = { channel: string; segment: Segment; leads: number; verified: number; buyers: number; vnd: number }
 type Lead = {
-  id: string; created_at: string; segment: Segment; answers: Answers; formula: string; name: string; email: string; phone: string | null; contact_ok: boolean
+  id: string; created_at: string; segment: Segment; answers: Answers; formula: string | null; name: string; email: string; phone: string | null; contact_ok: boolean
   channel: string; verified: boolean; status: string; note: string | null; paid_vnd: number
 }
 const PERIODS = [7, 30, 90]
@@ -120,7 +121,7 @@ export default async function CampaignAdmin({ searchParams }: { searchParams: Pr
                 <li key={l.id} className="card">
                   <div className="row wrap-row"><strong>{l.name}</strong><span className={`chip${l.verified ? ' mint' : ''}`}>{l.verified ? 'Đã xác nhận email' : 'Chưa xác nhận'}</span>{l.paid_vnd > 0 && <span className="chip mint">Đã mua {formatVnd(l.paid_vnd)}</span>}<span className="small muted">{at(l.created_at)} · {l.channel}</span></div>
                   <p className="small m-0">{SEGMENTS[l.segment].label}. {answerLabels(l.segment, l.answers).join('. ')}.</p>
-                  <p className="small m-0">Công thức: <Link href={`${GENTLE_PATH}/${l.formula}`}>{gentleBySlug(l.formula)?.name ?? l.formula}</Link> · <a href={`mailto:${l.email}`}>{l.email}</a>{l.phone && <> · <a href={zaloHref(l.phone)} target="_blank" rel="noopener">Nhắn Zalo {l.phone}</a></>}{!l.contact_ok && <span className="muted"> · chưa đồng ý nhận tư vấn, không nhắn tin chào hàng</span>}</p>
+                  <p className="small m-0">{l.formula && <>Công thức: <Link href={`${GENTLE_PATH}/${l.formula}`}>{gentleBySlug(l.formula)?.name ?? l.formula}</Link> · </>}<a href={`mailto:${l.email}`}>{l.email}</a>{l.phone && <> · <a href={zaloHref(l.phone)} target="_blank" rel="noopener">Nhắn Zalo {l.phone}</a></>}{!l.contact_ok && <span className="muted"> · chưa đồng ý nhận tư vấn, không nhắn tin chào hàng</span>}</p>
                   <form action={saveLeadStatus} className="lead-note">
                     <input type="hidden" name="id" value={l.id} />
                     <select name="status" defaultValue={l.status} aria-label={`Tình trạng của ${l.name}`}>{Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
@@ -135,6 +136,8 @@ export default async function CampaignAdmin({ searchParams }: { searchParams: Pr
           {report.leads.length === 200 && <p className="small muted">Chỉ hiện 200 lần gần nhất. Chọn khoảng ngày ngắn hơn để xem đủ.</p>}
         </section>
       )}
+
+      <AdminDesk db={supabase} />
 
       <section className="mt-l" id="cai-dat">
         <h2>Zalo và TikTok</h2>

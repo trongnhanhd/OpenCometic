@@ -7,8 +7,10 @@ import { loadGentleLab } from './lab-load'
 import { DIFFICULTY } from './labels'
 import { calculateLiveFormulaSkinMatch } from './live-skin-match'
 import { sharedCache } from './shared-cache'
+import { planDeal } from './plans'
+import { bestQuotes } from './promotions'
 import { QUIZ_TYPES, quizProfile } from './skin-quiz'
-import { createPublicClient } from './supabase/server'
+import { createPublicClient, type createClient } from './supabase/server'
 import { rowsArt } from './template-art'
 import { loadTemplateIngredients } from './template-load'
 
@@ -55,6 +57,18 @@ const cachedNames = sharedCache(async (): Promise<Record<string, string>> => {
   return Object.fromEntries(data.map((i) => [i.id, i.name_vi]))
 }, ['campaign-names'], { revalidate: 3600, tags: ['ingredients'] })
 const loadNames = () => cachedNames().catch((e): Record<string, string> => { console.error(e); return {} })
+
+/** Gói Pro theo năm đang bán; pct: rẻ hơn trả từng tháng bao nhiêu; list: giá chưa trừ mã; promo: tên mã đã trừ */
+export type YearPlan = { price: number; list: number; months: number; pct: number; promo: string | null }
+export async function loadYearPlan(supabase: Awaited<ReturnType<typeof createClient>>): Promise<YearPlan | null> {
+  const [{ data }, quotes] = await Promise.all([
+    supabase.from('premium_plans').select('id, months, price_vnd, tier').eq('active', true).neq('tier', 'business').in('months', [1, 12]), bestQuotes(supabase),
+  ])
+  const of = (n: number) => data?.find((p) => p.months === n)
+  const year = of(12), month = of(1)
+  const q = year && quotes.get(year.id)
+  return year ? { price: q?.price_vnd ?? year.price_vnd, list: year.price_vnd, promo: q?.discount_vnd ? q.label : null, months: 12, pct: planDeal(month && { list: month.price_vnd, months: 1 }, { list: year.price_vnd, months: 12 })?.pct ?? 0 } : null
+}
 
 export type CampaignSettings = { zalo: string | null; tiktok_pixel: string | null }
 const cachedSettings = sharedCache(async (): Promise<CampaignSettings> => {

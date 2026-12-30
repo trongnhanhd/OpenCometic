@@ -1,16 +1,15 @@
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
+import { redirect } from 'next/navigation'
 import AdConsent from '@/components/campaign/AdConsent'
 import Gift from '@/components/campaign/Gift'
 import LeadForm from '@/components/campaign/LeadForm'
-import NextSteps, { type YearPlan } from '@/components/campaign/NextSteps'
+import NextSteps from '@/components/campaign/NextSteps'
 import Icon from '@/components/Icon'
 import JsonLd from '@/components/JsonLd'
 import Link from '@/components/Link'
-import { CAMPAIGN_PATH, FAQ, SAMPLE_SLUG, SEGMENTS, arrivalOf, cleanAnswers, isSegment, segmentFromLink, zaloHref, zaloText } from '@/lib/campaign'
-import { loadCampaignSettings, loadFormulaCards, loadGift } from '@/lib/campaign-load'
-import { planDeal } from '@/lib/plans'
-import { bestQuotes } from '@/lib/promotions'
+import { CAMPAIGN_PATH, FAQ, MAKER_DESK, MAKER_FACTS, SAMPLE_SLUG, SEGMENTS, arrivalOf, cleanAnswers, isClient, segmentFromLink, zaloHref, zaloText } from '@/lib/campaign'
+import { loadCampaignSettings, loadFormulaCards, loadGift, loadYearPlan } from '@/lib/campaign-load'
 import { getViewer } from '@/lib/supabase/server'
 import { SITE_URL } from '@/lib/supabase/env'
 import { sourceOf } from '@/lib/ux-events'
@@ -25,17 +24,6 @@ export const metadata: Metadata = {
 
 type Search = { nhom?: string; /** câu trả lời ghi sẵn, theo khoá của từng câu hỏi */ da?: string; sp?: string; xong?: string; utm_source?: string; utm_campaign?: string; ttclid?: string; fbclid?: string; gclid?: string }
 
-async function yearPlan(): Promise<YearPlan | null> {
-  const { supabase } = await getViewer()
-  const [{ data }, quotes] = await Promise.all([
-    supabase.from('premium_plans').select('id, months, price_vnd, tier').eq('active', true).neq('tier', 'business').in('months', [1, 12]), bestQuotes(supabase),
-  ])
-  const of = (n: number) => data?.find((p) => p.months === n)
-  const year = of(12), month = of(1)
-  const q = year && quotes.get(year.id)
-  return year ? { price: q?.price_vnd ?? year.price_vnd, list: year.price_vnd, promo: q?.discount_vnd ? q.label : null, months: 12, pct: planDeal(month && { list: month.price_vnd, months: 1 }, { list: year.price_vnd, months: 12 })?.pct ?? 0 } : null
-}
-
 export default async function CampaignPage({ searchParams }: { searchParams: Promise<Search> }) {
   const [sp, h, { supabase, user, profile, isPremium }] = await Promise.all([searchParams, headers(), getViewer()])
   const [cards, sample, settings, { data: mine }] = await Promise.all([
@@ -43,11 +31,13 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
     user ? supabase.from('campaign_leads').select('segment, answers, formula, name').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle() : { data: null },
   ])
   const segment = segmentFromLink(sp.nhom)
+  const maker = segment === 'maker'
   const preset = segment ? cleanAnswers(segment, sp).answers : {}
   const query = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (typeof v === 'string' ? [[k, v]] : [])))
   const arrival = arrivalOf(sourceOf(h.get('referer') ?? '', new URL(SITE_URL).hostname, `?${query}`, h.get('user-agent') ?? ''))
   // Gõ mã hoặc bấm liên kết trong thư xong đều về đây. Chỉ chủ tài khoản đọc được đăng ký của mình, nên chưa xác nhận email thì không thấy công thức
-  const got = sp.xong && mine && isSegment(mine.segment) ? { segment: mine.segment, name: mine.name as string, skin: (mine.answers as { da?: string }).da, gift: await loadGift(mine.formula, SEGMENTS.personal_user.questions[0].options.find((o) => o.code === (mine.answers as { da?: string }).da && o.code !== 'chua-ro')?.code) } : null
+  if (sp.xong && mine?.segment === 'maker') redirect(MAKER_DESK)
+  const got = sp.xong && mine?.formula && isClient(mine.segment) ? { segment: mine.segment, name: mine.name as string, skin: (mine.answers as { da?: string }).da, gift: await loadGift(mine.formula, SEGMENTS.personal_user.questions[0].options.find((o) => o.code === (mine.answers as { da?: string }).da && o.code !== 'chua-ro')?.code) } : null
   const zaloLine = settings.zalo && <a className="btn secondary pill" href={zaloHref(settings.zalo)} target="_blank" rel="noopener"><Icon name="chat_bubble_outline" /> Nhắn Zalo{zaloText(settings.zalo)}</a>
 
   if (got?.gift) {
@@ -57,7 +47,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
           <h1>Công thức của {got.name} đây</h1>
           <p className="ok cp-done m-0" role="status"><Icon name="check_circle" /> <span>Đã giữ công thức trong tài khoản {user!.email}. Xem lại ở trang <Link href="/my">Của tôi</Link>.</span></p>
           <Gift gift={got.gift} skin={got.skin} />
-          <NextSteps segment={got.segment} plan={isPremium ? null : await yearPlan()} zalo={settings.zalo} premium={isPremium} />
+          <NextSteps segment={got.segment} plan={isPremium ? null : await loadYearPlan(supabase)} zalo={settings.zalo} premium={isPremium} />
           <p className="small"><Link href={CAMPAIGN_PATH}>Nhận công thức khác</Link></p>
         </div>
       </div>
@@ -74,26 +64,30 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
   )
   return (
     <div className="cp-page">
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }} />
+      {!maker && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }} />}
       <header className="cp-hero">
         <h1>{segment ? SEGMENTS[segment].title : TITLE}</h1>
-        <p className="lead">{arrival.lead}</p>
+        <p className="lead">{(segment && SEGMENTS[segment].lead) ?? arrival.lead}</p>
         {arrival.zalo && zaloLine}
       </header>
       <LeadForm segment={segment} preset={preset} cards={cards} account={user?.email ? { email: user.email, name: profile?.display_name ?? '' } : null} />
       {settings.tiktok_pixel && <AdConsent pixel={settings.tiktok_pixel} />}
       <ul className="cp-facts">
-        <li><Icon name="science" /> <span><strong>Đủ tỷ lệ và số gam</strong> cho một mẻ nhỏ, kèm từng bước làm</span></li>
-        <li><Icon name="verified" /> <span><strong>Đã đối chiếu giới hạn</strong> dùng của từng chất và ghi rõ điều cần tránh</span></li>
-        <li><Icon name="payments" /> <span><strong>Miễn phí</strong>, không cần thẻ, không cần tải ứng dụng</span></li>
+        {maker ? MAKER_FACTS.map(([name, text]) => <li key={name}><Icon name="check_circle" /> <span><strong>{name}:</strong> {text}</span></li>) : (
+          <>
+            <li><Icon name="science" /> <span><strong>Đủ tỷ lệ và số gam</strong> cho một mẻ nhỏ, kèm từng bước làm</span></li>
+            <li><Icon name="verified" /> <span><strong>Đã đối chiếu giới hạn</strong> dùng của từng chất và ghi rõ điều cần tránh</span></li>
+            <li><Icon name="payments" /> <span><strong>Miễn phí</strong>, không cần thẻ, không cần tải ứng dụng</span></li>
+          </>
+        )}
       </ul>
-      {example}
-      <section aria-labelledby="hoi-dap" className="cp-faq">
+      {!maker && example}
+      {!maker && <section aria-labelledby="hoi-dap" className="cp-faq">
         <h2 id="hoi-dap">Câu hỏi thường gặp</h2>
         {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
-      </section>
+      </section>}
       <div className="cp-end">
-        <a className="btn pill" href="#nhan">Nhận công thức của tôi</a>
+        <a className="btn pill" href="#nhan">{maker ? 'Đăng ký nhận yêu cầu' : 'Nhận công thức của tôi'}</a>
         {!arrival.zalo && zaloLine}
       </div>
     </div>

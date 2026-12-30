@@ -5068,6 +5068,47 @@ body:has(.cp-form) .nav-main { display: none; }
 .cp-invite:hover { border-color: var(--accent); }
 .cp-invite { margin-block: 1.25rem; }
 .cp-promo { justify-self: start; }
+/* Bàn làm việc: khách và chuyên gia trao đổi yêu cầu, đề xuất, công thức */
+.ws { max-width: 860px; }
+.ws > .ux-filter { margin: 0; }
+.ws > #thong-bao { scroll-margin-top: 6rem; }
+.ws > #thong-bao:empty { display: none; }
+.ws > #thong-bao p { margin: 0; }
+.ws-part { display: grid; gap: 0.8rem; scroll-margin-top: 5rem; }
+.ws > .ws-part > h2 { margin: 0; font-size: var(--t-xl); }
+.ws-part > .ux-filter { margin: 0; }
+:is(.ws-list, .ws-proposals, .ws-makers, .ws-got) { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+:is(.ws-makers, .ws-got) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.ws-makers > li { display: grid; gap: 0.25rem; align-content: start; }
+.ws-makers .icon { font-size: 18px; color: var(--la); vertical-align: -3px; }
+.ws :is(.ws-order, .ws-ask, .ws-proposal) { display: grid; gap: 0.7rem; min-width: 0; }
+.ws-order > header, .ws-who { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; }
+.ws-order form { margin: 0; }
+.ws-words { overflow-wrap: anywhere; }
+.ws-proposal { padding: 0.9rem 1rem; border: 1px solid var(--vien); border-radius: var(--radius); background: var(--surface-low); }
+.ws-proposal.picked { border: 1.5px solid var(--la); background: var(--card); }
+.ws-terms strong { font-size: var(--t-lg); }
+.ws-acts { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem 1.2rem; }
+.ws-pick { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; flex: 1 1 18rem; }
+.ws-pick .field { flex: 1 1 12rem; min-width: 0; margin: 0; }
+.ws :is(textarea, .ws-pick :is(input, select), .stack :is(input:not([type='checkbox']), select)) { width: 100%; }
+.ws details > summary { cursor: pointer; font-weight: 600; min-height: 2.2rem; display: flex; align-items: center; gap: 0.5rem; }
+.ws details > summary::before { content: '+'; width: 1ch; color: var(--accent); }
+.ws details[open] > summary::before { content: '−'; }
+.ws details > :is(form, .ws-words) { margin-top: 0.5rem; }
+.ws-delivery { padding: 0.75rem 0.9rem; border: 1px solid var(--vien); border-radius: var(--radius); }
+.ws-delivery > summary > span:last-child { display: grid; font-weight: 400; }
+.ws-delivery > summary .icon { flex: none; color: var(--accent); }
+/* Tên chuyên gia dài tới 80 ký tự nằm trong nút thì xuống dòng, không đẩy trang rộng ra */
+.ws .btn { max-width: 100%; white-space: normal; }
+/* Lồng hai, ba khung trên điện thoại: bớt lề để chữ còn chỗ */
+@media (max-width: 480px) { .ws :is(.ws-order, .ws-ask) { padding: 1rem 0.9rem; } .ws-proposal { padding: 0.8rem; } .ws-delivery { padding: 0.6rem 0.7rem; } }
+.ws-review { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
+.ws-review input[name='reply'] { flex: 1 1 18rem; min-width: 0; }
+.ws-state { display: flex; gap: 0.9rem; align-items: flex-start; }
+.ws-state > .icon { flex: none; font-size: 28px; color: var(--accent); }
+.ws-state[data-state='approved'] > .icon { color: var(--la); }
+.ws-state h2 { font-size: var(--t-lg); }
 .mail-link { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.2rem; font-weight: 600; }
 /* Trên điện thoại, rời trang đăng nhập có thể làm mất ô nhập mã nên không mời mở hộp thư */
 @media (hover: none) { .auth-sent .mail-link { display: none; } }

@@ -1,6 +1,6 @@
 /**
  * Phễu đăng ký ở /dat-cong-thuc-mien-phi: nhóm khách, câu hỏi, công thức đưa ra và mọi lời mời, đọc từ một nơi.
- * Khách chọn nhu cầu, trả lời hai ba câu, điền email là thấy ngay một công thức mở; xác nhận email thì công thức được giữ trong tài khoản.
+ * Khách chọn nhu cầu, trả lời hai ba câu, xác nhận email rồi nhận một công thức mở. Chuyên gia, xưởng đi cùng đường nhưng nhận hồ sơ ở bàn làm việc (/workspace) thay cho công thức.
  *
  * Chữ ở đây hiện trên trang chạy quảng cáo nên không dùng từ ngữ y tế, không hứa thiết kế riêng, mẫu thử hay giấy công bố.
  * File này không import gì: trình duyệt tải cùng biểu mẫu nên phải nhẹ, và kiểm thử chạy thẳng bằng Node (scripts/check-campaign.mts).
@@ -11,17 +11,24 @@ export const CAMPAIGN_PATH = '/dat-cong-thuc-mien-phi'
 /** Liên kết trong trang: mở thẳng câu hỏi của một nhóm, answers là câu đã trả lời sẵn nên không hỏi lại */
 export const campaignHref = (segment: Segment, answers: Record<string, string> = {}) => `${CAMPAIGN_PATH}?${new URLSearchParams({ nhom: SEGMENTS[segment].link, ...answers })}`
 
-export type Segment = 'personal_user' | 'learner' | 'spa_brand'
+/** Khách nhận công thức */
+export type Client = 'personal_user' | 'learner' | 'spa_brand'
+export type Segment = Client | 'maker'
+/** Bàn làm việc sau khi đăng ký; phần của chuyên gia mở bằng ?vai=chuyen-gia */
+export const WORKSPACE_PATH = '/workspace'
+export const MAKER_DESK = `${WORKSPACE_PATH}?vai=chuyen-gia`
 export type Option = { code: string; label: string; hint?: string }
-export type Question = { key: string; label: string; options: Option[] }
+export type Question = { key: string; label: string; /** tên ngắn khi hiện lại câu trả lời */ short: string; options: Option[] }
 export type SegmentInfo = {
   /** mã ngắn trên địa chỉ quảng cáo: ?nhom=da mở thẳng câu hỏi của nhóm này */
   link: string
   label: string
   hint: string
-  icon: 'face' | 'menu_book' | 'storefront'
+  icon: 'face' | 'menu_book' | 'storefront' | 'biotech'
   /** tên trang khi liên kết đã ghi rõ nhóm, để khớp với lời trong video */
   title: string
+  /** câu dưới tên trang, khi lời chung theo kênh không hợp với nhóm này */
+  lead?: string
   questions: Question[]
 }
 
@@ -35,20 +42,20 @@ export const SEGMENTS: Record<Segment, SegmentInfo> = {
     link: 'da', icon: 'face', label: 'Tôi hay mua mỹ phẩm', hint: 'Muốn món hợp với da và biết rõ bên trong có gì',
     title: 'Công thức hợp với da bạn, ghi rõ từng chất bên trong',
     questions: [
-      { key: 'da', label: 'Da bạn thuộc loại nào?', options: [
+      { key: 'da', label: 'Da bạn thuộc loại nào?', short: 'Loại da', options: [
         { code: 'oily', label: 'Da dầu', hint: 'Bóng cả mặt sau vài giờ' }, { code: 'dry', label: 'Da khô', hint: 'Căng, dễ bong' }, { code: 'combination', label: 'Da hỗn hợp', hint: 'Trán, mũi bóng, má khô' },
         { code: 'normal', label: 'Da thường', hint: 'Ít khi khô hay bóng' }, { code: 'sensitive', label: 'Da nhạy cảm', hint: 'Dễ đỏ khi đổi sản phẩm' }, { code: 'chua-ro', label: 'Chưa rõ' },
       ] },
-      { key: 'sp', label: 'Bạn muốn xem công thức món nào?', options: PRODUCTS },
-      { key: 'mua', label: 'Bạn mua mỹ phẩm bao lâu một lần?', options: [{ code: 'thang', label: 'Mỗi tháng' }, { code: 'quy', label: 'Vài tháng một lần' }, { code: 'it', label: 'Ít khi' }] },
+      { key: 'sp', label: 'Bạn muốn xem công thức món nào?', short: 'Món', options: PRODUCTS },
+      { key: 'mua', label: 'Bạn mua mỹ phẩm bao lâu một lần?', short: 'Mua mỹ phẩm', options: [{ code: 'thang', label: 'Mỗi tháng' }, { code: 'quy', label: 'Vài tháng một lần' }, { code: 'it', label: 'Ít khi' }] },
     ],
   },
   learner: {
     link: 'hoc', icon: 'menu_book', label: 'Tôi muốn học pha mỹ phẩm', hint: 'Tự tay làm món đầu tiên hoặc nâng tay nghề',
     title: 'Tự pha món mỹ phẩm đầu tiên, có sẵn số gam từng chất',
     questions: [
-      { key: 'muc', label: 'Bạn đã tự pha bao giờ chưa?', options: [{ code: 'moi', label: 'Chưa bao giờ' }, { code: 'vai-me', label: 'Đã làm vài mẻ' }, { code: 'quen', label: 'Làm thường xuyên' }] },
-      { key: 'sp', label: 'Bạn muốn làm món nào trước?', options: [
+      { key: 'muc', label: 'Bạn đã tự pha bao giờ chưa?', short: 'Đã tự pha', options: [{ code: 'moi', label: 'Chưa bao giờ' }, { code: 'vai-me', label: 'Đã làm vài mẻ' }, { code: 'quen', label: 'Làm thường xuyên' }] },
+      { key: 'sp', label: 'Bạn muốn làm món nào trước?', short: 'Món muốn làm', options: [
         { code: 'son', label: 'Son dưỡng', hint: 'Dễ nhất, chỉ đun chảy và rót' }, { code: 'serum', label: 'Gel hoặc serum', hint: 'Khuấy nguội, không đun' }, { code: 'kem', label: 'Kem dưỡng', hint: 'Cần đun và đo nhiệt độ' }, { code: 'toc', label: 'Dầu gội' },
       ] },
     ],
@@ -57,14 +64,28 @@ export const SEGMENTS: Record<Segment, SegmentInfo> = {
     link: 'spa', icon: 'storefront', label: 'Tôi có Spa hoặc thương hiệu riêng', hint: 'Cần công thức nền cho dòng sản phẩm của mình',
     title: 'Công thức nền cho dòng sản phẩm riêng của bạn',
     questions: [
-      { key: 'sp', label: 'Bạn định làm dòng nào trước?', options: [{ code: 'kem', label: 'Kem dưỡng' }, { code: 'serum', label: 'Serum' }, { code: 'lam-sach', label: 'Sữa rửa mặt' }, { code: 'toc', label: 'Dầu gội' }, { code: 'co-the', label: 'Sữa tắm' }] },
-      { key: 'luong', label: 'Sản lượng dự kiến mỗi tháng?', options: [{ code: 'nho', label: 'Dưới 5 kg' }, { code: 'vua', label: '5 đến 20 kg' }, { code: 'lon', label: 'Trên 20 kg' }, { code: 'chua-ro', label: 'Chưa rõ' }] },
-      { key: 'dkkd', label: 'Bạn đã có đăng ký kinh doanh chưa?', options: [{ code: 'co', label: 'Đã có' }, { code: 'dang', label: 'Đang làm' }, { code: 'chua', label: 'Chưa có' }] },
+      { key: 'sp', label: 'Bạn định làm dòng nào trước?', short: 'Dòng sản phẩm', options: [{ code: 'kem', label: 'Kem dưỡng' }, { code: 'serum', label: 'Serum' }, { code: 'lam-sach', label: 'Sữa rửa mặt' }, { code: 'toc', label: 'Dầu gội' }, { code: 'co-the', label: 'Sữa tắm' }] },
+      { key: 'von', label: 'Bạn nhắm giá vốn cốt bao nhiêu cho 1 kg?', short: 'Giá vốn cốt 1 kg', options: [{ code: 'thap', label: 'Dưới 200.000 đ' }, { code: 'vua', label: '200.000 đến 500.000 đ' }, { code: 'cao', label: 'Trên 500.000 đ' }, { code: 'chua-ro', label: 'Chưa rõ' }] },
+      { key: 'luong', label: 'Sản lượng dự kiến mỗi tháng?', short: 'Sản lượng mỗi tháng', options: [{ code: 'nho', label: 'Dưới 5 kg' }, { code: 'vua', label: '5 đến 20 kg' }, { code: 'lon', label: 'Trên 20 kg' }, { code: 'chua-ro', label: 'Chưa rõ' }] },
+    ],
+  },
+  maker: {
+    link: 'chuyen-gia', icon: 'biotech', label: 'Tôi là chuyên gia hoặc xưởng', hint: 'Muốn nhận yêu cầu công thức và báo giá cho khách',
+    title: 'Nhận yêu cầu công thức từ Spa, người học và người dùng', lead: 'Trả lời ba câu về nghề của bạn. Ban quản trị xem hồ sơ, xác nhận rồi bạn thấy yêu cầu của khách và gửi đề xuất.',
+    questions: [
+      { key: 'linh', label: 'Bạn mạnh nhất ở mảng nào?', short: 'Mảng', options: [{ code: 'da-mat', label: 'Chăm sóc da mặt' }, { code: 'toc-co-the', label: 'Tóc và cơ thể' }, { code: 'trang-diem', label: 'Trang điểm' }, { code: 'nguyen-lieu', label: 'Nguyên liệu, nền kem' }] },
+      { key: 'nam', label: 'Bạn làm công thức được bao lâu?', short: 'Kinh nghiệm', options: [{ code: 'duoi-2', label: 'Dưới 2 năm' }, { code: '2-5', label: '2 đến 5 năm' }, { code: 'tren-5', label: 'Trên 5 năm' }] },
+      { key: 'chuan', label: 'Nơi làm việc của bạn đạt mức nào?', short: 'Nơi làm việc', options: [
+        { code: 'cgmp', label: 'Xưởng CGMP hoặc ISO 22716', hint: 'Có giấy chứng nhận còn hạn' }, { code: 'lab', label: 'Phòng Lab R&D', hint: 'Có dụng cụ đo và lưu mẫu, chưa có giấy chứng nhận' }, { code: 'doc-lap', label: 'Làm độc lập', hint: 'Tư vấn, giảng dạy hoặc soạn công thức' },
+      ] },
     ],
   },
 }
 export const SEGMENT_KEYS = Object.keys(SEGMENTS) as Segment[]
 export const isSegment = (v: unknown): v is Segment => typeof v === 'string' && Object.hasOwn(SEGMENTS, v)
+export const isClient = (v: unknown): v is Client => isSegment(v) && v !== 'maker'
+/** Nhóm cần nhắn lại nên phải có số Zalo */
+export const needsPhone = (s: Segment) => s === 'spa_brand' || s === 'maker'
 /** Nhóm và món ghi sẵn trên địa chỉ quảng cáo */
 export const segmentFromLink = (v: unknown): Segment | null => SEGMENT_KEYS.find((k) => SEGMENTS[k].link === v) ?? null
 
@@ -81,9 +102,11 @@ export function cleanAnswers(segment: Segment, raw: unknown): { answers: Answers
   }
   return { answers, missing }
 }
-/** Câu trả lời thành chữ, cho trang quản trị */
+/** Chữ của một đáp án, ví dụ optionLabel('maker', 'nam', '2-5') */
+export const optionLabel = (segment: Segment, key: string, code: string) => SEGMENTS[segment].questions.find((q) => q.key === key)?.options.find((o) => o.code === code)?.label ?? code
+/** Câu trả lời thành chữ, cho trang quản trị và bàn làm việc */
 export const answerLabels = (segment: Segment, answers: Answers) =>
-  SEGMENTS[segment].questions.flatMap((q) => { const o = q.options.find((x) => x.code === answers[q.key]); return o ? [`${q.label.replace(/\?$/, '')}: ${o.label}`] : [] })
+  SEGMENTS[segment].questions.flatMap((q) => { const o = q.options.find((x) => x.code === answers[q.key]); return o ? [`${q.short}: ${o.label}`] : [] })
 
 /**
  * Công thức đưa cho khách, đều là bản mở trong thư viện Công thức dịu nhẹ nên ai cũng xem lại được.
@@ -102,7 +125,7 @@ const ANY: Record<string, string> = {
   kem: 'kem-duong-am-mong-nhe', serum: 'serum-b5-5-phan-tram', 'lam-sach': 'sua-rua-mat-gel-diu', son: 'son-duong-khong-bo-ca-cao',
   toc: 'dau-goi-diu-khong-lua-mi', tay: 'kem-tay-cho-nguoi-rua-tay-nhieu', 'co-the': 'sua-tam-diu-la-hong',
 }
-export function pickSlug(segment: Segment, answers: Answers): string {
+export function pickSlug(segment: Client, answers: Answers): string {
   const sp = answers.sp ?? 'kem'
   const by = sp === 'kem' || sp === 'serum' ? (segment === 'personal_user' ? FACE[sp][answers.da] : segment === 'learner' ? LEARN[sp][answers.muc] : undefined) : undefined
   return by ?? ANY[sp] ?? ANY.kem
@@ -118,7 +141,10 @@ export const SAMPLE_SLUG = 'gel-duong-am-khong-dau'
 export const CONSENT = {
   save: 'Tôi đồng ý để OpenCosmetic lưu tên, email và câu trả lời để đưa công thức và giữ công thức trong tài khoản của tôi.',
   contact: 'Tôi đồng ý để OpenCosmetic nhắn Zalo hoặc email tư vấn về công thức và các gói.',
+  makerSave: 'Tôi đồng ý để OpenCosmetic lưu tên, email, số Zalo và câu trả lời để xét hồ sơ và giữ trong tài khoản của tôi.',
+  makerContact: 'Tôi đồng ý để OpenCosmetic nhắn Zalo hoặc email về hồ sơ và yêu cầu của khách.',
 } as const
+export const consentOf = (s: Segment) => (s === 'maker' ? { save: CONSENT.makerSave, contact: CONSENT.makerContact } : { save: CONSENT.save, contact: CONSENT.contact })
 
 export type LeadInput = { segment: Segment; answers: Answers; name: string; email: string; phone: string | null; contactOk: boolean; wording: string; channel: string }
 export type LeadError = { field: string; error: string }
@@ -144,13 +170,14 @@ export function cleanLead(raw: unknown): LeadInput | LeadError {
   const phone = text(r.phone, 40)
   const clean = cleanPhone(phone)
   if (phone && !clean) return { field: 'phone', error: 'Số Zalo gồm 10 chữ số, ví dụ 0912 345 678.' }
-  if (r.segment === 'spa_brand' && !clean) return { field: 'phone', error: 'Hãy điền số Zalo để chúng tôi nhắn lại cho bạn.' }
-  if (r.save !== true) return { field: 'save', error: 'Hãy đồng ý lưu thông tin để nhận công thức.' }
+  if (needsPhone(r.segment) && !clean) return { field: 'phone', error: 'Hãy điền số Zalo để chúng tôi nhắn lại cho bạn.' }
+  if (r.save !== true) return { field: 'save', error: `Hãy đồng ý lưu thông tin để ${r.segment === 'maker' ? 'gửi đăng ký' : 'nhận công thức'}.` }
   const contactOk = r.contact === true
-  if (clean && !contactOk) return { field: 'contact', error: r.segment === 'spa_brand' ? 'Hãy đồng ý được nhắn Zalo để chúng tôi trả lời bạn.' : 'Hãy đồng ý được nhắn Zalo, hoặc bỏ trống số Zalo.' }
+  if (clean && !contactOk) return { field: 'contact', error: needsPhone(r.segment) ? 'Hãy đồng ý được nhắn Zalo để chúng tôi trả lời bạn.' : 'Hãy đồng ý được nhắn Zalo, hoặc bỏ trống số Zalo.' }
+  const said = consentOf(r.segment)
   return {
     segment: r.segment, answers, name, email, phone: clean, contactOk,
-    wording: contactOk ? `${CONSENT.save} ${CONSENT.contact}` : CONSENT.save, channel: text(r.channel, 80) || 'Vào thẳng',
+    wording: contactOk ? `${said.save} ${said.contact}` : said.save, channel: text(r.channel, 80) || 'Vào thẳng',
   }
 }
 export const isLeadError = (x: LeadInput | LeadError): x is LeadError => 'error' in x
@@ -162,19 +189,23 @@ export const cleanCode = (v: unknown): string | null => {
 }
 
 // ---- Bước tiếp theo sau khi nhận công thức: việc miễn phí làm được ngay, rồi gói Pro theo năm
-export type NextStep = { free: { href: string; label: string; text: string }; pro: { title: string; points: string[] } }
+export type Step = { href: string; label: string; text: string }
+export type NextStep = { free: Step; /** việc kế tiếp, hiện ở bàn làm việc */ more: Step; pro: { title: string; points: string[] } }
 /** caps: các con số của gói Pro (lib/plans.ts), truyền vào để file này không giữ bản chép tay */
-export const nextStep = (segment: Segment, caps: { labels: number; pif: number; recipes: number }): NextStep => ({
+export const nextStep = (segment: Client, caps: { labels: number; pif: number; recipes: number }): NextStep => ({
   personal_user: {
     free: { href: '/giai-ma-nhan', label: 'Phân tích một nhãn', text: 'Dán bảng thành phần của món bạn đang dùng để biết chất nào cần chú ý.' },
+    more: { href: '/community', label: 'Hỏi người đã tự pha', text: 'Xem cách người khác mua nguyên liệu và làm mẻ đầu ở diễn đàn.' },
     pro: { title: 'Biết rõ mọi món trên kệ của bạn', points: [`${caps.labels} lượt phân tích nhãn mỗi ngày, so sánh hai nhãn cạnh nhau`, 'Tìm chất nghi không hợp từ những món từng làm da khó chịu', `Xem đủ ${caps.recipes} Công thức Pro`] },
   },
   learner: {
     free: { href: '/khoa-hoc', label: 'Vào khoá học miễn phí', text: 'Học từng bước, từ dụng cụ tới mẻ đầu tiên.' },
+    more: { href: '/equipment', label: 'Xem bộ dụng cụ cơ bản', text: 'Cần mua món nào trước, dùng thay bằng gì, kèm thao tác từng món.' },
     pro: { title: 'Pha chắc tay hơn trong 12 tháng', points: [`${caps.recipes} Công thức Pro, có % và cách làm`, 'Tối ưu công thức bằng một chạm', 'So sánh từng phiên bản và phiếu pha chế đầy đủ'] },
   },
   spa_brand: {
     free: { href: '/lab', label: 'Mở phòng pha chế', text: 'Đổi tỷ lệ, xem giá vốn mỗi mẻ trước khi pha thử.' },
+    more: { href: '/legal', label: 'Tra quy định pháp lý', text: 'Chất nào bị cấm hoặc bị giới hạn khi bán ở Việt Nam và nước ngoài.' },
     pro: { title: 'Chuẩn bị dòng sản phẩm riêng', points: ['Được đặt thiết kế công thức riêng, báo giá trước khi trả tiền', 'Kiểm tra pháp lý từng công thức ở 6 khu vực', `Lập ${caps.pif} bản nháp hồ sơ sản phẩm (PIF)`] },
   },
 })[segment]
@@ -194,10 +225,18 @@ export function arrivalOf(source: string): Arrival {
   return Object.hasOwn(ARRIVALS, channel) ? ARRIVALS[channel] : { lead: LEAD }
 }
 
+/** Ba điều cần biết trước khi chuyên gia, xưởng đăng ký */
+export const MAKER_FACTS: [string, string][] = [
+  ['Xem hồ sơ trước', 'ban quản trị đối chiếu kinh nghiệm và giấy tờ rồi mới mở danh sách yêu cầu'],
+  ['Khách chọn thì mới thấy liên hệ', 'trước đó bạn đọc được nhu cầu, khách đọc được đề xuất của bạn'],
+  ['Không mất phí đăng ký', 'giá và cách thanh toán do bạn và khách tự thoả thuận'],
+]
+
 export const FAQ: [string, string][] = [
   ['Có mất tiền không?', 'Không. Công thức này miễn phí và bạn không cần nhập thẻ. Trang có gói Pro trả phí cho người muốn dùng nhiều công cụ hơn.'],
   ['Công thức đã được pha thử chưa?', 'Chưa. Đây là bản trên giấy, đã đối chiếu tỷ lệ và giới hạn pháp lý, chưa qua kiểm nghiệm. Hãy làm mẻ nhỏ và thử ở mặt trong cánh tay 48 giờ trước khi dùng.'],
   ['Tôi có bán sản phẩm làm theo công thức này được không?', 'Chưa được. Muốn bán, bạn cần pha thử, kiểm nghiệm, sản xuất ở nơi đủ điều kiện và có số tiếp nhận phiếu công bố.'],
+  ['Tôi muốn một công thức riêng thì sao?', 'Nhận công thức miễn phí xong, bạn gửi yêu cầu ở bàn làm việc. Chuyên gia hoặc xưởng đã được trang xác nhận gửi đề xuất cho bạn xem miễn phí. Chọn chuyên gia để nhận công thức riêng là quyền lợi của gói Pro.'],
   ['Email và số Zalo của tôi dùng để làm gì?', 'Email để gửi mã đăng nhập. Nhập mã xong thì công thức mở ra và được giữ trong tài khoản của bạn. Số Zalo chỉ dùng để nhắn tư vấn khi bạn đồng ý. Chúng tôi không bán và không hiện công khai.'],
 ]
 
@@ -212,4 +251,4 @@ export const cleanZalo = (v: unknown): string | null => {
 }
 export const zaloHref = (zalo: string) => `https://zalo.me/${zalo}`
 /** Số để đọc trên nút: trên máy tính zalo.me bắt đăng nhập, nên khách cần thấy số để tự tìm trong ứng dụng. Mã Zalo OA thì không ai tìm theo được nên để trống */
-export const zaloText = (zalo: string) => (/^0\d{9}$/.test(zalo) ? ` ${zalo.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3')}` : '')
+export const zaloText = (zalo: string) => (/^0\d{9}$/.test(zalo) ? ` ${zalo.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1\u00a0$2\u00a0$3')}` : '')

@@ -52,7 +52,7 @@ export const PLAN_GROUPS: { label: string; rows: PlanRow[] }[] = [
       row('Cách dùng từng nguyên liệu', 'Chức năng, liều dùng', 'Thêm pH, nồng độ tối ưu, chất nên kết hợp'),
       row('Hồ sơ da', `${C.skin.free} hồ sơ`, `${C.skin.pro} hồ sơ`),
       row('Học từ phản hồi da', 'Lưu phản hồi', 'Chỉ ra nguyên liệu nghi không hợp'),
-      row('Đặt thiết kế công thức riêng', false, true),
+      row('Đặt thiết kế công thức riêng', 'Gửi yêu cầu, xem đề xuất', true),
     ],
   },
   {

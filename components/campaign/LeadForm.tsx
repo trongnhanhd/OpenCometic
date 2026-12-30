@@ -2,13 +2,13 @@
 
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react'
-import { confirmLead, resendCode, submitLead } from '@/app/dat-cong-thuc-mien-phi/actions'
+import { confirmLead, confirmedByLink, resendCode, submitLead } from '@/app/dat-cong-thuc-mien-phi/actions'
 import CodeForm from '@/components/auth/CodeForm'
 import MailLink from '@/components/auth/MailLink'
 import { useSignedInElsewhere } from '@/components/auth/useSignedInElsewhere'
 import Icon from '@/components/Icon'
 import { adsContext, adsTrack } from '@/lib/ads-client'
-import { CAMPAIGN_PATH, CONSENT, SEGMENTS, SEGMENT_KEYS, TIKTOK_EVENT, eventId, pickSlug, type Answers, type FormulaCard, type Segment } from '@/lib/campaign'
+import { CAMPAIGN_PATH, MAKER_DESK, SEGMENTS, SEGMENT_KEYS, TIKTOK_EVENT, consentOf, eventId, needsPhone, pickSlug, type Answers, type FormulaCard, type Segment } from '@/lib/campaign'
 import { emailHint } from '@/lib/email-hint'
 import { SKIN_TYPE } from '@/lib/labels'
 import { recallQuiz, rememberQuiz } from '@/lib/skin-quiz'
@@ -32,7 +32,7 @@ const keepWait = (k: Wait | null) => { try { if (k) localStorage.setItem(KEEP, J
 
 /**
  * Biểu mẫu của trang nhận công thức: nhu cầu, vài câu hỏi (mỗi lúc một câu, chọn là sang câu sau), tên và email, rồi nhập mã trong thư.
- * Xác nhận email xong thì sang ?xong=1, nơi máy chủ mở công thức. Người đã đăng nhập thì bỏ qua bước nhập mã.
+ * Xác nhận email xong thì sang ?xong=1, nơi máy chủ mở công thức; chuyên gia, xưởng thì sang bàn làm việc để điền nốt hồ sơ. Người đã đăng nhập thì bỏ qua bước nhập mã.
  */
 export default function LeadForm({ segment: first, preset, cards, account }: Props) {
   const router = useRouter()
@@ -45,12 +45,15 @@ export default function LeadForm({ segment: first, preset, cards, account }: Pro
   const [busy, setBusy] = useState(false)
   const [wait, setWait] = useState<Wait | null>(null)
   const [opening, startOpening] = useTransition()
+  const [leaving, setLeaving] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const trap = useRef<HTMLInputElement>(null)
   const moved = useRef(false)
 
   const questions = useMemo(() => (segment ? SEGMENTS[segment].questions.filter((q) => !(skip && Object.hasOwn(preset, q.key))) : []), [segment, skip, preset])
   const last = questions.length + 1
+  const asks = !!segment && needsPhone(segment)
+  const say = segment && consentOf(segment)
   const question = segment && at >= 1 && at < last ? questions[at - 1] : null
   const contact = !!segment && at === last
   const confirming = !!wait && at > last
@@ -81,15 +84,24 @@ export default function LeadForm({ segment: first, preset, cards, account }: Pro
     el.querySelector<HTMLElement>('[data-focus]')?.focus({ preventScroll: true })
   }, [at, confirming])
 
+  const maker = segment === 'maker'
   const open = useCallback(() => {
     keepWait(null)
+    // Tải mới hẳn để Pixel TikTok, nếu có, không đi theo sang trang khác
+    if (maker) { setLeaving(true); return window.location.assign(MAKER_DESK) }
     startOpening(() => {
       router.replace(`${CAMPAIGN_PATH}?xong=1`)
       // Trên cùng của trang cũng phải thành đã đăng nhập
       router.refresh()
     })
-  }, [router])
-  useSignedInElsewhere(confirming, open)
+  }, [router, maker])
+  const joined = useCallback((w: Wait) => adsTrack(TIKTOK_EVENT.join, eventId(w.id, 'join')), [])
+  // Khách bấm liên kết trong thư ở thẻ khác: vẫn là một lượt xác nhận
+  const byLink = useCallback(() => {
+    if (wait) { joined(wait); confirmedByLink(wait.id, adsContext()).catch(() => {}) }
+    open()
+  }, [wait, joined, open])
+  useSignedInElsewhere(confirming, byLink)
 
   const go = (n: number) => { moved.current = true; setBad(null); setAt(n) }
   const choose = (s: Segment) => { if (s !== segment) { setAnswers({}); setSkip(false) } setSegment(s); go(1) }
@@ -105,7 +117,7 @@ export default function LeadForm({ segment: first, preset, cards, account }: Pro
     if (busy || !segment) return
     setBusy(true)
     setBad(null)
-    const r = await submitLead({ segment, answers, ...form, phone: segment === 'spa_brand' ? form.phone : '', contact: segment === 'spa_brand' && form.contact, channel: visitSource() }, trap.current?.checked ?? false, adsContext())
+    const r = await submitLead({ segment, answers, ...form, phone: asks ? form.phone : '', contact: asks && form.contact, channel: visitSource() }, trap.current?.checked ?? false, adsContext())
       .catch(() => ({ ok: false as const, field: '', error: 'Mất kết nối. Hãy kiểm tra mạng rồi thử lại.' }))
     if (!r.ok) {
       setBusy(false)
@@ -125,8 +137,7 @@ export default function LeadForm({ segment: first, preset, cards, account }: Pro
     go(last + 1)
   }
 
-  const spa = segment === 'spa_brand'
-  const card = segment ? cards[pickSlug(segment, answers)] : undefined
+  const card = segment && segment !== 'maker' ? cards[pickSlug(segment, answers)] : undefined
   const score = answers.da ? card?.scores[answers.da] : undefined
   const hint = emailHint(form.email)
   const peek = card && (
@@ -169,19 +180,19 @@ export default function LeadForm({ segment: first, preset, cards, account }: Pro
         </div>
       ) : confirming ? (
         <div className="cp-step cp-code">
-          <h2 tabIndex={-1} data-focus>Đăng nhập bằng email để xem công thức</h2>
+          <h2 tabIndex={-1} data-focus>{maker ? 'Đăng nhập bằng email để điền nốt hồ sơ' : 'Đăng nhập bằng email để xem công thức'}</h2>
           {peek}
-          {opening ? (
-            <p className="ok cp-done m-0" role="status"><Icon name="check_circle" /> <span>Đã xác nhận email. Đang mở công thức…</span></p>
+          {opening || leaving ? (
+            <p className="ok cp-done m-0" role="status"><Icon name="check_circle" /> <span>Đã xác nhận email. Đang mở {maker ? 'bàn làm việc' : 'công thức'}…</span></p>
           ) : (
             <>
               <p className="m-0" role="status">{wait.sent
-                ? <>Mã số vừa gửi tới <strong>{wait.email}</strong>. Nhập mã vào ô dưới đây là công thức mở ra.</>
+                ? <>Mã số vừa gửi tới <strong>{wait.email}</strong>. Nhập mã vào ô dưới đây là {maker ? 'bàn làm việc' : 'công thức'} mở ra.</>
                 : <>Chưa gửi được mã mới tới <strong>{wait.email}</strong>. Đã có thư trước đó thì nhập mã trong thư ấy, chưa có thì bấm Gửi lại mã sau một phút.</>}</p>
               <MailLink email={wait.email} />
-              <CodeForm key={wait.id} label="Mở công thức" verify={async (code) => {
+              <CodeForm key={wait.id} label={maker ? 'Mở bàn làm việc' : 'Mở công thức'} verify={async (code) => {
                 const problem = await confirmLead(wait.email, code, wait.id, adsContext())
-                if (!problem) adsTrack(TIKTOK_EVENT.join, eventId(wait.id, 'join'))
+                if (!problem) joined(wait)
                 return problem
               }} resend={() => resendCode(wait.email, wait.name)} onDone={open} />
               <button type="button" className="link-btn small" onClick={() => go(last)}>Sai email? Sửa lại</button>
@@ -190,22 +201,22 @@ export default function LeadForm({ segment: first, preset, cards, account }: Pro
         </div>
       ) : (
         <form className="cp-step cp-contact" onSubmit={send} noValidate>
-          <h2 tabIndex={-1} data-focus>Công thức đã sẵn sàng</h2>
+          <h2 tabIndex={-1} data-focus>{maker ? 'Để lại cách liên hệ' : 'Công thức đã sẵn sàng'}</h2>
           {peek}
           <label className="field"><span>Tên của bạn</span><input name="name" autoComplete="name" maxLength={80} value={form.name} onChange={set('name')} aria-invalid={bad?.field === 'name'} />{err('name')}</label>
-          <label className="field"><span>{account ? 'Email' : 'Email để nhận mã xem công thức'}</span>
+          <label className="field"><span>{account ? 'Email' : maker ? 'Email để nhận mã đăng nhập' : 'Email để nhận mã xem công thức'}</span>
             <input name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={254} value={form.email} onChange={set('email')} readOnly={!!account} aria-invalid={bad?.field === 'email'} />{err('email')}
           </label>
           {hint && <button type="button" className="link-btn small" onClick={() => setForm((f) => ({ ...f, email: hint }))}>Có phải là {hint}? Bấm để sửa</button>}
-          {spa && <label className="field"><span>Số Zalo để chúng tôi nhắn lại</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} value={form.phone} onChange={set('phone')} aria-invalid={bad?.field === 'phone'} />{err('phone')}</label>}
+          {asks && <label className="field"><span>Số Zalo để chúng tôi nhắn lại</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} value={form.phone} onChange={set('phone')} aria-invalid={bad?.field === 'phone'} />{err('phone')}</label>}
           {/* Ô đánh dấu chứ không phải ô chữ: trình duyệt hay tự điền chữ vào ô ẩn, làm khách thật bị chặn nhầm */}
           <input ref={trap} type="checkbox" name="them" className="cp-trap" tabIndex={-1} aria-hidden="true" />
-          <label className="check-line cp-agree"><input type="checkbox" name="save" checked={form.save} onChange={set('save')} /> <span>{CONSENT.save}</span></label>
+          <label className="check-line cp-agree"><input type="checkbox" name="save" checked={form.save} onChange={set('save')} /> <span>{say?.save}</span></label>
           {err('save')}
-          {spa && <label className="check-line cp-agree"><input type="checkbox" name="contact" checked={form.contact} onChange={set('contact')} /> <span>{CONSENT.contact}</span></label>}
+          {asks && <label className="check-line cp-agree"><input type="checkbox" name="contact" checked={form.contact} onChange={set('contact')} /> <span>{say?.contact}</span></label>}
           {err('contact')}
           {bad && !bad.field && <p className="error small m-0" role="alert">{bad.error}</p>}
-          <button className="btn pill cp-send" type="submit" disabled={busy}>{busy ? (account ? 'Đang mở công thức…' : 'Đang gửi mã…') : 'Xem công thức'}</button>
+          <button className="btn pill cp-send" type="submit" disabled={busy}>{busy ? (account ? 'Đang mở…' : 'Đang gửi mã…') : maker ? 'Gửi đăng ký' : 'Xem công thức'}</button>
           <p className="tiny muted m-0">{!account && 'Bước sau: nhập mã số gửi tới email này. '}Miễn phí, không cần thẻ. Bạn xoá thông tin bất cứ lúc nào. <a href="/privacy" target="_blank">Chính sách quyền riêng tư</a></p>
         </form>
       )}
