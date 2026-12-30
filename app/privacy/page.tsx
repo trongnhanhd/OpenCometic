@@ -1,3 +1,4 @@
+import AdsChoice from '@/components/campaign/AdsChoice'
 import DocLayout from '@/components/DocLayout'
 import UxOptOut from '@/components/UxOptOut'
 export const metadata = {
@@ -8,7 +9,7 @@ export const metadata = {
 
 export default function Privacy() {
   return (
-    <DocLayout title="Chính sách quyền riêng tư" updated="27/12/2026" toc={[{ id: 'du-lieu-chung-toi-luu', label: 'Dữ liệu chúng tôi lưu' }, { id: 'do-hanh-vi', label: 'Đo cách dùng trang' }, { id: 'cach-su-dung', label: 'Cách sử dụng' }, { id: 'noi-dung-cong-khai', label: 'Nội dung công khai' }, { id: 'xoa-du-lieu', label: 'Xoá dữ liệu' }]}>
+    <DocLayout title="Chính sách quyền riêng tư" updated="30/12/2026" toc={[{ id: 'du-lieu-chung-toi-luu', label: 'Dữ liệu chúng tôi lưu' }, { id: 'do-hanh-vi', label: 'Đo cách dùng trang' }, { id: 'quang-cao', label: 'Quảng cáo TikTok' }, { id: 'cach-su-dung', label: 'Cách sử dụng' }, { id: 'noi-dung-cong-khai', label: 'Nội dung công khai' }, { id: 'xoa-du-lieu', label: 'Xoá dữ liệu' }]}>
         <h2 id="du-lieu-chung-toi-luu">Dữ liệu chúng tôi lưu</h2>
         <ul>
           <li>Email bạn dùng để đăng nhập (qua liên kết email, Google hoặc Facebook).</li>
@@ -22,6 +23,9 @@ export default function Privacy() {
           <li>Nếu bạn đặt làm sản phẩm hoặc mua bộ kit: tên người nhận, số điện thoại, địa chỉ, ghi chú và công thức của đơn. Khi bạn chọn một cửa hàng hoặc chuyên gia làm sản phẩm, nơi đó xem được các thông tin này sau khi bạn trả tiền, để làm và gửi hàng.</li>
           <li>Nếu bạn tạo liên kết chia sẻ kết quả phân tích: điểm, độ hợp với loại da, số chất cần chú ý và tên các chất nổi bật. Ai có liên kết cũng xem được phần này;
             bảng thành phần bạn dán và tên bạn không hiện. Bạn thu hồi liên kết ngay ở nút Chia sẻ kết quả.</li>
+          <li>Nếu bạn nhận công thức ở trang <a href="/dat-cong-thuc-mien-phi">Nhận công thức miễn phí</a>: tên, email, các câu trả lời, công thức đã nhận, kênh đã đưa bạn tới và đúng câu bạn đã đồng ý; chủ Spa hoặc thương hiệu có thêm số Zalo.
+            Quản trị viên xem được. Chúng tôi chỉ nhắn tư vấn khi bạn đã đồng ý riêng về việc đó. Chưa xác nhận email thì thông tin được xoá sau 180 ngày; muốn xoá sớm hơn, xem mục Xoá dữ liệu.
+            Trình duyệt nhớ công thức vừa nhận trong một giờ, để bạn mở thư lấy mã rồi quay lại vẫn thấy.</li>
           <li>Nếu bạn đăng ký bản tin: thời điểm, nơi đăng ký và câu bạn đã đồng ý.</li>
           <li>Nếu bạn nâng cấp gói Pro: gói đã chọn, số tiền, mã chuyển khoản, thời điểm thanh toán và hạn gói Pro. Hạn gói Pro chỉ bạn và ban quản trị xem được.</li>
           <li>Khi bạn đã đăng nhập và mở hộp nâng cấp từ một tính năng Pro: tính năng đó và ngày bấm, giữ 180 ngày. Ban quản trị chỉ thấy có bao nhiêu người bấm vào từng tính năng, để chỉnh giới hạn của các gói.</li>
@@ -46,12 +50,22 @@ export default function Privacy() {
         <ul>
           <li>Chỉ là số đếm cộng dồn theo ngày, theo trang và theo điện thoại hay máy tính, giữ 180 ngày. Không gắn với tài khoản, không có mã nhận diện, không lưu địa chỉ IP hay giờ cụ thể.</li>
           <li>Không ghi những gì bạn gõ. Tên công thức, tên người và mã đơn trong địa chỉ trang được bỏ trước khi gửi đi.</li>
-          <li>Không dùng dịch vụ đo của bên thứ ba, không dùng cho quảng cáo, không chia sẻ cho ai. Chỉ quản trị viên xem được.</li>
-          <li>Để không đếm lặp, trình duyệt tự nhớ trang vừa xem, kênh đã đưa bạn tới và các bước đã qua; phần này hết tác dụng sau 30 phút. Trình duyệt cũng nhớ là đã đếm việc tạo tài khoản. Tất cả nằm trên máy bạn, không gửi về máy chủ.</li>
+          <li>Các số đếm này không gửi cho bên thứ ba, không dùng để nhắm quảng cáo tới bạn. Chỉ quản trị viên xem được. Quảng cáo TikTok có phần riêng ở ngay dưới.</li>
+          <li>Để không đếm lặp, trình duyệt tự nhớ trang vừa xem, kênh đã đưa bạn tới và các bước đã qua; phần này hết tác dụng sau 30 phút. Riêng kênh đã đưa bạn tới được nhớ 30 ngày, để tính đúng kênh khi bạn tạo tài khoản hoặc nhận công thức miễn phí. Trình duyệt cũng nhớ là đã đếm việc tạo tài khoản. Tất cả nằm trên máy bạn; chỉ tên kênh được gửi về cùng lúc bạn tạo tài khoản hoặc nhận công thức.</li>
           <li>Để biết trang có đáng quay lại không, quản trị viên xem được tổng số tài khoản còn đăng nhập sau 1, 2, 4, 8 và 12 tuần, tính từ lần đăng nhập gần nhất, không thấy đó là ai.</li>
           <li>Trình duyệt đã bật “Không theo dõi” hoặc Global Privacy Control thì trang không đếm. Bạn cũng tắt được ngay tại đây:</li>
         </ul>
         <UxOptOut />
+        <h2 id="quang-cao">Quảng cáo TikTok</h2>
+        <p>
+          Khi bạn mở trang <a href="/dat-cong-thuc-mien-phi">Nhận công thức miễn phí</a> từ TikTok, trang hỏi bạn có cho phép báo TikTok biết quảng cáo có ích hay không. Bấm Không, hoặc không bấm gì, thì trang không tải mã của TikTok và không gửi gì; mọi thứ khác vẫn như nhau.
+        </p>
+        <ul>
+          <li>Khi bạn cho phép, TikTok nhận được: việc bạn đã mở trang, đã nhận công thức, đã xác nhận email; mã lượt bấm quảng cáo; địa chỉ trang đó, địa chỉ IP và loại trình duyệt. TikTok là dịch vụ nước ngoài và có thể đặt cookie trên trình duyệt của bạn.</li>
+          <li>Chúng tôi không gửi cho TikTok tên, email, số điện thoại, loại da hay câu trả lời của bạn.</li>
+          <li>Chỉ trang nhận công thức có phần này. Các trang khác không tải mã của TikTok.</li>
+        </ul>
+        <AdsChoice />
         <h2 id="cach-su-dung">Cách sử dụng</h2>
         <ul>
           <li>Để đăng nhập và hiển thị tên của bạn bên cạnh nội dung bạn đóng góp.</li>

@@ -11,6 +11,7 @@ import { gbDay, gbPerG } from '@/lib/groupbuys'
 import { formatVnd } from '@/lib/labels'
 import { LISTING_SELECT, PRICE_STAT_SELECT, fmtDay, fmtGram, goHref, isStale, listingVndPerG, loadActivePartners, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
 import RulesGate from '@/components/RulesGate'
+import Invite from '@/components/campaign/Invite'
 import Icon from '@/components/Icon'
 import MotionToggle from '@/components/MotionToggle'
 import Vial from '@/components/recipes/Vial'
@@ -329,6 +330,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
             </section>
           )}
           {!banned && id !== 'ing_aqua' && <Evidence id={id} name={ing.name_vi} inci={ing.inci_name} functions={ing.functions} />}
+          {!user && <Invite />}
           {!banned && <ReadMore posts={postsAboutIngredient(id)} title={`Bài viết về ${ing.name_vi}`} />}
 
           {!banned && labIng && fitScores.length > 0 && (

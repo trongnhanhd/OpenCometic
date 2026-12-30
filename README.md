@@ -120,7 +120,9 @@ Trong **Authentication → URL Configuration**:
 
 Dịch vụ email có sẵn của Supabase chỉ dùng để thử nghiệm: giới hạn rất ít email mỗi giờ và có thể chỉ gửi tới thành viên trong tổ chức Supabase của bạn.
 Trước khi mời người dùng thật, hãy cấu hình SMTP riêng trong **Authentication → Emails → SMTP Settings** (ví dụ Resend, Brevo, Amazon SES).
-Bản chính thức dùng Resend với tên miền `mail.opencometic.com`; mẫu email tiếng Việt nằm ở `supabase/email-templates/` (dán vào **Authentication → Emails → Templates**).
+Bản chính thức dùng Resend với tên miền `mail.opencometic.com`; mẫu email tiếng Việt nằm ở `supabase/email-templates/` (dán vào **Authentication → Emails → Templates**: `magic-link.html` vào mẫu Magic Link, `confirm-signup.html` vào mẫu Confirm sign up).
+Thư có mã số `{{ .Token }}` và liên kết. Người dùng gõ mã ngay trên trang, vì liên kết mở từ trình duyệt trong TikTok, Facebook, Zalo thì không vào được. Chưa dán mẫu mới thì thư không có mã.
+Gắn SMTP riêng xong, Supabase vẫn chỉ cho gửi 30 thư mỗi giờ: tăng ở **Authentication → Rate Limits** trước khi chạy quảng cáo, cùng với mức OTP và Verify (mặc định 30 lượt mỗi 5 phút, tính chung vì máy chủ web gọi thay cho mọi khách).
 
 ### Email thông báo đơn (Resend)
 
@@ -218,7 +220,7 @@ cho người xem chọn khu vực để thấy khung pháp lý áp dụng; thàn
 
 Nên có ít nhất hai người có vai trò `admin` hoặc `moderator`, để công thức và cảnh báo luôn do người khác duyệt. Khi chỉ có một `admin`, người đó tự xuất bản được công thức của mình.
 
-1. Mỗi người mở `/login` trên trang web, nhập email và bấm liên kết trong thư. Tài khoản được tạo tự động, không có mật khẩu.
+1. Mỗi người mở `/login` trên trang web, nhập email rồi gõ mã số trong thư. Tài khoản được tạo tự động, không có mật khẩu.
 2. Mở `supabase/admin/bootstrap-admins.sql`, sao chép vào **SQL Editor**, thay hai email mẫu bằng email thật rồi **Run**:
 
 ```sql

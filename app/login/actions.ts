@@ -4,6 +4,8 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { ENABLED, type Provider } from '@/lib/auth-providers'
 import { setFlash } from '@/lib/flash'
+import { signInWithCode } from '@/lib/login-code'
+import { safeNextPath } from '@/lib/safe-redirect'
 import { createClient } from '@/lib/supabase/server'
 import { SITE_URL } from '@/lib/supabase/env'
 
@@ -11,7 +13,7 @@ const callback = (form: FormData) => `${SITE_URL}/auth/callback?next=${encodeURI
 
 export type SendState = { sentTo?: string; error?: string }
 
-/** Gửi liên kết đăng nhập. Không hỏi tên: tài khoản mới lấy phần trước @ của email, đổi được sau khi vào. */
+/** Gửi thư đăng nhập, có mã số và liên kết. Không hỏi tên: tài khoản mới lấy phần trước @ của email, đổi được sau khi vào. */
 export async function sendLink(_: SendState, form: FormData): Promise<SendState> {
   const email = String(form.get('email') ?? '').trim()
   if (!email) return { error: 'Nhập email của bạn.' }
@@ -19,6 +21,12 @@ export async function sendLink(_: SendState, form: FormData): Promise<SendState>
   const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: callback(form) } })
   if (error) return { error: error.status === 429 ? 'Bạn vừa yêu cầu liên kết. Hãy đợi khoảng một phút rồi thử lại.' : error.message }
   return { sentTo: email }
+}
+
+/** Vào bằng mã số trong thư. to: nơi tới sau khi vào, đã bỏ địa chỉ ngoài trang */
+export async function verifyLoginCode(email: string, code: string, next: string): Promise<{ error: string } | { to: string }> {
+  const error = await signInWithCode(await createClient(), String(email), String(code))
+  return error ? { error } : { to: safeNextPath(String(next), SITE_URL) }
 }
 
 export async function signInWith(form: FormData) {

@@ -32,6 +32,7 @@ Phải có trước khi dựng, vì biến `NEXT_PUBLIC_*` được gắn lúc d
 - `NEXT_PUBLIC_PAYMENT_BANK_ID`, `NEXT_PUBLIC_PAYMENT_ACCOUNT_NO`, `NEXT_PUBLIC_PAYMENT_ACCOUNT_NAME`, `NEXT_PUBLIC_PAYMENT_MEMO_PREFIX`
 - `NEXT_PUBLIC_SEPAY_ENABLED`
 - `RESEND_API_KEY` (khoá riêng, không đưa vào mã nguồn). Đổi khoá thì vào `/admin/premium` bấm lại **Bật email thông báo**.
+- `TIKTOK_EVENTS_ACCESS_TOKEN` (chỉ khi chạy quảng cáo TikTok, xem [PHEU-DANG-KY.md](PHEU-DANG-KY.md))
 
 ## Cập nhật trang
 
