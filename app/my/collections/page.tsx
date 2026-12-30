@@ -53,7 +53,7 @@ export default async function SavedPage() {
             <label className="field"><span>Tên bộ</span><input name="title" required minLength={2} maxLength={100} placeholder="Ví dụ: Quà tặng Tết, Dưỡng da mùa khô" /></label>
             <label className="field"><span>Mô tả <span className="muted">(không bắt buộc)</span></span><input name="description" maxLength={500} /></label>
             <label className="check-line"><input type="checkbox" name="is_public" /> Công khai, hiện trên trang hồ sơ</label>
-            <div><button className="btn pill" type="submit">Tạo bộ sưu tập</button></div>
+            <div><button className="btn" type="submit">Tạo bộ sưu tập</button></div>
           </form>
         </details>
       </section>

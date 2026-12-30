@@ -14,7 +14,7 @@ export default function ReminderForm({ id, no, day }: { id: string; no: number; 
         <label className="row"><span>{coming ? `Đã hẹn ngày ${shortDay(coming)}. Đổi sang` : 'Chưa có? Hẹn lại ngày'}</span>
           <input name="day" type="date" required min={addDays(today, 1)} max={addDays(today, 366)} defaultValue={coming ?? addDays(today, WAIT_DAYS[no])} />
         </label>
-        <button className="btn secondary small pill" type="submit">{coming ? 'Đổi ngày' : 'Đặt hẹn'}</button>
+        <button className="btn secondary small" type="submit">{coming ? 'Đổi ngày' : 'Đặt hẹn'}</button>
       </form>
       {day && (
         <form action={setReminder}>

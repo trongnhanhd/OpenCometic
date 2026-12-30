@@ -35,7 +35,7 @@ export const menuGroups = (open: MarketOpen): Menu[] => [
     key: 'recipes', label: 'Công thức', icon: 'science', also: ['/en', '/recipes', '/exclusive', '/collections', '/my/collections'],
     items: [
       { key: 'library', href: '/', label: 'Tìm công thức', desc: 'Lọc theo nhóm, loại da, độ khó' },
-      { key: 'pro', href: '/?tab=pro', label: 'Công thức Pro', desc: 'Công thức ý tưởng cho khí hậu Việt Nam, theo loại sản phẩm', pro: true },
+      { key: 'pro', href: '/?tab=pro', label: 'Công thức Pro', desc: 'Công thức ý tưởng cho khí hậu Việt Nam, theo loại sản phẩm' },
       { key: 'templates', href: '/mau-cong-thuc', label: 'Mẫu công thức', desc: 'Khung sẵn theo loại sản phẩm: % từng pha, pH, cách làm' },
     ],
   },

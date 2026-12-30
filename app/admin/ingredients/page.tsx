@@ -71,8 +71,8 @@ export default async function AdminIngredientsPage() {
               <input type="hidden" name="id" value={p.id} />
               <label className="small">Mã <input name="ingredient_id" defaultValue={suggestIngredientId(p.inci_name)} pattern="ing_[a-z0-9_]+" className="input-l" /></label>
               <input name="note" placeholder="Ghi chú (bắt buộc khi từ chối)" maxLength={1000} />
-              <button className="btn small-btn" type="submit" name="decision" value="approve">Thêm vào thư viện</button>
-              <button className="btn secondary small-btn" type="submit" name="decision" value="reject">Từ chối</button>
+              <button className="btn small" type="submit" name="decision" value="approve">Thêm vào thư viện</button>
+              <button className="btn secondary small" type="submit" name="decision" value="reject">Từ chối</button>
             </form>
           </li>
         ))}
@@ -102,11 +102,11 @@ export default async function AdminIngredientsPage() {
               <input type="hidden" name="id" value={c.id} />
               <label className="small">Tên <input name="name_vi" defaultValue={c.name_vi} maxLength={120} /></label>
               <label className="small">INCI <input name="inci" placeholder="Tên INCI đã đối chiếu" maxLength={200} /></label>
-              <button className="btn small-btn" type="submit" name="action" value="approve">Duyệt vào thư viện</button>
+              <button className="btn small" type="submit" name="action" value="approve">Duyệt vào thư viện</button>
               <label className="small">Gộp vào <input name="merge_into" list="lib-ings" placeholder="ing_…" pattern="ing_[a-z0-9_]+" className="input-l" /></label>
-              <button className="btn secondary small-btn" type="submit" name="action" value="merge">Gộp</button>
+              <button className="btn secondary small" type="submit" name="action" value="merge">Gộp vào chất này</button>
               <input name="note" placeholder="Ghi chú (bắt buộc khi từ chối)" maxLength={1000} />
-              <button className="btn secondary small-btn" type="submit" name="action" value="reject">Từ chối</button>
+              <button className="btn secondary small" type="submit" name="action" value="reject">Từ chối</button>
             </form>
           </li>
         ))}
@@ -128,8 +128,8 @@ export default async function AdminIngredientsPage() {
               <input type="hidden" name="id" value={s.id} />
               <input type="hidden" name="back" value="admin" />
               <input name="note" placeholder="Lý do (bắt buộc khi ẩn)" maxLength={500} />
-              <button className="btn small-btn" type="submit" name="status" value="visible">Duyệt</button>
-              <button className="btn secondary small-btn" type="submit" name="status" value="hidden">Ẩn</button>
+              <button className="btn small" type="submit" name="status" value="visible">Duyệt</button>
+              <button className="btn secondary small" type="submit" name="status" value="hidden">Ẩn</button>
             </form>
           </li>
         ))}

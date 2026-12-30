@@ -16,9 +16,9 @@ export default function CopyText({ text }: { text: string }) {
     }
   }
   return (
-    <button type="button" className="copy-text" onClick={copy} aria-label={`Chép ${text}`}>
+    <button type="button" className="copy-text" onClick={copy} aria-label={`Sao chép ${text}`}>
       {text} <Icon name={copied ? 'check_circle' : 'content_copy'} />
-      <span className="sr-only" role="status">{copied ? 'Đã chép' : ''}</span>
+      <span className="sr-only" role="status">{copied ? 'Đã sao chép' : ''}</span>
     </button>
   )
 }

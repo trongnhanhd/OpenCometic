@@ -195,7 +195,7 @@ export default function LeadForm({ segment: first, preset, cards, account }: Pro
                 if (!problem) joined(wait)
                 return problem
               }} resend={() => resendCode(wait.email, wait.name)} onDone={open} />
-              <button type="button" className="link-btn small" onClick={() => go(last)}>Sai email? Sửa lại</button>
+              <button type="button" className="small link-btn" onClick={() => go(last)}>Sai email? Sửa lại</button>
             </>
           )}
         </div>
@@ -207,8 +207,8 @@ export default function LeadForm({ segment: first, preset, cards, account }: Pro
           <label className="field"><span>{account ? 'Email' : maker ? 'Email để nhận mã đăng nhập' : 'Email để nhận mã xem công thức'}</span>
             <input name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={254} value={form.email} onChange={set('email')} readOnly={!!account} aria-invalid={bad?.field === 'email'} />{err('email')}
           </label>
-          {hint && <button type="button" className="link-btn small" onClick={() => setForm((f) => ({ ...f, email: hint }))}>Có phải là {hint}? Bấm để sửa</button>}
-          {asks && <label className="field"><span>Số Zalo để chúng tôi nhắn lại</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} value={form.phone} onChange={set('phone')} aria-invalid={bad?.field === 'phone'} />{err('phone')}</label>}
+          {hint && <button type="button" className="small link-btn" onClick={() => setForm((f) => ({ ...f, email: hint }))}>Có phải là {hint}? Bấm để sửa</button>}
+          {asks && <label className="field"><span>Số Zalo để OpenCosmetic nhắn lại</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} value={form.phone} onChange={set('phone')} aria-invalid={bad?.field === 'phone'} />{err('phone')}</label>}
           {/* Ô đánh dấu chứ không phải ô chữ: trình duyệt hay tự điền chữ vào ô ẩn, làm khách thật bị chặn nhầm */}
           <input ref={trap} type="checkbox" name="them" className="cp-trap" tabIndex={-1} aria-hidden="true" />
           <label className="check-line cp-agree"><input type="checkbox" name="save" checked={form.save} onChange={set('save')} /> <span>{say?.save}</span></label>
@@ -216,7 +216,7 @@ export default function LeadForm({ segment: first, preset, cards, account }: Pro
           {asks && <label className="check-line cp-agree"><input type="checkbox" name="contact" checked={form.contact} onChange={set('contact')} /> <span>{say?.contact}</span></label>}
           {err('contact')}
           {bad && !bad.field && <p className="error small m-0" role="alert">{bad.error}</p>}
-          <button className="btn pill cp-send" type="submit" disabled={busy}>{busy ? (account ? 'Đang mở…' : 'Đang gửi mã…') : maker ? 'Gửi đăng ký' : 'Xem công thức'}</button>
+          <button className="btn cp-send" type="submit" disabled={busy}>{busy ? (account ? 'Đang mở…' : 'Đang gửi mã…') : maker ? 'Gửi đăng ký' : 'Xem công thức'}</button>
           <p className="tiny muted m-0">{!account && 'Bước sau: nhập mã số gửi tới email này. '}Miễn phí, không cần thẻ. Bạn xoá thông tin bất cứ lúc nào. <a href="/privacy" target="_blank">Chính sách quyền riêng tư</a></p>
         </form>
       )}

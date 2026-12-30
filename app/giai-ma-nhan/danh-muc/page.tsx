@@ -124,8 +124,8 @@ export default async function InciCatalogPage({ searchParams }: { searchParams: 
       <form method="get" action="/giai-ma-nhan/danh-muc#danh-sach" className="filter-panel card">
         <div className="row wrap-row">
           <AutoSubmitSearch className="search-pill" name="q" value={q} placeholder="Tìm tên INCI hoặc tên tiếng Việt, ví dụ niacinamide, rau má" aria-label="Tìm chất" />
-          <button className="btn pill" type="submit"><Icon name="search" /> Tìm</button>
-          {(q || letter) && <Link className="btn secondary pill" href="/giai-ma-nhan/danh-muc">Xoá lọc</Link>}
+          <button className="btn" type="submit"><Icon name="search" /> Tìm</button>
+          {(q || letter) && <Link className="btn secondary" href="/giai-ma-nhan/danh-muc">Xoá lọc</Link>}
         </div>
         <TabStrip className="chips letter-chips" label="Lọc theo chữ cái đầu" current={q ? 'q' : letter ?? ''}>
           <Link className={`chip${!letter && !q ? ' active' : ''}`} aria-current={!letter && !q ? 'page' : undefined} href={href({})}>Tất cả</Link>

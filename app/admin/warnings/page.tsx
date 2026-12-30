@@ -101,7 +101,7 @@ export default async function AdminWarningsPage({ searchParams }: { searchParams
         <AutoSubmitSelect name="muc" defaultValue={muc} aria-label="Mức độ">
           <option value="">Mọi mức độ</option>{Object.entries(SEVERITY).map(([k, t]) => <option key={k} value={k}>{t}</option>)}
         </AutoSubmitSelect>
-        <button className="btn secondary small pill" type="submit"><Icon name="search" /> Tìm</button>
+        <button className="btn secondary small" type="submit"><Icon name="search" /> Tìm</button>
       </form>
       {rows.length === 0
         ? <p className="empty-state">{q || muc ? 'Không có cảnh báo nào khớp.' : 'Không có cảnh báo nào trong nhóm này.'}{(q || muc) && <> <Link href={href({ q: '', muc: '' })}>Bỏ lọc</Link></>}</p>

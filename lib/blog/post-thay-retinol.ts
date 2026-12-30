@@ -48,7 +48,7 @@ Chất này hỏng nhanh khi gặp sáng và không khí. Hãng dùng dạng b�
 
 ## Quy định mới về retinol
 
-EU đã giới hạn retinol, retinyl acetate và retinyl palmitate ở [0,3% cho sản phẩm mặt, 0,05% cho sữa dưỡng thể](https://www.personalcareinsights.com/news/retinol-limits-eu-cosmetics.html). Sản phẩm mới phải theo từ 1/11/2025, hàng cũ có hạn tới 1/5/2027. Bakuchiol không nằm trong giới hạn này. ASEAN chưa áp dụng mức tương tự, nhưng chúng tôi khuyên người tự pha lấy 0,3% làm trần.
+EU đã giới hạn retinol, retinyl acetate và retinyl palmitate ở [0,3% cho sản phẩm mặt, 0,05% cho sữa dưỡng thể](https://www.personalcareinsights.com/news/retinol-limits-eu-cosmetics.html). Sản phẩm mới phải theo từ 1/11/2025, hàng cũ có hạn tới 1/5/2027. Bakuchiol không nằm trong giới hạn này. ASEAN chưa áp dụng mức tương tự, nhưng OpenCosmetic khuyên người tự pha lấy 0,3% làm trần.
 
 ## Chọn chất theo da của bạn
 

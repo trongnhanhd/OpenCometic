@@ -18,7 +18,7 @@ export default function EditorChecks({ list, onAct }: { list: Criterion[]; onAct
           <Icon name={MARK[c.state].icon} label={MARK[c.state].label} />
           <div>
             <span>{c.text}</span>
-            {c.todo.map((t) => <button key={t.text} type="button" className="link-btn small" onClick={() => onAct(t.act)}>{t.text}</button>)}
+            {c.todo.map((t) => <button key={t.text} type="button" className="small link-btn" onClick={() => onAct(t.act)}>{t.text}</button>)}
           </div>
         </li>
       ))}

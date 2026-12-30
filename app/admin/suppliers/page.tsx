@@ -56,8 +56,8 @@ export default async function AdminSuppliersPage() {
               <form action={reviewClaim} className="row-actions">
                 <input type="hidden" name="id" value={c.id} />
                 <input name="note" maxLength={1000} placeholder="Ghi chú (bắt buộc khi từ chối)" />
-                <button className="btn small-btn" type="submit" name="decision" value="approve">Duyệt liên kết</button>
-                <button className="btn secondary small-btn" type="submit" name="decision" value="reject">Từ chối</button>
+                <button className="btn small" type="submit" name="decision" value="approve">Duyệt liên kết</button>
+                <button className="btn secondary small" type="submit" name="decision" value="reject">Từ chối</button>
               </form>
             </li>
           ))}
@@ -79,8 +79,8 @@ export default async function AdminSuppliersPage() {
             <form action={moderateSupplier} className="row-actions">
               <input type="hidden" name="id" value={s.id} />
               <input name="note" maxLength={1000} placeholder="Lý do (bắt buộc khi ẩn)" />
-              <button className="btn small-btn" type="submit" name="status" value="visible">Duyệt</button>
-              <button className="btn secondary small-btn" type="submit" name="status" value="hidden">Ẩn</button>
+              <button className="btn small" type="submit" name="status" value="visible">Duyệt</button>
+              <button className="btn secondary small" type="submit" name="status" value="hidden">Ẩn</button>
             </form>
           </li>
         ))}

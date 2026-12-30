@@ -45,7 +45,7 @@ export default async function MyEquipmentPage() {
       <header className="page-head">
         <div className="head-row">
           <h1 className="m-0">Bộ dụng cụ của tôi</h1>
-          <a className="btn pill" href="#them-dung-cu"><Icon name="add_circle" /> Thêm dụng cụ</a>
+          <a className="btn secondary" href="#them-dung-cu"><Icon name="add_circle" /> Thêm dụng cụ</a>
         </div>
         <p className="lead">Đánh dấu dụng cụ đang có để biết công thức nào làm được ngay; chỉ bạn thấy danh sách này.</p>
       </header>
@@ -58,8 +58,8 @@ export default async function MyEquipmentPage() {
             label="Gõ hoặc dán tên dụng cụ, mỗi dòng một tên hoặc cách nhau bằng dấu phẩy. Tên có trong danh mục sẽ được đánh dấu; tên khác lưu là dụng cụ tự thêm."
             placeholder={'Cân điện tử, nhiệt kế\nKhuôn silicon, máy đánh trứng mini'} />
           <div className="row wrap-row">
-            <button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào bộ dụng cụ</button>
-            <Link className="btn secondary pill small-btn" href="/equipment"><Icon name="handyman" /> Chọn từ Dụng cụ và thao tác</Link>
+            <button className="btn secondary small" type="submit"><Icon name="add_circle" /> Thêm vào bộ dụng cụ</button>
+            <Link className="btn secondary small" href="/equipment"><Icon name="handyman" /> Chọn từ Dụng cụ và thao tác</Link>
           </div>
         </form>
         {custom.length > 0 && (
@@ -71,7 +71,7 @@ export default async function MyEquipmentPage() {
                   {c.name}
                   <form action={deleteCustomEquipment} className="inline-form">
                     <input type="hidden" name="id" value={c.id} />
-                    <button className="icon-btn tiny-btn" type="submit" aria-label={`Xoá ${c.name}`}>×</button>
+                    <button className="icon-btn tiny-btn" type="submit" aria-label={`Xoá ${c.name}`}><Icon name="close" /></button>
                   </form>
                 </li>
               ))}

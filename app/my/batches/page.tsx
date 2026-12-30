@@ -68,7 +68,7 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
       <header className="page-head">
         <div className="head-row">
           <h1 className="m-0">Nhật ký mẻ</h1>
-          <a className="btn pill" href="#them-me"><Icon name="add_circle" /> Thêm mẻ</a>
+          <a className="btn secondary" href="#them-me"><Icon name="add_circle" /> Thêm mẻ</a>
         </div>
         <p className="lead">Ghi lại mẻ sau 1, 4 và 12 tuần: có tách lớp, đổi mùi, đổi màu, mốc không và pH bao nhiêu.</p>
       </header>
@@ -79,7 +79,7 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
           <div>
             <strong>“{want.title_vi}” chưa có mẻ để theo dõi</strong>
             <p className="small m-0">Làm một mẻ thì trang tự hẹn ngày kiểm tra. Đã làm rồi thì ghi mẻ vào ô bên dưới, công thức đã điền sẵn.</p>
-            <div className="row mt-s"><Link className="btn small pill" href={`/recipes/${want.slug}/make`}>Làm từng bước</Link></div>
+            <div className="row mt-s"><Link className="btn small" href={`/recipes/${want.slug}/make`}>Làm từng bước</Link></div>
           </div>
         </div>
       )}
@@ -110,8 +110,8 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
             <label className="field grow"><span>Ghi chú</span><input name="note" maxLength={2000} placeholder="Đổi gì so với công thức, cảm nhận ban đầu…" /></label>
           </div>
           <div className="row wrap-row">
-            <button className="btn pill small-btn" type="submit"><Icon name="add_circle" /> Thêm vào nhật ký</button>
-            <Link className="btn secondary pill small-btn" href="/"><Icon name="search" /> Tìm trong Thư viện công thức</Link>
+            <button className="btn small" type="submit"><Icon name="add_circle" /> Thêm vào nhật ký</button>
+            <Link className="btn secondary small" href="/"><Icon name="search" /> Tìm trong Thư viện công thức</Link>
           </div>
         </form>
         <p className="tiny muted m-0">
@@ -184,7 +184,7 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
                     <label className="check-chip"><input type="checkbox" name="smell_changed" /><span>Đổi mùi</span></label>
                     <label className="check-chip"><input type="checkbox" name="color_changed" /><span>Đổi màu</span></label>
                     <label className="check-chip"><input type="checkbox" name="mold" /><span>Có mốc</span></label>
-                    <button className="btn pill small-btn" type="submit">Lưu</button>
+                    <button className="btn small" type="submit">Lưu kết quả</button>
                   </div>
                 </form>
                 <p className="muted small batch-meta">Ghi lại cùng tuần sẽ thay bản cũ. Thấy nấm mốc thì bỏ sản phẩm, không dùng tiếp.</p>

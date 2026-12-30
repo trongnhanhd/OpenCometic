@@ -93,7 +93,7 @@ export default async function PartnerProgramPage({ searchParams }: { searchParam
                       <p className="small m-0">Mã xác minh: <code className="mono">{c.verify_code}</code>. Đặt mã này lên {c.supplier?.url ? host(c.supplier.url) : 'website hoặc trang bán hàng'} để ban quản trị kiểm tra.</p>
                       <form action={withdrawClaim} className="row-actions">
                         <input type="hidden" name="id" value={c.id} />
-                        <button className="btn secondary pill small-btn" type="submit">Rút yêu cầu</button>
+                        <button className="btn secondary small" type="submit">Rút yêu cầu</button>
                       </form>
                     </>
                   )}
@@ -125,7 +125,7 @@ export default async function PartnerProgramPage({ searchParams }: { searchParam
           ) : !isPremium ? (
             <>
               <p className="small">Liên kết cửa hàng dành cho thành viên gói Pro.</p>
-              <Link className="btn pill block" href="/nang-cap#goi">Nâng cấp Pro</Link>
+              <Link className="btn block" href="/nang-cap#goi">Nâng cấp Pro</Link>
             </>
           ) : shops.length === 0 ? waiting.length > 0 ? null : (
             <p className="small m-0">Chưa có cửa hàng nào chờ liên kết. <Link href="/suppliers#gui">Gửi cửa hàng của bạn</Link> trước.</p>
@@ -144,7 +144,7 @@ export default async function PartnerProgramPage({ searchParams }: { searchParam
                 <input name="contact" required minLength={5} maxLength={120} placeholder="Email theo tên miền cửa hàng, Zalo hoặc số điện thoại" />
               </label>
               <p className="small muted m-0">Chỉ ban quản trị thấy cách liên hệ này.</p>
-              <button className="btn pill block" type="submit">Gửi yêu cầu</button>
+              <button className="btn block" type="submit">Gửi yêu cầu</button>
             </form>
           )}
         </div>

@@ -29,17 +29,17 @@ const Carrier = ({ o, button }: { o: KitRequest; button: string }) => (
       </select>
     </label>
     <label className="field"><span>Mã vận đơn</span><input name="tracking_code" maxLength={80} autoComplete="off" defaultValue={o.tracking_code ?? ''} placeholder={`Bỏ trống nếu ${SELF_SHIP.toLowerCase()}`} /></label>
-    <button className="btn pill small-btn" type="submit"><Icon name="local_shipping" /> {button}</button>
+    <button className="btn small" type="submit"><Icon name="local_shipping" /> {button}</button>
   </div>
 )
 
 /** Các bước xử lý của người bán: nhận đơn, đóng gói, giao cho đơn vị vận chuyển */
 function SellerSteps({ o, back }: { o: KitRequest; back: string }) {
   const key = <><input type="hidden" name="id" value={o.id} /><input type="hidden" name="back" value={back} /></>
-  const slip = <Link className="btn secondary pill small-btn" href={`/cua-toi/don-hang/phieu?don=${o.id}`} target="_blank"><Icon name="print" /> In phiếu cân nguyên liệu</Link>
+  const slip = <Link className="btn secondary small" href={`/cua-toi/don-hang/phieu?don=${o.id}`} target="_blank"><Icon name="print" /> In phiếu cân nguyên liệu</Link>
   const decline = (
     <ConfirmForm action={sellerUpdateOrder} ask={{ title: `Từ chối đơn #${o.id}?`, text: o.payment === 'transfer' ? 'Người mua được báo ngay. Nếu khách đã chuyển khoản, bạn cần tự hoàn tiền.' : 'Người mua được báo ngay.', yes: 'Từ chối đơn', danger: true }}>
-      {key}<button className="btn secondary pill small-btn danger-btn" type="submit" name="status" value="declined">Từ chối</button>
+      {key}<button className="btn secondary danger small" type="submit" name="status" value="declined">Từ chối</button>
     </ConfirmForm>
   )
   if (o.status === 'pending')
@@ -51,7 +51,7 @@ function SellerSteps({ o, back }: { o: KitRequest; back: string }) {
             <input name="seller_reply" maxLength={500} defaultValue={o.seller_reply ?? ''} placeholder={o.payment === 'transfer' ? 'Số tài khoản, nội dung chuyển khoản, ngày gửi' : 'Ngày gửi dự kiến'} />
           </label>
         </form>
-        <div className="row-actions"><button className="btn pill small-btn" type="submit" form={`nhan-${o.id}`} name="status" value="accepted"><Icon name="check_circle" /> Nhận đơn</button>{slip}{decline}</div>
+        <div className="row-actions"><button className="btn small" type="submit" form={`nhan-${o.id}`} name="status" value="accepted"><Icon name="check_circle" /> Nhận đơn</button>{slip}{decline}</div>
       </>
     )
   if (o.status === 'accepted')
@@ -61,7 +61,7 @@ function SellerSteps({ o, back }: { o: KitRequest; back: string }) {
           <form action={shipOrder} className="stack">{key}<p className="small m-0"><Icon name="inventory_2" /> Đã đóng gói lúc {fmtTime(o.packed_at)}</p><Carrier o={o} button="Chuyển sang Đang giao hàng" /></form>
         )}
         <div className="row-actions">
-          {!o.packed_at && <form action={packOrder}>{key}<button className="btn pill small-btn" type="submit"><Icon name="inventory_2" /> Xác nhận đã đóng gói</button></form>}
+          {!o.packed_at && <form action={packOrder}>{key}<button className="btn small" type="submit"><Icon name="inventory_2" /> Xác nhận đã đóng gói</button></form>}
           {slip}{decline}
         </div>
       </>
@@ -71,10 +71,10 @@ function SellerSteps({ o, back }: { o: KitRequest; back: string }) {
     <>
       <div className="row-actions">
         {o.shipped_at && daysSince(o.shipped_at) >= SELLER_CLOSE_DAYS && (
-          <form action={sellerUpdateOrder}>{key}<button className="btn pill small-btn" type="submit" name="status" value="received"><Icon name="check_circle" /> Đã giao xong</button></form>
+          <form action={sellerUpdateOrder}>{key}<button className="btn small" type="submit" name="status" value="received"><Icon name="check_circle" /> Đã giao xong</button></form>
         )}
         <ConfirmForm action={sellerUpdateOrder} ask={{ title: `Ghi hoàn hàng đơn #${o.id}?`, text: 'Dùng khi khách không nhận hàng. Hoa hồng tiếp thị chưa trả của đơn này sẽ bị huỷ.', yes: 'Ghi hoàn hàng', danger: true }}>
-          {key}<button className="btn secondary pill small-btn" type="submit" name="status" value="returned">Khách không nhận, hoàn hàng</button>
+          {key}<button className="btn secondary small" type="submit" name="status" value="returned">Khách không nhận, hoàn hàng</button>
         </ConfirmForm>
       </div>
       <details className="order-more"><summary className="small">Sửa mã vận đơn</summary><form action={shipOrder} className="stack">{key}<Carrier o={o} button="Lưu vận đơn" /></form></details>
@@ -123,20 +123,20 @@ export default function KitOrderCard({ o, role, kit, provName, back, trust, feed
         <div className="row-actions">
           {o.status === 'pending' && (
             <ConfirmForm action={buyerUpdateOrder} ask={{ title: `Huỷ đơn #${o.id}?`, text: 'Người bán chưa nhận đơn nên bạn huỷ được ngay.', yes: 'Huỷ đơn', danger: true }}>
-              {key}<button className="btn secondary pill small-btn danger-btn" type="submit" name="status" value="withdrawn">Huỷ đơn</button>
+              {key}<button className="btn secondary danger small" type="submit" name="status" value="withdrawn">Huỷ đơn</button>
             </ConfirmForm>
           )}
           {o.status === 'shipped' && (
             <ConfirmForm action={buyerUpdateOrder} ask={{ title: 'Bạn đã nhận được hàng?', text: 'Đơn sẽ chuyển sang Hoàn thành. Có vấn đề thì bạn vẫn khiếu nại được trong 14 ngày.', yes: 'Đã nhận được hàng' }}>
-              {key}<button className="btn pill small-btn" type="submit" name="status" value="received"><Icon name="check_circle" /> Đã nhận được hàng</button>
+              {key}<button className="btn small" type="submit" name="status" value="received"><Icon name="check_circle" /> Đã nhận được hàng</button>
             </ConfirmForm>
           )}
-          {o.status === 'received' && kit.recipe && <Link className="btn pill small-btn" href={`/recipes/${kit.recipe.slug}/make?batch=${Number(kit.batch_g)}`}><Icon name="science" /> Vào chế độ pha chế từng bước</Link>}
+          {o.status === 'received' && kit.recipe && <Link className="btn small" href={`/recipes/${kit.recipe.slug}/make?batch=${Number(kit.batch_g)}`}><Icon name="science" /> Vào chế độ pha chế từng bước</Link>}
         </div>
       )}
 
       {(stepAt >= 2 || o.status === 'returned') && (
-        <details className="order-more"><summary className="btn secondary pill small-btn">{feedback ? 'Sửa đánh giá' : role === 'buyer' ? 'Đánh giá Bộ Kit' : 'Đánh giá người mua'}</summary>
+        <details className="order-more"><summary className="btn secondary small">{feedback ? 'Sửa đánh giá' : role === 'buyer' ? 'Đánh giá Bộ Kit' : 'Đánh giá người mua'}</summary>
           <FeedbackForm kind="kit" refId={kit.id} toUser={other.id} toName={other.name} back={back} existing={feedback} />
         </details>
       )}

@@ -31,7 +31,7 @@ export default function FixReview({ before, after, note, at, onUndo, onMore }: {
         <thead><tr><th scope="col">Kiểm tra lại</th><th scope="col">Trước</th><th scope="col">Sau</th></tr></thead>
         <tbody>
           {r.rows.map((x) => (
-            <tr key={x.label}><th scope="row">{x.label}</th><td>{x.from}</td><td className={x.tone === 'good' ? 'ok-text' : x.tone === 'bad' ? 'warn-text' : undefined}>{x.tone === 'good' ? '✓ ' : x.tone === 'bad' ? '▼ ' : ''}<strong>{x.to}</strong></td></tr>
+            <tr key={x.label}><th scope="row">{x.label}</th><td>{x.from}</td><td className={x.tone === 'good' ? 'ok-text' : x.tone === 'bad' ? 'warn-text' : undefined}>{x.tone === 'good' ? <><Icon name="check" label="tốt hơn" /> </> : x.tone === 'bad' ? <><Icon name="arrow_downward" label="kém hơn" /> </> : null}<strong>{x.to}</strong></td></tr>
           ))}
         </tbody>
       </table>
@@ -41,7 +41,7 @@ export default function FixReview({ before, after, note, at, onUndo, onMore }: {
       <div className="fix-acts">
         {(r.left.length > 0 || r.fresh.some((x) => !x.key.startsWith('kt:'))) && more('warnings', at === 'warnings' ? 'Sửa tiếp' : 'Sửa ở Cảnh báo và gợi ý')}
         {(r.tech.length > 0 || r.fresh.some((x) => x.key.startsWith('kt:'))) && more('tech', at === 'tech' ? 'Sửa tiếp' : 'Sửa ở Kỹ thuật & Bảo quản')}
-        <button type="button" className="btn small secondary" onClick={onUndo}>Hoàn tác</button>
+        <button type="button" className="btn secondary small" onClick={onUndo}>Hoàn tác</button>
       </div>
     </div>
   )

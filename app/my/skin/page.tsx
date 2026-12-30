@@ -91,9 +91,9 @@ export default async function SkinProfiles() {
             </span>
           </summary>
           <div className="row wrap-row skin-go">
-            <Link className="btn pill small-btn" href={`/skin-match?hs=${p.id}`}><Icon name="biotech" /> Nguyên liệu và công thức hợp</Link>
-            <Link className="btn secondary pill small-btn" href={`/skin-match?hs=${p.id}#khung`}><Icon name="science" /> Khung công thức gợi ý</Link>
-            <Link className="btn secondary pill small-btn" href={`/lab?hs=${p.id}`}><Icon name="blender" /> Pha thử</Link>
+            <Link className="btn small" href={`/skin-match?hs=${p.id}`}><Icon name="biotech" /> Nguyên liệu và công thức hợp</Link>
+            <Link className="btn secondary small" href={`/skin-match?hs=${p.id}#khung`}><Icon name="science" /> Khung công thức gợi ý</Link>
+            <Link className="btn secondary small" href={`/lab?hs=${p.id}`}><Icon name="blender" /> Pha thử</Link>
           </div>
           <dl className="kv skin-kv">
             <dt>Chất cần tránh</dt><dd>{avoidCodes(p).map((c) => AVOID[c]?.label ?? c).join(', ') || 'Không'}</dd>
@@ -115,11 +115,11 @@ export default async function SkinProfiles() {
             />
           </div>
           <div className="row-actions skin-actions">
-            {isPremium && <Link className="btn pill small-btn" href={`/?tab=pro&dat=1&hs=${p.id}#dat-thiet-ke`}><Icon name="auto_awesome" /> Đặt thiết kế với hồ sơ này</Link>}
+            {isPremium && <Link className="btn small" href={`/?tab=pro&dat=1&hs=${p.id}#dat-thiet-ke`}><Icon name="auto_awesome" /> Đặt thiết kế với hồ sơ này</Link>}
             {!p.is_default && (
-              <form action={setDefaultSkinProfile}><input type="hidden" name="id" value={p.id} /><button className="btn pill secondary small-btn" type="submit">Đặt làm mặc định</button></form>
+              <form action={setDefaultSkinProfile}><input type="hidden" name="id" value={p.id} /><button className="btn secondary small" type="submit">Đặt làm mặc định</button></form>
             )}
-            <form action={deleteSkinProfile}><input type="hidden" name="id" value={p.id} /><button className="btn pill secondary small-btn danger-btn" type="submit"><Icon name="delete" /> Xoá hồ sơ</button></form>
+            <form action={deleteSkinProfile}><input type="hidden" name="id" value={p.id} /><button className="btn secondary danger small" type="submit"><Icon name="delete" /> Xoá hồ sơ</button></form>
           </div>
           <details className="skin-edit">
           <summary><Icon name="edit" /> Sửa hồ sơ</summary>
@@ -131,7 +131,7 @@ export default async function SkinProfiles() {
               <SkinProfileFields p={p} withPreferences />
               <Notes p={p} />
             </fieldset>
-            <div><button className="btn pill" type="submit">Lưu thay đổi</button></div>
+            <div><button className="btn" type="submit">Lưu thay đổi</button></div>
           </form>
           </details>
         </details>
@@ -149,7 +149,7 @@ export default async function SkinProfiles() {
             <Notes />
             {list.length > 0 && <label><input type="checkbox" name="is_default" /> Đặt làm hồ sơ mặc định</label>}
           </fieldset>
-          <div><button className="btn pill" type="submit">Lưu hồ sơ</button></div>
+          <div><button className="btn" type="submit">Lưu hồ sơ</button></div>
         </form>
         </details>
       ) : (
@@ -160,7 +160,7 @@ export default async function SkinProfiles() {
             <>
               <strong>Bạn đã lưu đủ {PLAN_CAPS.skin.free} hồ sơ da của gói Miễn phí.</strong>
               <p className="small">Nâng cấp Pro để lưu tới 10 hồ sơ, dùng cho da mặt, da đầu hoặc cho người thân, và đặt công thức độc quyền theo từng hồ sơ.</p>
-              <Link className="btn pill" href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">Nâng cấp Pro</Link>
+              <Link className="btn" href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">Nâng cấp Pro</Link>
             </>
           )}
         </div>

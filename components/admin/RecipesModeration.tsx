@@ -189,8 +189,8 @@ export default function RecipesModeration({ cards, first, confirms, quickNotes }
               <textarea id="mod-note" ref={noteBox} rows={3} maxLength={NOTE_MAX} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Cần sửa gì, vì sao"
                 onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && note.trim()) { e.preventDefault(); decide('rejected') } else if (e.key === 'Escape') setRejecting(false) }} />
               <div className="mod-btns">
-                <button type="button" className="btn secondary pill" onClick={() => setRejecting(false)}>Thôi</button>
-                <button type="submit" className="btn pill danger" disabled={busy || !note.trim() || typeof detail !== 'object'}>{busy ? 'Đang gửi…' : 'Trả về cho tác giả'}</button>
+                <button type="button" className="btn secondary" onClick={() => setRejecting(false)}>Thôi</button>
+                <button type="submit" className="btn danger" disabled={busy || !note.trim() || typeof detail !== 'object'}>{busy ? 'Đang gửi…' : 'Trả về cho tác giả'}</button>
               </div>
             </form>
           ) : (
@@ -207,8 +207,8 @@ export default function RecipesModeration({ cards, first, confirms, quickNotes }
                 </label>
               ))}
               <div className="mod-btns">
-                <button type="button" className="btn secondary pill" disabled={busy} onClick={openReject}>Yêu cầu chỉnh sửa / Từ chối</button>
-                <button type="button" ref={approveBtn} className="btn pill" disabled={busy || cur.hard || missing.length > 0 || typeof detail !== 'object'} onClick={() => decide('published')}>{busy ? 'Đang đăng…' : 'Duyệt xuất bản'}</button>
+                <button type="button" className="btn secondary" disabled={busy} onClick={openReject}>Yêu cầu chỉnh sửa / Từ chối</button>
+                <button type="button" ref={approveBtn} className="btn" disabled={busy || cur.hard || missing.length > 0 || typeof detail !== 'object'} onClick={() => decide('published')}>{busy ? 'Đang đăng…' : 'Duyệt xuất bản'}</button>
               </div>
             </>
           )}

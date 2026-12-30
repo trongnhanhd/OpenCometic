@@ -17,7 +17,7 @@ export default async function StopEmailsPage({ searchParams }: { searchParams: P
         {t ? (
           <>
             <p className="m-0">Bạn sẽ không nhận email nhắc hoa hồng, khiếu nại và hạn gói Business nữa. Nhắc trong trang vẫn hiện khi bạn đăng nhập.</p>
-            <form action={stopEmails}><input type="hidden" name="t" value={t} /><button className="btn pill" type="submit">Tắt thư nhắc</button></form>
+            <form action={stopEmails}><input type="hidden" name="t" value={t} /><button className="btn" type="submit">Tắt thư nhắc</button></form>
           </>
         ) : <p className="m-0">Bật hoặc tắt thư nhắc ở <Link href="/my/account#thu-nhac">trang Tài khoản</Link>.</p>}
       </div>

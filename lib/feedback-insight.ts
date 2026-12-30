@@ -10,14 +10,15 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { traitsOf, type LabIngredient } from './lab'
+import type { IconName } from '@/components/Icon'
 
 export type FeedbackRecipe = { id: string; slug: string; title: string; verdict: -1 | 0 | 1; items: { id: string; pct: number }[] }
 export type Signal = 'suspect' | 'suspect_weak' | 'ok' | 'mixed'
-export const SIGNAL: Record<Signal, { label: string; icon: string }> = {
-  suspect: { label: 'Nghi ngờ rõ', icon: '✕' },
-  suspect_weak: { label: 'Nghi ngờ yếu', icon: '!' },
-  mixed: { label: 'Lẫn lộn', icon: '~' },
-  ok: { label: 'Có vẻ hợp', icon: '✓' },
+export const SIGNAL: Record<Signal, { label: string; icon: IconName }> = {
+  suspect: { label: 'Nghi ngờ rõ', icon: 'close' },
+  suspect_weak: { label: 'Nghi ngờ yếu', icon: 'priority_high' },
+  mixed: { label: 'Lẫn lộn', icon: 'balance' },
+  ok: { label: 'Có vẻ hợp', icon: 'check' },
 }
 
 export type IngSignal = {

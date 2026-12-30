@@ -50,7 +50,7 @@ Mỹ phẩm bôi ngoài không vô trùng. Đưa nó qua da bằng kim là việ
 
 ## Có nên tự pha với exosome không
 
-Chúng tôi khuyên chưa nên, vì ba lý do:
+OpenCosmetic khuyên chưa nên, vì ba lý do:
 
 1. **Dễ hỏng.** Túi bọc bằng chất béo vỡ khi gặp nhiệt, cồn, chất hoạt động bề mặt. Bạn không có cách nào kiểm tra tại nhà.
 2. **Khó biết mình mua gì.** Phiếu kiểm nghiệm tốt phải ghi số hạt và kích thước hạt. Đa số lọ bán lẻ không có.

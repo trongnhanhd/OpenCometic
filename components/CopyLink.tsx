@@ -6,7 +6,7 @@ import { useState } from 'react'
 export default function CopyLink({ url, label, text = 'Sao chép' }: { url: string; label: string; /** chữ trên nút */ text?: string }) {
   const [done, setDone] = useState(false)
   return (
-    <button type="button" className="btn secondary pill small-btn" aria-label={label}
+    <button type="button" className="btn secondary small" aria-label={label}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(url)
@@ -16,7 +16,7 @@ export default function CopyLink({ url, label, text = 'Sao chép' }: { url: stri
         setDone(true)
         setTimeout(() => setDone(false), 2000)
       }}>
-      {done ? 'Đã chép' : text}
+      {done ? 'Đã sao chép' : text}
     </button>
   )
 }

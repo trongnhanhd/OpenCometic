@@ -106,7 +106,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
                       : { title: 'Chúc mừng, gói Pro đã kích hoạt!', text: 'Mọi công cụ Pro đã mở cho tài khoản của bạn.', href: '/lab', action: 'Mở tính năng Pro ngay' }} />
                   <ConfirmForm action={cancelPremiumOrder} ask={{ title: `Huỷ đơn ${showCode(o.payment_code)}?`, text: 'Nếu bạn đã chuyển khoản, đừng huỷ. Hãy gửi ảnh biên lai trong hộp thanh toán.', yes: 'Huỷ đơn', danger: true }}>
                     <input type="hidden" name="id" value={o.id} />
-                    <button className="btn secondary pill small-btn danger-btn" type="submit">Huỷ đơn</button>
+                    <button className="btn secondary danger small" type="submit">Huỷ đơn</button>
                   </ConfirmForm>
                 </div>
               </div>
@@ -132,7 +132,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
             <label className="field"><span className="sr-only">Mã giảm giá hoặc mã giới thiệu</span>
               <input name="ma" defaultValue={code} maxLength={24} autoComplete="off" autoCapitalize="characters" placeholder="Nhập mã" />
             </label>
-            <button className="btn secondary pill" type="submit">Áp dụng</button>
+            <button className="btn secondary" type="submit">Áp dụng</button>
             {code && <Link className="small" href="/nang-cap#goi">Bỏ mã</Link>}
           </form>
           {raw && !code && <p className="error" role="alert">Mã gồm 4 đến 20 chữ không dấu hoặc số.</p>}
@@ -142,7 +142,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
       </section>
 
       <details id="so-sanh" className="plan-section plan-compare">
-        <summary><span className="btn secondary pill">So sánh chi tiết ba gói</span></summary>
+        <summary className="btn secondary">So sánh chi tiết ba gói</summary>
         <PlanTable />
       </details>
 

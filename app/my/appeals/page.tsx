@@ -51,7 +51,7 @@ export default async function MyAppealsPage() {
                     <input type="hidden" name="entity_type" value={i.entity_type} />
                     <input type="hidden" name="entity_id" value={i.entity_id} />
                     <textarea name="reason" required minLength={20} maxLength={2000} rows={3} placeholder="Vì sao quyết định chưa đúng? Bạn đã sửa gì (nếu có)?" />
-                    <div><button className="btn pill" type="submit">Gửi kháng nghị</button></div>
+                    <div><button className="btn" type="submit">Gửi kháng nghị</button></div>
                   </form>
                 </details>
               )}
@@ -71,7 +71,7 @@ export default async function MyAppealsPage() {
             {a.status === 'open' && (
               <form action={withdrawAppeal}>
                 <input type="hidden" name="id" value={a.id} />
-                <button className="btn secondary pill small-btn" type="submit">Rút kháng nghị</button>
+                <button className="btn secondary small" type="submit">Rút kháng nghị</button>
               </form>
             )}
           </li>

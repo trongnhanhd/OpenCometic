@@ -119,7 +119,7 @@ export default function CostStep({ items, unmatched, offers, onOffer, target, ki
               <li key={x.from.id}>
                 <div className="cost-row">
                   <span>Đổi <strong>{x.from.name}</strong> sang <strong>{x.to.ing.name}</strong>, giảm {vnd(x.save)} cho 100 g</span>
-                  <button type="button" className="btn small secondary pill" onClick={() => onSwap(x)}>Đổi</button>
+                  <button type="button" className="btn secondary small" onClick={() => onSwap(x)}>Đổi</button>
                 </div>
               </li>
             ))}

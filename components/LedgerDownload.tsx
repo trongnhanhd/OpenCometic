@@ -7,7 +7,7 @@ export default function LedgerDownload({ role }: { role: 'cua-hang' | 'tiep-thi'
     <form action="/api/commissions/csv" method="get" className="promo-form">
       <input type="hidden" name="vai" value={role} />
       <label className="field"><span>Tải sổ hoa hồng</span><select name="ky">{periodOptions(new Date()).map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}</select></label>
-      <button className="btn secondary pill" type="submit"><Icon name="download" /> Tải CSV</button>
+      <button className="btn secondary" type="submit"><Icon name="download" /> Tải CSV</button>
     </form>
   )
 }

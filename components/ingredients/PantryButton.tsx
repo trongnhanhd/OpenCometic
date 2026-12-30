@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react'
 import { setPantryItem } from '@/app/my/pantry/actions'
 import Icon from '@/components/Icon'
 
-/** Nút "+ Tủ": đổi ngay khi bấm, ghi vào tủ ở phía sau; lỗi thì trả lại như cũ */
+/** Nút "Vào tủ": đổi ngay khi bấm, ghi vào tủ ở phía sau; lỗi thì trả lại như cũ */
 export default function PantryButton({ id, name, initial }: { id: string; name: string; initial: boolean }) {
   const [on, setOn] = useState(initial)
   // Tủ đổi từ chỗ khác trong trang (nút "Thêm nguyên liệu còn thiếu") thì nút theo dữ liệu mới
@@ -23,10 +23,10 @@ export default function PantryButton({ id, name, initial }: { id: string; name: 
   }
   return (
     <>
-      <button type="button" className={`btn pill small-btn${on ? '' : ' secondary'}`} aria-pressed={on} disabled={busy} onClick={press}
+      <button type="button" className={`btn small${on ? '' : ' secondary'}`} aria-pressed={on} disabled={busy} onClick={press}
         aria-label={on ? `Bỏ ${name} khỏi tủ nguyên liệu` : `Thêm ${name} vào tủ nguyên liệu`}
         title={on ? 'Đang có trong tủ. Bấm để bỏ ra.' : 'Thêm vào tủ nguyên liệu của tôi'}>
-        <Icon name="inventory_2" /> {on ? '✓ Tủ' : '+ Tủ'}
+        <Icon name={on ? 'check' : 'add'} /> {on ? 'Trong tủ' : 'Tủ'}
       </button>
       {error && <span className="small error-text" role="alert">{error}</span>}
     </>

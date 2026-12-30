@@ -138,7 +138,7 @@ export default function BatchCalculator({ slug, phases, defaultBatch, startBatch
       <div className="row no-print formula-actions">
         {editor}
         {tools.main}
-        <a className={editor ? 'btn secondary pill' : 'btn pill'} href={`/recipes/${slug}/mua?g=${size}`}>Đi chợ nguyên liệu</a>
+        <a className={editor ? 'btn secondary' : 'btn'} href={`/recipes/${slug}/mua?g=${size}`}>Đi chợ nguyên liệu</a>
         {tools.buy}
         <div className="icon-tools">
           {tools.save}

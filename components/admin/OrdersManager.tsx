@@ -38,7 +38,7 @@ export default function OrdersManager({ list, filters, active, q, failed, receip
         <Form action="/admin/don-hang" className="promo-form m-0">
           <input type="hidden" name="loai" value={loai} /><input type="hidden" name="tt" value={active} />
           <label className="field"><span>Tìm mã đơn</span><AutoSubmitSearch name="q" value={q} maxLength={40} /></label>
-          <button className="btn secondary pill" type="submit">Tìm</button>
+          <button className="btn secondary" type="submit">Tìm</button>
         </Form>
       </div>
       {failed ? <p className="error">Chưa đọc được đơn. Tải lại trang để thử lại.</p>
@@ -47,7 +47,7 @@ export default function OrdersManager({ list, filters, active, q, failed, receip
         : list.kind === 'plan' ? <PlanOrders orders={list.orders} planName={list.planName} back={back} />
         : (
           <>
-            {active === 'can-dong' && list.orders.length > 1 && <p><Link className="btn secondary pill" href={`/admin/don-hang/phieu?loai=${loai}`} target="_blank"><Icon name="assignment" /> In phiếu của {list.orders.length} đơn này</Link></p>}
+            {active === 'can-dong' && list.orders.length > 1 && <p><Link className="btn secondary" href={`/admin/don-hang/phieu?loai=${loai}`} target="_blank"><Icon name="assignment" /> In phiếu của {list.orders.length} đơn này</Link></p>}
             <ul className="forum-list">
               {list.orders.map((o) => <KitOrderCard key={o.id} order={o} province={list.provinces.get(o.province ?? '') ?? o.province} back={back} open={active === 'can-dong'} makers={list.makers} />)}
             </ul>

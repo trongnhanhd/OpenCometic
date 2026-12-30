@@ -14,7 +14,7 @@ import { toggleEquipmentItem } from '@/app/my/equipment/actions'
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Dụng cụ và Thao tác Pha chế Chuẩn R&D',
-  description: '5 dụng cụ thiết yếu khi tự làm mỹ phẩm và kỹ thuật pha chế theo thứ tự Pha A, B, C: phân tán, gia nhiệt 70–75 °C, nhũ hóa, thêm pha nguội dưới 40 °C, đo pH.',
+  description: '5 dụng cụ thiết yếu khi tự làm mỹ phẩm và kỹ thuật pha chế theo thứ tự Pha A, B, C: phân tán, gia nhiệt 70–75 °C, nhũ hoá, thêm pha nguội dưới 40 °C, đo pH.',
   alternates: { canonical: '/equipment' },
 }
 
@@ -42,9 +42,9 @@ export default async function EquipmentPage() {
       <input type="hidden" name="equipment_id" value={e.id} />
       <input type="hidden" name="op" value={have.has(e.id) ? 'remove' : 'add'} />
       <input type="hidden" name="back" value={`/equipment#${e.id}`} />
-      <button type="submit" className={`btn pill small-btn${have.has(e.id) ? '' : ' secondary'}`}
+      <button type="submit" className={`btn small${have.has(e.id) ? '' : ' secondary'}`}
         aria-label={have.has(e.id) ? `Bỏ ${e.name_vi} khỏi bộ dụng cụ` : `Thêm ${e.name_vi} vào bộ dụng cụ`}>
-        {have.has(e.id) ? '✓ Có trong bộ dụng cụ' : '+ Bộ dụng cụ'}
+        {have.has(e.id) ? <><Icon name="check" /> Có trong bộ dụng cụ</> : <><Icon name="add" /> Thêm vào bộ dụng cụ</>}
       </button>
     </form>
   ) : null
@@ -59,7 +59,7 @@ export default async function EquipmentPage() {
             {missingEssentials.map((e) => <input key={e.id} type="hidden" name="equipment_id" value={e.id} />)}
             <input type="hidden" name="op" value="add" />
             <input type="hidden" name="back" value="/equipment" />
-            <button type="submit" className="btn pill small-btn"><Icon name="add_circle" /> Thêm {missingEssentials.length} dụng cụ còn thiếu vào bộ dụng cụ</button>
+            <button type="submit" className="btn small"><Icon name="add_circle" /> Thêm {missingEssentials.length} dụng cụ còn thiếu vào bộ dụng cụ</button>
           </form>
         )}
         {user && essentials.length > 0 && missingEssentials.length === 0 && <p className="small"><Icon name="check_circle" /> Bạn đã có đủ bộ dụng cụ tối thiểu.</p>}

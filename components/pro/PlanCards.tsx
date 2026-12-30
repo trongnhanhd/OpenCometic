@@ -47,7 +47,7 @@ export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, 
           <div className="plan-cta">
             {free ? <span className="chip mint"><Icon name="check_circle" /> Gói bạn đang dùng</span>
               : loggedIn ? <span className="chip">Đã có trong gói của bạn</span>
-                : <a className="btn secondary pill" href="/login?next=/nang-cap" rel="nofollow" data-login="plan" data-next="/nang-cap">Tạo tài khoản</a>}
+                : <a className="btn secondary" href="/login?next=/nang-cap" rel="nofollow" data-login="plan" data-next="/nang-cap">Tạo tài khoản</a>}
           </div>
           <Points of="free" />
         </div>
@@ -58,13 +58,13 @@ export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, 
           const yearDeal = o?.months === 1 ? planDeal(o, year) : null
           const next = `/nang-cap?${new URLSearchParams({ ...(code ? { ma: code } : {}), ky: String(months) })}#goi`
           const verb = t.until ? 'Gia hạn' : 'Nâng cấp'
-          const btn = `btn pill${t.key === suggest ? '' : ' secondary'}`
+          const btn = `btn${t.key === suggest ? '' : ' secondary'}`
           return (
             <div key={t.key} id={t.key} className={`card plan-card plan-${t.key}${t.key === suggest ? ' pick' : ''}`}>
               {t.key === suggest && <span className="price-flag">Đề xuất</span>}
               {/* Gói thường là nụ sen, Pro là sen nở, Business là cả đầm sen */}
               <span className="plan-flower">{t.key === 'pro' ? <Plant id="hoa-sen" /> : <><Plant id="hoa-sen" /><Plant id="hoa-sen" /><Plant id="nu-sen" /></>}</span>
-              <h3>{PLAN_NAME[t.key]}{t.key === 'pro' && <span aria-hidden="true"> ✦</span>}</h3>
+              <h3>{PLAN_NAME[t.key]}</h3>
               <p className="muted m-0">{PLAN_CARDS[t.key].who}</p>
               {o ? (
                 <div className="plan-price">
@@ -74,7 +74,7 @@ export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, 
                   {o.promo && <span className="plan-save">{o.promo}: giảm {formatVnd(o.list - o.price)}</span>}
                   {o.error && <span className="small muted">{o.error}.</span>}
                   {o.months > 1 ? <span className="small muted">Khoảng {formatVnd(perMonth(o))} mỗi tháng, trả một lần</span>
-                    : yearDeal && <button type="button" className="link-btn small" onClick={() => setMonths(year.months)}>Trả theo {cycleName(year.months)} tiết kiệm {formatVnd(yearDeal.saved)}</button>}
+                    : yearDeal && <button type="button" className="small link-btn" onClick={() => setMonths(year.months)}>Trả theo {cycleName(year.months)} tiết kiệm {formatVnd(yearDeal.saved)}</button>}
                 </div>
               ) : <p className="muted">Gói này chưa bán theo {cycleName(months)}.</p>}
               {t.included ? <div className="plan-cta"><span className="chip">Đã có trong gói của bạn</span></div> : o && (

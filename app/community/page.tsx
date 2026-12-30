@@ -142,7 +142,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
     <>
       <span className="avatar"><Icon name="edit" /></span>
       <span className="ask-field">Đặt câu hỏi về công thức, chia sẻ mẻ thử nghiệm hoặc hỏi đáp quy định mỹ phẩm...</span>
-      <span className="btn pill"><Icon name="add_circle" /> Đăng bài viết</span>
+      <span className="btn"><Icon name="add_circle" /> Đăng bài viết</span>
     </>
   )
 
@@ -242,7 +242,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
                   </span>
                   <span className="post-go">
                     {recipe && <Link className="post-source" href={`/recipes/${recipe.slug}`}><Icon name="science" /> Công thức gốc</Link>}
-                    <Link className={recipe ? 'btn pill small' : undefined} href={`/community/${p.id}`}>{recipe ? 'Xem thảo luận & Đánh giá' : 'Đọc bài'}</Link>
+                    <Link className={recipe ? 'btn small' : undefined} href={`/community/${p.id}`}>{recipe ? 'Xem thảo luận & Đánh giá' : 'Đọc bài'}</Link>
                   </span>
                 </div>
               </li>

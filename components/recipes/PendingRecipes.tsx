@@ -26,7 +26,7 @@ export default function PendingRecipes({ rows }: { rows: Row[] }) {
               </div>
               <form action={changeStatusAction}>
                 <input type="hidden" name="id" value={id} /><input type="hidden" name="slug" value={slug} /><input type="hidden" name="status" value="draft" />
-                <button className="btn secondary small pill" type="submit">Rút về để sửa</button>
+                <button className="btn secondary small" type="submit">Rút về để sửa</button>
               </form>
             </li>
           )

@@ -252,7 +252,7 @@ export default async function SharingPage({ searchParams }: { searchParams: Prom
                 <span>Nguyên liệu còn hạn, rõ nguồn gốc; tôi chiết vào chai sạch, dán nhãn tên INCI và hạn dùng.</span>
               </label>
               <p className="small muted m-0">Đừng ghi số điện thoại trong tin. Người muốn nhận sẽ gửi yêu cầu kèm cách liên hệ, chỉ bạn thấy.</p>
-              <button className="btn pill block" type="submit">Đăng tin</button>
+              <button className="btn block" type="submit">Đăng tin</button>
             </form>
           ) : (
             <p className="small"><Link href="/login?next=/sharing%23dang-tin">Đăng nhập</Link> để đăng tin hoặc gửi yêu cầu nhận.</p>

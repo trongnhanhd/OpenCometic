@@ -55,8 +55,8 @@ export default async function AdminPhotosPage() {
                 <input type="hidden" name="id" value={p.id} />
                 <input type="hidden" name="back" value="admin" />
                 <input name="note" placeholder="Lý do (khi ẩn)" maxLength={500} />
-                <button className="btn small-btn" type="submit" name="status" value="visible">Duyệt</button>
-                <button className="btn secondary small-btn" type="submit" name="status" value="hidden">Ẩn</button>
+                <button className="btn small" type="submit" name="status" value="visible">Duyệt</button>
+                <button className="btn secondary small" type="submit" name="status" value="hidden">Ẩn</button>
               </form>
             </figure>
           )

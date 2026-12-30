@@ -94,9 +94,9 @@ export default function SelfKit({ slug, batch, rows, inciOnly, equipment, locked
         </p>
       )}
       <p className="row-actions mt-s">
-        <Link className="btn pill small-btn" href={`/recipes/${slug}/mua`}>Đi chợ cho bộ kit này</Link>
-        <Link className="btn secondary pill small-btn" href={`/shopping?r=${encodeURIComponent(`${slug}:${Math.round(batch)}`)}`}>Thêm vào giỏ đi chợ</Link>
-        {sharing && <Link className="btn secondary pill small-btn" href="/sharing">Tìm người chia lẻ</Link>}
+        <Link className="btn small" href={`/recipes/${slug}/mua`}>Đi chợ cho bộ kit này</Link>
+        <Link className="btn secondary small" href={`/shopping?r=${encodeURIComponent(`${slug}:${Math.round(batch)}`)}`}>Thêm vào giỏ đi chợ</Link>
+        {sharing && <Link className="btn secondary small" href="/sharing">Tìm người chia lẻ</Link>}
       </p>
       <p className="small muted m-0">{hasPrice && 'Giá từ báo giá của cộng đồng, có thể đã đổi. '}Trang đi chợ trừ phần bạn đã có trong tủ nguyên liệu{sharing && ' và gợi ý tin chia lẻ gần bạn'}.</p>
     </div>

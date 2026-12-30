@@ -20,7 +20,7 @@ export default function LeaveGroup({ id, title }: { id: string; title: string })
   }
   return (
     <>
-      <button type="button" className="btn secondary pill small-btn danger-btn" disabled={busy} onClick={leave}>{busy ? 'Đang rời…' : 'Rời đợt'}</button>
+      <button type="button" className="btn secondary danger small" disabled={busy} onClick={leave}>{busy ? 'Đang rời…' : 'Rời đợt'}</button>
       {failed && <span className="error small" role="alert">{failed}.</span>}
       {dialog}
     </>

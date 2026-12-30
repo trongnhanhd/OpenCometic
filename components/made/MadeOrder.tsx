@@ -21,7 +21,7 @@ export default async function MadeOrder({ source, grams, group, back, reviewed =
         {q && !problem && <p className="lead">Sản phẩm được pha theo đúng công thức này rồi gửi tới bạn. Độ khó: {label(DIFFICULTY, q.difficulty).toLowerCase()}.</p>}
       </header>
       {problem || !q || !info.ok ? (
-        <div className="notice" role="status"><p className="m-0">{problem ?? 'Chưa đọc được giá đặt làm'}.</p><p className="m-0 mt-s"><Link className="btn secondary pill small-btn" href={back.href} prefetch={false}>{back.text}</Link></p></div>
+        <div className="notice" role="status"><p className="m-0">{problem ?? 'Chưa đọc được giá đặt làm'}.</p><p className="m-0 mt-s"><Link className="btn secondary small" href={back.href} prefetch={false}>{back.text}</Link></p></div>
       ) : (
         <>
           {!q.open && <p className="notice small">Đang tắt nhận đơn: khách chưa thấy trang này, bạn đặt thử được vì là quản trị viên. <Link href="/admin/dat-lam">Mở nhận đơn</Link></p>}

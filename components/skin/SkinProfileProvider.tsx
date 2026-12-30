@@ -135,7 +135,7 @@ function SkinPicker({ loggedIn, onClose }: { loggedIn: boolean; onClose: () => v
         </fieldset>
         {error && <p className="notice err small m-0" role="alert">{error}</p>}
         <div className="row wrap skin-pick-foot">
-          <button className="btn pill" type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Xem độ hợp da'}</button>
+          <button className="btn" type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Xem độ hợp da'}</button>
           <span className="tiny muted">{loggedIn ? 'Lưu vào hồ sơ da của bạn.' : 'Nhớ trên trình duyệt này.'} <Link href="/skin-match" prefetch={false} onClick={() => dialog.current?.close()}>Chọn kỹ hơn</Link></span>
         </div>
       </form>

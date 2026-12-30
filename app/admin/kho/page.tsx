@@ -74,7 +74,7 @@ export default async function AdminStock({ searchParams }: { searchParams: Promi
       {c && <p><strong>{c.sellable} trong {c.total} công thức</strong> đã đủ giá để bán thành bộ kit. Món được nhiều công thức dùng nhất xếp trước, nên nhập giá từ trên xuống.</p>}
       <Form action="/admin/kho" className="promo-form">
         <label className="field"><span>Tìm tên hoặc INCI</span><AutoSubmitSearch name="q" value={sp.q ?? ''} maxLength={80} /></label>
-        <button className="btn secondary pill" type="submit">Tìm</button>
+        <button className="btn secondary" type="submit">Tìm</button>
       </Form>
       <nav className="chips mb-m" aria-label="Lọc nguyên liệu">
         {SHOW.map((s) => <Link key={s.key} className={`chip${s.key === loc ? ' active' : ''}`} aria-current={s.key === loc ? 'page' : undefined} href={href({ loc: s.key })}>{s.label}</Link>)}
@@ -83,8 +83,8 @@ export default async function AdminStock({ searchParams }: { searchParams: Promi
         : rows.length === 0 ? <p className="muted">Không có nguyên liệu nào khớp.</p>
         : <IngredientsManager key={href({ trang: page })} rows={rows} />}
       <div className="promo-acts">
-        {page > 1 && <Link className="btn secondary pill" href={href({ trang: page - 1 })}>Trang trước</Link>}
-        {page < pages && <Link className="btn secondary pill" href={href({ trang: page + 1 })}>Trang sau ({page}/{pages})</Link>}
+        {page > 1 && <Link className="btn secondary" href={href({ trang: page - 1 })}>Trang trước</Link>}
+        {page < pages && <Link className="btn secondary" href={href({ trang: page + 1 })}>Trang sau ({page}/{pages})</Link>}
       </div>
     </>
   )

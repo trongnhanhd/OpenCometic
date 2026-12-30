@@ -37,9 +37,9 @@ export default function LiveSkinBar({ live, profile, profileName, chosen, onAppl
           {fit && score != null && (
             <HowScored>
               <strong>Cách tính</strong>
-              <span>Điểm cho {skin}: <strong>{fit.skinScore}</strong>{profile.sensitivity !== 'low' && <> · da nhạy cảm: <strong>{fit.sensScore}</strong> → pha {fit.blend}</>}</span>
+              <span>Điểm cho {skin}: <strong>{fit.skinScore}</strong>{profile.sensitivity !== 'low' && <> · da nhạy cảm: <strong>{fit.sensScore}</strong> · pha {fit.blend}</>}</span>
               <span>Hỗ trợ vấn đề da: {fit.matched.length ? fit.matched.map((c) => label(CONCERN, c).toLowerCase()).join(', ') : 'chưa có'} → <strong>+{fit.bonus}</strong> (4 điểm mỗi vấn đề, tối đa 12)</span>
-              {fit.conflicts.length > 0 && <span className="error-text">Trái với hồ sơ → giới hạn tối đa 40</span>}
+              {fit.conflicts.length > 0 && <span className="error-text">Trái với hồ sơ, điểm giới hạn tối đa 40</span>}
             </HowScored>
           )}
         </p>
@@ -50,7 +50,7 @@ export default function LiveSkinBar({ live, profile, profileName, chosen, onAppl
         {tip && (
           <p className="live-skin-tip">
             Giảm {tip.name} từ {vn(tip.from)}% còn {vn(tip.to)}% thì chỉ số lên {tip.score}%{onApply ? '.' : ', phần còn lại bù bằng chất nền khác.'}
-            {onApply && <> <button type="button" className="btn small secondary" onClick={() => onApply(tip)}>Giảm và bù bằng nước</button></>}
+            {onApply && <> <button type="button" className="btn secondary small" onClick={() => onApply(tip)}>Giảm và bù bằng nước</button></>}
           </p>
         )}
       </div>

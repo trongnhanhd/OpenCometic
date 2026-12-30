@@ -7,6 +7,7 @@ import { PRICE_STAT_SELECT, SUPPLIER_SELECT, cheapestCounts, host, loadActivePar
 import { submitSupplier } from './actions'
 import AreaPicker from '@/components/AreaPicker'
 import { REGION, loadProvinces, myArea } from '@/lib/sharing'
+import { Star } from '@/components/Stars'
 
 export const dynamic = 'force-dynamic'
 export const metadata = {
@@ -137,7 +138,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
                 {s.description && <p className="post-excerpt">{s.description}</p>}
                 <div className="post-foot">
                   <span className="mono">
-                    {r ? <>★ {r.avg.toFixed(1)} <span className="muted">({r.n})</span></> : <span className="muted">Chưa có đánh giá</span>}
+                    {r ? <><Star /> {r.avg.toFixed(1)} <span className="muted">({r.n})</span></> : <span className="muted">Chưa có đánh giá</span>}
                     <span className="muted"> · {ingCount.get(s.id) ?? 0} nguyên liệu · {reportsOf.get(s.id) ?? 0} báo giá</span>
                   </span>
                   {ing && (
@@ -175,8 +176,8 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
               <p className="small muted">Thành viên gần bạn chia lẻ, tặng, đổi</p>
             </div>
           </div>
-          <Link className="btn secondary pill block" href="/sharing">Xem tin chia lẻ</Link>
-          <Link className="btn secondary pill block mt-s" href="/group-buys">Mua chung gói lớn</Link>
+          <Link className="btn secondary block" href="/sharing">Xem tin chia lẻ</Link>
+          <Link className="btn secondary block mt-s" href="/group-buys">Mua chung gói lớn</Link>
         </div>
         <div className="panel">
           <div className="panel-head">
@@ -186,7 +187,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
               <p className="small muted">Dành cho gói Pro: tự cập nhật bảng giá</p>
             </div>
           </div>
-          <Link className="btn secondary pill block" href="/suppliers/lien-ket">Cửa hàng liên kết</Link>
+          <Link className="btn secondary block" href="/suppliers/lien-ket">Cửa hàng liên kết</Link>
         </div>
         <div className="panel" id="gui">
           <div className="panel-head">
@@ -209,7 +210,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
               <label className="field">Địa chỉ ngắn<input name="city" maxLength={60} placeholder="Quận, phường hoặc chợ" /></label>
               <label className="small"><input type="checkbox" name="ships_nationwide" /> Giao hàng toàn quốc</label>
               <label className="field">Giới thiệu ngắn<textarea name="description" rows={3} maxLength={1000} placeholder="Chuyên loại nguyên liệu nào, có bán lẻ số lượng nhỏ không, có giấy tờ (COA, SDS) không…" /></label>
-              <button className="btn pill block" type="submit">Gửi để duyệt</button>
+              <button className="btn block" type="submit">Gửi để duyệt</button>
             </form>
           ) : (
             <p className="small"><Link href="/login?next=/suppliers%23gui">Đăng nhập</Link> để gửi cửa hàng.</p>

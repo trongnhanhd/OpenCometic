@@ -20,7 +20,7 @@ export default function LessonBar() {
   return (
     <aside className="lesson-bar" aria-label="Bài đang học">
       <p><span className="small muted">Đang làm bài {now.no}</span><strong>{now.title}</strong></p>
-      <Link className="btn pill small" href={`${lessonHref(now.slug)}#tu-kiem-tra`} prefetch={false}>Quay lại bài {now.no}<NavPending /></Link>
+      <Link className="btn small" href={`${lessonHref(now.slug)}#tu-kiem-tra`} prefetch={false}>Quay lại bài {now.no}<NavPending /></Link>
       <button className="icon-btn" type="button" aria-label="Ẩn thanh bài đang học" onClick={() => writeNow(null)}><Icon name="close" /></button>
     </aside>
   )

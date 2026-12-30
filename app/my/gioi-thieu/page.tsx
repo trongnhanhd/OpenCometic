@@ -55,7 +55,7 @@ export default async function ReferralPage() {
               {(expert || isStaff) && (
                 <form action={setCode} className="promo-form">
                   <label className="field"><span>Đặt mã dễ nhớ</span><input name="code" required minLength={4} maxLength={24} defaultValue={me.code} autoComplete="off" /></label>
-                  <button className="btn secondary pill" type="submit">Đổi mã</button>
+                  <button className="btn secondary" type="submit">Đổi mã</button>
                 </form>
               )}
             </section>
@@ -89,7 +89,7 @@ export default async function ReferralPage() {
                   <label className="field"><span>Chủ tài khoản</span><input name="account_name" required minLength={2} maxLength={80} defaultValue={last?.account_name ?? ''} /></label>
                 </div>
                 <p className="small muted m-0">Chỉ quản trị viên thấy thông tin này để chuyển khoản. Khoản chi có thể bị khấu trừ thuế theo quy định.</p>
-                <button className="btn pill" type="submit">Gửi yêu cầu rút</button>
+                <button className="btn" type="submit">Gửi yêu cầu rút</button>
               </form>
             </section>
           )}

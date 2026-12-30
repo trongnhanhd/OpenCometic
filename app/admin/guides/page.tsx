@@ -49,7 +49,7 @@ export default async function AdminGuidesPage({ searchParams }: { searchParams: 
           <option value="missing">Chưa có hướng dẫn</option>
           <option value="nosource">Có hướng dẫn nhưng chưa có nguồn</option>
         </select>
-        <button className="btn secondary small-btn" type="submit">Lọc</button>
+        <button className="btn secondary small" type="submit">Lọc</button>
       </form>
       <p className="small muted">{guideMap.size.toLocaleString('vi-VN')} nguyên liệu có hướng dẫn · {found.length.toLocaleString('vi-VN')} khớp bộ lọc</p>
       <div className="table-wrap data-table"><table>
@@ -58,7 +58,7 @@ export default async function AdminGuidesPage({ searchParams }: { searchParams: 
           {rows.map((i) => (
             <tr key={i.id}>
               <td><Link href={`/admin/guides/${i.id}`}>{i.name_vi}</Link><div className="small muted">{i.inci_name}</div></td>
-              <td>{guideMap.has(i.id) ? '✓' : '—'}</td>
+              <td>{guideMap.has(i.id) ? 'Có' : 'Chưa có'}</td>
               <td>{guideMap.has(i.id) ? guideMap.get(i.id) : ''}</td>
               <td>{rangeCount.get(i.id) ?? 0}</td>
             </tr>

@@ -23,7 +23,7 @@ export default async function MakerSlip({ searchParams }: { searchParams: Promis
   if (dot)
     return (
       <>
-        <div className="promo-acts no-print"><Link className="btn secondary pill" href="/my/nhan-dat-lam"><Icon name="arrow_back" /> Về đơn đặt làm</Link><PrintButton /></div>
+        <div className="promo-acts no-print"><Link className="btn secondary" href="/my/nhan-dat-lam"><Icon name="arrow_back" /> Về đơn đặt làm</Link><PrintButton /></div>
         <GroupSheet db={supabase} id={dot} />
       </>
     )
@@ -37,7 +37,7 @@ export default async function MakerSlip({ searchParams }: { searchParams: Promis
   return (
     <>
       <div className="promo-acts no-print">
-        <Link className="btn secondary pill" href={`/my/nhan-dat-lam#don-${o.id}`}><Icon name="arrow_back" /> Về đơn đặt làm</Link>
+        <Link className="btn secondary" href={`/my/nhan-dat-lam#don-${o.id}`}><Icon name="arrow_back" /> Về đơn đặt làm</Link>
         <PrintButton />
       </div>
       <MadeSlip order={{ ...o, items: [] }} lines={o.lines} heading={`Phiếu làm ${showCode(o.payment_code)}`} payment={{ label: 'Thanh toán', text: PAY_LABEL.VIETQR }} province={provinces.find((p) => p.code === o.province)?.name_vi ?? o.province} />

@@ -72,7 +72,7 @@ export default function MadeForm({ source, quote: q, info, grams: first, admin }
           <span className="small muted">{qty ? <>{qty} × {fmtG(grams)} là {formatVnd(sums.goods)}, {sums.ship ? `phí gửi ${formatVnd(sums.ship)}` : 'miễn phí gửi'}</> : `Số lượng từ 1 đến ${MADE_MAX_QTY}`}</span>
         </div>
         {failed && !sending && <p className="error m-0" role="alert">{failed.text}.{failed.lost && <> Hãy xem <Link href="/cua-toi/don-hang">đơn của bạn</Link> trước khi đặt lại.</>}</p>}
-        <button type="submit" className="btn pill" disabled={sending || !qty}>{sending ? 'Đang đặt…' : pay === 'VIETQR' ? 'Đặt làm và hiện mã VietQR' : 'Đặt làm, trả tiền khi nhận'}</button>
+        <button type="submit" className="btn" disabled={sending || !qty}>{sending ? 'Đang đặt…' : pay === 'VIETQR' ? 'Đặt làm và hiện mã VietQR' : 'Đặt làm, trả tiền khi nhận'}</button>
       </footer>
     </form>
   )

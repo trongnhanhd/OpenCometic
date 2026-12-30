@@ -4,6 +4,7 @@ import Link from '@/components/Link'
 import { Chart, Swatch } from '@/components/lab/charts'
 import type { TraitNeed } from '@/lib/ingredient-match'
 import { SIGNAL, signalText, type IngSignal } from '@/lib/feedback-insight'
+import Icon from '@/components/Icon'
 
 const signed = (x: number) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toLocaleString('vi-VN', { maximumFractionDigits: 1 })
 
@@ -53,7 +54,7 @@ export function FeedbackChart({ rows }: { rows: IngSignal[] }) {
         <table className="small">
           <thead><tr><th>Nguyên liệu</th><th>Nhận định</th><th className="num">Không hợp</th><th className="num">Hợp</th><th>Chi tiết</th></tr></thead>
           <tbody>{rows.map((r) => (
-            <tr key={r.id}><td>{r.name}</td><td>{SIGNAL[r.signal].icon} {SIGNAL[r.signal].label}</td><td className="num">{r.bad}</td><td className="num">{r.good}</td><td>{signalText(r)}</td></tr>
+            <tr key={r.id}><td>{r.name}</td><td><Icon name={SIGNAL[r.signal].icon} /> {SIGNAL[r.signal].label}</td><td className="num">{r.bad}</td><td className="num">{r.good}</td><td>{signalText(r)}</td></tr>
           ))}</tbody>
         </table>
       }
@@ -70,7 +71,7 @@ export function FeedbackChart({ rows }: { rows: IngSignal[] }) {
               </>,
             )}>
               <span className="dbar-label">
-                <span className={`fb-sig fb-${r.signal}`}><span aria-hidden="true">{SIGNAL[r.signal].icon}</span><span className="sr-only">{SIGNAL[r.signal].label}: </span></span>{' '}
+                <span className={`fb-sig fb-${r.signal}`}><Icon name={SIGNAL[r.signal].icon} /><span className="sr-only">{SIGNAL[r.signal].label}: </span></span>{' '}
                 <Link href={`/ingredients/${r.id}`}>{r.name}</Link>
               </span>
               <span className="dbar-track">

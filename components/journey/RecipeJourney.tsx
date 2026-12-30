@@ -38,8 +38,8 @@ export function NextCard({ journey: { task, alt, finished, rest } }: { journey: 
         <div className="small muted">{task.why}</div>
       </div>
       <div className="row">
-        {alt?.end ? <FinishForm slug={alt.end} text={alt.text} /> : alt && <Link className="btn secondary small pill" href={alt.href}>{alt.text}</Link>}
-        {task.cta && task.href && <Link className="btn small pill" href={task.href}>{task.cta}</Link>}
+        {alt?.end ? <FinishForm slug={alt.end} text={alt.text} /> : alt && <Link className="btn secondary small" href={alt.href}>{alt.text}</Link>}
+        {task.cta && task.href && <Link className="btn small" href={task.href}>{task.cta}</Link>}
       </div>
     </section>
   )

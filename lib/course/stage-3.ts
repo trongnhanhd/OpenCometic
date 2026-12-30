@@ -154,7 +154,7 @@ Người mang theo công thức rõ ràng và nhật ký mẻ sẽ được xư�
 
 Không ghi “trị”, “chữa”, “đặc trị”, “thay thuốc”. Không dùng hình ảnh hay lời của bác sĩ để quảng cáo mỹ phẩm.
 
->! Quy định sắp đổi. Bộ Y tế đang làm nghị định mới về quản lý mỹ phẩm, bản dự thảo đề xuất hiệu lực từ 31/12/2026. Ngày 27/12/2026 chúng tôi chưa thấy bản ban hành. Hãy hỏi Sở Y tế nơi bạn ở trước khi nộp hồ sơ.
+>! Quy định sắp đổi. Bộ Y tế đang làm nghị định mới về quản lý mỹ phẩm, bản dự thảo đề xuất hiệu lực từ 31/12/2026. Ngày 27/12/2026 OpenCosmetic chưa thấy bản ban hành. Hãy hỏi Sở Y tế nơi bạn ở trước khi nộp hồ sơ.
 `,
       task: { text: 'Xem một bộ hồ sơ PIF gồm những mục nào. Bạn chưa cần làm, chỉ cần biết mình sẽ phải chuẩn bị gì nếu chọn hướng này.', label: 'Xem hồ sơ PIF', href: '/my/pif', minutes: 10, login: 'lesson' },
       quiz: [
@@ -183,7 +183,7 @@ Không ghi “trị”, “chữa”, “đặc trị”, “thay thuốc”. Kh
 | Đi làm trong ngành: cửa hàng nguyên liệu, lớp dạy, spa, xưởng | Nhật ký mẻ, hiểu nhãn và quy định | Gần như không | Thường cần học thêm chuyên môn |
 | Thương hiệu nhỏ qua xưởng gia công | Vốn, khách thử thật, giấy tờ | Nhiều | Tồn hàng, giấy tờ, cạnh tranh |
 
-Đi từ trên xuống là cách ít rủi ro nhất: hướng trước cho bạn vốn liếng để thử hướng sau. Chúng tôi không có số liệu thu nhập cho từng hướng nên không đưa ra con số nào.
+Đi từ trên xuống là cách ít rủi ro nhất: hướng trước cho bạn vốn liếng để thử hướng sau. OpenCosmetic không có số liệu thu nhập cho từng hướng nên không đưa ra con số nào.
 
 Làm nội dung mà được trả tiền hoặc được tặng sản phẩm thì phải nói rõ đó là quảng cáo.
 

@@ -23,8 +23,8 @@ export default function FeedbackForm({ kind, refId, toUser, toName, back, existi
       </div>
       <input name="comment" maxLength={300} defaultValue={existing?.comment ?? ''} placeholder="Đúng hẹn, chiết sạch, nhãn rõ…" aria-label="Nhận xét" />
       <div className="row-actions">
-        <button className="btn pill small-btn" type="submit">{existing ? 'Sửa đánh giá' : 'Gửi đánh giá'}</button>
-        {existing && <button className="btn secondary pill small-btn" type="submit" formAction={deleteFeedback} name="id" value={existing.id}>Xoá</button>}
+        <button className="btn small" type="submit">{existing ? 'Sửa đánh giá' : 'Gửi đánh giá'}</button>
+        {existing && <button className="btn secondary small" type="submit" formAction={deleteFeedback} name="id" value={existing.id}>Xoá</button>}
       </div>
     </form>
   )

@@ -82,7 +82,7 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
     const rec = x.recipe as { slug: string; title_vi: string } | null
     targets.set(k, {
       href: rec ? `/recipes/${rec.slug}#danh-gia` : '#',
-      title: `Đánh giá ${x.stars}★ cho “${rec?.title_vi ?? x.recipe_id}”`,
+      title: `Đánh giá ${x.stars} sao cho “${rec?.title_vi ?? x.recipe_id}”`,
       excerpt: cut(String(x.body ?? '')),
       status: String(x.status),
     })
@@ -137,10 +137,10 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
                   <input type="hidden" name="id" value={first.id} />
                   <input name="note" placeholder="Ghi chú xử lý (không bắt buộc)" maxLength={500} />
                   {first.entity_type !== 'recipe' && t && t.status !== 'hidden' && (
-                    <button className="btn small-btn" type="submit" name="status" value="resolved" formAction={hideAndResolveReport}>Ẩn nội dung</button>
+                    <button className="btn small" type="submit" name="status" value="resolved" formAction={hideAndResolveReport}>Ẩn nội dung</button>
                   )}
-                  <button className="btn secondary small-btn" type="submit" name="status" value="resolved">Đã xử lý</button>
-                  <button className="btn secondary small-btn" type="submit" name="status" value="dismissed">Không vi phạm</button>
+                  <button className="btn secondary small" type="submit" name="status" value="resolved">Đã xử lý</button>
+                  <button className="btn secondary small" type="submit" name="status" value="dismissed">Không vi phạm</button>
                 </form>
               )}
             </li>

@@ -45,7 +45,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         <div className="card paywall">
           <strong>Danh sách mua cho công thức Pro dành cho thành viên Pro.</strong>
           <p className="small">Đăng ký để xem tỷ lệ chi tiết, danh sách nguyên liệu cần mua và ước tính chi phí theo cửa hàng.</p>
-          <Link className="btn pill" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>
+          <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link>
         </div>
       </article>
     )
@@ -139,7 +139,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
             <Link key={g} className={`chip big${batch === g ? ' active' : ''}`} href={`/recipes/${r.slug}/mua?g=${g}`}>{g} g</Link>
           ))}
           <label className="field inline-field"><span className="sr-only">Khối lượng khác (g)</span><input name="g" inputMode="decimal" defaultValue={[50, 100, 250, 500].includes(batch) ? '' : batch} placeholder="Khác (g)" className="input-xs" /></label>
-          <button className="btn secondary pill small-btn" type="submit">Tính</button>
+          <button className="btn secondary small" type="submit">Tính lại giá</button>
         </form>
       </header>
 
@@ -161,7 +161,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
               ))}
             </ul>
           </div>
-          <Link className="btn pill small-btn" href={`/kits/${kits[0].id}/mua`}>Mua bộ rẻ nhất</Link>
+          <Link className="btn small" href={`/kits/${kits[0].id}/mua`}>Mua bộ rẻ nhất</Link>
         </div>
       )}
 
@@ -261,7 +261,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
           <div className="card side-panel">
             <h2 className="aside-title"><Icon name="science" /> Làm nhiều công thức?</h2>
             <p className="small">Gộp công thức này với các công thức khác để mua một lần{anyShop && ', chia theo từng cửa hàng'}.</p>
-            <Link className="btn pill block" href={`/shopping?r=${r.slug}:${batch}`}>Thêm vào giỏ đi chợ</Link>
+            <Link className="btn secondary block" href={`/shopping?r=${r.slug}:${batch}`}>Thêm vào giỏ đi chợ</Link>
           </div>
           {anyShop && <div className="card side-panel tonal small">
             <h2 className="aside-title"><Icon name="payments" /> Giúp giá chính xác hơn</h2>

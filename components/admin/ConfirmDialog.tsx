@@ -24,8 +24,8 @@ function ConfirmDialog({ ask, onDone }: { ask: Ask; onDone: (yes: boolean) => vo
         {ask.text && <div className="small">{ask.text}</div>}
         {ask.check && <label className="check"><input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} /> {ask.check}</label>}
         <div className="promo-acts m-0">
-          <button className="btn secondary pill" value="" autoFocus>Thôi</button>
-          <button className={`btn pill${ask.danger ? ' danger' : ''}`} value="yes" disabled={!!ask.check && !checked}>{ask.yes}</button>
+          <button className="btn secondary" value="" autoFocus>Thôi</button>
+          <button className={`btn${ask.danger ? ' danger' : ''}`} value="yes" disabled={!!ask.check && !checked}>{ask.yes}</button>
         </div>
       </form>
     </dialog>

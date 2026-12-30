@@ -26,7 +26,7 @@ function Maker({ order: o, makers, back }: { order: AdminKitOrder; makers: Maker
           <form action={assignMaker} className="promo-form">
             <input type="hidden" name="id" value={o.id} /><input type="hidden" name="back" value={back} />
             <label className="field"><span>Giao cho</span><select name="maker" defaultValue={o.maker_id ?? ''}><option value="">OpenCosmetic</option>{makers.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
-            <button className="btn secondary pill" type="submit">Giao đơn</button>
+            <button className="btn secondary" type="submit">Giao đơn</button>
           </form>
         </details>
       )}
@@ -47,26 +47,26 @@ function Actions({ order: o, back }: { order: KitOrder; back: string }) {
         <form action={moveOrder} className="promo-form m-0">
           {key}<input type="hidden" name="status" value="SHIPPING" />
           <TrackingFields />
-          <button className="btn pill" type="submit">Đã gửi hàng</button>
-          <Link className="btn secondary pill" href={`/admin/don-hang/phieu?id=${o.id}`} target="_blank"><Icon name="assignment" /> {o.kind === 'made' ? 'In phiếu làm' : 'In phiếu đóng gói'}</Link>
+          <button className="btn" type="submit">Đã gửi hàng</button>
+          <Link className="btn secondary" href={`/admin/don-hang/phieu?id=${o.id}`} target="_blank"><Icon name="assignment" /> {o.kind === 'made' ? 'In phiếu làm' : 'In phiếu đóng gói'}</Link>
         </form>
       )}
       {waitingMoney && (
         <ConfirmForm action={moveOrder} ask={{ title: `Đã nhận ${formatVnd(o.total_vnd)} của đơn ${showCode(o.payment_code)}?`, text: 'Chỉ bấm khi đã thấy khoản tiền đúng nội dung chuyển khoản trong tài khoản ngân hàng. Đơn chuyển sang bước tiếp theo.', yes: 'Đã nhận tiền' }}>
           {key}<input type="hidden" name="status" value="PAID" />
-          <button className="btn pill" type="submit">Đã nhận tiền</button>
+          <button className="btn" type="submit">Đã nhận tiền</button>
         </ConfirmForm>
       )}
       {o.status === 'SHIPPING' && (
         <div className="promo-form m-0">
-          <form action={saveTracking} className="promo-form m-0">{key}<TrackingFields carrier={o.carrier} value={o.tracking_code} /><button className="btn secondary pill" type="submit">Lưu vận đơn</button></form>
-          <form action={moveOrder}>{key}<input type="hidden" name="status" value="COMPLETED" /><button className="btn pill" type="submit">{o.payment_method === 'COD' ? 'Đã giao, đã thu tiền' : 'Đã giao xong'}</button></form>
-          <Link className="btn secondary pill" href={`/admin/don-hang/phieu?id=${o.id}`} target="_blank"><Icon name="assignment" /> In lại phiếu</Link>
+          <form action={saveTracking} className="promo-form m-0">{key}<TrackingFields carrier={o.carrier} value={o.tracking_code} /><button className="btn secondary" type="submit">Lưu vận đơn</button></form>
+          <form action={moveOrder}>{key}<input type="hidden" name="status" value="COMPLETED" /><button className="btn" type="submit">{o.payment_method === 'COD' ? 'Đã giao, đã thu tiền' : 'Đã giao xong'}</button></form>
+          <Link className="btn secondary" href={`/admin/don-hang/phieu?id=${o.id}`} target="_blank"><Icon name="assignment" /> In lại phiếu</Link>
         </div>
       )}
       <ConfirmForm action={moveOrder} ask={{ title: `Huỷ đơn ${showCode(o.payment_code)}?`, text: `${o.kind === 'made' ? 'Người mua được báo' : 'Hàng được trả về kho và người mua được báo'}.${refund ? ` Bạn cần tự chuyển trả khách ${formatVnd(o.total_vnd)}.` : ''}`, yes: 'Huỷ đơn', danger: true }}>
         {key}<input type="hidden" name="status" value="CANCELLED" />
-        <button className="btn secondary pill small-btn danger-btn" type="submit">Huỷ đơn</button>
+        <button className="btn secondary danger small" type="submit">Huỷ đơn</button>
       </ConfirmForm>
     </div>
   )

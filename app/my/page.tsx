@@ -95,8 +95,8 @@ export default async function MyRecipes() {
       <div className="section-head">
         <h2 id="cong-thuc-cua-toi">Công thức của tôi</h2>
         <div className="row">
-          <Link className="btn secondary pill" href="/recipes/dong-gop"><Icon name="share" /> Đóng góp công thức</Link>
-          <Link className="btn pill" href="/recipes/new"><Icon name="add_circle" /> Tạo công thức</Link>
+          <Link className="btn secondary" href="/recipes/dong-gop"><Icon name="share" /> Đóng góp công thức</Link>
+          <Link className={`btn${got ? ' secondary' : ''}`} href="/recipes/new"><Icon name="add_circle" /> Tạo công thức</Link>
         </div>
       </div>
       {waiting.length > 0 && <PendingRecipes rows={waiting.map((r) => ({ ...r, sent_at: sentAt.get(r.id) ?? r.updated_at, audit: r.safety_audit_log as RecipeAudit | null }))} />}
@@ -198,7 +198,7 @@ export default async function MyRecipes() {
         <form action={updateProfile} className="stack">
           <label className="field">Tên hiển thị<input name="display_name" required maxLength={80} defaultValue={me?.display_name ?? ''} /></label>
           <label className="field">Giới thiệu ngắn<textarea name="bio" maxLength={500} rows={4} defaultValue={me?.bio ?? ''} placeholder="Bạn hay làm loại mỹ phẩm nào, kinh nghiệm bao lâu…" /></label>
-          <button className="btn pill block" type="submit">Lưu hồ sơ</button>
+          <button className="btn block" type="submit">Lưu hồ sơ</button>
         </form>
         <p className="small muted">Email không bao giờ hiện công khai.</p>
       </div>
@@ -234,7 +234,7 @@ export default async function MyRecipes() {
               <li key={t.key} className={`todo-${t.level}`}>
                 <span className="todo-dot" aria-hidden />
                 <span className="todo-text">{t.text}</span>
-                <Link className="btn secondary pill small-btn" href={t.href}>{t.action}</Link>
+                <Link className="btn secondary small" href={t.href}>{t.action}</Link>
               </li>
             ))}
           </ul>
@@ -250,17 +250,17 @@ export default async function MyRecipes() {
       {lead?.segment === 'maker' && (
         <section className="card mb-l my-gift" aria-labelledby="nhan-yeu-cau">
           <div><h2 id="nhan-yeu-cau" className="m-0">Nhận yêu cầu công thức</h2><p className="small muted m-0">Hồ sơ chuyên gia, yêu cầu đang chờ và đề xuất bạn đã gửi.</p></div>
-          <Link className="btn pill" href={MAKER_DESK}>Mở bàn làm việc</Link>
+          <Link className="btn" href={MAKER_DESK}>Mở bàn làm việc</Link>
         </section>
       )}
       {got && (
         <section className="card mb-l my-gift" aria-labelledby="da-nhan">
           <div><h2 id="da-nhan" className="m-0">{got.name}</h2><p className="small muted m-0">Công thức bạn đã nhận. Đủ số gam cho mẻ {got.batch} g và từng bước làm.</p></div>
           <div className="row wrap-row">
-            <Link className="btn pill" href={`${GENTLE_PATH}/${got.slug}`}>Mở công thức</Link>
-            <Link className="btn secondary pill" href={WORKSPACE_PATH}>Nhờ làm bản riêng</Link>
-            <Link className="btn secondary pill" href={CAMPAIGN_PATH}>Nhận công thức khác</Link>
-            {!isPremium && <Link className="btn secondary pill" href="/nang-cap?ky=12#goi" data-pro="pro" aria-haspopup="dialog">Lấy Pro 12 tháng</Link>}
+            <Link className="btn" href={`${GENTLE_PATH}/${got.slug}`}>Mở công thức</Link>
+            <Link className="btn secondary" href={WORKSPACE_PATH}>Nhờ làm bản riêng</Link>
+            <Link className="btn secondary" href={CAMPAIGN_PATH}>Nhận công thức khác</Link>
+            {!isPremium && <Link className="btn secondary" href="/nang-cap?ky=12#goi" data-pro="pro" aria-haspopup="dialog">Lấy Pro 12 tháng</Link>}
           </div>
         </section>
       )}

@@ -7,12 +7,12 @@ const TOOLS: { icon: string; name: ReactNode; text: ReactNode; more: { id: strin
     text: <>Bắt buộc phải có độ chính xác đến 0,01 g (tải trọng tối đa 200 g hoặc 500 g) để cân các hoạt chất, tinh dầu và chất bảo quản dùng ở tỷ lệ cực nhỏ (<code>0,1%–0,5%</code>). Cân nhà bếp thông thường (độ chia 1 g) sẽ gây sai số nghiêm trọng.</>,
   },
   {
-    icon: 'eq_beaker', name: 'Cốc đong thủy tinh chịu nhiệt (Beaker)', more: [{ id: 'eq_beaker', label: 'Cách dùng cốc' }],
-    text: 'Nên có ít nhất 2–3 cốc loại 100 ml và 250 ml (thủy tinh Borosilicate chịu nhiệt) để tách riêng Pha nước và Pha dầu khi gia nhiệt.',
+    icon: 'eq_beaker', name: 'Cốc đong thuỷ tinh chịu nhiệt (Beaker)', more: [{ id: 'eq_beaker', label: 'Cách dùng cốc' }],
+    text: 'Nên có ít nhất 2–3 cốc loại 100 ml và 250 ml (thuỷ tinh Borosilicate chịu nhiệt) để tách riêng Pha nước và Pha dầu khi gia nhiệt.',
   },
   {
     icon: 'eq_thermometer', name: 'Nhiệt kế điện tử đầu dò (hoặc súng bắn nhiệt hồng ngoại)', more: [{ id: 'eq_thermometer', label: 'Cách dùng nhiệt kế' }],
-    text: <>Dùng để kiểm soát nhiệt độ gia nhiệt (<code>70–75 °C</code> cho quá trình nhũ hóa) và xác định đúng thời điểm hạ nhiệt (<code>dưới 40 °C</code>) trước khi cho hoạt chất nhạy nhiệt vào.</>,
+    text: <>Dùng để kiểm soát nhiệt độ gia nhiệt (<code>70–75 °C</code> cho quá trình nhũ hoá) và xác định đúng thời điểm hạ nhiệt (<code>dưới 40 °C</code>) trước khi cho hoạt chất nhạy nhiệt vào.</>,
   },
   {
     icon: 'eq_ph_meter', name: 'Máy đo pH điện tử (hoặc Giấy đo pH 4 vạch màu)', more: [{ id: 'eq_ph_meter', label: 'Cách đo pH' }],
@@ -22,8 +22,8 @@ const TOOLS: { icon: string; name: ReactNode; text: ReactNode; more: { id: strin
     icon: 'eq_stick_blender', name: 'Dụng cụ khuấy trộn', more: [{ id: 'eq_spatula', label: 'Cách khuấy tay' }, { id: 'eq_stick_blender', label: 'Cách dùng máy' }],
     text: (
       <ul className="tight-list">
-        <li><strong>Đũa thủy tinh / Phới lồng mini silicon:</strong> Dùng cho dung dịch lỏng (Toner, Serum nền nước) hoặc khuấy nguội.</li>
-        <li><strong>Máy đánh bọt cafe mini (Milk Frother) hoặc Máy đồng hóa cầm tay (Mini Homogenizer):</strong> Dùng để tạo nhũ tương (Kem dưỡng, Sữa dưỡng) giúp hạt dầu phân tán mịn và bền kết cấu.</li>
+        <li><strong>Đũa thuỷ tinh / Phới lồng mini silicon:</strong> Dùng cho dung dịch lỏng (Toner, Serum nền nước) hoặc khuấy nguội.</li>
+        <li><strong>Máy đánh bọt cafe mini (Milk Frother) hoặc Máy đồng hoá cầm tay (Mini Homogenizer):</strong> Dùng để tạo nhũ tương (Kem dưỡng, Sữa dưỡng) giúp hạt dầu phân tán mịn và bền kết cấu.</li>
       </ul>
     ),
   },
@@ -34,25 +34,25 @@ const PHASES: { badge: ReactNode; tone?: string; name: string; en: string; body:
     badge: 'A', name: 'Pha A: Pha Nước', en: 'Water Phase', more: [{ id: 't_disperse', label: 'Cách phân tán gôm, bột' }],
     body: (
       <>
-        <p><strong>Thành phần:</strong> Nước cất, chiết xuất nước, chất giữ ẩm (Glycerin, Propanediol), chất tạo đặc (Xanthan Gum), chất càng hóa (Disodium EDTA).</p>
+        <p><strong>Thành phần:</strong> Nước cất, chiết xuất nước, chất giữ ẩm (Glycerin, Propanediol), chất tạo đặc (Xanthan Gum), chất càng hoá (Disodium EDTA).</p>
         <p><strong>Thao tác:</strong> Phân tán chất tạo đặc (nếu có) vào Glycerin trước khi đổ nước vào để tránh vón cục.</p>
       </>
     ),
   },
   {
-    badge: 'B', tone: 'p-b', name: 'Pha B: Pha Dầu & Nhũ hóa', en: 'Oil & Emulsifier Phase', more: [{ id: 't_heat', label: 'Cách đun cách thủy' }],
+    badge: 'B', tone: 'p-b', name: 'Pha B: Pha Dầu & Nhũ hoá', en: 'Oil & Emulsifier Phase', more: [{ id: 't_heat', label: 'Cách đun cách thuỷ' }],
     body: (
       <>
-        <p><strong>Thành phần:</strong> Dầu nền thực vật, bơ dưỡng, este làm mềm (CCT, Squalane), sáp nhũ hóa (Olivem 1000, BTMS-50, Montanov 68).</p>
-        <p><strong>Thao tác gia nhiệt</strong> (nếu làm kem/sữa dưỡng): Đặt cả cốc Pha A và cốc Pha B vào nồi đun cách thủy, gia nhiệt đồng thời đến khi cả hai pha đạt cùng mức nhiệt <strong>70–75 °C</strong> và sáp nhũ hóa tan chảy hoàn toàn.</p>
+        <p><strong>Thành phần:</strong> Dầu nền thực vật, bơ dưỡng, este làm mềm (CCT, Squalane), sáp nhũ hoá (Olivem 1000, BTMS-50, Montanov 68).</p>
+        <p><strong>Thao tác gia nhiệt</strong> (nếu làm kem/sữa dưỡng): Đặt cả cốc Pha A và cốc Pha B vào nồi đun cách thuỷ, gia nhiệt đồng thời đến khi cả hai pha đạt cùng mức nhiệt <strong>70–75 °C</strong> và sáp nhũ hoá tan chảy hoàn toàn.</p>
       </>
     ),
   },
   {
-    badge: 'A+B', tone: 'p-b wide', name: 'Quá trình Nhũ hóa', en: 'Emulsification', more: [{ id: 't_emulsify', label: 'Lỗi hay gặp khi nhũ hóa' }],
+    badge: 'A+B', tone: 'p-b wide', name: 'Quá trình Nhũ hoá', en: 'Emulsification', more: [{ id: 't_emulsify', label: 'Lỗi hay gặp khi nhũ hoá' }],
     body: (
       <ol className="tight-list">
-        <li>Đổ từ từ Pha B vào Pha A (hoặc ngược lại tùy chỉ dẫn của chất nhũ hóa) trong khi đang giữ nhiệt.</li>
+        <li>Đổ từ từ Pha B vào Pha A (hoặc ngược lại tùy chỉ dẫn của chất nhũ hoá) trong khi đang giữ nhiệt.</li>
         <li>Dùng máy khuấy tốc độ cao đánh liên tục trong <strong>2–3 phút</strong> cho đến khi hỗn hợp chuyển sang dạng sữa trắng đồng nhất.</li>
         <li>Chuyển sang khuấy nhẹ nhàng bằng tay trong quá trình làm nguội để tránh tạo bọt khí.</li>
       </ol>

@@ -23,8 +23,8 @@ export default function KitDispute({ o, role, back }: { o: KitRequest; role: 'bu
               <input type="hidden" name="id" value={d.id} /><input type="hidden" name="back" value={back} />
               <label className="field"><span>Trả lời người mua</span><textarea name="reply" rows={2} maxLength={1000} defaultValue={d.seller_reply ?? ''} /></label>
               <div className="row-actions">
-                <button className="btn pill small-btn" type="submit">Gửi trả lời</button>
-                <button className="btn secondary pill small-btn" type="submit" name="refund" value="1">Đồng ý hoàn tiền</button>
+                <button className="btn small" type="submit">Gửi trả lời</button>
+                <button className="btn secondary small" type="submit" name="refund" value="1">Đồng ý hoàn tiền</button>
               </div>
               <p className="small muted m-0">Đồng ý hoàn tiền thì đơn thành hoàn hàng. Bạn tự chuyển tiền cho người mua; OpenCosmetic không giữ tiền.</p>
             </form>
@@ -33,13 +33,13 @@ export default function KitDispute({ o, role, back }: { o: KitRequest; role: 'bu
             <form action={addDisputePhoto} className="promo-form m-0">
               <input type="hidden" name="id" value={d.id} /><input type="hidden" name="back" value={back} />
               <label className="field"><span>Thêm ảnh</span><PhotoInput required /></label>
-              <button className="btn secondary pill small-btn" type="submit">Tải lên</button>
+              <button className="btn secondary small" type="submit">Tải lên</button>
             </form>
           )}
           {role === 'buyer' && (
             <form action={withdrawDispute}>
               <input type="hidden" name="id" value={d.id} /><input type="hidden" name="back" value={back} />
-              <button className="btn secondary pill small-btn" type="submit">Đã thoả thuận xong, rút khiếu nại</button>
+              <button className="btn secondary small" type="submit">Đã thoả thuận xong, rút khiếu nại</button>
             </form>
           )}
         </>
@@ -53,7 +53,7 @@ export default function KitDispute({ o, role, back }: { o: KitRequest; role: 'bu
             <label className="field"><span>Vấn đề</span><select name="kind" required defaultValue=""><option value="" disabled>Chọn vấn đề</option>{Object.entries(DISPUTE_KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
             <label className="field"><span>Mô tả</span><textarea name="body" rows={3} required minLength={10} maxLength={1000} placeholder="Thiếu gì, hỏng thế nào, bạn muốn xử lý ra sao" /></label>
             <label className="field"><span>Ảnh, không bắt buộc</span><PhotoInput /></label>
-            <button className="btn pill small-btn" type="submit">Gửi khiếu nại</button>
+            <button className="btn small" type="submit">Gửi khiếu nại</button>
             <p className="small muted m-0">Nhắn người bán trước nếu có thể. Khiếu nại được trong {DISPUTE_DAYS} ngày từ khi nhận hàng. Chỉ bạn, người bán và ban quản trị xem được.</p>
           </form>
         </details>

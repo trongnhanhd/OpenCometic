@@ -24,7 +24,7 @@ export default async function PackingSlips({ searchParams }: { searchParams: Pro
   if (dot)
     return (
       <>
-        <div className="promo-acts no-print"><Link className="btn secondary pill" href="/admin/don-hang?loai=dat-lam"><Icon name="arrow_back" /> Về đơn hàng</Link><PrintButton /></div>
+        <div className="promo-acts no-print"><Link className="btn secondary" href="/admin/don-hang?loai=dat-lam"><Icon name="arrow_back" /> Về đơn hàng</Link><PrintButton /></div>
         <GroupSheet db={supabase} id={dot} />
       </>
     )
@@ -34,7 +34,7 @@ export default async function PackingSlips({ searchParams }: { searchParams: Pro
   return (
     <>
       <div className="promo-acts no-print">
-        <Link className="btn secondary pill" href={`/admin/don-hang${made || orders[0]?.kind === 'made' ? '?loai=dat-lam' : ''}`}><Icon name="arrow_back" /> Về đơn hàng</Link>
+        <Link className="btn secondary" href={`/admin/don-hang${made || orders[0]?.kind === 'made' ? '?loai=dat-lam' : ''}`}><Icon name="arrow_back" /> Về đơn hàng</Link>
         {orders.length > 0 && <PrintButton />}
       </div>
       {error ? <p className="error">Chưa đọc được đơn. Tải lại trang để thử lại.</p>

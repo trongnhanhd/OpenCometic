@@ -77,7 +77,7 @@ export default async function MyShopPage() {
         <Flash />
         <div className="card panel">
           <p>Gói Business gồm mọi quyền lợi của Pro, thêm khuyến mãi riêng cho cửa hàng và chương trình tiếp thị liên kết.</p>
-          {onSale ? <Link className="btn pill" href="/nang-cap#business">Xem gói Business</Link> : <p className="muted m-0">Gói Business chưa mở bán.</p>}
+          {onSale ? <Link className="btn" href="/nang-cap#business">Xem gói Business</Link> : <p className="muted m-0">Gói Business chưa mở bán.</p>}
           <p className="small m-0 mt-s"><Link href="/nang-cap/cua-hang-mau">Xem một cửa hàng mẫu</Link></p>
         </div>
       </>
@@ -127,7 +127,7 @@ export default async function MyShopPage() {
                 <form action={payCommissions} className="promo-form">
                   <input type="hidden" name="member_id" value={member} /><input type="hidden" name="amount" value={amount} />
                   <label className="field"><span>Mã giao dịch</span><input name="note" maxLength={300} /></label>
-                  <button className="btn pill" type="submit">Đã chuyển</button>
+                  <button className="btn" type="submit">Đã chuyển</button>
                 </form>
               </div>
             ))}
@@ -154,7 +154,7 @@ export default async function MyShopPage() {
                     <td>{!p.hidden_reason && (
                       <form action={togglePromo}>
                         <input type="hidden" name="id" value={p.id} /><input type="hidden" name="on" value={p.active ? '0' : '1'} />
-                        <button className="btn secondary pill small-btn" type="submit">{p.active ? 'Tắt' : 'Bật'}</button>
+                        <button className="btn secondary small" type="submit">{p.active ? 'Tắt mã' : 'Bật mã'}</button>
                       </form>
                     )}{!p.hidden_reason && on && (
                       <details><summary className="small">Sửa</summary>
@@ -165,7 +165,7 @@ export default async function MyShopPage() {
                           <label className="field"><span>Đơn từ (đ)</span><input name="min_order_vnd" inputMode="numeric" defaultValue={p.min_order_vnd || ''} placeholder="0" /></label>
                           <label className="field"><span>Tổng số lượt</span><input name="max_uses" type="number" min={1} defaultValue={p.max_uses ?? ''} placeholder="Không giới hạn" /></label>
                           <label className="field"><span>Lượt mỗi người</span><input name="per_member" type="number" min={1} max={100} defaultValue={p.per_member ?? ''} placeholder="Không giới hạn" /></label>
-                          <button className="btn pill small-btn" type="submit">Lưu</button>
+                          <button className="btn small" type="submit">Lưu mã</button>
                         </form>
                       </details>
                     )}</td>
@@ -196,7 +196,7 @@ export default async function MyShopPage() {
             </div>
             <label className="check-line"><input type="checkbox" name="listed" defaultChecked /> Hiện công khai trên trang cửa hàng và bộ kit</label>
             <p className="small muted m-0">Mức giảm không vượt nửa tiền hàng, không tính phí gửi. Mỗi đơn dùng một ưu đãi, luôn lấy mức lợi hơn cho khách. Mã dùng ở cửa hàng chỉ được giới thiệu tại đây, bạn tự trừ tiền khi bán.</p>
-            <button className="btn pill" type="submit">Tạo khuyến mãi</button>
+            <button className="btn" type="submit">Tạo khuyến mãi</button>
           </form>
 
           <form id="chuong-trinh" action={saveProgram} className="card panel stack">
@@ -208,7 +208,7 @@ export default async function MyShopPage() {
             </div>
             <label className="field"><span>Quy định cho người tiếp thị</span><textarea name="terms" rows={3} maxLength={500} defaultValue={program?.terms ?? ''} placeholder="Ví dụ: không cam kết công dụng điều trị, không giả danh cửa hàng" /></label>
             <p className="small muted m-0">Hoa hồng tính trên tiền bộ kit sau giảm giá, không gồm phí gửi. Bạn trả thẳng cho người tiếp thị; OpenCosmetic chỉ ghi sổ. Đơn ở website riêng của cửa hàng không được tính vì trang không theo dõi được.</p>
-            <button className="btn pill" type="submit">Lưu</button>
+            <button className="btn" type="submit">Lưu chương trình</button>
           </form>
         </div>
       )}
@@ -223,7 +223,7 @@ export default async function MyShopPage() {
                 <tr key={r.kit_id}>
                   <td><Link href={`/kits/${r.kit_id}`}>{kitTitle.get(r.kit_id) ?? `Bộ kit #${r.kit_id}`}</Link></td>
                   <td className="num">{r.commission_pct}%</td>
-                  <td><form action={setKitRate}><input type="hidden" name="kit_id" value={r.kit_id} /><button className="btn secondary pill small-btn" type="submit" name="clear" value="1">Bỏ mức riêng</button></form></td>
+                  <td><form action={setKitRate}><input type="hidden" name="kit_id" value={r.kit_id} /><button className="btn secondary small" type="submit" name="clear" value="1">Bỏ mức riêng</button></form></td>
                 </tr>
               ))}</tbody>
             </table></div>
@@ -232,7 +232,7 @@ export default async function MyShopPage() {
             <form action={setKitRate} className="promo-form">
               <label className="field"><span>Bộ kit</span><select name="kit_id" required defaultValue=""><option value="" disabled>Chọn bộ kit</option>{kits.filter((k) => k.status !== 'hidden').map((k) => <option key={k.id} value={k.id}>{k.title}</option>)}</select></label>
               <label className="field rate-field"><span>Hoa hồng (%)</span><input name="pct" type="number" min={1} max={50} required /></label>
-              <button className="btn pill" type="submit">Đặt mức</button>
+              <button className="btn" type="submit">Đặt mức</button>
             </form>
           )}
           <p className="small muted">Mức của bộ kit được dùng trước, rồi tới mức của từng người, cuối cùng là mức chung {program.commission_pct}%. Đơn đã đặt giữ mức cũ.</p>
@@ -252,14 +252,14 @@ export default async function MyShopPage() {
                   <form action={setAffiliateRate} className="rate-form">
                     <input type="hidden" name="id" value={a.id} />
                     <input name="pct" type="number" min={1} max={50} defaultValue={a.commission_pct ?? ''} placeholder={String(program?.commission_pct ?? '')} aria-label={`Hoa hồng riêng cho ${a.member?.display_name ?? 'thành viên'}, phần trăm`} />
-                    <button className="btn secondary pill small-btn" type="submit">Lưu</button>
+                    <button className="btn secondary small" type="submit">Lưu hoa hồng</button>
                   </form>
                 ) : `${a.commission_pct ?? program?.commission_pct ?? ''}%`}</td>
                 <td data-label="Trạng thái"><span className={`chip${a.status === 'active' ? ' mint' : ''}`}>{a.status === 'active' ? 'Đang hoạt động' : 'Đã ngừng'}</span></td>
                 <td>
                   <form action={setAffiliateStatus}>
                     <input type="hidden" name="id" value={a.id} />
-                    <button className="btn secondary pill small-btn" type="submit" name="status" value={a.status === 'active' ? 'blocked' : 'active'}>{a.status === 'active' ? 'Ngừng' : 'Mở lại'}</button>
+                    <button className="btn secondary small" type="submit" name="status" value={a.status === 'active' ? 'blocked' : 'active'}>{a.status === 'active' ? 'Ngừng' : 'Mở lại'}</button>
                   </form>
                 </td>
               </tr>
@@ -287,7 +287,7 @@ export default async function MyShopPage() {
                       <form action={voidCommission} className="stack">
                         <input type="hidden" name="id" value={c.id} />
                         <input name="reason" required maxLength={300} placeholder="Lý do, ví dụ khách trả hàng" aria-label="Lý do huỷ" />
-                        <button className="btn secondary pill small-btn danger-btn" type="submit">Huỷ khoản này</button>
+                        <button className="btn secondary danger small" type="submit">Huỷ khoản này</button>
                       </form>
                     </details>
                   )}</td>

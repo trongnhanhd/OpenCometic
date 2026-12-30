@@ -176,7 +176,7 @@ export default async function WantedPage({ searchParams }: { searchParams: Promi
                 <input type="hidden" name="on" value={alertsOn ? '0' : '1'} />
                 <p className="small m-0">
                   {alertsOn ? 'Bạn đang nhận báo khi người cùng tỉnh cần nguyên liệu có trong tủ của bạn.' : 'Bạn đã tắt báo tin cần nguyên liệu.'}{' '}
-                  <button className="link-btn" type="submit">{alertsOn ? 'Tắt' : 'Bật lại'}</button>
+                  <button className="link-btn" type="submit">{alertsOn ? 'Tắt thông báo' : 'Bật lại thông báo'}</button>
                 </p>
               </form>
             )}
@@ -206,7 +206,7 @@ export default async function WantedPage({ searchParams }: { searchParams: Promi
               </div>
               <label className="field"><span>Ghi chú</span><textarea name="note" rows={3} maxLength={500} placeholder="Làm công thức gì, cần trước ngày nào, nhận ở đâu…" /></label>
               <p className="small muted m-0">Ghi 0 đ nếu xin tặng. Tin tự hết hạn sau 30 ngày. Đừng ghi số điện thoại trong tin.</p>
-              <button className="btn pill block" type="submit">Đăng tin cần</button>
+              <button className="btn block" type="submit">Đăng tin cần</button>
             </form>
           ) : (
             <p className="small"><Link href="/login?next=/sharing/wanted%23dang-tin">Đăng nhập</Link> để đăng tin cần hoặc trả lời.</p>

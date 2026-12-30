@@ -172,8 +172,8 @@ export default async function InciInfoPage({ params }: Props) {
         <a href="https://world.openbeautyfacts.org" target="_blank" rel="noopener noreferrer">Open Beauty Facts</a> (ODbL).
       </p>
       <p className="row wrap-row">
-        <Link className="btn secondary pill" href="/giai-ma-nhan/danh-muc">‹ Danh mục INCI</Link>
-        <Link className="btn secondary pill" href="/giai-ma-nhan">Phân tích một nhãn</Link>
+        <Link className="btn secondary" href="/giai-ma-nhan/danh-muc">‹ Danh mục INCI</Link>
+        <Link className="btn secondary" href="/giai-ma-nhan">Phân tích một nhãn</Link>
       </p>
     </>
   )

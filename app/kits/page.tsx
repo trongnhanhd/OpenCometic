@@ -97,7 +97,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
                 <div className="offer-foot small">
                   <span className="muted">{k.seller?.display_name ?? 'Thành viên'}<TrustBadge t={trust.get(k.seller_id)} /> · {fmtTime(k.created_at)}</span>
                 </div>
-                {k.seller_id !== user?.id && <Link className="btn pill small-btn" href={`/kits/${k.id}/mua`}><Icon name="shopping_cart" /> Mua nhanh</Link>}
+                {k.seller_id !== user?.id && <Link className="btn small" href={`/kits/${k.id}/mua`}><Icon name="shopping_cart" /> Mua nhanh</Link>}
               </li>
             ))}
           </ul>
@@ -112,7 +112,7 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
             {isPremium ? ' Bạn đang có gói Pro nên đăng được ngay.' : ' Chỉ thành viên gói Pro đăng bán được.'}
           </p>
           {!!mine && <p className="small m-0 mt-s"><Link href="/cua-toi/don-hang?ban=1#bo-kit">Quản lý {mine} bộ kit của bạn</Link></p>}
-          {!isPremium && <p className="m-0 mt-s"><Link className="btn pill small-btn" href="/nang-cap#goi" data-pro="kit" aria-haspopup="dialog">Nâng cấp Pro</Link></p>}
+          {!isPremium && <p className="m-0 mt-s"><Link className="btn small" href="/nang-cap#goi" data-pro="kit" aria-haspopup="dialog">Nâng cấp Pro</Link></p>}
         </div>
         <div className="card panel tonal small">
           <h2 className="aside-title"><Icon name="warning" /> Lưu ý</h2>

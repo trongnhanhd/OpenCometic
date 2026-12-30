@@ -52,8 +52,8 @@ export default async function AdminDisputesPage() {
               <input type="hidden" name="id" value={d.id} /><input type="hidden" name="back" value="/admin/disputes" />
               <label className="field"><span>Lý do, gửi cho cả hai bên</span><textarea name="decision" rows={2} required maxLength={1000} /></label>
               <div className="row-actions">
-                <button className="btn pill small-btn" type="submit" name="outcome" value="nguoi-mua">Người mua đúng</button>
-                <button className="btn secondary pill small-btn" type="submit" name="outcome" value="nguoi-ban">Người bán đúng</button>
+                <button className="btn small" type="submit" name="outcome" value="nguoi-mua">Người mua đúng</button>
+                <button className="btn secondary small" type="submit" name="outcome" value="nguoi-ban">Người bán đúng</button>
               </div>
             </form>
           </>

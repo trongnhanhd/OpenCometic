@@ -29,14 +29,14 @@ export default function TrialStep({ slug, makes, linkedId = null, save }: { slug
         <div className="small muted">{s.text}</div>
       </div>
       <div className="row">
-        <Link className="btn secondary small pill" href={s.side.href}>{s.side.label}</Link>
-        {s.main ? <Link className="btn small pill" href={s.main.href}>{s.main.label}</Link> : save && sampled && (
+        <Link className="btn secondary small" href={s.side.href}>{s.side.label}</Link>
+        {s.main ? <Link className="btn small" href={s.main.href}>{s.main.label}</Link> : save && sampled && (
           <form action={saveDossier} id="luu-ho-so">
             {save.id && <input type="hidden" name="id" value={save.id} />}
             <input type="hidden" name="recipe_id" value={save.recipeId} />
             <input type="hidden" name="slug" value={slug} />
             <input type="hidden" name="make_id" value={sampled.id} />
-            <button className="btn small pill" type="submit">Lưu hồ sơ</button>
+            <button className="btn small" type="submit">Lưu hồ sơ</button>
           </form>
         )}
       </div>

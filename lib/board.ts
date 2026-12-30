@@ -5,7 +5,7 @@
 import { EDITOR_STOPS, stopIndex, STOPS, type Journey, type Task } from './journey.ts'
 import { seenKey, type Trip } from './trip.ts'
 
-/** now: đang làm (đỏ); done: xong (xanh); todo: còn thiếu việc bắt buộc (vàng); off: chưa làm (xám) */
+/** now: đang làm (hồng đậm); done: xong (xanh lá); todo: còn thiếu việc bắt buộc (cam); off: chưa làm (xám) */
 export type Tone = 'now' | 'done' | 'todo' | 'off'
 export type Row = {
   tone: Tone

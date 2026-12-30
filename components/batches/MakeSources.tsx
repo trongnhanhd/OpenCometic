@@ -114,8 +114,8 @@ export default function MakeSources({ makeId, madeOn, batchG, items, names, acti
     }} onKeyDown={next} className="card make-src">
       <input type="hidden" name="make_id" value={makeId} />
       <div className="make-src-top">
-        {inTu > 0 && <button type="button" className="btn pill small-btn" onClick={() => fill(fromTu, 'từ tủ')}><Icon name="inventory_2" /> Điền từ tủ ({inTu} món)</button>}
-        {inPrev > 0 && <button type="button" className={`btn pill small-btn${inTu ? ' secondary' : ''}`} onClick={() => fill(fromPrev, 'như mẻ trước')}><Icon name="history" /> Như mẻ trước ({inPrev} món)</button>}
+        {inTu > 0 && <button type="button" className="btn small" onClick={() => fill(fromTu, 'từ tủ')}><Icon name="inventory_2" /> Điền từ tủ ({inTu} món)</button>}
+        {inPrev > 0 && <button type="button" className={`btn small${inTu ? ' secondary' : ''}`} onClick={() => fill(fromPrev, 'như mẻ trước')}><Icon name="history" /> Như mẻ trước ({inPrev} món)</button>}
         {!items.some((i) => i.pantry) && <p className="small muted m-0">Tủ chưa có món nào của mẻ. <Link href="/my/pantry#them-theo-ten">Mở tủ nguyên liệu</Link></p>}
       </div>
       {undo && sameAll(undo.after, all) && (
@@ -190,7 +190,7 @@ export default function MakeSources({ makeId, madeOn, batchG, items, names, acti
           {bad > 0 && <> <button type="button" className="link-btn error-text" onClick={showNext}>{bad} chỗ cần xem lại</button></>}
           {dirty && !sending && <strong className="make-src-long"> Có thay đổi chưa lưu.</strong>}
         </p>
-        <button className="btn pill" type="submit" disabled={sending || !dirty}>{sending ? 'Đang lưu…' : dirty ? <>Lưu<span className="make-src-long"> nguồn nguyên liệu</span></> : 'Đã lưu'}</button>
+        <button className="btn" type="submit" disabled={sending || !dirty}>{sending ? 'Đang lưu…' : dirty ? <>Lưu<span className="make-src-long"> nguồn nguyên liệu</span></> : 'Đã lưu'}</button>
       </div>
     </form>
   )

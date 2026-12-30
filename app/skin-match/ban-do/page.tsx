@@ -57,7 +57,7 @@ export default async function SkinMapPage({ searchParams }: { searchParams: Prom
   return (
     <article className="skin-map">
       <div className="no-print row skin-map-bar">
-        <Link className="btn secondary pill" href={back}><Icon name="arrow_back" /> Quay lại</Link>
+        <Link className="btn secondary" href={back}><Icon name="arrow_back" /> Quay lại</Link>
         <PrintButton />
         <span className="small muted">Trong hộp thoại in, chọn “Lưu dưới dạng PDF”.</span>
       </div>

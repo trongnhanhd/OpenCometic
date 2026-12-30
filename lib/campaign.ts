@@ -170,10 +170,10 @@ export function cleanLead(raw: unknown): LeadInput | LeadError {
   const phone = text(r.phone, 40)
   const clean = cleanPhone(phone)
   if (phone && !clean) return { field: 'phone', error: 'Số Zalo gồm 10 chữ số, ví dụ 0912 345 678.' }
-  if (needsPhone(r.segment) && !clean) return { field: 'phone', error: 'Hãy điền số Zalo để chúng tôi nhắn lại cho bạn.' }
+  if (needsPhone(r.segment) && !clean) return { field: 'phone', error: 'Hãy điền số Zalo để OpenCosmetic nhắn lại cho bạn.' }
   if (r.save !== true) return { field: 'save', error: `Hãy đồng ý lưu thông tin để ${r.segment === 'maker' ? 'gửi đăng ký' : 'nhận công thức'}.` }
   const contactOk = r.contact === true
-  if (clean && !contactOk) return { field: 'contact', error: needsPhone(r.segment) ? 'Hãy đồng ý được nhắn Zalo để chúng tôi trả lời bạn.' : 'Hãy đồng ý được nhắn Zalo, hoặc bỏ trống số Zalo.' }
+  if (clean && !contactOk) return { field: 'contact', error: needsPhone(r.segment) ? 'Hãy đồng ý được nhắn Zalo để OpenCosmetic trả lời bạn.' : 'Hãy đồng ý được nhắn Zalo, hoặc bỏ trống số Zalo.' }
   const said = consentOf(r.segment)
   return {
     segment: r.segment, answers, name, email, phone: clean, contactOk,
@@ -216,7 +216,7 @@ const LEAD = 'Trả lời vài câu, nhận một công thức có đủ tỷ l�
 const ARRIVALS: Record<string, Arrival> = {
   TikTok: { lead: 'Nhận ngay trong TikTok, không cần tải ứng dụng: đủ tỷ lệ, số gam và cách làm.' },
   YouTube: { lead: 'Công thức có đủ tỷ lệ, số gam và cách làm, để bạn làm theo ngay sau video.' },
-  Zalo: { lead: `${LEAD} Ngại điền thì nhắn Zalo cho chúng tôi.`, zalo: true },
+  Zalo: { lead: `${LEAD} Ngại điền thì nhắn Zalo cho OpenCosmetic.`, zalo: true },
   'Trợ lý AI': { lead: 'Công thức mở, ghi rõ tỷ lệ, pH và từng bước. Bạn xem trước một công thức mẫu ở bên dưới rồi hãy điền.', sample: true },
 }
 /** source: kết quả của sourceOf, có thể kèm mã bài đăng */
@@ -237,7 +237,7 @@ export const FAQ: [string, string][] = [
   ['Công thức đã được pha thử chưa?', 'Chưa. Đây là bản trên giấy, đã đối chiếu tỷ lệ và giới hạn pháp lý, chưa qua kiểm nghiệm. Hãy làm mẻ nhỏ và thử ở mặt trong cánh tay 48 giờ trước khi dùng.'],
   ['Tôi có bán sản phẩm làm theo công thức này được không?', 'Chưa được. Muốn bán, bạn cần pha thử, kiểm nghiệm, sản xuất ở nơi đủ điều kiện và có số tiếp nhận phiếu công bố.'],
   ['Tôi muốn một công thức riêng thì sao?', 'Nhận công thức miễn phí xong, bạn gửi yêu cầu ở bàn làm việc. Chuyên gia hoặc xưởng đã được trang xác nhận gửi đề xuất cho bạn xem miễn phí. Chọn chuyên gia để nhận công thức riêng là quyền lợi của gói Pro.'],
-  ['Email và số Zalo của tôi dùng để làm gì?', 'Email để gửi mã đăng nhập. Nhập mã xong thì công thức mở ra và được giữ trong tài khoản của bạn. Số Zalo chỉ dùng để nhắn tư vấn khi bạn đồng ý. Chúng tôi không bán và không hiện công khai.'],
+  ['Email và số Zalo của tôi dùng để làm gì?', 'Email để gửi mã đăng nhập. Nhập mã xong thì công thức mở ra và được giữ trong tài khoản của bạn. Số Zalo chỉ dùng để nhắn tư vấn khi bạn đồng ý. OpenCosmetic không bán và không hiện công khai.'],
 ]
 
 // ---- Đo quảng cáo TikTok

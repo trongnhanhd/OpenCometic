@@ -41,8 +41,8 @@ export default async function AdminAppealsPage() {
             <form action={decideAppeal} className="row-actions">
               <input type="hidden" name="id" value={a.id} />
               <input name="note" required maxLength={1000} placeholder="Lý do quyết định" />
-              <button className="btn small-btn" type="submit" name="decision" value="overturn">Chấp nhận</button>
-              <button className="btn secondary small-btn" type="submit" name="decision" value="uphold">Giữ nguyên</button>
+              <button className="btn small" type="submit" name="decision" value="overturn">Chấp nhận</button>
+              <button className="btn secondary small" type="submit" name="decision" value="uphold">Giữ nguyên</button>
             </form>
           </li>
         ))}

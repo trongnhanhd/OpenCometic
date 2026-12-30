@@ -15,7 +15,7 @@ export default function ReportButton({ type, id, back, label = 'Báo cáo' }: { 
           {Object.entries(REPORT_REASON).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
         <textarea name="note" maxLength={1000} rows={2} placeholder="Mô tả thêm (không bắt buộc)" />
-        <div><button className="btn secondary small-btn" type="submit">Gửi báo cáo</button></div>
+        <div><button className="btn secondary small" type="submit">Gửi báo cáo</button></div>
         <p className="muted m-0">Chỉ điều hành viên thấy báo cáo.</p>
       </form>
     </details>

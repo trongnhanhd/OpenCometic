@@ -96,7 +96,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
             {p.concerns.map((c) => <span key={c} className="chip">{label(CONCERN, c)}</span>)}
             {avoiding.map((x) => <span key={x} className="chip quiz-avoid"><Icon name="flag" /> {x}</span>)}
           </span>
-          <span className="btn secondary pill small-btn"><Icon name="tune" /> Đổi lựa chọn</span>
+          <span className="btn secondary small"><Icon name="tune" /> Đổi lựa chọn</span>
         </summary>
         <SkinQuiz value={quiz} loggedIn={!!user} profileId={saved?.id} ready />
       </details>
@@ -173,13 +173,13 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
       </section>
 
       <section aria-labelledby="cong-cu-pro">
-        <h2 id="cong-cu-pro">Công cụ Pro ✦ cho làn da này</h2>
+        <h2 id="cong-cu-pro">Công cụ Pro cho làn da này</h2>
         {isPremium ? (
           <div className="skin-pro">
             <div className="card skin-pro-map">
               <h3><Icon name="download" /> Bản đồ nguyên liệu của bạn</h3>
               <p className="small">Một bản in gọn: nguyên liệu nên dùng theo nhóm, liều, chất cần tránh, cặp hoạt chất không pha chung và công thức hợp nhất.</p>
-              <Link className="btn pill" href={mapHref}><Icon name="download" /> Xuất bản đồ (PDF)</Link>
+              <Link className="btn" href={mapHref}><Icon name="download" /> Xuất bản đồ (PDF)</Link>
             </div>
             <details className="card skin-pro-conflicts">
               <summary><h3><Icon name="warning" /> Cảnh báo xung đột hoạt chất theo da bạn</h3></summary>
@@ -188,14 +188,14 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
           </div>
         ) : (
           <div className="card paywall">
-            <strong><Icon name="lock" /> Dành cho gói Pro ✦</strong>
+            <strong><Icon name="lock" /> Dành cho gói Pro</strong>
             <ul className="small">
               <li>Xuất bản đồ nguyên liệu cá nhân hoá ra PDF: chất nên dùng, liều, chất cần tránh, công thức hợp nhất</li>
               <li>Cảnh báo xung đột hoạt chất theo loại da: cặp không pha chung, chất nên loại, chất cần thận trọng</li>
             </ul>
             <p className="row wrap-row m-0">
-              <Link className="btn pill" href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">Nâng cấp Pro</Link>
-              {!user && <Link className="btn secondary pill" href={`/login?next=${encodeURIComponent(`/skin-match${skin.size ? `?${skin}` : ''}`)}`}>Đã có gói Pro? Đăng nhập</Link>}
+              <Link className="btn" href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">Nâng cấp Pro</Link>
+              {!user && <Link className="btn secondary" href={`/login?next=${encodeURIComponent(`/skin-match${skin.size ? `?${skin}` : ''}`)}`}>Đã có gói Pro? Đăng nhập</Link>}
             </p>
           </div>
         )}
@@ -218,7 +218,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
               {!isPremium && (
                 <p className="notice small">
                   So sánh nguyên liệu giữa công thức hợp và không hợp, chỉ ra nguyên liệu nghi gây kích ứng và tự trừ điểm chúng trong xếp hạng là công cụ dành cho{' '}
-                  <Link href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">thành viên Pro ✦</Link>. Phản hồi của bạn vẫn được lưu đầy đủ.
+                  <Link href="/nang-cap#goi" data-pro="skin" aria-haspopup="dialog">thành viên Pro</Link>. Phản hồi của bạn vẫn được lưu đầy đủ.
                 </p>
               )}
               {isPremium && fb.traits.length > 0 && (
@@ -231,7 +231,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
                 <ul className="fb-flags small">
                   {fbFlags.map((x) => (
                     <li key={x.id}>
-                      <span className={`fb-sig fb-${x.dose ? 'mixed' : x.signal}`}><span aria-hidden="true">{x.dose ? '~' : SIGNAL[x.signal].icon}</span> {x.dose ? 'Có thể do liều' : SIGNAL[x.signal].label}</span>
+                      <span className={`fb-sig fb-${x.dose ? 'mixed' : x.signal}`}><Icon name={x.dose ? 'balance' : SIGNAL[x.signal].icon} /> {x.dose ? 'Có thể do liều' : SIGNAL[x.signal].label}</span>
                       {' '}<Link href={`/ingredients/${x.id}`}>{x.name}</Link>: {signalText(x)}.
                     </li>
                   ))}

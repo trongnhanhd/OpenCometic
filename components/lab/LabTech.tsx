@@ -48,7 +48,7 @@ export default function LabTech({ alerts, emulsion, items, data, ph, phInfo, abs
                 <span className="opt-badge"><Icon name={a.level === 'serious' ? 'error' : 'warning'} /> {a.level === 'serious' ? 'Cần sửa' : 'Nên sửa'}</span>
                 <div>
                   <p className="small m-0">{a.text}</p>
-                  {advice(a, i, alerts.length > 1 && <button type="button" className="btn small secondary" aria-expanded={fixing === a.key} onClick={() => onFix(a.key)}>Xem mức khác</button>)}
+                  {advice(a, i, alerts.length > 1 && <button type="button" className="btn secondary small" aria-expanded={fixing === a.key} onClick={() => onFix(a.key)}>Xem mức khác</button>)}
                 </div>
                 {fixing === a.key && fixPanel}
               </li>

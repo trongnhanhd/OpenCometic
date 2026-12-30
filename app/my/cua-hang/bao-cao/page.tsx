@@ -31,9 +31,9 @@ export default async function ShopReportPage({ searchParams }: { searchParams: P
         <p className="lead">Khách tới từ đâu và kênh nào ra đơn.</p>
       </header>
 
-      <div className="tabs-row mb-m">
-        {SPANS.map((n) => <Link key={n} className={`btn pill small-btn${n === span ? '' : ' secondary'}`} href={`/my/cua-hang/bao-cao?tuan=${n}`} aria-current={n === span ? 'page' : undefined}>{n} tuần</Link>)}
-      </div>
+      <nav className="ux-filter mb-m" aria-label="Khoảng thời gian"><span className="segmented">
+        {SPANS.map((n) => <Link key={n} href={`/my/cua-hang/bao-cao?tuan=${n}`} aria-current={n === span ? 'true' : undefined}>{n} tuần</Link>)}
+      </span></nav>
 
       <dl className="hero-stats mb-l">
         <div><dt>Lượt mở</dt><dd>{num(sum.visits)}</dd></div>

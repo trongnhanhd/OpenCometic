@@ -85,8 +85,8 @@ export default function ImportForm() {
     <div className="card panel stack">
       <p className="m-0">Tải bảng đang có, sửa trong Excel, rồi tải lên lại. Nguyên liệu khớp theo tên INCI: có rồi thì cập nhật giá, cỡ gói, tồn kho, giới hạn pháp lý và link mua; chưa có thì thêm mới. Ô để trống thì giữ số cũ.</p>
       <div className="promo-acts m-0">
-        <a className="btn secondary pill" href="/admin/kho/tai-ve" download><Icon name="download" /> Tải bảng đang có (.xlsx)</a>
-        <label className={`btn pill file-btn${step.at === 'busy' ? ' disabled' : ''}`}>
+        <a className="btn secondary" href="/admin/kho/tai-ve" download><Icon name="download" /> Tải bảng đang có (.xlsx)</a>
+        <label className={`btn file-btn${step.at === 'busy' ? ' disabled' : ''}`}>
           Chọn tệp Excel hoặc CSV
           <input type="file" className="sr-only" accept=".xlsx,.xls,.csv,.tsv,.txt" disabled={step.at === 'busy'}
             onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) pick(f) }} />
@@ -133,8 +133,8 @@ export default function ImportForm() {
             )}
             <ImportPreview items={step.items} current={step.sum.current ?? []} />
             <div className="promo-acts m-0">
-              <button type="button" className="btn pill" onClick={() => save(step.file, step.items, step.sum)}>Ghi {nf(changes)} nguyên liệu</button>
-              <button type="button" className="btn secondary pill" onClick={() => setStep({ at: 'idle' })}>Bỏ</button>
+              <button type="button" className="btn" onClick={() => save(step.file, step.items, step.sum)}>Ghi {nf(changes)} nguyên liệu</button>
+              <button type="button" className="btn secondary" onClick={() => setStep({ at: 'idle' })}>Thôi</button>
             </div>
           </>
         )}

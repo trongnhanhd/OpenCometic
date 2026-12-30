@@ -161,7 +161,7 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
         </div>
         <label className="field"><span>Nơi mua <span className="muted">(không bắt buộc)</span></span><input name="supplier" maxLength={120} /></label>
         <p className="tiny muted m-0">Tên chưa có trong thư viện vẫn lưu được, dưới dạng nguyên liệu tự nhập.</p>
-        <button className="btn pill" type="submit">Lưu giá</button>
+        <button className="btn" type="submit">Lưu giá</button>
       </form>
       </aside>
       </div>

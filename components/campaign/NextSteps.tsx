@@ -23,7 +23,7 @@ export default function NextSteps({ segment, plan, zalo, premium, desk = false }
           <ul>{pro.points.map((x) => <li key={x}><Icon name="check_circle" /> {x}</li>)}</ul>
           <p className="cp-price m-0">{plan.price < plan.list && <><s className="muted"><span className="sr-only">Giá gốc: </span>{formatVnd(plan.list)}</s> </>}<strong>{formatVnd(plan.price)}</strong> <span className="small muted">cho 12 tháng, khoảng {formatVnd(perMonth(plan))} mỗi tháng</span></p>
           {plan.promo && <p className="plan-save cp-promo m-0">{plan.promo}: đã trừ {formatVnd(plan.list - plan.price)}</p>}
-          <Link className="btn pill" href="/nang-cap?ky=12#goi" data-pro="pro" aria-haspopup="dialog">Lấy Pro 12 tháng</Link>
+          <Link className="btn" href="/nang-cap?ky=12#goi" data-pro="pro" aria-haspopup="dialog">Lấy Pro 12 tháng</Link>
           <p className="small muted m-0">Chuyển khoản một lần, không tự trừ tiền khi hết hạn. <Link href="/nang-cap">So sánh các gói</Link></p>
         </div>
       )}

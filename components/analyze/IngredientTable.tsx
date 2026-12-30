@@ -94,7 +94,7 @@ function Buy({ id, name, links }: { id: string; name: string; links: BuyMap[stri
   if (links.length === 1) return <BuyButtons id={id} name={name} links={links} source="inci" label="Mua lẻ" />
   return (
     <details className="buy-pick">
-      <summary className="btn secondary pill small-btn"><Icon name="shopping_cart" /> Mua lẻ ({links.length} nơi)</summary>
+      <summary className="btn secondary small"><Icon name="shopping_cart" /> Mua lẻ ({links.length} nơi)</summary>
       <BuyButtons id={id} name={name} links={links} source="inci" />
     </details>
   )

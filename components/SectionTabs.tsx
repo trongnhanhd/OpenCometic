@@ -31,7 +31,7 @@ export default function SectionTabs({ loggedIn }: { loggedIn: boolean }) {
     <TabStrip className="section-tabs no-print" label={section.label} current={shown.href}>
       {section.mine && <Link prefetch={false} href="/my" className="section-back"><Icon name="arrow_back" /> Của tôi</Link>}
       {tabs.map((t) => {
-        const body = <><Icon name={t.icon} /> {t.label}{t.pro && <span className="mega-pro" title="Gói Pro"> ✦</span>}</>
+        const body = <><Icon name={t.icon} /> {t.label}{t.pro && <span className="mega-pro">Pro</span>}</>
         return !loggedIn && t !== shown && (t.member || requiresLogin(t.href))
           ? <LoginLink key={t.href} why="tab" next={t.href}>{body}</LoginLink>
           : <Link key={t.href} prefetch={false} href={t.href} aria-current={t === shown ? 'page' : undefined}>{body}</Link>

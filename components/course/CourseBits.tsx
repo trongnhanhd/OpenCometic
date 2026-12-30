@@ -73,7 +73,7 @@ export function LessonEnd({ id }: { id: number }) {
       {/* Là biểu mẫu để vẫn sang được bài sau khi trình duyệt không chạy JavaScript, và để đếm số lượt học xong một bài */}
       <form className="lesson-done row" action={to} method="get" onSubmit={(e) => { e.preventDefault(); if (!isDone) mark(id, true); startOpening(() => router.push(to)) }}>
         <button className="btn" type="submit" aria-busy={opening}>{after ? (isDone ? `Sang bài ${after.no}` : `Xong bài này, sang bài ${after.no}`) : left ? (isDone ? 'Về trang khoá học' : 'Xong bài này, về trang khoá học') : isDone ? 'Xem việc nên làm tiếp' : 'Xong cả khoá'} <Icon name="arrow_forward" />{opening && <span className="nav-pending" aria-hidden="true" />}</button>
-        {isDone && <button className="link-btn small" type="button" onClick={() => mark(id, false)}>Bỏ đánh dấu bài này</button>}
+        {isDone && <button className="small link-btn" type="button" onClick={() => mark(id, false)}>Bỏ đánh dấu bài này</button>}
       </form>
       <CourseMeter next={lessonHref(lessons[at].slug)} />
     </section>

@@ -7,7 +7,7 @@ export default function LinkCards({ links }: { links: SectionTab[] }) {
   return (
     <ul className="my-links">
       {links.map((l) => (
-        <li key={l.href}><Link prefetch={false} href={l.href}><Icon name={l.icon} className="tile-icon" /><span><strong>{l.label}{l.pro && <span className="mega-pro" title="Gói Pro"> ✦</span>}</strong><span className="small muted">{l.hint}</span></span></Link></li>
+        <li key={l.href}><Link prefetch={false} href={l.href}><Icon name={l.icon} className="tile-icon" /><span><strong>{l.label}{l.pro && <span className="mega-pro">Pro</span>}</strong><span className="small muted">{l.hint}</span></span></Link></li>
       ))}
     </ul>
   )

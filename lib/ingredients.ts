@@ -152,7 +152,6 @@ export function doseRange(min: number | null, max: number | null) {
   return ''
 }
 
-export const stars = (n: number) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n))
 export const avg = (n: number | null | undefined) => (n == null ? '–' : Number(n).toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 }))
 
 export type PantryItem = { ingredient_id: string; amount_g: number | null; opened_on: string | null; expires_on: string | null; note: string | null }

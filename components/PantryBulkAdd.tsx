@@ -33,7 +33,7 @@ export default function PantryBulkAdd({ custom, action }: { custom: Matchable[];
               <textarea id="pantry-names" name="names" rows={3} maxLength={6000} placeholder={SAMPLE} />
             </div>
           )}
-        <div><button className="btn secondary pill small-btn" type="submit">Thêm tất cả</button></div>
+        <div><button className="btn secondary small" type="submit">Thêm tất cả</button></div>
       </form>
     </details>
   )

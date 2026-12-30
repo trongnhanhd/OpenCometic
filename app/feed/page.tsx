@@ -80,7 +80,7 @@ export default async function FeedPage() {
                   <input type="hidden" name="author_id" value={f.author_id} />
                   <input type="hidden" name="on" value="0" />
                   <input type="hidden" name="back" value="/feed" />
-                  <button className="btn secondary pill small-btn" type="submit">Bỏ theo dõi</button>
+                  <button className="btn secondary small" type="submit">Bỏ theo dõi</button>
                 </form>
               </li>
             ))}

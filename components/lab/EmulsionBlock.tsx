@@ -8,6 +8,7 @@ import Term from '@/components/Term'
 import { KIND_VI, suggestPairs } from '@/lib/hlb'
 import type { LabData, Merged } from '@/lib/lab'
 import type { EmulsionCheck } from '@/lib/lab-tech'
+import Icon from '@/components/Icon'
 
 const vn = (x: number, d = 2) => x.toLocaleString('vi-VN', { maximumFractionDigits: d })
 const r2 = (x: number) => Math.round(x * 100) / 100
@@ -57,7 +58,7 @@ export default function EmulsionBlock({ check, items, data, onApply }: {
           <dd>
             {blend.value != null ? <strong>{vn(blend.value, 1)}</strong> : <span className="muted">chưa có</span>}
             {blend.value != null && target != null && (
-              <span className={`small ${inRange ? 'ok-text' : 'warn-text'}`}> {inRange ? '✓ khớp' : blend.value < target ? '▼ thấp hơn cần' : '▲ cao hơn cần'}</span>
+              <span className={`small ${inRange ? 'ok-text' : 'warn-text'}`}> <Icon name={inRange ? 'check' : blend.value < target ? 'arrow_downward' : 'arrow_upward'} /> {inRange ? 'khớp' : blend.value < target ? 'thấp hơn cần' : 'cao hơn cần'}</span>
             )}
           </dd>
         </div>
@@ -82,7 +83,7 @@ export default function EmulsionBlock({ check, items, data, onApply }: {
                   {' + '}
                   {p.high.name} <span className="muted small">HLB {vn(p.high.hlb, 1)}</span> <strong>{vn(p.high.pct)}%</strong>
                 </span>
-                <button type="button" className="btn small secondary" onClick={() => applyPair(p)}>Dùng cặp này</button>
+                <button type="button" className="btn secondary small" onClick={() => applyPair(p)}>Dùng cặp này</button>
               </li>
             ))}
           </ul>

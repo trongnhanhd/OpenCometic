@@ -39,15 +39,15 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
       <>
         {head}
         <section className="card paywall">
-          <strong><Icon name="lock" /> So sánh hai nhãn cạnh nhau dành cho gói Pro ✦</strong>
+          <strong><Icon name="lock" /> So sánh hai nhãn cạnh nhau dành cho gói Pro</strong>
           <ul className="small">
             <li>Điểm an toàn và cảnh báo của hai nhãn đặt cạnh nhau</li>
             <li>Độ hợp với 5 loại da, chỉ rõ bên nào cao hơn</li>
             <li>Chất chung, chất chỉ có ở từng bên và tỷ lệ ước lượng của mỗi chất</li>
           </ul>
           <p className="row wrap-row m-0">
-            <Link className="btn pill" href="/nang-cap#goi" data-pro="compare" aria-haspopup="dialog">Nâng cấp Pro</Link>
-            {!user && <Link className="btn secondary pill" href={`/login?next=${encodeURIComponent('/giai-ma-nhan/so-sanh')}`}>Đã có gói Pro? Đăng nhập</Link>}
+            <Link className="btn" href="/nang-cap#goi" data-pro="compare" aria-haspopup="dialog">Nâng cấp Pro</Link>
+            {!user && <Link className="btn secondary" href={`/login?next=${encodeURIComponent('/giai-ma-nhan/so-sanh')}`}>Đã có gói Pro? Đăng nhập</Link>}
           </p>
         </section>
       </>
@@ -86,7 +86,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
           </label>
         </div>
         <div className="form-foot">
-          <button className="btn pill" type="submit" disabled={full}><Icon name="compare_arrows" /> So sánh</button>
+          <button className="btn" type="submit" disabled={full}><Icon name="compare_arrows" /> So sánh</button>
           {quota?.limit != null && (
             <span className="muted small">
               {full

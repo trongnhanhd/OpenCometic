@@ -17,7 +17,7 @@ export async function createRequest(form: FormData) {
     redirect('/nang-cap#goi')
   }
   if (form.get('consent') !== 'on') {
-    await setFlash('err', 'Bạn cần đồng ý để chúng tôi lưu hồ sơ da phục vụ thiết kế công thức.')
+    await setFlash('err', 'Bạn cần đồng ý để OpenCosmetic lưu hồ sơ da phục vụ thiết kế công thức.')
     redirect('/?tab=pro&dat=1#dat-thiet-ke')
   }
   const rawType = str(form, 'request_type')

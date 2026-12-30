@@ -9,22 +9,22 @@ export const metadata = {
 
 export default function Privacy() {
   return (
-    <DocLayout title="Chính sách quyền riêng tư" updated="30/12/2026" toc={[{ id: 'du-lieu-chung-toi-luu', label: 'Dữ liệu chúng tôi lưu' }, { id: 'do-hanh-vi', label: 'Đo cách dùng trang' }, { id: 'quang-cao', label: 'Quảng cáo TikTok' }, { id: 'cach-su-dung', label: 'Cách sử dụng' }, { id: 'noi-dung-cong-khai', label: 'Nội dung công khai' }, { id: 'xoa-du-lieu', label: 'Xoá dữ liệu' }]}>
-        <h2 id="du-lieu-chung-toi-luu">Dữ liệu chúng tôi lưu</h2>
+    <DocLayout title="Chính sách quyền riêng tư" updated="30/12/2026" toc={[{ id: 'du-lieu-chung-toi-luu', label: 'Dữ liệu OpenCosmetic lưu' }, { id: 'do-hanh-vi', label: 'Đo cách dùng trang' }, { id: 'quang-cao', label: 'Quảng cáo TikTok' }, { id: 'cach-su-dung', label: 'Cách sử dụng' }, { id: 'noi-dung-cong-khai', label: 'Nội dung công khai' }, { id: 'xoa-du-lieu', label: 'Xoá dữ liệu' }]}>
+        <h2 id="du-lieu-chung-toi-luu">Dữ liệu OpenCosmetic lưu</h2>
         <ul>
           <li>Email bạn dùng để đăng nhập (qua liên kết email, Google hoặc Facebook).</li>
-          <li>Tên hiển thị và ảnh đại diện do Google hoặc Facebook cung cấp khi bạn đăng nhập bằng các dịch vụ đó. Chúng tôi chỉ yêu cầu quyền xem tên, email và ảnh hồ sơ công khai.</li>
+          <li>Tên hiển thị và ảnh đại diện do Google hoặc Facebook cung cấp khi bạn đăng nhập bằng các dịch vụ đó. OpenCosmetic chỉ yêu cầu quyền xem tên, email và ảnh hồ sơ công khai.</li>
           <li>Nội dung bạn đăng: công thức, bình luận, đánh giá, đánh dấu “đã làm”.</li>
           <li>Nếu bạn đặt công thức độc quyền: hồ sơ da (loại da, vấn đề da, dị ứng, sản phẩm đang dùng, tình trạng mang thai/cho con bú nếu bạn đánh dấu),
-            mong muốn về sản phẩm, giá và thời điểm thanh toán; với gói công thức + nguyên liệu và gói sản phẩm thêm tên người nhận, số điện thoại, địa chỉ giao hàng và mã vận đơn. Chúng tôi không lưu thông tin thẻ của bạn.</li>
+            mong muốn về sản phẩm, giá và thời điểm thanh toán; với gói công thức + nguyên liệu và gói sản phẩm thêm tên người nhận, số điện thoại, địa chỉ giao hàng và mã vận đơn. OpenCosmetic không lưu thông tin thẻ của bạn.</li>
           <li>Nếu bạn lưu hồ sơ da trong tài khoản: tên hồ sơ, loại da, độ nhạy cảm, vấn đề da, ưu tiên, dị ứng, sản phẩm đang dùng, khí hậu, tình trạng mang thai/cho con bú và ghi chú. Chỉ bạn xem được; bạn tự sửa hoặc xoá bất cứ lúc nào tại trang Hồ sơ da.
-            Khi bạn ghi nhận một công thức hợp hay không hợp với hồ sơ da, chúng tôi lưu mức ghi nhận, loại da, độ nhạy cảm và ghi chú của bạn;
+            Khi bạn ghi nhận một công thức hợp hay không hợp với hồ sơ da, OpenCosmetic lưu mức ghi nhận, loại da, độ nhạy cảm và ghi chú của bạn;
             người khác chỉ thấy số lượng tổng hợp theo loại da, không thấy tên hay ghi chú. Xoá hồ sơ da thì các ghi nhận của hồ sơ đó cũng bị xoá.</li>
           <li>Nếu bạn đặt làm sản phẩm hoặc mua bộ kit: tên người nhận, số điện thoại, địa chỉ, ghi chú và công thức của đơn. Khi bạn chọn một cửa hàng hoặc chuyên gia làm sản phẩm, nơi đó xem được các thông tin này sau khi bạn trả tiền, để làm và gửi hàng.</li>
           <li>Nếu bạn tạo liên kết chia sẻ kết quả phân tích: điểm, độ hợp với loại da, số chất cần chú ý và tên các chất nổi bật. Ai có liên kết cũng xem được phần này;
             bảng thành phần bạn dán và tên bạn không hiện. Bạn thu hồi liên kết ngay ở nút Chia sẻ kết quả.</li>
           <li>Nếu bạn nhận công thức ở trang <a href="/dat-cong-thuc-mien-phi">Nhận công thức miễn phí</a>: tên, email, các câu trả lời, công thức đã nhận, kênh đã đưa bạn tới và đúng câu bạn đã đồng ý; chủ Spa, thương hiệu, chuyên gia và xưởng có thêm số Zalo.
-            Quản trị viên xem được. Chúng tôi chỉ nhắn tư vấn khi bạn đã đồng ý riêng về việc đó. Chưa xác nhận email thì thông tin được xoá sau 180 ngày; muốn xoá sớm hơn, xem mục Xoá dữ liệu.
+            Quản trị viên xem được. OpenCosmetic chỉ nhắn tư vấn khi bạn đã đồng ý riêng về việc đó. Chưa xác nhận email thì thông tin được xoá sau 180 ngày; muốn xoá sớm hơn, xem mục Xoá dữ liệu.
             Trình duyệt nhớ công thức vừa nhận trong một giờ, để bạn mở thư lấy mã rồi quay lại vẫn thấy.</li>
           <li>Nếu bạn gửi yêu cầu ở <a href="/workspace">Bàn làm việc</a>: nhóm, câu trả lời và lời mô tả của bạn. Chuyên gia và xưởng đã được trang xác nhận đọc được phần này, không thấy tên hay cách liên hệ.
             Khi bạn chọn một đề xuất, riêng người đó thấy tên hiển thị, email và số Zalo bạn điền lúc chọn; bạn thấy số Zalo của họ.</li>
@@ -36,8 +36,8 @@ export default function Privacy() {
           <li>Nếu bạn giới thiệu gói Pro: mã giới thiệu, hoa hồng và khi rút tiền là tên ngân hàng, số tài khoản, tên chủ tài khoản. Chỉ bạn và quản trị viên xem được;
             thông tin ngân hàng bị xoá khi bạn xoá tài khoản, số tiền đã trả được giữ để đối chiếu sổ sách. Người giới thiệu không thấy ai đã dùng mã của họ.</li>
           <li>Nếu bạn tạo trang riêng: tên địa chỉ, câu giới thiệu, link mạng xã hội và (nếu bạn bật) mã giới thiệu, cửa hàng bạn tiếp thị là thông tin công khai.
-            Chúng tôi đếm số lượt mở theo ngày và theo kênh, không lưu ai đã mở.</li>
-          <li>Nếu bạn bấm nút mua sang Shopee, Lazada: chúng tôi đếm số lượt bấm theo ngày và theo món, không lưu ai đã bấm.
+            OpenCosmetic đếm số lượt mở theo ngày và theo kênh, không lưu ai đã mở.</li>
+          <li>Nếu bạn bấm nút mua sang Shopee, Lazada: OpenCosmetic đếm số lượt bấm theo ngày và theo món, không lưu ai đã bấm.
             Khi sang tới nơi, sàn dùng cookie theo chính sách của họ để ghi nhận đơn.</li>
           <li>Nếu bạn khiếu nại đơn bộ kit hoặc trả lời khiếu nại: nội dung và ảnh bạn gửi. Chỉ người mua, người bán và ban quản trị xem được.</li>
           <li>Nếu bạn làm tiếp thị cho cửa hàng: mã liên kết, số lượt mở, hoa hồng và thông tin nhận tiền bạn nhập. Cửa hàng đó thấy tên hiển thị và thông tin nhận tiền của bạn.
@@ -66,7 +66,7 @@ export default function Privacy() {
         </p>
         <ul>
           <li>Khi bạn cho phép, TikTok nhận được: việc bạn đã mở trang, đã nhận công thức, đã xác nhận email; mã lượt bấm quảng cáo; địa chỉ trang đó, địa chỉ IP và loại trình duyệt. TikTok là dịch vụ nước ngoài và có thể đặt cookie trên trình duyệt của bạn.</li>
-          <li>Chúng tôi không gửi cho TikTok tên, email, số điện thoại, loại da hay câu trả lời của bạn.</li>
+          <li>OpenCosmetic không gửi cho TikTok tên, email, số điện thoại, loại da hay câu trả lời của bạn.</li>
           <li>Chỉ trang nhận công thức có phần này. Các trang khác không tải mã của TikTok.</li>
         </ul>
         <AdsChoice />
@@ -74,9 +74,9 @@ export default function Privacy() {
         <ul>
           <li>Để đăng nhập và hiển thị tên của bạn bên cạnh nội dung bạn đóng góp.</li>
           <li>Email không bao giờ hiển thị công khai và không bán. Email chỉ được chuyển cho dịch vụ gửi thư để gửi thư cho chính bạn.</li>
-          <li>Nếu bạn có cửa hàng hoặc làm tiếp thị, chúng tôi gửi thư nhắc hoa hồng tới hạn, khoản chờ xác nhận, khiếu nại chờ trả lời và gói Business sắp hết hạn, nhiều nhất một thư mỗi ngày.
+          <li>Nếu bạn có cửa hàng hoặc làm tiếp thị, OpenCosmetic gửi thư nhắc hoa hồng tới hạn, khoản chờ xác nhận, khiếu nại chờ trả lời và gói Business sắp hết hạn, nhiều nhất một thư mỗi ngày.
             Tắt ở trang <a href="/my/account#thu-nhac">Tài khoản</a> hoặc bằng liên kết cuối thư.</li>
-          <li>Chúng tôi chỉ gửi bản tin khi bạn tự đăng ký ở trang <a href="/my/account#ban-tin">Tài khoản</a> hoặc ở cuối bài viết. Huỷ ở trang Tài khoản hoặc bằng liên kết cuối thư.</li>
+          <li>OpenCosmetic chỉ gửi bản tin khi bạn tự đăng ký ở trang <a href="/my/account#ban-tin">Tài khoản</a> hoặc ở cuối bài viết. Huỷ ở trang Tài khoản hoặc bằng liên kết cuối thư.</li>
           <li>Hồ sơ da chỉ bạn và ban quản trị (người thiết kế công thức) xem được, chỉ dùng để thiết kế công thức cho bạn.</li>
           <li>Dữ liệu được lưu trên Supabase và trang web chạy trên máy chủ của Nhân Hòa tại Việt Nam.</li>
         </ul>
@@ -90,7 +90,7 @@ export default function Privacy() {
         </p>
         <p>
           Nếu không đăng nhập được, bạn có thể yêu cầu xoá bằng cách mở một issue tại{' '}
-          <a href="https://github.com/trongnhanhd/OpenCometic/issues">GitHub của dự án</a> hoặc liên hệ quản trị viên; chúng tôi xoá trong vòng 30 ngày.
+          <a href="https://github.com/trongnhanhd/OpenCometic/issues">GitHub của dự án</a> hoặc liên hệ quản trị viên; OpenCosmetic xoá trong vòng 30 ngày.
           Nếu bạn đăng nhập bằng Facebook, bạn cũng có thể gỡ ứng dụng trong phần cài đặt Facebook.
         </p>
     </DocLayout>

@@ -36,7 +36,7 @@ async function Prices({ db, prices, maxGram, ct }: { db: Db; prices: LevelPrice[
           <label className="field"><span>50 g đầu (đ)</span><input name="base" type="number" min={1000} max={50000000} step={1000} defaultValue={editing?.base_vnd ?? ''} /></label>
           <label className="field"><span>Mỗi 50 g thêm (đ)</span><input name="step" type="number" min={0} max={50000000} step={1000} defaultValue={editing?.step_vnd ?? ''} /></label>
           <label className="check-line"><input type="checkbox" name="off" defaultChecked={editing?.off} /> Không nhận làm</label>
-          <button className="btn pill" type="submit">Lưu</button>
+          <button className="btn" type="submit">Lưu bảng giá</button>
         </form>
         {list.length === 0 ? <p className="small muted">Chưa công thức nào có giá riêng: tất cả dùng bảng giá theo độ khó.</p> : (
           <div className="table-wrap data-table"><table className="small">
@@ -47,7 +47,7 @@ async function Prices({ db, prices, maxGram, ct }: { db: Db; prices: LevelPrice[
                   <td><Link href={`/recipes/${x.recipe.slug}`}>{x.recipe.title_vi}</Link></td>
                   <td>{label(DIFFICULTY, x.recipe.difficulty)}</td>
                   {x.off ? <td colSpan={2}><span className="chip danger">Không nhận làm</span></td> : <><td className="num" data-label="50 g đầu">{formatVnd(x.base_vnd)}</td><td className="num" data-label="Mỗi 50 g thêm">{formatVnd(x.step_vnd)}</td></>}
-                  <td><div className="row-actions"><Link className="btn secondary pill small-btn" href={`/admin/dat-lam?ct=${x.recipe.slug}#gia-rieng`}>Sửa</Link><form action={dropRecipePrice}><input type="hidden" name="id" value={x.recipe_id} /><button className="btn secondary pill small-btn" type="submit">Bỏ giá riêng</button></form></div></td>
+                  <td><div className="row-actions"><Link className="btn secondary small" href={`/admin/dat-lam?ct=${x.recipe.slug}#gia-rieng`}>Sửa</Link><form action={dropRecipePrice}><input type="hidden" name="id" value={x.recipe_id} /><button className="btn secondary small" type="submit">Bỏ giá riêng</button></form></div></td>
                 </tr>
               ))}
             </tbody>
@@ -75,7 +75,7 @@ function SettingsForm({ settings: s }: { settings: Settings }) {
         </div>
         <label className="check-line"><input type="checkbox" name="allow_cod" defaultChecked={s.allow_cod} /> <span>Cho trả tiền khi nhận hàng (COD), chỉ với đơn OpenCosmetic làm</span></label>
         <p className="small muted m-0">Phí gửi dùng chung với bộ kit, sửa ở <Link href="/admin/bo-kit?muc=cai-dat">Phí gửi, giữ hàng</Link>.</p>
-        <div><button className="btn pill" type="submit">Lưu cài đặt</button></div>
+        <div><button className="btn" type="submit">Lưu cài đặt</button></div>
       </form>
     </section>
   )
@@ -113,13 +113,13 @@ export default async function AdminMade({ searchParams }: { searchParams: Promis
           <p className="small m-0">{s.open ? 'Nút Đặt làm hiện trên mọi công thức đã đăng, công thức Pro, giỏ đi chợ và Phòng pha chế.' : 'Khách chưa thấy nút Đặt làm. Bạn vẫn thấy để đặt thử.'}</p>
         </div>
         {s.open ? (
-          <form action={setMadeOpen}><input type="hidden" name="open" value="0" /><button className="btn secondary pill" type="submit">Tắt nhận đơn</button></form>
+          <form action={setMadeOpen}><input type="hidden" name="open" value="0" /><button className="btn secondary" type="submit">Tắt nhận đơn</button></form>
         ) : (
           <ConfirmForm action={setMadeOpen} ask={{
             title: 'Mở nhận đơn đặt làm?', yes: 'Mở nhận đơn',
             text: 'Bán mỹ phẩm làm sẵn ở Việt Nam cần giấy chứng nhận đủ điều kiện sản xuất mỹ phẩm và số tiếp nhận phiếu công bố cho từng sản phẩm. Bạn có thể tự có giấy tờ hoặc giao cho cơ sở đã có.',
             check: 'Tôi đã có giấy tờ, hoặc đã có cơ sở đủ điều kiện làm giúp',
-          }}><input type="hidden" name="open" value="1" /><button className="btn pill" type="submit">Mở nhận đơn</button></ConfirmForm>
+          }}><input type="hidden" name="open" value="1" /><button className="btn" type="submit">Mở nhận đơn</button></ConfirmForm>
         )}
       </section>
       <nav className="chips mt-l mb-l" aria-label="Mục">

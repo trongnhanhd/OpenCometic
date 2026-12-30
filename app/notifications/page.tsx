@@ -52,8 +52,8 @@ export default async function NotificationsPage() {
         </p>
         {items.length > 0 && (
           <div className="notif-toolbar">
-            {unread > 0 && <form action={markAllRead}><button className="btn pill" type="submit"><Icon name="verified" /> Đánh dấu đã đọc tất cả</button></form>}
-            {items.length > unread && <form action={clearRead}><button className="btn secondary pill" type="submit"><Icon name="delete" /> Xoá thông báo đã đọc</button></form>}
+            {unread > 0 && <form action={markAllRead}><button className="btn" type="submit"><Icon name="verified" /> Đánh dấu đã đọc tất cả</button></form>}
+            {items.length > unread && <form action={clearRead}><button className="btn secondary" type="submit"><Icon name="delete" /> Xoá thông báo đã đọc</button></form>}
           </div>
         )}
       </header>

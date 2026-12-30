@@ -582,12 +582,12 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
               <IngredientPick options={picks} skip={usedSet} value="" name="" placeholder="Gõ tên hoặc INCI để thêm" label="Thêm nguyên liệu" onPick={(id) => { if (id) quickAdd(id) }}
                 onOpen={() => { if (listFailed) loadList() }}
                 status={fullList ? 'Không tìm thấy. Dùng nút Thêm nhiều nguyên liệu bên dưới để tự nhập tên.' : listFailed ? 'Chưa tải được danh sách. Bấm ra ngoài rồi bấm lại để thử lại.' : 'Đang tải danh sách…'} />
-              <button type="button" className="btn secondary pill small" onClick={() => compare({ fn: roles[0]?.fn ?? 'humectant' })}><Icon name="compare_arrows" /> Chọn theo chức năng</button>
+              <button type="button" className="btn secondary small" onClick={() => compare({ fn: roles[0]?.fn ?? 'humectant' })}><Icon name="compare_arrows" /> Chọn theo chức năng</button>
             </div>
-            {!usedSet.has(WATER) && base !== 'dry' && <button type="button" className="chip" onClick={() => quickAdd(WATER)}>+ Nước cất (vừa đủ)</button>}
-            {!filler && base !== 'water' && fullList && <button type="button" className="chip" title="Dầu nền tự bù phần trăm còn thiếu cho đủ 100%" onClick={quickOil}>+ Dầu nền (vừa đủ)</button>}
+            {!usedSet.has(WATER) && base !== 'dry' && <button type="button" className="chip" onClick={() => quickAdd(WATER)}><Icon name="add" /> Nước cất (vừa đủ)</button>}
+            {!filler && base !== 'water' && fullList && <button type="button" className="chip" title="Dầu nền tự bù phần trăm còn thiếu cho đủ 100%" onClick={quickOil}><Icon name="add" /> Dầu nền (vừa đủ)</button>}
             {roles.map((x) => (
-              <button key={x.fn} type="button" className="chip" title={x.why} onClick={() => compare({ fn: x.fn })}>+ {fnLabel(x.fn)}: {x.why}</button>
+              <button key={x.fn} type="button" className="chip" title={x.why} onClick={() => compare({ fn: x.fn })}><Icon name="add" /> {fnLabel(x.fn)}: {x.why}</button>
             ))}
           </div>
           {!dataFailed && !listFailed && <PageSuggest data={pageSuggest} criteria={criteria} onAdd={addIngredient} />}
@@ -681,8 +681,8 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
                     value={bulk[p.key]} onChange={(v) => setBulk((b) => ({ ...b, [p.key]: v }))}
                     placeholder={'Glycerin 3%\nDầu jojoba: 10\nNiacinamide, Panthenol, Xanthan Gum'} />
                   <div className="row">
-                    <button type="button" className="btn small pill" onClick={() => addMany(pi)} disabled={!splitNames(bulk[p.key]).length}>Thêm vào pha {phaseCode(pi)}</button>
-                    <button type="button" className="btn secondary small pill" onClick={() => setBulk((b) => { const { [p.key]: _drop, ...rest } = b; return rest })}>Huỷ</button>
+                    <button type="button" className="btn small" onClick={() => addMany(pi)} disabled={!splitNames(bulk[p.key]).length}>Thêm vào pha {phaseCode(pi)}</button>
+                    <button type="button" className="btn secondary small" onClick={() => setBulk((b) => { const { [p.key]: _drop, ...rest } = b; return rest })}>Thôi</button>
                   </div>
                 </div>
               )}
@@ -690,7 +690,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
           ))}
           <div className="row wide">
             {s.phases.length < 10 && (
-              <button type="button" className="btn secondary pill small" onClick={() => set('phases', [...s.phases, emptyPhase(`Pha ${phaseCode(s.phases.length)}`)])}><Icon name="add_circle" /> Thêm pha</button>
+              <button type="button" className="btn secondary small" onClick={() => set('phases', [...s.phases, emptyPhase(`Pha ${phaseCode(s.phases.length)}`)])}><Icon name="add_circle" /> Thêm pha</button>
             )}
             <span className={`total-pill ml-0${totalOk ? '' : ' off'}`}>Tổng: <span className="mono">{Math.round(total * 1000) / 1000}%</span></span>
             {filler && !totalOk && total - (parseFloat(filler.percentage) || 0) <= 100 && <button type="button" className="btn small" onClick={fillRest}>{filler.ingredient_id === WATER ? 'Tính nước vừa đủ' : `Tính ${shortName(filler)} vừa đủ`}</button>}
@@ -715,7 +715,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
               Chỉ cần nhập thành phần: bấm <strong>Cách làm gợi ý</strong> để OpenCosmetic chia pha, đặt nhiệt độ và viết các bước, gồm cả bước
               đo và chỉnh pH với sản phẩm có nước. Đọc lại và sửa theo nguyên liệu thật của bạn.
             </p>
-            <button type="button" className="btn secondary pill small" onClick={makeSuggestion} disabled={flatItems.length === 0}>
+            <button type="button" className="btn secondary small" onClick={makeSuggestion} disabled={flatItems.length === 0}>
               <Icon name="auto_awesome" /> Cách làm gợi ý
             </button>
           </div>
@@ -727,8 +727,8 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
                 {s.ph_min === '' && suggest.ph ? ' và điền khoảng pH mục tiêu' : ''}.
               </p>
               <div className="row">
-                <button type="button" className="btn pill small" onClick={applySuggestion}>Dùng cách làm này</button>
-                <button type="button" className="btn secondary pill small" onClick={() => setSuggest(null)}>Đóng</button>
+                <button type="button" className="btn small" onClick={applySuggestion}>Dùng cách làm này</button>
+                <button type="button" className="btn secondary small" onClick={() => setSuggest(null)}>Đóng</button>
               </div>
             </div>
           )}
@@ -736,9 +736,9 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
             <div key={i} className="step-row wide">
               <span className="step-no mono">{i + 1}</span>
               <textarea value={st} onChange={(e) => set('steps', s.steps.map((x, j) => (j === i ? e.target.value : x)))} className="step-input" />
-              <button type="button" className="btn secondary small" disabled={i === 0}
-                onClick={() => { const a = [...s.steps]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; set('steps', a) }}>↑</button>
-              <button type="button" className="btn secondary small" onClick={() => set('steps', s.steps.length > 1 ? s.steps.filter((_, j) => j !== i) : [''])}>×</button>
+              <button type="button" className="icon-btn" disabled={i === 0} title="Đưa bước này lên trên" aria-label={`Đưa bước ${i + 1} lên trên`}
+                onClick={() => { const a = [...s.steps]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; set('steps', a) }}><Icon name="arrow_upward" /></button>
+              <button type="button" className="icon-btn" title="Xoá bước này" aria-label={`Xoá bước ${i + 1}`} onClick={() => set('steps', s.steps.length > 1 ? s.steps.filter((_, j) => j !== i) : [''])}><Icon name="close" /></button>
             </div>
           ))}
           <button type="button" className="add-row wide" onClick={() => set('steps', [...s.steps, ''])}><Icon name="add_circle" /> Thêm bước</button>
@@ -896,8 +896,8 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
         {step > 0 && <IconButton onClick={() => goTo(step - 1)} icon="arrow_back" label={`Quay lại: ${STEPS[step - 1]}`} />}
         {step < STEPS.length - 1 && (
           <>
-            <button type="submit" className="btn secondary pill editor-save" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu nháp'}</button>
-            <button type="button" className="btn pill" onClick={() => goTo(step + 1)}>Tiếp tục: {STEPS[step + 1]} <Icon name="arrow_forward" /></button>
+            <button type="submit" className="btn secondary editor-save" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu nháp'}</button>
+            <button type="button" className="btn" onClick={() => goTo(step + 1)}>Tiếp tục: {STEPS[step + 1]} <Icon name="arrow_forward" /></button>
           </>
         )}
       </div>
@@ -914,14 +914,14 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
             </div>
           </div>
           {error && <p className="error small">{error}</p>}
-          <button className="btn pill block" type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu nháp'}</button>
+          <button className={`btn${step < STEPS.length - 1 ? ' secondary' : ''} block`} type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu nháp'}</button>
           <p className="small jsum"><span>Đạt kiểm tra</span><strong className="mono">{passed}/{checks.length}</strong></p>
           <EditorChecks list={checks} onAct={act} />
           {unmatched.length > 0 && <p className="small warn-text">{unmatched.length} nguyên liệu tự nhập chưa có trong thư viện.</p>}
           {procIssues.length > 0 && step === STEPS.length - 1 && (
             <p className="small"><button type="button" className="link-btn" onClick={() => point('ed-proc')}>{procIssues.length} lưu ý về quy trình</button></p>
           )}
-          {slug && <MadeLink className="btn secondary pill block mt-s" href={`/recipes/${slug}/dat-lam`}>Đặt làm bản đã lưu</MadeLink>}
+          {slug && <MadeLink className="btn secondary block mt-s" href={`/recipes/${slug}/dat-lam`}>Đặt làm bản đã lưu</MadeLink>}
         </div>
       </aside>
       <OwnMap slug={slug} draft={slug ? undefined : { title: s.title_vi.trim(), stops: journey.stops.map(({ key, done, now }) => ({ key, done, now })) }} />

@@ -111,7 +111,7 @@ export default async function KitPage({ params, searchParams }: { params: Promis
                           <td>{i.phase}</td>
                           <td>{i.ingredient.name_vi} <span className="muted small mono">{i.ingredient.inci_name}</span></td>
                           {user && <td className="num mono">{isOpenQs(i, i.ingredient.id) ? 'vừa đủ' : `${fmtG(Number(i.percentage) * scale)} g`}</td>}
-                          <td>{excluded.has(i.ingredient.id) ? 'Tự chuẩn bị' : '✓'}</td>
+                          <td>{excluded.has(i.ingredient.id) ? 'Tự chuẩn bị' : 'Có trong bộ kit'}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -138,14 +138,14 @@ export default async function KitPage({ params, searchParams }: { params: Promis
                     <div className="small muted">{k.pay_methods.map((m) => PAY_SHORT[m]).join(' hoặc ')} · gửi trong khoảng {k.prep_days} ngày</div>
                   </div>
                   <label className="field inline-field"><span className="sr-only">Số bộ</span><input name="sl" type="number" min={1} max={20} defaultValue={1} className="input-xs" /></label>
-                  <button className="btn pill" type="submit"><Icon name="shopping_cart" /> Mua ngay</button>
+                  <button className="btn" type="submit"><Icon name="shopping_cart" /> Mua ngay</button>
                 </form>
               ) : <p className="muted">Bộ kit này đang không nhận đặt.</p>)}
               {!user && !isSeller && <p className="small muted">Cần <LoginLink why="kit" next={`/kits/${k.id}/mua`}>đăng nhập</LoginLink> để đặt mua.</p>}
               {isSeller && (
                 <p className="m-0">
                   {reqs.length === 0 ? 'Chưa có đơn. Bạn sẽ nhận thông báo khi có.' : waiting > 0 ? <strong>{waiting} đơn chờ xử lý. </strong> : `${reqs.length} đơn, không còn đơn chờ. `}
-                  {reqs.length > 0 && <Link className="btn pill small-btn" href="/cua-toi/don-hang?ban=1"><Icon name="local_shipping" /> Mở đơn bán</Link>}
+                  {reqs.length > 0 && <Link className="btn small" href="/cua-toi/don-hang?ban=1"><Icon name="local_shipping" /> Mở đơn bán</Link>}
                 </p>
               )}
               {!isSeller && reqs.length > 0 && (
@@ -168,16 +168,16 @@ export default async function KitPage({ params, searchParams }: { params: Promis
         {isSeller && k.status !== 'hidden' && (
           <div className="card panel">
             <h2 className="aside-title"><Icon name="edit" /> Quản lý bộ kit</h2>
-            {!editing && <p className="m-0"><Link className="btn secondary pill small-btn" href={`${back}?sua=1`}><Icon name="edit" /> Sửa thông tin</Link></p>}
+            {!editing && <p className="m-0"><Link className="btn secondary small" href={`${back}?sua=1`}><Icon name="edit" /> Sửa thông tin</Link></p>}
             <form action={setKitStatus} className="row-actions mt-s">
               <input type="hidden" name="id" value={k.id} />
-              {k.status !== 'open' && <button className="btn pill small-btn" type="submit" name="status" value="open">Mở bán lại</button>}
-              {k.status === 'open' && <button className="btn secondary pill small-btn" type="submit" name="status" value="sold_out">Tạm hết hàng</button>}
-              {k.status !== 'paused' && <button className="btn secondary pill small-btn" type="submit" name="status" value="paused">Tạm dừng</button>}
+              {k.status !== 'open' && <button className="btn small" type="submit" name="status" value="open">Mở bán lại</button>}
+              {k.status === 'open' && <button className="btn secondary small" type="submit" name="status" value="sold_out">Tạm hết hàng</button>}
+              {k.status !== 'paused' && <button className="btn secondary small" type="submit" name="status" value="paused">Tạm dừng</button>}
             </form>
             <form action={deleteKit} className="mt-s">
               <input type="hidden" name="id" value={k.id} />
-              <button className="btn secondary pill small-btn" type="submit"><Icon name="delete" /> Xoá bộ kit</button>
+              <button className="btn secondary small" type="submit"><Icon name="delete" /> Xoá bộ kit</button>
             </form>
           </div>
         )}
@@ -187,11 +187,11 @@ export default async function KitPage({ params, searchParams }: { params: Promis
             <form action={hideKit} className="stack">
               <input type="hidden" name="id" value={k.id} />
               {k.status === 'hidden' ? (
-                <button className="btn secondary pill block" type="submit" name="show" value="1">Bỏ ẩn</button>
+                <button className="btn secondary block" type="submit" name="show" value="1">Bỏ ẩn</button>
               ) : (
                 <>
                   <label className="field"><span>Lý do ẩn</span><input name="reason" maxLength={300} required /></label>
-                  <button className="btn secondary pill block" type="submit">Ẩn bộ kit</button>
+                  <button className="btn secondary block" type="submit">Ẩn bộ kit</button>
                 </>
               )}
             </form>

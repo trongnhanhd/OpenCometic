@@ -120,8 +120,8 @@ export default function SkinQuiz({ value, loggedIn, profileId, ready }: {
       </fieldset>
       {error && <p className="notice err small" role="alert">{error}</p>}
       <div className="row quiz-foot">
-        <button className="btn pill" type="submit" disabled={pending}><Icon name="monitoring" /> {pending ? 'Đang xếp hạng…' : loggedIn ? 'Lưu và xếp hạng' : 'Xếp hạng cho da tôi'}</button>
-        {loggedIn && <button className="btn secondary pill" type="submit" data-try="1" disabled={pending}>Chỉ thử, không lưu</button>}
+        <button className="btn" type="submit" disabled={pending}><Icon name="monitoring" /> {pending ? 'Đang xếp hạng…' : loggedIn ? 'Lưu và xếp hạng' : 'Xếp hạng cho da tôi'}</button>
+        {loggedIn && <button className="btn secondary" type="submit" data-try="1" disabled={pending}>Chỉ thử, không lưu</button>}
         <span className="tiny muted">{loggedIn ? 'Lựa chọn được lưu vào hồ sơ da của bạn.' : <>Lưu trên trình duyệt này. <Link href="/login?next=/skin-match">Đăng nhập</Link> để lưu vào hồ sơ da.</>}</span>
       </div>
     </form>

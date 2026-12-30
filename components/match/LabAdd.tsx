@@ -14,7 +14,7 @@ export function LabAdd({ id, name, pct }: { id: string; name: string; pct: numbe
   const lab = useLab()
   const on = inLab(lab, id)
   return (
-    <button type="button" className={`btn pill small-btn${on ? '' : ' secondary'} rank-add`} aria-pressed={on} aria-label={on ? `Bỏ ${name} khỏi Phòng pha chế` : `Thêm ${name} vào Phòng pha chế`}
+    <button type="button" className={`btn small${on ? '' : ' secondary'} rank-add`} aria-pressed={on} aria-label={on ? `Bỏ ${name} khỏi Phòng pha chế` : `Thêm ${name} vào Phòng pha chế`}
       onClick={() => save(on ? removeFromLab(lab!, id) : addToLab(lab, id, pct))}>
       <Icon name={on ? 'check_circle' : 'science'} /> {on ? 'Đã thêm' : 'Thêm vào Phòng pha chế'}
     </button>
@@ -31,7 +31,7 @@ export function LabBar({ profileId }: { profileId?: string }) {
   return (
     <div className="lab-bar small" role="status">
       <span><Icon name="science" /> Đang pha: <strong>{rows.filter((r) => r.id !== 'aqua').length} nguyên liệu</strong>{water != null && <span className="muted">, nước {water.toLocaleString('vi-VN', { maximumFractionDigits: 2 })}%</span>}</span>
-      <Link className="btn pill small-btn" href={labHref(lab, profileId)}>Mở Phòng pha chế</Link>
+      <Link className="btn small" href={labHref(lab, profileId)}>Mở Phòng pha chế</Link>
       <button type="button" className="link-btn" onClick={() => { setUndo(rawLab()); writeLab(null) }}>Bắt đầu bảng mới</button>
     </div>
   )

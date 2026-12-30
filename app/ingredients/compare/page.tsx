@@ -9,6 +9,7 @@ import { getViewer } from '@/lib/supabase/server'
 import { loadApproved } from '@/lib/approved-ingredients'
 import { ING_FUNCTION, ING_ORIGIN, ING_PHASE, avg, comedoText, doseRange, fnLabel, type Comedo, type LibraryIngredient, type ReviewStats } from '@/lib/ingredients'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
+import { Star } from '@/components/Stars'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -135,7 +136,7 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
       cell: (i) => {
         const s = stats.get(i.id)
         if (!s?.review_count) return <span className="small muted">Chưa có</span>
-        return <span className={`mono${Number(s.avg_stars) === bestStars ? ' cmp-best' : ''}`}>★ {avg(s.avg_stars)} <span className="muted">({s.review_count})</span></span>
+        return <span className={`mono${Number(s.avg_stars) === bestStars ? ' cmp-best' : ''}`}><Star /> {avg(s.avg_stars)} <span className="muted">({s.review_count})</span></span>
       },
     },
     {
@@ -180,7 +181,7 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
               <IngredientField key={cols[k]?.id ?? ''} name="id" defaultId={cols[k]?.id} defaultName={cols[k]?.name_vi} label={`Nguyên liệu ${k + 1}`} placeholder={k < 2 ? 'Gõ tên nguyên liệu' : 'Không chọn'} />
             </label>
           ))}
-          <button className="btn pill" type="submit"><Icon name="compare_arrows" /> So sánh</button>
+          <button className="btn" type="submit"><Icon name="compare_arrows" /> So sánh</button>
         </form>
         <form method="get" action="/ingredients/compare#theo-chuc-nang" className="cmp-fn-bar cmp-fn-sep">
           <h2 id="theo-chuc-nang-h" className="cmp-fn-title">Tìm theo chức năng</h2>
@@ -192,7 +193,7 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
               {Object.keys(ING_FUNCTION).filter((f) => fnCount.get(f)).map((f) => <option key={f} value={f}>{fnLabel(f)} ({fnCount.get(f)})</option>)}
             </AutoSubmitSelect>
           </label>
-          <noscript><button className="btn pill small-btn" type="submit">Xem</button></noscript>
+          <noscript><button className="btn small" type="submit">Xem nhóm này</button></noscript>
           {fn && <span className="small muted">{fnTotal} nguyên liệu{fnTotal > FN_MAX ? `, liệt kê ${FN_MAX} chất đầu theo tên; chất khác gõ tên ở ô phía trên` : ''} · bấm “+ So sánh” để đưa vào bảng (tối đa {MAX})</span>}
         </form>
         {fn && (
@@ -213,12 +214,12 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
                       <td className="num">{doseRange(o.typical_use_min, o.typical_use_max) || <span className="muted">—</span>}</td>
                       <td className="phase-cell">{o.phase_hint ? ING_PHASE[o.phase_hint] ?? o.phase_hint : <span className="muted">—</span>}</td>
                       <td className="num">{c ? <span className="mono">{per100g(c.vndPerG)}</span> : <span className="muted">—</span>}</td>
-                      <td className="mono">{st?.review_count ? <>★ {avg(st.avg_stars)} <span className="muted">({st.review_count})</span></> : <span className="muted">Chưa có</span>}</td>
+                      <td className="mono">{st?.review_count ? <><Star /> {avg(st.avg_stars)} <span className="muted">({st.review_count})</span></> : <span className="muted">Chưa có</span>}</td>
                       <td className="tray-cell">
                         {on ? (
-                          <Link className="btn pill small-btn" href={link(chosen.filter((x) => x !== o.id), fn, '#theo-chuc-nang')} scroll={false} aria-label={`Bỏ ${o.name_vi} khỏi so sánh`}>✓ So sánh</Link>
+                          <Link className="btn small" href={link(chosen.filter((x) => x !== o.id), fn, '#theo-chuc-nang')} scroll={false} aria-label={`Bỏ ${o.name_vi} khỏi so sánh`}><Icon name="check" /> Đang so sánh</Link>
                         ) : chosen.length < MAX ? (
-                          <Link className="btn secondary pill small-btn" href={link([...chosen, o.id], fn, '#theo-chuc-nang')} scroll={false} aria-label={`Thêm ${o.name_vi} vào so sánh`}>+ So sánh</Link>
+                          <Link className="btn secondary small" href={link([...chosen, o.id], fn, '#theo-chuc-nang')} scroll={false} aria-label={`Thêm ${o.name_vi} vào so sánh`}><Icon name="add" /> So sánh</Link>
                         ) : (
                           <span className="tiny muted">Đủ {MAX}</span>
                         )}
@@ -230,7 +231,7 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
             </table>
           </div>
         )}
-        {fn && chosen.length >= 2 && <p className="m-0 mt-s"><a className="btn pill small-btn" href="#bang-so-sanh"><Icon name="compare_arrows" /> Xem bảng so sánh {chosen.length} nguyên liệu</a></p>}
+        {fn && chosen.length >= 2 && <p className="m-0 mt-s"><a className="btn small" href="#bang-so-sanh"><Icon name="compare_arrows" /> Xem bảng so sánh {chosen.length} nguyên liệu</a></p>}
       </section>
 
 

@@ -38,8 +38,8 @@ async function Tools({ db, sp }: { db: Db; sp: Search }) {
       {rows.length === 0 ? <p className="muted">Không có món nào khớp.</p> : (
         <PriceForm key={at({ trang: String(page) })} nav={(
           <>
-            {page > 1 && <Link className="btn secondary pill" href={at({ trang: String(page - 1) })}>Trang trước</Link>}
-            {page < pages && <Link className="btn secondary pill" href={at({ trang: String(page + 1) })}>Trang sau ({page}/{pages})</Link>}
+            {page > 1 && <Link className="btn secondary" href={at({ trang: String(page - 1) })}>Trang trước</Link>}
+            {page < pages && <Link className="btn secondary" href={at({ trang: String(page + 1) })}>Trang sau ({page}/{pages})</Link>}
           </>
         )}>
           <div className="table-wrap data-table"><table className="kit-prices">
@@ -81,7 +81,7 @@ async function Settings({ db }: { db: Db }) {
         <label className="field"><span>Số đơn chưa trả tiền tối đa mỗi người</span><input name="max_open_orders" type="number" min={1} max={50} step={1} required defaultValue={s.max_open_orders} /></label>
       </div>
       <p className="small muted m-0">Thay đổi áp dụng cho đơn đặt từ bây giờ.</p>
-      <div><button className="btn pill" type="submit">Lưu cài đặt</button></div>
+      <div><button className="btn" type="submit">Lưu cài đặt</button></div>
     </form>
   )
 }

@@ -100,11 +100,11 @@ export default async function CollectionPage({ params }: { params: Promise<{ id:
               <label className="field"><span>Tên bộ</span><input name="title" required minLength={2} maxLength={100} defaultValue={col.title} /></label>
               <label className="field"><span>Mô tả</span><textarea name="description" maxLength={500} rows={3} defaultValue={col.description ?? ''} /></label>
               <label className="check-line"><input type="checkbox" name="is_public" defaultChecked={col.is_public} /> Công khai (ai có liên kết đều xem được, hiện trên trang hồ sơ)</label>
-              <button className="btn pill" type="submit">Lưu</button>
+              <button className="btn" type="submit">Lưu bộ sưu tập</button>
             </form>
             <form action={deleteCollection}>
               <input type="hidden" name="id" value={col.id} />
-              <button className="btn secondary pill danger-btn w-full center-row" type="submit"><Icon name="delete" /> Xoá bộ sưu tập</button>
+              <button className="btn secondary danger w-full center-row" type="submit"><Icon name="delete" /> Xoá bộ sưu tập</button>
             </form>
           </div>
         )}

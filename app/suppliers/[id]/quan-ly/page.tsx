@@ -118,13 +118,13 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
                       <td className="num mono-num">{clicksOf.get(l.id) ?? 0}</td>
                       <td className="price-actions"><div className="price-actions-inner">
                         <details className="price-pop" key={l.updated_at}>
-                          <summary className="btn secondary pill small-btn">Sửa</summary>
+                          <summary className="btn secondary small">Sửa</summary>
                           <ListingForm supplierId={s.id} listing={l} />
                         </details>
                         <form action={deleteListing} className="inline">
                           <input type="hidden" name="supplier_id" value={s.id} />
                           <input type="hidden" name="listing_id" value={l.id} />
-                          <button className="icon-btn small" type="submit" aria-label={`Xoá giá ${l.ingredient?.name_vi ?? ''} ${fmtGram(l.pack_g)}`} title="Xoá dòng giá"><Icon name="delete" /></button>
+                          <button className="small icon-btn" type="submit" aria-label={`Xoá giá ${l.ingredient?.name_vi ?? ''} ${fmtGram(l.pack_g)}`} title="Xoá dòng giá"><Icon name="delete" /></button>
                         </form>
                       </div></td>
                     </tr>
@@ -160,7 +160,7 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
           <label className="field"><span>Giới thiệu</span><textarea name="description" rows={4} maxLength={1000} defaultValue={s.description ?? ''} /></label>
           <label className="small"><input type="checkbox" name="ships_nationwide" defaultChecked={s.ships_nationwide} /> Giao hàng toàn quốc</label>
           <label className="small"><input type="checkbox" name="offers_coa" defaultChecked={!!s.offers_coa} /> Cung cấp COA (phiếu kiểm nghiệm) khi khách hỏi</label>
-          <button className="btn pill" type="submit" disabled={!isOwner || !isPremium}>Lưu thông tin</button>
+          <button className="btn" type="submit" disabled={!isOwner || !isPremium}>Lưu thông tin</button>
           <p className="small muted m-0">Website là căn cứ xác minh nên chỉ ban quản trị đổi được. Muốn đổi, hãy <Link href="/community/new?c=question">đăng bài ở mục Hỏi đáp</Link>, ghi tên cửa hàng và địa chỉ website mới. Bài hiện công khai.</p>
         </form>
 
@@ -177,7 +177,7 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
             <form action={unlinkPartner} className="stack">
               <input type="hidden" name="supplier_id" value={s.id} />
               {!isOwner && <label className="field"><span>Lý do gỡ (bắt buộc)</span><input name="note" maxLength={1000} required /></label>}
-              <button className="btn secondary pill danger-btn" type="submit">{isOwner ? 'Thôi liên kết' : 'Gỡ liên kết'}</button>
+              <button className="btn secondary danger" type="submit">{isOwner ? 'Thôi liên kết' : 'Gỡ liên kết'}</button>
               <span className="muted">Bảng giá niêm yết sẽ bị xoá.</span>
             </form>
           )}

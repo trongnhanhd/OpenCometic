@@ -157,7 +157,7 @@ export default async function OptimizePage({ params, searchParams }: { params: P
                 <strong className="small">{c.role}</strong>
                 <p className="small mt-0 mb-0">
                   {c.text}
-                  {c.fix && <> <span className="muted">→ {c.fix}</span></>}
+                  {c.fix && <> <span className="muted"><Icon name="arrow_forward" /> {c.fix}</span></>}
                   {hasSugg(c.sugg) && <> <Link className="small" href={`#sugg-${c.sugg}`}>Xem gợi ý sửa</Link></>}
                 </p>
               </div>
@@ -186,7 +186,7 @@ export default async function OptimizePage({ params, searchParams }: { params: P
               {sugg.map((s) => {
                 if (!pro) return (
                   <div key={s.id} id={`sugg-${s.id}`} className="card opt-sugg">
-                    <h3 className="mt-0">{s.title} <span className="mega-pro" title="Gói Pro">✦</span></h3>
+                    <h3 className="mt-0">{s.title} <span className="mega-pro">Pro</span></h3>
                     <p className="small muted mt-0 mb-0">{s.why}</p>
                   </div>
                 )
@@ -199,7 +199,7 @@ export default async function OptimizePage({ params, searchParams }: { params: P
                     {moved.length > 0 && (
                       <ul className="tiny opt-moves">
                         {moved.map((k) => (
-                          <li key={k.key}>{k.label}: <span className="mono">{vn(s.before[k.key], 1)} → {vn(s.after[k.key], 1)}</span> {s.after[k.key] > s.before[k.key] ? '▲' : '▼'}</li>
+                          <li key={k.key}>{k.label}: <span className="mono">{vn(s.before[k.key], 1)} → {vn(s.after[k.key], 1)}</span> <Icon name={s.after[k.key] > s.before[k.key] ? 'arrow_upward' : 'arrow_downward'} label={s.after[k.key] > s.before[k.key] ? 'tăng' : 'giảm'} /></li>
                         ))}
                       </ul>
                     )}

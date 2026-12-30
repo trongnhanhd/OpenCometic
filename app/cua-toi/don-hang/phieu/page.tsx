@@ -33,7 +33,7 @@ export default async function WeighSlip({ searchParams }: { searchParams: Promis
   return (
     <>
       <div className="promo-acts no-print">
-        <Link className="btn secondary pill" href={`/cua-toi/don-hang?ban=1&don=${o.id}#don-${o.id}`}><Icon name="arrow_back" /> Về đơn bán</Link>
+        <Link className="btn secondary" href={`/cua-toi/don-hang?ban=1&don=${o.id}#don-${o.id}`}><Icon name="arrow_back" /> Về đơn bán</Link>
         {items.length > 0 && <PrintButton />}
       </div>
       {items.length === 0 ? <p className="notice">Bạn chưa xem được bảng tỷ lệ của công thức này, có thể vì gói Pro đã hết hạn. <Link href="/nang-cap#goi" data-pro="recipe">Gia hạn Pro</Link> để in phiếu cân.</p> : (

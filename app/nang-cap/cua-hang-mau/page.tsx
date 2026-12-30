@@ -23,8 +23,8 @@ export default async function SampleShopPage() {
   const rows = sampleReport()
   const sum = total(rows)
   const cta = business
-    ? <Link className="btn pill" href="/my/cua-hang">Mở cửa hàng của bạn</Link>
-    : <Link className="btn pill" href="/nang-cap#business">Xem giá gói Business</Link>
+    ? <Link className="btn" href="/my/cua-hang">Mở cửa hàng của bạn</Link>
+    : <Link className="btn" href="/nang-cap#business">Xem giá gói Business</Link>
 
   return (
     <>
@@ -33,7 +33,7 @@ export default async function SampleShopPage() {
         <h1>Cửa hàng mẫu của gói Business</h1>
         <p className="lead">Xem tiền của mỗi đơn đi đâu, với một bộ kit, một khuyến mãi và hai người bán giúp.</p>
       </header>
-      <p className="notice small">Đây là ví dụ minh hoạ. Bộ kit, giá và số liệu bên dưới do chúng tôi đặt ra, không phải cửa hàng có thật.</p>
+      <p className="notice small">Đây là ví dụ minh hoạ. Bộ kit, giá và số liệu bên dưới do OpenCosmetic đặt ra, không phải cửa hàng có thật.</p>
 
       <div className="sample-shop">
         <section aria-labelledby="mau-khach">

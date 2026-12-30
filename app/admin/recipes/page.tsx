@@ -232,7 +232,7 @@ export default async function AdminRecipesPage({ searchParams }: { searchParams:
         <AutoSubmitSelect name="sx" defaultValue={sx} aria-label="Sắp xếp">
           <option value="">{waiting ? 'Chờ lâu trước' : 'Mới cập nhật'}</option><option value="ten">Theo tên</option>
         </AutoSubmitSelect>
-        <button className="btn secondary small pill" type="submit"><Icon name="search" /> Tìm</button>
+        <button className="btn secondary small" type="submit"><Icon name="search" /> Tìm</button>
       </form>
       {flagged && inGroup.length > 0 && (
         <div className="chips review-flags">

@@ -8,13 +8,14 @@ import { ACTIVES, judgeActive, type ProfileInput } from './skin-research'
 import { bestBase } from './bases'
 import { EMOLLIENTS } from './optimize'
 import { signalText, type IngSignal } from './feedback-insight'
+import type { IconName } from '@/components/Icon'
 
 export type Tier = 'top' | 'good' | 'maybe' | 'avoid'
-export const TIER: Record<Tier, { label: string; icon: string }> = {
-  top: { label: 'Nên dùng', icon: '★' },
-  good: { label: 'Dùng được', icon: '✓' },
-  maybe: { label: 'Cân nhắc', icon: '!' },
-  avoid: { label: 'Nên tránh', icon: '✕' },
+export const TIER: Record<Tier, { label: string; icon: IconName }> = {
+  top: { label: 'Nên dùng', icon: 'star' },
+  good: { label: 'Dùng được', icon: 'check' },
+  maybe: { label: 'Cân nhắc', icon: 'priority_high' },
+  avoid: { label: 'Nên tránh', icon: 'close' },
 }
 
 export type Match = {

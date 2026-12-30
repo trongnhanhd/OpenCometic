@@ -64,8 +64,8 @@ export default async function AdminShops() {
                   <form action={hidePromo} className="promo-acts">
                     <input type="hidden" name="id" value={p.id} />
                     {p.hidden_reason
-                      ? <><span className="small">{p.hidden_reason}</span><button className="btn secondary pill small-btn" type="submit">Bỏ ẩn</button></>
-                      : <><input name="reason" required maxLength={300} placeholder="Lý do" aria-label="Lý do ẩn" /><button className="btn secondary pill small-btn" type="submit">Ẩn</button></>}
+                      ? <><span className="small">{p.hidden_reason}</span><button className="btn secondary small" type="submit">Bỏ ẩn</button></>
+                      : <><input name="reason" required maxLength={300} placeholder="Lý do" aria-label="Lý do ẩn" /><button className="btn secondary small" type="submit">Ẩn</button></>}
                   </form>
                 </td>
               </tr>

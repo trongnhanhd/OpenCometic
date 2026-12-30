@@ -151,7 +151,7 @@ export default async function AdminPremium() {
             <label className="field"><span>Tên gói ({p.months} tháng)</span><input name="name_vi" defaultValue={p.name_vi} required /></label>
             <label className="field"><span>Giá (đồng)</span><input name="price_vnd" type="number" min={1000} step={1000} defaultValue={p.price_vnd} required /></label>
             <label className="check"><input type="checkbox" name="active" defaultChecked={p.active} /> Đang bán</label>
-            <button className="btn small" type="submit">Lưu</button>
+            <button className="btn small" type="submit">Lưu gói</button>
           </form>
         ))}
       </div>

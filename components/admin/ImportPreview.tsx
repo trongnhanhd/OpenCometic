@@ -50,7 +50,7 @@ export default function ImportPreview({ items, current }: { items: ImportItem[];
           ))}
         </tbody>
       </table></div>
-      {lines.length > shown && <button type="button" className="btn secondary pill small-btn" onClick={() => setShown((n) => n + STEP * 4)}>Xem thêm, còn {(lines.length - shown).toLocaleString('vi-VN')} dòng</button>}
+      {lines.length > shown && <button type="button" className="btn secondary small" onClick={() => setShown((n) => n + STEP * 4)}>Xem thêm, còn {(lines.length - shown).toLocaleString('vi-VN')} dòng</button>}
     </section>
   )
 }

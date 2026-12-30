@@ -33,7 +33,7 @@ export default async function GroupsPage() {
             <Icon name="groups" />
             <p>Chưa có đợt nào đang gom.</p>
             <p className="small">Chọn một công thức, bấm Đặt làm rồi chọn Đặt chung để mở đợt đầu tiên.</p>
-            <Link className="btn pill" href="/">Tìm công thức</Link>
+            <Link className="btn" href="/">Tìm công thức</Link>
           </div>
         ) : <div className="group-list">{groups.map((g) => <GroupCard key={g.id} group={g} />)}</div>}
       <section className="mt-l" aria-labelledby="cach-tinh">

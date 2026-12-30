@@ -4,13 +4,14 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Chart, Swatch } from '@/components/lab/charts'
 import { PERM, permeationLayout } from '@/lib/chart-labels'
 import type { Absorption, Part, SensoryKey, Structure } from '@/lib/optimize'
+import Icon from '@/components/Icon'
 
 const vn = (x: number, d = 1) => x.toLocaleString('vi-VN', { maximumFractionDigits: d })
 
 export type SensoryRow = { key: SensoryKey; label: string; hint: string; value: number; target: [number, number] | null; drivers: string[]; after?: number; shifted?: boolean; shiftNote?: string; parts?: Part[] }
 
 const status = (v: number, t: [number, number] | null) =>
-  !t ? { cls: 'st-info', icon: '•', text: 'tham khảo' } : v > t[1] ? { cls: 'st-warn', icon: '▲', text: 'cao hơn mục tiêu' } : v < t[0] ? { cls: 'st-warn', icon: '▼', text: 'thấp hơn mục tiêu' } : { cls: 'st-ok', icon: '✓', text: 'trong mục tiêu' }
+  !t ? { cls: 'st-info', icon: 'remove' as const, text: 'tham khảo' } : v > t[1] ? { cls: 'st-warn', icon: 'arrow_upward' as const, text: 'cao hơn mục tiêu' } : v < t[0] ? { cls: 'st-warn', icon: 'arrow_downward' as const, text: 'thấp hơn mục tiêu' } : { cls: 'st-ok', icon: 'check' as const, text: 'trong mục tiêu' }
 
 /** Biểu đồ đạn: giá trị ước lượng 0–10, dải mục tiêu tô nền; có thêm vạch "sau khi sửa" nếu chọn gợi ý */
 export function SensoryChart({ rows, goalLabel, afterLabel, notes = [] }: { rows: SensoryRow[]; goalLabel: string; afterLabel?: string; notes?: string[] }) {
@@ -57,7 +58,7 @@ export function SensoryChart({ rows, goalLabel, afterLabel, notes = [] }: { rows
                   ) : <span className="sense-fill" style={{ width: at(Math.max(0.15, r.value)) }} />}
                   {r.after != null && <span className="sense-after" style={{ left: at(r.after) }} />}
                 </div>
-                <div className={`sense-val small ${s.cls}`}><span className="mono">{vn(r.value)}</span> <span aria-hidden="true">{s.icon}</span> <span className="tiny">{s.text}</span></div>
+                <div className={`sense-val small ${s.cls}`}><span className="mono">{vn(r.value)}</span> <Icon name={s.icon} /> <span className="tiny">{s.text}</span></div>
               </div>
             )
           })}

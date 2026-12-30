@@ -12,7 +12,7 @@ export const HOAT_CHAT_2026: Post = {
   body: `
 ## Vì sao là 10 chất này
 
-Chúng tôi ghép ba nguồn: mức độ được nhắc trong video ngắn về chăm sóc da, lượt tìm trên mạng, và số liệu bán hàng ở Việt Nam. Sau đó bỏ những chất không có nguyên liệu mỹ phẩm để mua, hoặc chưa đủ cơ sở để khuyên bôi lên da.
+OpenCosmetic ghép ba nguồn: mức độ được nhắc trong video ngắn về chăm sóc da, lượt tìm trên mạng, và số liệu bán hàng ở Việt Nam. Sau đó bỏ những chất không có nguyên liệu mỹ phẩm để mua, hoặc chưa đủ cơ sở để khuyên bôi lên da.
 
 ::cot Tỷ lệ video ngắn về chăm sóc da có nhắc tên chất, tháng 9/2026
 Collagen | 11
@@ -88,7 +88,7 @@ Peptide là nhóm rất rộng. GHK-Cu, peptide gắn đồng có màu xanh lam,
 
 ## 9. PDRN
 
-PDRN, hay DNA cá hồi, nổi tiếng nhờ các mũi tiêm phục hồi da do bác sĩ thực hiện. Phân tử DNA rất lớn, khó đi qua lớp sừng, nên serum bôi có thể chỉ giữ ẩm và làm dịu. Chúng tôi viết riêng một bài về [PDRN là gì và có nên tự pha không](/blog/pdrn-la-gi).
+PDRN, hay DNA cá hồi, nổi tiếng nhờ các mũi tiêm phục hồi da do bác sĩ thực hiện. Phân tử DNA rất lớn, khó đi qua lớp sừng, nên serum bôi có thể chỉ giữ ẩm và làm dịu. OpenCosmetic viết riêng một bài về [PDRN là gì và có nên tự pha không](/blog/pdrn-la-gi).
 
 ## 10. Retinol và retinal
 

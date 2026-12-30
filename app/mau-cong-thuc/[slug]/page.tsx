@@ -77,7 +77,7 @@ export default async function TemplatePage({ params }: Props) {
           {user ? <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=/mau-cong-thuc/${t.slug}`}>Đăng nhập để nâng cấp Pro</Link>}
           {' '}<MadeLink href={`/mau-cong-thuc/${t.slug}/dat-lam`} />
         </div>
-        <p className="small"><Link href="/mau-cong-thuc?xem=co-ban">← Xem các mẫu cơ bản miễn phí</Link></p>
+        <p className="small"><Link href="/mau-cong-thuc?xem=co-ban"><Icon name="arrow_back" /> Xem các mẫu cơ bản miễn phí</Link></p>
       </>
     )
   }
@@ -130,7 +130,7 @@ export default async function TemplatePage({ params }: Props) {
           </div>
           {!t.notRecommended && (
             <div className="row wrap-row no-print template-actions">
-              <Link className="btn pill" href={labHref}><Icon name="science" /> Mở trong phòng pha chế</Link>
+              <Link className="btn" href={labHref}><Icon name="science" /> Mở trong phòng pha chế</Link>
               <MadeLink href={`/mau-cong-thuc/${t.slug}/dat-lam`} />
               <PrintButton className="btn secondary" />
             </div>
@@ -268,7 +268,7 @@ export default async function TemplatePage({ params }: Props) {
               </table>
             </div>
             <p className="small muted">Công thức chưa qua kiểm nghiệm: là điểm bắt đầu để bạn chỉnh trong phòng pha chế (thay dầu, hoạt chất theo hồ sơ da), không phải công thức hoàn chỉnh.</p>
-            <p className="no-print"><Link className="btn pill" href={labHref}><Icon name="science" /> Mở trong phòng pha chế</Link></p>
+            <p className="no-print"><Link className="btn" href={labHref}><Icon name="science" /> Mở trong phòng pha chế</Link></p>
           </>
         )}
 

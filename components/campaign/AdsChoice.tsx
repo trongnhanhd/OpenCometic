@@ -9,7 +9,7 @@ export default function AdsChoice() {
   return (
     <p className="small">
       {now === 'yes' ? 'Trình duyệt này đang cho phép báo kết quả quảng cáo cho TikTok. ' : now === 'no' ? 'Trình duyệt này không báo gì cho TikTok. ' : 'Trình duyệt này chưa chọn, nên chưa gửi gì cho TikTok. '}
-      {now === 'yes' && <button type="button" className="link-btn small" onClick={() => setAdsChoice('no')}>Rút lại đồng ý</button>}
+      {now === 'yes' && <button type="button" className="small link-btn" onClick={() => setAdsChoice('no')}>Rút lại đồng ý</button>}
     </p>
   )
 }

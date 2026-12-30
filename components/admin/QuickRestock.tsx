@@ -15,7 +15,7 @@ export default function QuickRestock({ id, name, stock }: { id: string; name: st
     return (
       <span className="restock">
         {msg?.ok ? <span className="small ok-text" role="status">{msg.text}</span> : null}
-        <button type="button" className="btn secondary pill small-btn" aria-label={`Nhập thêm kho ${name}`} onClick={() => { setMsg(null); setOpen(true) }}>Nhập thêm kho</button>
+        <button type="button" className="btn secondary small" aria-label={`Nhập thêm kho ${name}`} onClick={() => { setMsg(null); setOpen(true) }}>Nhập thêm kho</button>
       </span>
     )
   }
@@ -33,8 +33,8 @@ export default function QuickRestock({ id, name, stock }: { id: string; name: st
       })
     }}>
       <input autoFocus name="add" inputMode="decimal" aria-label={`Số gram nhập thêm của ${name}, đang còn ${fmtG(now)}`} placeholder="Số gram" readOnly={busy} />
-      <button className="btn pill small-btn" type="submit" disabled={busy}>{busy ? 'Đang lưu…' : 'Nhập'}</button>
-      <button className="btn secondary pill small-btn" type="button" disabled={busy} onClick={() => setOpen(false)}>Bỏ</button>
+      <button className="btn small" type="submit" disabled={busy}>{busy ? 'Đang lưu…' : 'Nhập kho'}</button>
+      <button className="btn secondary small" type="button" disabled={busy} onClick={() => setOpen(false)}>Thôi</button>
       {msg && !msg.ok && <span className="small error-text" role="alert">{msg.text}</span>}
     </form>
   )

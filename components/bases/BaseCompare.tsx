@@ -38,7 +38,7 @@ export function ActiveSearch({ items, current, qs, popular = [] }: { items: Acti
           placeholder={`Tìm trong ${items.length} hoạt chất: niacinamide, BHA, retinol, ceramide…`}
           aria-label="Tìm hoạt chất để so sánh giữa các dạng nền"
         />
-        {q && <button type="button" className="link-btn small" onClick={() => setQ('')}>Xoá</button>}
+        {q && <button type="button" className="small link-btn" onClick={() => setQ('')}>Xoá</button>}
       </label>
 
       {q.trim() ? (

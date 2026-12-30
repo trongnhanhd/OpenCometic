@@ -49,7 +49,7 @@ export default function LibraryBrowser({ filters, tags, hasSkin, children }: {
           <select name="sort" value={f.sort} onChange={(e) => apply({ sort: e.target.value as LibraryFilters['sort'] })}>
             <option value="">{f.da ? 'Độ hợp da' : 'Tên'}</option>
             {(hasSkin || f.sort === 'da') && <option value="da">Hợp da của tôi trước</option>}
-            <option value="diem">Điểm ★ cao trước</option>
+            <option value="diem">Điểm sao cao trước</option>
           </select>
         </label>
       </form>

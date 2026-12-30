@@ -37,14 +37,14 @@ function Profile({ me, days }: { me: Me | null; days: number }) {
       </div>
       <label className="field"><span>Giới thiệu ngắn, hiện cho khách</span><input name="intro" minLength={2} maxLength={200} defaultValue={me?.intro ?? ''} placeholder="Chuyên kem dưỡng, làm theo mẻ nhỏ" /></label>
       {!me && <label className="check-line small"><input type="checkbox" required /> <span>Giấy chứng nhận còn hiệu lực. Tôi chỉ dùng công thức và thông tin của khách để làm và gửi đơn đó.</span></label>}
-      <div><button className="btn pill" type="submit">{me ? 'Lưu' : 'Gửi đăng ký'}</button></div>
+      <div><button className="btn" type="submit">{me ? 'Lưu giới thiệu' : 'Gửi đăng ký'}</button></div>
     </form>
   )
 }
 
 function Card({ order: o, province, days }: { order: Order; province: string | null; days: number }) {
   const id = <input type="hidden" name="id" value={o.id} />
-  const slip = <Link className="btn secondary pill" href={`/my/nhan-dat-lam/phieu?id=${o.id}`} target="_blank"><Icon name="assignment" /> In phiếu làm</Link>
+  const slip = <Link className="btn secondary" href={`/my/nhan-dat-lam/phieu?id=${o.id}`} target="_blank"><Icon name="assignment" /> In phiếu làm</Link>
   return (
     <OrderFrame id={`don-${o.id}`} code={showCode(o.payment_code)} sub={o.status === 'PAID' ? `Khách trả tiền ${day(o.paid_at)}, nên gửi trước ${day(o.paid_at, days)}` : `Khách trả tiền ${day(o.paid_at)}`}
       title={o.recipe_title} size={orderSize(o)} total={o.payout ? formatVnd(o.payout.amount_vnd) : '–'} totalNote={o.payout?.paid_at ? `đã trả bạn ${day(o.payout.paid_at)}` : 'trả bạn khi giao xong'}
@@ -58,14 +58,14 @@ function Card({ order: o, province, days }: { order: Order; province: string | n
       <div className="kit-acts">
         <form action={o.status === 'PAID' ? shipMade : trackMade} className="promo-form m-0">
           {id}<TrackingFields carrier={o.carrier} value={o.tracking_code} />
-          <button className={`btn pill${o.status === 'PAID' ? '' : ' secondary'}`} type="submit">{o.status === 'PAID' ? 'Đã gửi hàng' : 'Lưu vận đơn'}</button>
+          <button className={`btn${o.status === 'PAID' ? '' : ' secondary'}`} type="submit">{o.status === 'PAID' ? 'Đã gửi hàng' : 'Lưu vận đơn'}</button>
           {slip}
         </form>
         {o.status === 'PAID' && (
           <details><summary className="small">Không làm được đơn này</summary>
             <ConfirmForm action={returnMade} className="promo-form" ask={{ title: `Trả đơn ${showCode(o.payment_code)} về?`, text: 'OpenCosmetic sẽ làm hoặc giao nơi khác. Bạn không xem được đơn này nữa.', yes: 'Trả đơn', danger: true }}>
               {id}<label className="field"><span>Lý do, gửi cho ban quản trị</span><input name="note" required minLength={2} maxLength={300} /></label>
-              <button className="btn secondary pill" type="submit">Trả đơn về</button>
+              <button className="btn secondary" type="submit">Trả đơn về</button>
             </ConfirmForm>
           </details>
         )}
@@ -137,7 +137,7 @@ export default async function MakerPage() {
               : `${me.reply ?? 'Ban quản trị đã tạm dừng hồ sơ này'}. Đơn đã nhận vẫn cần làm xong.`}
           </p>
         </div>
-        {live && <form action={setAccepting}><input type="hidden" name="on" value={me.accepting ? '0' : '1'} /><button className={`btn pill${me.accepting ? ' secondary' : ''}`} type="submit">{me.accepting ? 'Tạm nghỉ' : 'Nhận đơn lại'}</button></form>}
+        {live && <form action={setAccepting}><input type="hidden" name="on" value={me.accepting ? '0' : '1'} /><button className={`btn${me.accepting ? ' secondary' : ''}`} type="submit">{me.accepting ? 'Tạm nghỉ' : 'Nhận đơn lại'}</button></form>}
       </section>
 
       {error ? <p className="error mt-l">Chưa đọc được đơn. Tải lại trang để thử lại.</p> : (

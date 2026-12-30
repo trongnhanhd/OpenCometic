@@ -25,6 +25,7 @@ import { BENEFITS, benefitOfFn, benefitOfQuery, isBenefit, levelOf, scoresFor, t
 import Flash from '@/components/Flash'
 import { TRAY_MAX, parseTray, type TrayIngredient } from '@/lib/tray'
 import { functionIcon } from '@/lib/tile-icons'
+import { Star } from '@/components/Stars'
 
 export const dynamic = 'force-dynamic'
 const META: Metadata = {
@@ -168,7 +169,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
         </header>
         <Flash />
         {user ? <AddMissing /> : (
-          <p className="lib-missing"><LoginLink className="btn pill lib-missing-btn" why="pantry"><Icon name="add_circle" /> Thêm nguyên liệu còn thiếu vào tủ</LoginLink></p>
+          <p className="lib-missing"><LoginLink className="btn lib-missing-btn" why="pantry"><Icon name="add_circle" /> Thêm nguyên liệu còn thiếu vào tủ</LoginLink></p>
         )}
 
         <div className="lib-filter" id="thu-vien">
@@ -199,7 +200,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                 </AutoSubmitSelect>
               </label>
             </div>
-            <noscript><button className="btn pill small-btn" type="submit">Lọc</button></noscript>
+            <noscript><button className="btn small" type="submit">Lọc</button></noscript>
             <NavPending />
           </Form>
 
@@ -288,7 +289,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                         {topScore.has(i.id) && <span className="chip fit-high ml-xs" title="Điểm hợp da, thang 100">{topScore.get(i.id)} điểm</span>}
                         {banned && <span className="chip danger ml-xs">Không dùng</span>}
                         {sourced.has(i.id) && <span className="chip ml-xs">Nguồn riêng</span>}
-                        {s?.review_count ? <span className="row-rating mono">★ {avg(s.avg_stars)}</span> : null}
+                        {s?.review_count ? <span className="row-rating mono"><Star /> {avg(s.avg_stars)}</span> : null}
                         <div className="row-sub">
                           {byStudy && evidence?.has(i.id) && <span className={`chip fit-${levelOf(evidence.get(i.id)!).tone} mr-xs`} title={`Điểm bằng chứng ${evidence.get(i.id)}/100`}>{evidence.get(i.id)} · {levelOf(evidence.get(i.id)!).name}</span>}
                           {i.inci_name}{!showPrice && c && <> · từ {per100g(c.vndPerG)}/100 g</>}
@@ -310,7 +311,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
                         {banned ? <TrayLink className="small" href={`/ingredients/${i.id}`}>Xem cảnh báo</TrayLink> : i.id !== 'ing_aqua' && (
                           <div className="lib-actions">
                             {user ? <PantryButton id={i.id} name={i.name_vi} initial={pantry.has(i.id)} />
-                              : <LoginLink className="btn pill small-btn secondary" why="pantry"><Icon name="inventory_2" /> + Tủ</LoginLink>}
+                              : <LoginLink className="btn secondary small" why="pantry"><Icon name="add" /> Tủ</LoginLink>}
                             <TrayButton item={trayItem(i)} />
                           </div>
                         )}

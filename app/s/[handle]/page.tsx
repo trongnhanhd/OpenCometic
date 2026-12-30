@@ -46,7 +46,7 @@ function KitCards({ kits, href }: { kits: KitRow[]; href: (id: number) => string
           <strong>{k.title}</strong>
           <div className="offer-facts"><span className="mono">{fmtBatch(k.batch_g)}</span><strong className="mono">{kitPrice(k)}</strong></div>
           {/* Liên kết tiếp thị đếm lượt khi mở nên không được tải trước */}
-          <a className="btn pill small-btn" href={href(k.id)}><Icon name="shopping_cart" /> Xem bộ kit</a>
+          <a className="btn small" href={href(k.id)}><Icon name="shopping_cart" /> Xem bộ kit</a>
         </li>
       ))}
     </ul>
@@ -86,12 +86,12 @@ export default async function MemberPublicPage({ params, searchParams }: Props) 
           {(p.headline ?? p.bio) && <p className="lead prewrap">{p.headline ?? p.bio}</p>}
           {links.length > 0 && (
             <div className="promo-acts mt-s">
-              {links.map(([kind, url]) => <a key={kind} className="btn secondary pill small-btn" href={url} target="_blank" rel="nofollow ugc noopener">{LINK_KINDS[kind]}</a>)}
+              {links.map(([kind, url]) => <a key={kind} className="btn secondary small" href={url} target="_blank" rel="nofollow ugc noopener">{LINK_KINDS[kind]}</a>)}
             </div>
           )}
         </div>
         <div className="profile-actions">
-          {mine ? <Link className="btn pill small-btn" href="/my/trang-rieng"><Icon name="edit" /> Sửa trang</Link> : <Link className="small" href={`/u/${p.member_id}`}>Hồ sơ đóng góp</Link>}
+          {mine ? <Link className="btn small" href="/my/trang-rieng"><Icon name="edit" /> Sửa trang</Link> : <Link className="small" href={`/u/${p.member_id}`}>Hồ sơ đóng góp</Link>}
         </div>
       </header>
       <Flash />
@@ -126,7 +126,7 @@ export default async function MemberPublicPage({ params, searchParams }: Props) 
         <div className="card tonal cta-strip">
           <Icon name="auto_awesome" />
           <p>Dùng mã <strong>{p.referral_code}</strong> để được giảm {p.referral_pct}% lần mua gói Pro đầu tiên.</p>
-          <a className="btn pill secondary" href={`/nang-cap?ma=${p.referral_code}`}>Xem gói Pro</a>
+          <a className="btn secondary" href={`/nang-cap?ma=${p.referral_code}`}>Xem gói Pro</a>
         </div>
       )}
       {p.business && p.commission_pct && <p className="small muted">Muốn bán cùng {name}? Cửa hàng trả {p.commission_pct}% hoa hồng cho <Link href="/my/tiep-thi">người tiếp thị</Link>.</p>}
@@ -137,8 +137,8 @@ export default async function MemberPublicPage({ params, searchParams }: Props) 
         <form action={hidePage} className="promo-form">
           <input type="hidden" name="handle" value={p.handle} />
           {p.hidden_reason
-            ? <button className="btn secondary pill" type="submit">Hiện lại trang</button>
-            : <><label className="field"><span>Lý do ẩn trang</span><input name="reason" required maxLength={300} /></label><button className="btn secondary pill" type="submit">Ẩn trang</button></>}
+            ? <button className="btn secondary" type="submit">Hiện lại trang</button>
+            : <><label className="field"><span>Lý do ẩn trang</span><input name="reason" required maxLength={300} /></label><button className="btn secondary" type="submit">Ẩn trang</button></>}
         </form>
       )}
     </article>

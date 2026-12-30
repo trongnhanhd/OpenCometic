@@ -33,7 +33,7 @@ export default function PriceTable({ prices, maxGram }: { prices: LevelPrice[]; 
         </tbody>
       </table></div>
       <p className="small muted">Chưa gồm phí gửi. Công thức tự phối và bản nháp được tính độ khó tự động: từ 13 nguyên liệu, hoặc phải nhũ hoá dầu với nước, là Trung bình; từ 17 nguyên liệu là Nâng cao.</p>
-      <button className="btn pill" type="submit">Lưu bảng giá</button>
+      <button className="btn" type="submit">Lưu bảng giá</button>
     </form>
   )
 }

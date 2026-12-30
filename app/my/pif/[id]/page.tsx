@@ -138,16 +138,16 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
               <form id="xong-ho-so" action={setStatus}>
                 <input type="hidden" name="id" value={d.id} />
                 <input type="hidden" name="status" value="ready" />
-                <button className="btn pill" type="submit" disabled={!p.ready}><Icon name="check_circle" /> Đánh dấu sẵn sàng</button>
+                <button className="btn" type="submit" disabled={!p.ready}><Icon name="check_circle" /> Đánh dấu sẵn sàng</button>
               </form>
             )}
             {d.status !== 'draft' && (
               <form action={setStatus}><input type="hidden" name="id" value={d.id} /><input type="hidden" name="status" value="draft" />
-                <button className="btn secondary small pill" type="submit">Về bản nháp</button></form>
+                <button className="btn secondary small" type="submit">Về bản nháp</button></form>
             )}
             {d.status !== 'archived' && (
               <form action={setStatus}><input type="hidden" name="id" value={d.id} /><input type="hidden" name="status" value="archived" />
-                <button className="btn secondary small pill" type="submit">Lưu trữ</button></form>
+                <button className="btn secondary small" type="submit">Lưu trữ</button></form>
             )}
             {!p.ready && <span className="small muted">Hồ sơ chỉ sẵn sàng khi mọi mục đạt, gồm báo cáo đánh giá an toàn đã ký.</span>}
           </div>
@@ -241,7 +241,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
                       <input type="hidden" name="ingredient_id" value={i.ingredient_id} />
                       <input name="supplier_name" defaultValue={m?.supplier_name || traceSupplier(t)} placeholder="Nơi mua" maxLength={200} aria-label="Nơi mua" disabled={!canEdit} />
                       <input name="lot_no" defaultValue={m?.lot_no || traceLot(t)} placeholder="Số lô" maxLength={100} aria-label="Số lô" disabled={!canEdit} />
-                      {canEdit && <button className="btn small secondary" type="submit">Lưu</button>}
+                      {canEdit && <button className="btn secondary small" type="submit">Lưu lô</button>}
                     </form>
                   </td>
                   <td className="stack">
@@ -277,7 +277,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
                   <td>{TEST_KIND_VI[t.kind]}</td>
                   <td>{t.lab_name ?? '—'}{t.tested_on ? `, ${vnDate(t.tested_on)}` : ''}</td>
                   <td>{testSummary(t)}{t.report_path && signed.get(t.report_path) && <> · <a href={signed.get(t.report_path)} target="_blank" rel="noreferrer">Phiếu</a></>}</td>
-                  <td>{canEdit && <form action={deleteTest}><input type="hidden" name="id" value={d.id} /><input type="hidden" name="test_id" value={t.id} /><button className="btn small secondary" type="submit" aria-label="Xoá phiếu">Xoá</button></form>}</td>
+                  <td>{canEdit && <form action={deleteTest}><input type="hidden" name="id" value={d.id} /><input type="hidden" name="test_id" value={t.id} /><button className="btn secondary small" type="submit" aria-label="Xoá phiếu">Xoá</button></form>}</td>
                 </tr>
               ))}
             </tbody>
@@ -314,7 +314,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
               <option value="">Không gắn</option>
               {makeList.map((m) => <option key={m.id} value={m.id}>Mẻ {vnDate(m.made_on)}{m.batch_g ? `, ${m.batch_g} g` : ''}</option>)}
             </select>
-            <button className="btn small secondary" type="submit">Gắn</button>
+            <button className="btn secondary small" type="submit">Gắn mẻ</button>
           </form>
         ) : <p className="small muted">Chưa có mẻ nào của công thức này có bộ mẫu. <Link href={`/recipes/${r.slug}/make`}>Làm mẻ thử</Link> và chọn “Chia mẻ để thử ổn định nhanh” khi ghi mẻ.</p>)}
       </section>
@@ -330,7 +330,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
             <label className="field"><span>Người đánh giá</span><input name="assessor_name" defaultValue={d.assessor_name ?? ''} maxLength={200} /></label>
             <label className="field"><span>Ngày ký</span><input name="safety_signed_on" type="date" max={today} defaultValue={d.safety_signed_on ?? ''} /></label>
           </fieldset>
-          {canEdit && <button className="btn small" type="submit">Lưu</button>}
+          {canEdit && <button className="btn small" type="submit">Lưu người đánh giá</button>}
         </form>
         <FileSlot id={d.id} target="safety" label="Báo cáo đã ký" path={d.safety_report_path} url={d.safety_report_path ? signed.get(d.safety_report_path) : undefined} need canEdit={canEdit} />
         <FileSlot id={d.id} target="cv" label="Lý lịch người đánh giá" path={d.assessor_cv_path} url={d.assessor_cv_path ? signed.get(d.assessor_cv_path) : undefined} need canEdit={canEdit} />

@@ -23,7 +23,7 @@ function Line({ label, show, copy, hot }: { label: string; show: string; copy: s
     <li className={hot ? 'hot' : undefined}>
       <span className="small muted">{label}</span>
       <strong>{show}</strong>
-      <button type="button" className="btn secondary pill small-btn" onClick={run} aria-label={`Sao chép ${label.toLowerCase()}`}><Icon name={state === 'ok' ? 'check_circle' : 'content_copy'} /> <span role="status">{state === 'ok' ? 'Đã chép' : state === 'fail' ? 'Chạm giữ để chép' : 'Sao chép'}</span></button>
+      <button type="button" className="btn secondary small" onClick={run} aria-label={`Sao chép ${label.toLowerCase()}`}><Icon name={state === 'ok' ? 'check_circle' : 'content_copy'} /> <span role="status">{state === 'ok' ? 'Đã sao chép' : state === 'fail' ? 'Chạm giữ để chép' : 'Sao chép'}</span></button>
       {hot && <span className="pay-hot small">{hot}</span>}
     </li>
   )
@@ -57,7 +57,7 @@ function SaveQr({ code, url }: { code: string; url: string }) {
   }
   return (
     <>
-      <button type="button" className="btn secondary pill small-btn" onClick={save} disabled={state === 'busy'}><Icon name="download" /> {state === 'busy' ? 'Đang tải…' : 'Tải ảnh mã QR về máy'}</button>
+      <button type="button" className="btn secondary small" onClick={save} disabled={state === 'busy'}><Icon name="download" /> {state === 'busy' ? 'Đang tải…' : 'Tải ảnh mã QR về máy'}</button>
       {state === 'fail' && <p className="small m-0" role="alert">Chưa tải được. <a href={url} target="_blank" rel="noreferrer">Mở ảnh ở thẻ mới</a> rồi chạm giữ để lưu.</p>}
     </>
   )
@@ -79,7 +79,7 @@ function Rescue({ code, reply, onSent }: { code: string; reply: string | null; o
         <label className="field"><span>Ảnh chụp màn hình giao dịch</span><PhotoInput required /></label>
         <label className="field"><span>Ghi chú, không bắt buộc</span><input name="note" maxLength={300} placeholder="Chuyển lúc mấy giờ, từ ngân hàng nào" /></label>
         {result?.error && <p className="error m-0" role="alert">{result.error}.</p>}
-        <button type="submit" className="btn pill small-btn" disabled={sending}>{sending ? 'Đang gửi…' : 'Gửi biên lai'}</button>
+        <button type="submit" className="btn small" disabled={sending}>{sending ? 'Đang gửi…' : 'Gửi biên lai'}</button>
         <p className="muted m-0">Chỉ bạn và quản trị viên xem được ảnh này.</p>
       </form>
     </details>
@@ -118,16 +118,16 @@ export default function PayGate({ code, amount, holdUntil, onPaid }: { code: str
           <ul className="pay-lines">
             <Line label="Số tài khoản" show={PAYMENT.accountNo} copy={PAYMENT.accountNo} />
             <Line label="Số tiền" show={formatVnd(due)} copy={String(due)} />
-            <Line label="Nội dung chuyển khoản" show={transferMemo(code)} copy={transferMemo(code)} hot={autoConfirm() ? 'Giữ nguyên nội dung để hệ thống tự động xác nhận' : 'Giữ nguyên nội dung để chúng tôi tìm đúng đơn'} />
+            <Line label="Nội dung chuyển khoản" show={transferMemo(code)} copy={transferMemo(code)} hot={autoConfirm() ? 'Giữ nguyên nội dung để hệ thống tự động xác nhận' : 'Giữ nguyên nội dung để OpenCosmetic tìm đúng đơn'} />
           </ul>
         </div>
       </div>
       {info?.receipt === 'pending' ? (
-        <p className="status-card on small m-0" role="status"><Icon name="schedule" /> <span><strong>Đã nhận biên lai, đang chờ duyệt.</strong> Bạn đóng trang này được, chúng tôi báo ngay khi duyệt xong.</span></p>
+        <p className="status-card on small m-0" role="status"><Icon name="schedule" /> <span><strong>Đã nhận biên lai, đang chờ duyệt.</strong> Bạn đóng trang này được, OpenCosmetic báo ngay khi duyệt xong.</span></p>
       ) : over ? (
         <div className="pay-watch">
           <span>Đã ngừng tự kiểm tra sau 15 phút. Đơn và mã QR vẫn dùng được.</span>
-          <button type="button" className="btn secondary pill small-btn" onClick={again}><Icon name="replay" /> Kiểm tra tiếp</button>
+          <button type="button" className="btn secondary small" onClick={again}><Icon name="replay" /> Kiểm tra tiếp</button>
         </div>
       ) : autoConfirm() ? (
         <div className="pay-watch">

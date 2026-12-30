@@ -99,7 +99,7 @@ export default async function WantedDetail({ params }: { params: Promise<{ id: s
                   </select>
                 </label>
               )}
-              <button className="btn pill" type="submit">Gửi trả lời</button>
+              <button className="btn" type="submit">Gửi trả lời</button>
             </form>
           ) : (
             <p className="muted">Tin này không còn nhận trả lời.</p>
@@ -113,7 +113,7 @@ export default async function WantedDetail({ params }: { params: Promise<{ id: s
               {mine.status === 'pending' && (
                 <form action={withdrawReply} className="mt-s">
                   <input type="hidden" name="wanted_id" value={w.id} />
-                  <button className="btn secondary pill small-btn" type="submit">Rút trả lời</button>
+                  <button className="btn secondary small" type="submit">Rút trả lời</button>
                 </form>
               )}
             </div>
@@ -139,8 +139,8 @@ export default async function WantedDetail({ params }: { params: Promise<{ id: s
                     <form action={chooseReply} className="row-actions mt-s">
                       <input type="hidden" name="id" value={r.id} />
                       <input type="hidden" name="wanted_id" value={w.id} />
-                      <button className="btn pill small-btn" type="submit" name="status" value="chosen">Chọn người này</button>
-                      {r.status === 'pending' && <button className="btn secondary pill small-btn" type="submit" name="status" value="declined">Không chọn</button>}
+                      <button className="btn small" type="submit" name="status" value="chosen">Chọn người này</button>
+                      {r.status === 'pending' && <button className="btn secondary small" type="submit" name="status" value="declined">Không chọn</button>}
                     </form>
                   )}
                 </li>
@@ -156,13 +156,13 @@ export default async function WantedDetail({ params }: { params: Promise<{ id: s
             <h2 className="aside-title"><Icon name="edit" /> Quản lý tin</h2>
             <form action={setWantedStatus} className="row-actions">
               <input type="hidden" name="id" value={w.id} />
-              {w.status !== 'open' && !expired && <button className="btn pill small-btn" type="submit" name="status" value="open">Tìm tiếp</button>}
-              {w.status === 'open' && <button className="btn secondary pill small-btn" type="submit" name="status" value="found">Đã có, đóng tin</button>}
-              {w.status !== 'closed' && <button className="btn secondary pill small-btn" type="submit" name="status" value="closed">Không cần nữa</button>}
+              {w.status !== 'open' && !expired && <button className="btn small" type="submit" name="status" value="open">Tìm tiếp</button>}
+              {w.status === 'open' && <button className="btn secondary small" type="submit" name="status" value="found">Đã có, đóng tin</button>}
+              {w.status !== 'closed' && <button className="btn secondary small" type="submit" name="status" value="closed">Không cần nữa</button>}
             </form>
             <form action={deleteWanted} className="mt-s">
               <input type="hidden" name="id" value={w.id} />
-              <button className="btn secondary pill small-btn" type="submit"><Icon name="delete" /> Xoá tin</button>
+              <button className="btn secondary small" type="submit"><Icon name="delete" /> Xoá tin</button>
             </form>
           </div>
         )}
@@ -172,11 +172,11 @@ export default async function WantedDetail({ params }: { params: Promise<{ id: s
             <form action={hideWanted} className="stack">
               <input type="hidden" name="id" value={w.id} />
               {w.status === 'hidden' ? (
-                <button className="btn secondary pill block" type="submit" name="show" value="1">Hiện lại tin</button>
+                <button className="btn secondary block" type="submit" name="show" value="1">Hiện lại tin</button>
               ) : (
                 <>
                   <label className="field"><span>Lý do ẩn</span><input name="reason" maxLength={300} required /></label>
-                  <button className="btn secondary pill block" type="submit">Ẩn tin</button>
+                  <button className="btn secondary block" type="submit">Ẩn tin</button>
                 </>
               )}
             </form>

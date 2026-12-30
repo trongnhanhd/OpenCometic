@@ -117,7 +117,7 @@ export default function SkinRoutine({
           {notes.map((n, i) => (
             <li key={i} className={LEVEL[n.level].cls}>
               <span className="opt-badge"><Icon name={LEVEL[n.level].icon} /> {LEVEL[n.level].label}</span>
-              <div><p className="small mt-0 mb-0">{n.text}{n.fix && <> <span className="muted">→ {n.fix}</span></>}</p></div>
+              <div><p className="small mt-0 mb-0">{n.text}{n.fix && <> <span className="muted"><Icon name="arrow_forward" /> {n.fix}</span></>}</p></div>
             </li>
           ))}
         </ul>
@@ -141,11 +141,11 @@ export default function SkinRoutine({
                 <div className="rt-act">
                   <form action={stopRoutineItem}>
                     <input type="hidden" name="id" value={it.id} /><input type="hidden" name="profile_id" value={profileId} />
-                    <button className="btn pill secondary small-btn" type="submit" title="Dừng dùng từ hôm nay"><Icon name="stop_circle" /> Dừng</button>
+                    <button className="btn secondary small" type="submit" title="Dừng dùng từ hôm nay"><Icon name="stop_circle" /> Dừng dùng</button>
                   </form>
                   <form action={deleteRoutineItem}>
                     <input type="hidden" name="id" value={it.id} /><input type="hidden" name="profile_id" value={profileId} />
-                    <button className="btn pill secondary small-btn danger-btn" type="submit" title="Xoá khỏi lịch"><Icon name="delete" /></button>
+                    <button className="btn secondary danger small" type="submit" title="Xoá khỏi lịch"><Icon name="delete" /></button>
                   </form>
                 </div>
               </li>
@@ -167,11 +167,11 @@ export default function SkinRoutine({
                 <div className="rt-act">
                   <form action={resumeRoutineItem}>
                     <input type="hidden" name="id" value={it.id} /><input type="hidden" name="profile_id" value={profileId} />
-                    <button className="btn pill secondary small-btn" type="submit"><Icon name="replay" /> Dùng lại</button>
+                    <button className="btn secondary small" type="submit"><Icon name="replay" /> Dùng lại</button>
                   </form>
                   <form action={deleteRoutineItem}>
                     <input type="hidden" name="id" value={it.id} /><input type="hidden" name="profile_id" value={profileId} />
-                    <button className="btn pill secondary small-btn danger-btn" type="submit"><Icon name="delete" /></button>
+                    <button className="btn secondary danger small" type="submit"><Icon name="delete" /></button>
                   </form>
                 </div>
               </li>
@@ -210,7 +210,7 @@ export default function SkinRoutine({
             <label>Bắt đầu<br /><input name="started_on" type="date" defaultValue={today} className="w-full" /></label>
           </div>
           <label>Ghi chú<br /><input name="note" maxLength={500} className="w-full" placeholder="Ví dụ: dùng sau bước dưỡng ẩm" /></label>
-          <div><button className="btn pill" type="submit">Thêm vào lịch</button></div>
+          <div><button className="btn" type="submit">Thêm vào lịch</button></div>
         </form>
       </details>
 
@@ -257,11 +257,11 @@ export default function SkinRoutine({
           <fieldset className="rt-sym">
             <legend className="small">Dấu hiệu hôm nay</legend>
             {Object.entries(SYMPTOM).map(([code, lb]) => (
-              <label key={code} className="chip-check"><input type="checkbox" name="symptoms" value={code} /> {lb}</label>
+              <label key={code} className="check-chip"><input type="checkbox" name="symptoms" value={code} /><span>{lb}</span></label>
             ))}
           </fieldset>
           <label>Ghi chú<br /><input name="note" maxLength={500} className="w-full" placeholder="Ví dụ: rát nhẹ sau khi dùng BHA buổi tối" /></label>
-          <div><button className="btn pill" type="submit">Lưu nhật ký</button></div>
+          <div><button className="btn" type="submit">Lưu nhật ký</button></div>
         </form>
       </details>
 
@@ -279,7 +279,7 @@ export default function SkinRoutine({
                 <div className="rt-act">
                   <form action={deleteCheckIn}>
                     <input type="hidden" name="id" value={c.id} /><input type="hidden" name="profile_id" value={profileId} />
-                    <button className="btn pill secondary small-btn danger-btn" type="submit" title="Xoá dòng"><Icon name="delete" /></button>
+                    <button className="btn secondary danger small" type="submit" title="Xoá dòng"><Icon name="delete" /></button>
                   </form>
                 </div>
               </li>

@@ -236,7 +236,7 @@ export default async function GroupBuysPage({ searchParams }: { searchParams: Pr
                 <span>Tôi chia đúng giá mua, không lấy lời; chiết vào chai sạch, dán nhãn tên INCI, số lô và hạn dùng.</span>
               </label>
               <p className="small muted m-0">Giá và khối lượng gói không sửa được sau khi mở, để người tham gia yên tâm.</p>
-              <button className="btn pill block" type="submit">Mở đợt</button>
+              <button className="btn block" type="submit">Mở đợt</button>
             </form>
           ) : (
             <p className="small"><Link href="/login?next=/group-buys%23mo-dot">Đăng nhập</Link> để mở đợt hoặc đăng ký phần.</p>

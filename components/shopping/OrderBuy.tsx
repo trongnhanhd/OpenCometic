@@ -24,8 +24,8 @@ export default function OrderBuy({ lines, title, from, next, loggedIn, admin, op
       {!order ? <p className="small m-0">Một đơn nhận tối đa {KIT_MAX_LINES} món và {KIT_MAX_G.toLocaleString('vi-VN')} g. Hãy bớt món hoặc giảm cỡ mẻ.</p> : (
         <>
           {loggedIn
-            ? <button type="button" className="btn pill block" data-kit-open aria-haspopup="dialog">{label}</button>
-            : <LoginLink className="btn pill block" why="kit" next={`${next}${next.includes('?') ? '&' : '?'}kit=1`}>{label}</LoginLink>}
+            ? <button type="button" className="btn block" data-kit-open aria-haspopup="dialog">{label}</button>
+            : <LoginLink className="btn block" why="kit" next={`${next}${next.includes('?') ? '&' : '?'}kit=1`}>{label}</LoginLink>}
           <p className="small muted mb-0 mt-s">OpenCosmetic cân, đóng gói và giao tận nơi. Món đã có trong tủ vẫn chọn mua thêm được.</p>
           {loggedIn && <KitDrawer key={JSON.stringify([order, owned])} source={order.source} grams={order.grams} title={title} basket={from} owned={owned} admin={admin} openNow={openNow} />}
         </>

@@ -49,7 +49,7 @@ export default async function BuyLinks({ supabase, kind }: { supabase: Db; kind:
           <label className="field"><span>Link tiếp thị</span><input name="url" type="url" required maxLength={500} autoComplete="off" placeholder="https://s.shopee.vn/…" /></label>
         </div>
         <p className="small muted m-0">Link hiện thành nút mua ngay sau khi lưu. Lấy link trong tài khoản tiếp thị liên kết của bạn trên Shopee hoặc Lazada. Nhập lại cùng nhà bán thì link mới thay link cũ. Trang có nút mua tự ghi câu: “{DISCLOSURE}”</p>
-        <div><button className="btn pill" type="submit">Lưu link</button></div>
+        <div><button className="btn" type="submit">Lưu link</button></div>
       </form>
 
       <section>
@@ -70,9 +70,9 @@ export default async function BuyLinks({ supabase, kind }: { supabase: Db; kind:
                     <td className="num">{count(sum((c) => c.item_id === i.id && c.platform === l.platform && c.seller === l.seller))}</td>
                     <td>
                       <div className="promo-acts">
-                        <form action={changeLink}><LinkKey kind={kind} id={i.id} link={l} op={off ? 'on' : 'off'} /><button className="btn secondary pill small-btn" type="submit">{off ? 'Bật' : 'Tắt'}</button></form>
+                        <form action={changeLink}><LinkKey kind={kind} id={i.id} link={l} op={off ? 'on' : 'off'} /><button className="btn secondary small" type="submit">{off ? 'Bật' : 'Tắt'}</button></form>
                         <ConfirmForm action={changeLink} ask={{ title: `Xoá link ${PLATFORM[l.platform]} của ${l.seller}?`, text: `Nút mua ${i.name_vi} ở nhà bán này sẽ biến mất. Muốn tạm ẩn thì bấm Tắt.`, yes: 'Xoá link', danger: true }}>
-                          <LinkKey kind={kind} id={i.id} link={l} op="delete" /><button className="btn secondary pill small-btn" type="submit">Xoá</button>
+                          <LinkKey kind={kind} id={i.id} link={l} op="delete" /><button className="btn secondary small" type="submit">Xoá</button>
                         </ConfirmForm>
                       </div>
                     </td>

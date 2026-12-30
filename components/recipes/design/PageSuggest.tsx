@@ -41,7 +41,7 @@ export default function PageSuggest({ data, criteria, onAdd }: {
               </li>
             ))}
           </ul>
-          {data.list.length > FIRST && <button type="button" className="link-btn small" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Thu gọn' : `Xem thêm ${data.list.length - FIRST} gợi ý`}</button>}
+          {data.list.length > FIRST && <button type="button" className="small link-btn" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Thu gọn' : `Xem thêm ${data.list.length - FIRST} gợi ý`}</button>}
         </>
       )}
       <p className="small m-0 cand-added" role="status">{added && <><Icon name="check_circle" /> Đã thêm {added}</>}</p>

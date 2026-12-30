@@ -58,7 +58,7 @@ export default async function AdminErrorsPage({ searchParams }: { searchParams: 
             <form action={resolveError} className="row-actions">
               <input type="hidden" name="id" value={r.id} />
               <input type="hidden" name="resolved" value={r.status === 'open' ? '1' : '0'} />
-              <button className="btn secondary small-btn" type="submit">{r.status === 'open' ? 'Đánh dấu đã xử lý' : 'Mở lại'}</button>
+              <button className="btn secondary small" type="submit">{r.status === 'open' ? 'Đánh dấu đã xử lý' : 'Mở lại'}</button>
             </form>
           </li>
         ))}

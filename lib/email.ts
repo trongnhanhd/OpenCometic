@@ -35,7 +35,7 @@ export function composeEmail({ template, data: d }: Pick<OutboxEmail, 'template'
       return {
         subject: `${d.plan ?? 'Gói của bạn'} đã kích hoạt`,
         title: 'Gói của bạn đã kích hoạt',
-        lines: [`Chúng tôi đã nhận thanh toán ${vnd(d.amount)} cho ${d.plan ?? 'gói của bạn'}.`, ...(d.until ? [`Gói còn hạn đến ${date(d.until)}.`] : [])],
+        lines: [`OpenCosmetic đã nhận thanh toán ${vnd(d.amount)} cho ${d.plan ?? 'gói của bạn'}.`, ...(d.until ? [`Gói còn hạn đến ${date(d.until)}.`] : [])],
         button: 'Xem gói của tôi',
         path: '/nang-cap',
       }
@@ -51,7 +51,7 @@ export function composeEmail({ template, data: d }: Pick<OutboxEmail, 'template'
       return {
         subject: `Đã nhận thanh toán yêu cầu ${code}`,
         title: 'Đã nhận thanh toán',
-        lines: [`Chúng tôi đã nhận ${vnd(d.amount)} cho yêu cầu ${code}.`, 'Ban biên tập sẽ bắt đầu thiết kế công thức cho bạn.'],
+        lines: [`OpenCosmetic đã nhận ${vnd(d.amount)} cho yêu cầu ${code}.`, 'Ban biên tập sẽ bắt đầu thiết kế công thức cho bạn.'],
         button: 'Theo dõi yêu cầu',
         path,
       }
@@ -59,7 +59,7 @@ export function composeEmail({ template, data: d }: Pick<OutboxEmail, 'template'
       return {
         subject: `Yêu cầu ${code} đã được gửi đi`,
         title: 'Hàng đang trên đường tới bạn',
-        lines: [`Chúng tôi đã gửi hàng cho yêu cầu ${code}.`, ...(d.tracking ? [`Mã vận đơn: ${d.tracking}`] : [])],
+        lines: [`OpenCosmetic đã gửi hàng cho yêu cầu ${code}.`, ...(d.tracking ? [`Mã vận đơn: ${d.tracking}`] : [])],
         button: 'Theo dõi yêu cầu',
         path,
       }
@@ -110,7 +110,7 @@ export function renderEmail(c: Content): { html: string; text: string } {
 <tr><td style="padding:32px 32px 0;${f}font-size:18px;line-height:26px;font-weight:bold;color:#B31E66;">OpenCosmetic</td></tr>
 <tr><td style="padding:20px 32px 0;${f}font-size:22px;line-height:30px;font-weight:bold;color:#2A0F1E;">${esc(c.title)}</td></tr>
 ${c.lines.map((l) => `<tr><td style="padding:12px 32px 0;${f}font-size:16px;line-height:26px;color:#2A0F1E;">${esc(l)}</td></tr>`).join('\n')}
-<tr><td style="padding:24px 32px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#B31E66" style="padding:12px 24px;background-color:#B31E66;"><a href="${esc(url)}" style="${f}font-size:16px;line-height:24px;font-weight:bold;color:#FFFFFF;text-decoration:none;">${esc(c.button)}</a></td></tr></table></td></tr>
+<tr><td style="padding:24px 32px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#B31E66" style="padding:12px 24px;background-color:#B31E66;border-radius:14px;"><a href="${esc(url)}" style="${f}font-size:16px;line-height:24px;font-weight:bold;color:#FFFFFF;text-decoration:none;">${esc(c.button)}</a></td></tr></table></td></tr>
 <tr><td style="padding:24px 32px 32px;${f}font-size:13px;line-height:20px;color:#6B4F5E;">Bạn nhận email này vì có đơn hoặc yêu cầu tại OpenCosmetic. Cần hỗ trợ, hãy trả lời thư này.</td></tr>
 </table>
 </td></tr></table>

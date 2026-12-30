@@ -40,13 +40,13 @@ function Request({ m }: { m: Maker }) {
         <input type="hidden" name="id" value={m.id} /><input type="hidden" name="status" value="approved" />
         <Percent name="price_pct" label={PRICE} value={m.price_pct} min={50} max={500} />
         <Percent name="share_pct" label={SHARE} value={m.share_pct} min={0} max={100} />
-        <button className="btn pill" type="submit">Xác nhận</button>
+        <button className="btn" type="submit">Xác nhận</button>
       </form>
       <details><summary className="small">Chưa xác nhận được</summary>
         <form action={setMakerStatus} className="promo-form">
           <input type="hidden" name="id" value={m.id} /><input type="hidden" name="status" value="declined" />
           <label className="field"><span>Lý do, gửi cho nơi đăng ký</span><input name="reply" required minLength={2} maxLength={300} placeholder="Thiếu số giấy chứng nhận" /></label>
-          <button className="btn secondary pill" type="submit">Gửi lý do</button>
+          <button className="btn secondary" type="submit">Gửi lý do</button>
         </form>
       </details>
     </li>
@@ -85,7 +85,7 @@ export default async function Makers({ db, edit }: { db: Db; edit?: string }) {
                 <td><Link href={`/admin/don-hang?loai=dat-lam&tt=COMPLETED&q=${d.order.payment_code}`}>{showCode(d.order.payment_code)}</Link><div className="row-sub">{d.order.recipe_title}</div></td>
                 <td data-label="Nơi làm">{d.order.maker_name}{d.maker?.contact && <div className="row-sub">{d.maker.contact}</div>}</td>
                 <td className="num" data-label="Cần trả"><strong>{formatVnd(d.amount_vnd)}</strong></td>
-                <td><ConfirmForm action={payMaker} ask={{ title: `Đã chuyển ${formatVnd(d.amount_vnd)} cho ${d.order.maker_name}?`, text: 'Trang chỉ ghi lại, không tự chuyển tiền. Bấm sau khi bạn đã chuyển khoản ở ngân hàng.', yes: 'Đã chuyển' }}><input type="hidden" name="id" value={d.order_id} /><button className="btn secondary pill small-btn" type="submit">Đã chuyển tiền</button></ConfirmForm></td>
+                <td><ConfirmForm action={payMaker} ask={{ title: `Đã chuyển ${formatVnd(d.amount_vnd)} cho ${d.order.maker_name}?`, text: 'Trang chỉ ghi lại, không tự chuyển tiền. Bấm sau khi bạn đã chuyển khoản ở ngân hàng.', yes: 'Đã chuyển' }}><input type="hidden" name="id" value={d.order_id} /><button className="btn secondary small" type="submit">Đã chuyển tiền</button></ConfirmForm></td>
               </tr>
             ))}</tbody>
           </table></div>
@@ -104,9 +104,9 @@ export default async function Makers({ db, edit }: { db: Db; edit?: string }) {
                 <td data-label="Trạng thái"><span className={`chip${x.status === 'approved' ? (x.accepting ? ' mint' : '') : ' danger'}`}>{x.status === 'approved' && !x.accepting ? 'Tạm nghỉ nhận đơn' : MAKER_STATUS[x.status]}</span>{x.reply && <div className="row-sub">{x.reply}</div>}</td>
                 <td>{x.price_pct}% giá chung<div className="row-sub">{x.share_pct == null ? 'Chưa đặt phần trả' : `trả nơi làm ${x.share_pct}% tiền hàng`}</div></td>
                 <td><div className="row-actions">
-                  <Link className="btn secondary pill small-btn" href={`/admin/dat-lam?muc=noi-lam&sua=${x.id}#them`}>Sửa</Link>
-                  {x.status === 'approved' && <ConfirmForm action={setMakerStatus} ask={{ title: `Tạm dừng ${x.name}?`, text: 'Khách không chọn được nơi này nữa. Đơn đã nhận vẫn làm tiếp.', yes: 'Tạm dừng', danger: true }}><input type="hidden" name="id" value={x.id} /><input type="hidden" name="status" value="paused" /><button className="btn secondary pill small-btn" type="submit">Tạm dừng</button></ConfirmForm>}
-                  {x.status !== 'approved' && x.share_pct != null && <form action={setMakerStatus}><input type="hidden" name="id" value={x.id} /><input type="hidden" name="status" value="approved" /><button className="btn secondary pill small-btn" type="submit">Xác nhận lại</button></form>}
+                  <Link className="btn secondary small" href={`/admin/dat-lam?muc=noi-lam&sua=${x.id}#them`}>Sửa</Link>
+                  {x.status === 'approved' && <ConfirmForm action={setMakerStatus} ask={{ title: `Tạm dừng ${x.name}?`, text: 'Khách không chọn được nơi này nữa. Đơn đã nhận vẫn làm tiếp.', yes: 'Tạm dừng', danger: true }}><input type="hidden" name="id" value={x.id} /><input type="hidden" name="status" value="paused" /><button className="btn secondary small" type="submit">Tạm dừng</button></ConfirmForm>}
+                  {x.status !== 'approved' && x.share_pct != null && <form action={setMakerStatus}><input type="hidden" name="id" value={x.id} /><input type="hidden" name="status" value="approved" /><button className="btn secondary small" type="submit">Xác nhận lại</button></form>}
                 </div></td>
               </tr>
             ))}</tbody>
@@ -130,7 +130,7 @@ export default async function Makers({ db, edit }: { db: Db; edit?: string }) {
             <Percent name="share_pct" label={SHARE} value={m?.share_pct} min={0} max={100} />
           </div>
           <p className="small muted m-0">Phí gửi hàng luôn trả đủ cho nơi làm. Đơn đã đặt giữ nguyên giá và phần trả lúc đặt.</p>
-          <div className="promo-acts"><button className="btn pill" type="submit"><Icon name="verified" /> {m ? 'Lưu' : 'Thêm và cho khách chọn'}</button>{m && <Link className="btn secondary pill" href="/admin/dat-lam?muc=noi-lam">Thôi</Link>}</div>
+          <div className="promo-acts"><button className="btn" type="submit"><Icon name="verified" /> {m ? 'Lưu' : 'Thêm và cho khách chọn'}</button>{m && <Link className="btn secondary" href="/admin/dat-lam?muc=noi-lam">Thôi</Link>}</div>
         </form>
       </section>
     </>
