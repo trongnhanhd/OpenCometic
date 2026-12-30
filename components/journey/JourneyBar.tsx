@@ -14,6 +14,7 @@ import { EDITOR_AT, EDITOR_STOPS, STOPS, type Act, type Journey, type StopKey, t
 import { placeOf, subsOf } from '@/lib/site-map'
 import { loginHref } from '@/lib/login-prompt'
 import { restart, seenKey, visit, type Trips } from '@/lib/trip'
+import MakeLink from '@/components/recipes/MakeLink'
 import FinishForm from './FinishForm'
 import { renewMap, updateTrips, useTrips } from './trip-store'
 
@@ -41,7 +42,7 @@ function TaskButton({ task, path, className = 'btn pill small', onAct, onDone }:
   if (!task.cta || onPage(task, path)) return null
   if (task.form) return <button type="submit" form={task.form} className={className} onClick={onDone}>{task.cta}</button>
   if (task.act) return onAct ? <button type="button" className={className} onClick={() => { onDone(); onAct(task.act!) }}>{task.cta}</button> : null
-  return task.href ? <Link prefetch={false} className={className} href={task.href} onClick={onDone}>{task.cta}<NavPending /></Link> : null
+  return task.href ? <MakeLink prefetch={false} className={className} href={task.href} onClick={onDone}>{task.cta}<NavPending /></MakeLink> : null
 }
 
 /**
@@ -161,7 +162,7 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
   const toStop = (i: number, inside: React.ReactNode, props: { className?: string; 'aria-label'?: string; title?: string }) => {
     const href = hrefOf(i)
     if (onGo && i < EDITOR_STOPS) return <button type="button" {...props} onClick={() => goStop(i)}>{inside}</button>
-    return href ? <Link prefetch={false} {...props} href={href} onClick={close}>{inside}</Link> : <button type="button" {...props} onClick={() => point(i)}>{inside}</button>
+    return href ? <MakeLink prefetch={false} {...props} href={href} onClick={close}>{inside}</MakeLink> : <button type="button" {...props} onClick={() => point(i)}>{inside}</button>
   }
 
   return (
@@ -224,7 +225,7 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
                             {subs.map(({ sub: x, href }) => {
                               const on = !onGo && x === found?.sub
                               const been = !on && trip?.seen.includes(seenKey(i, x.title))
-                              return <li key={x.title}><Link prefetch={false} href={href} className={on ? 'on' : been ? 'been' : undefined} aria-current={on ? 'page' : undefined} target={unsaved ? '_blank' : undefined} onClick={close}>{x.title}{been && <span className="sr-only"> (đã xem)</span>}</Link></li>
+                              return <li key={x.title}><MakeLink prefetch={false} href={href} className={on ? 'on' : been ? 'been' : undefined} aria-current={on ? 'page' : undefined} target={unsaved ? '_blank' : undefined} onClick={close}>{x.title}{been && <span className="sr-only"> (đã xem)</span>}</MakeLink></li>
                             })}
                           </ul>
                         )}
