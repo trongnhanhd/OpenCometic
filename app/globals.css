@@ -5013,7 +5013,7 @@ body:has(.cp-form) .nav-main { display: none; }
 .cp-tile[aria-pressed='true'] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
 .cp-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cp-contact .field input { width: 100%; min-height: 3rem; font-size: 1rem; }
-.cp-contact > .link-btn { justify-self: start; }
+.cp-step > .link-btn { justify-self: start; }
 .cp-peek { display: grid; gap: 0.15rem; padding: 0.8rem 0.95rem; border-radius: var(--radius); background: var(--la-nhat); color: var(--on-la); }
 .cp-peek .muted { color: inherit; }
 .cp-agree { align-items: flex-start; line-height: 1.45; }
@@ -5033,10 +5033,9 @@ body:has(.cp-form) .nav-main { display: none; }
 .cp-result { display: grid; gap: 1.1rem; }
 .cp-done { display: flex; gap: 0.5rem; align-items: flex-start; }
 .cp-done .icon { flex: none; }
-/* Nhận xong công thức thì phần mời ở đầu và cuối trang không còn việc */
-.cp-page:has(.cp-result) > .cp-before { display: none; }
-.cp-code { display: grid; gap: 0.7rem; border-color: var(--accent); }
-:is(.cp-code, .cp-done) { overflow-wrap: anywhere; }
+/* Bước nhập mã đứng một mình như trang đăng nhập: cất hết phần giới thiệu và câu hỏi thường gặp */
+.cp-page:has(.cp-form[data-step='ma']) > :not(.cp-form) { display: none; }
+.cp-code, .cp-done { overflow-wrap: anywhere; }
 .code-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.6rem; margin: 0; }
 .code-form input { width: 100%; min-height: 2.75rem; font-size: 1.15rem; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
 .code-form > p { grid-column: 1 / -1; }

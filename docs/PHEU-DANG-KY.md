@@ -1,6 +1,6 @@
 # Trang nhận công thức miễn phí
 
-`/dat-cong-thuc-mien-phi` là nơi bài đăng và quảng cáo dẫn tới. Khách chọn nhu cầu, trả lời vài câu, điền email là thấy ngay một công thức mở; gõ mã trong thư thì công thức được giữ trong tài khoản và nút Pro 12 tháng mở mã thanh toán tại chỗ.
+`/dat-cong-thuc-mien-phi` là nơi bài đăng và quảng cáo dẫn tới. Khách chọn nhu cầu, trả lời vài câu, điền tên và email, rồi gõ mã trong thư (hoặc bấm liên kết trong thư). Xác nhận email xong thì công thức mở ra ở `?xong=1`, được giữ trong tài khoản, và nút Pro 12 tháng mở mã thanh toán tại chỗ. Chưa xác nhận thì máy chủ không gửi công thức xuống trình duyệt, nên thư mã không tới là khách dừng lại ở đó: theo dõi hạn mức gửi thư ở mục dưới.
 
 - Câu hỏi, lời mời, công thức đưa ra cho từng câu trả lời: `lib/campaign.ts`. Kiểm thử: `node scripts/check-campaign.mts`.
 - Nơi lưu và số liệu: migration `20270220000000_campaign_leads.sql`.

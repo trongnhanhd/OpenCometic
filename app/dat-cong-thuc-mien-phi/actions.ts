@@ -2,8 +2,6 @@
 
 import { headers } from 'next/headers'
 import { after } from 'next/server'
-import type { ReactNode } from 'react'
-import Gift from '@/components/campaign/Gift'
 import { clientIp, within } from '@/lib/bot-guard'
 import { CAMPAIGN_PATH, TIKTOK_EVENT, cleanLead, eventId, isEmail, isLeadError, pickSlug } from '@/lib/campaign'
 import { loadCampaignSettings, loadGift } from '@/lib/campaign-load'
@@ -15,7 +13,7 @@ import { createClient } from '@/lib/supabase/server'
 import { cleanAds, sendTikTok } from '@/lib/tiktok-events'
 
 export type LeadResult =
-  | { ok: true; id: string; slug: string; skin: string | null; email: string; name: string; view: ReactNode; /** đã đăng nhập sẵn bằng email này */ verified: boolean; /** thư mã đã gửi được chưa */ sent: boolean }
+  | { ok: true; id: string; skin: string | null; email: string; name: string; /** đã đăng nhập sẵn bằng email này */ verified: boolean; /** thư mã đã gửi được chưa */ sent: boolean }
   | { ok: false; field: string; error: string }
 
 const skinOf = (v: unknown) => QUIZ_TYPES.find((t) => t.code === v)?.code
@@ -44,11 +42,14 @@ const sendCode = async (supabase: Awaited<ReturnType<typeof createClient>>, emai
   return error.status === 429 ? 'Chưa gửi được mã vì vừa có nhiều yêu cầu. Hãy đợi một phút rồi bấm Gửi lại mã.' : 'Chưa gửi được mã. Hãy bấm Gửi lại mã sau ít phút.'
 }
 
-/** Nhận biểu mẫu: lưu, trả về ngay cả công thức, và gửi mã xác nhận tới email. trap: ô ẩn, chỉ máy tự động mới điền. */
-export async function submitLead(raw: unknown, trap: string, ads: unknown): Promise<LeadResult> {
-  const h = await headers()
+/**
+ * Nhận biểu mẫu: lưu, rồi gửi mã xác nhận tới email. Công thức không nằm trong câu trả lời này: trang chỉ mở nó cho tài khoản đã xác nhận email (?xong=1).
+ * trap: ô đánh dấu ẩn, chỉ máy tự động mới đánh dấu.
+ */
+export async function submitLead(raw: unknown, trap: boolean, ads: unknown): Promise<LeadResult> {
+  if (trap) return { ok: false, field: '', error: 'Chưa gửi được. Hãy tải lại trang rồi thử lại.' }
   // Mạng di động cho nhiều người dùng chung một địa chỉ IP, nên mức này để rộng; mỗi email còn giới hạn riêng trong cơ sở dữ liệu
-  if (trap || !within(`lead:${clientIp(h)}`, 20)) return { ok: false, field: '', error: 'Bạn gửi quá nhanh. Hãy đợi một phút rồi thử lại.' }
+  if (!within(`lead:${clientIp(await headers())}`, 20)) return { ok: false, field: '', error: 'Bạn gửi quá nhanh. Hãy đợi một phút rồi thử lại.' }
   const supabase = await createClient()
   const { data: auth } = await supabase.auth.getUser()
   // Đang đăng nhập thì công thức vào thẳng tài khoản đó
@@ -56,8 +57,8 @@ export async function submitLead(raw: unknown, trap: string, ads: unknown): Prom
   if (isLeadError(lead)) return { ok: false, ...lead }
   const slug = pickSlug(lead.segment, lead.answers)
   const skin = skinOf(lead.answers.da) ?? null
-  const gift = await loadGift(slug, skin ?? undefined)
-  if (!gift) return { ok: false, field: '', error: 'Chưa mở được công thức. Hãy thử lại sau ít phút.' }
+  // Không mở được công thức thì báo ngay, đừng để khách xác nhận email xong mới biết
+  if (!(await loadGift(slug, skin ?? undefined))) return { ok: false, field: '', error: 'Chưa mở được công thức. Hãy thử lại sau ít phút.' }
   const { data: id, error } = await supabase.rpc('save_campaign_lead', {
     p_key: emailOutboxKey(),
     p_lead: { segment: lead.segment, answers: lead.answers, formula: slug, name: lead.name, email: lead.email, phone: lead.phone, contact_ok: lead.contactOk, wording: lead.wording, channel: lead.channel },
@@ -69,14 +70,7 @@ export async function submitLead(raw: unknown, trap: string, ads: unknown): Prom
   }
   const verified = !!auth.user
   const [problem] = await Promise.all([verified ? claimLeads(supabase).then(() => null) : sendCode(supabase, lead.email, lead.name), reportAds('form', id, ads)])
-  return { ok: true, id, slug, skin, email: lead.email, name: lead.name, verified, sent: !problem, view: <Gift gift={gift} skin={skin ?? undefined} /> }
-}
-
-/** Trình duyệt trong ứng dụng hay tải lại trang khi khách quay về từ hộp thư: mở lại đúng công thức vừa nhận */
-export async function reopenGift(slug: string, skin: string | null): Promise<ReactNode> {
-  const st = skinOf(skin)
-  const gift = await loadGift(String(slug), st)
-  return gift ? <Gift gift={gift} skin={st} /> : null
+  return { ok: true, id, skin, email: lead.email, name: lead.name, verified, sent: !problem }
 }
 
 export async function confirmLead(email: string, code: string, leadId: string, ads: unknown): Promise<string | null> {
