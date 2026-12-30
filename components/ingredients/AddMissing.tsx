@@ -45,7 +45,7 @@ export default function AddMissing() {
             </div>
           )}
         <div className="lib-missing-foot">
-          <button className="btn small" type="submit" disabled={busy}>{busy ? 'Đang thêm…' : 'Thêm vào tủ'}</button>
+          <button className="btn small hold-s" type="submit" disabled={busy}>{busy ? 'Đang thêm…' : 'Thêm vào tủ'}</button>
           <Link className="small" href="/ingredients/propose" prefetch={false}>Đề xuất đưa vào thư viện chung</Link>
         </div>
         <Result result={result} />

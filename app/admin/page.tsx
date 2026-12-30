@@ -141,7 +141,7 @@ export default async function AdminPage() {
 
       <section className="admin-section">
       <div className="section-head"><h2>Lịch sử kiểm duyệt gần đây</h2></div>
-      <div className="table-wrap data-table"><table>
+      <div className="table-wrap data-table"><table className="log-table">
         <thead><tr><th>Thời gian</th><th>Đối tượng</th><th>Chuyển</th><th>Người thực hiện</th><th>Ghi chú</th></tr></thead>
         <tbody>
           {((events ?? []) as unknown as E[]).map((e) => (

@@ -42,7 +42,7 @@ export default async function EquipmentPage() {
       <input type="hidden" name="equipment_id" value={e.id} />
       <input type="hidden" name="op" value={have.has(e.id) ? 'remove' : 'add'} />
       <input type="hidden" name="back" value={`/equipment#${e.id}`} />
-      <button type="submit" className={`btn secondary small${have.has(e.id) ? ' on' : ''}`}
+      <button type="submit" className={`btn secondary small hold-xl${have.has(e.id) ? ' on' : ''}`}
         aria-label={have.has(e.id) ? `Bỏ ${e.name_vi} khỏi bộ dụng cụ` : `Thêm ${e.name_vi} vào bộ dụng cụ`}>
         {have.has(e.id) ? <><Icon name="check" /> Có trong bộ dụng cụ</> : <><Icon name="add" /> Thêm vào bộ dụng cụ</>}
       </button>

@@ -20,17 +20,19 @@ export default function RecipeTile({ recipe: r, art, skinType }: { recipe: Recip
         <h3><Link className="title" href={`/recipes/${r.slug}`}>{r.title}</Link></h3>
         <p className="tile-meta">{label(CATEGORY, r.category)} · {label(PRODUCT_TYPE, r.productType)} · {label(DIFFICULTY, r.difficulty)}</p>
         {r.description && <p className="tile-desc">{r.description}</p>}
-        {(r.rating.average !== null || r.makeCount > 0) && (
-          <p className="tile-meta">
-            {r.rating.average !== null && <><Star /> {r.rating.average.toFixed(1).replace('.', ',')} ({r.rating.count} đánh giá)</>}
-            {r.rating.average !== null && r.makeCount > 0 && ' · '}
-            {r.makeCount > 0 && <>{r.makeCount} lượt làm thử</>}
-          </p>
-        )}
-        {r.regions.length > 0 && <p className="tile-meta"><Icon name="verified" /> Đạt quy định {r.regions.map(regionName).join(', ')}</p>}
-        {r.allergens.length > 0 && <p className="tile-meta tile-allergen"><Icon name="warning" /> Dị ứng: {r.allergens.join(', ')}</p>}
-        {/* Khách lọc theo loại da mà chưa chọn da của mình thì có skinFit thay cho skinMatch */}
-        <SkinMatchBadge match={r.skinMatch ?? (r.skinFit && { score: r.skinFit.score, warning: null })} category={r.category} skinType={skinType} />
+        <div className="tile-notes">
+          {(r.rating.average !== null || r.makeCount > 0) && (
+            <p className="tile-meta">
+              {r.rating.average !== null && <><Star /> {r.rating.average.toFixed(1).replace('.', ',')} ({r.rating.count} đánh giá)</>}
+              {r.rating.average !== null && r.makeCount > 0 && ' · '}
+              {r.makeCount > 0 && <>{r.makeCount} lượt làm thử</>}
+            </p>
+          )}
+          {r.regions.length > 0 && <p className="tile-meta"><Icon name="verified" /> Đạt quy định {r.regions.map(regionName).join(', ')}</p>}
+          {r.allergens.length > 0 && <p className="tile-meta tile-allergen"><Icon name="warning" /> Dị ứng: {r.allergens.join(', ')}</p>}
+          {/* Khách lọc theo loại da mà chưa chọn da của mình thì có skinFit thay cho skinMatch */}
+          <SkinMatchBadge match={r.skinMatch ?? (r.skinFit && { score: r.skinFit.score, warning: null })} category={r.category} skinType={skinType} />
+        </div>
       </div>
       <div className="tile-foot">
         <Link className="btn secondary small" href={`/recipes/${r.slug}/mua`} prefetch={false} data-login="cost" data-next={`/recipes/${r.slug}/mua`} aria-label={`Xem giá và bộ kit của ${r.title}`}>Giá và bộ kit</Link>

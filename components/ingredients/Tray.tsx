@@ -66,7 +66,7 @@ export function TrayButton({ item }: { item: TrayIngredient }) {
   const on = items.some((i) => i.id === item.id)
   const full = !on && items.length >= TRAY_MAX
   return (
-    <button type="button" className={`btn secondary small tray-btn${on ? ' on' : ''}`} aria-pressed={on} disabled={full} onClick={() => toggle(item)}
+    <button type="button" className={`btn secondary small hold-m${on ? ' on' : ''}`} aria-pressed={on} disabled={full} onClick={() => toggle(item)}
       aria-label={on ? `Đã thêm ${item.name_vi} vào khay, bấm để bỏ ra` : `Thêm ${item.name_vi} vào khay công thức`}
       title={full ? `Khay đã đủ ${TRAY_MAX} nguyên liệu` : on ? 'Bấm để bỏ khỏi khay' : 'Thêm vào khay công thức'}>
       <Icon name={on ? 'check' : 'add'} /> {on ? 'Trong khay' : 'Khay'}

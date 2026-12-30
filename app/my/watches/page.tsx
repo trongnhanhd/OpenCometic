@@ -96,7 +96,7 @@ export default async function WatchesPage() {
                                 <input type="hidden" name="field" value={f} />
                                 <input type="hidden" name="on" value={w[f] ? '0' : '1'} />
                                 <input type="hidden" name="back" value={back} />
-                                <button className={`chip${w[f] ? ' active' : ''}`} type="submit" aria-pressed={w[f]}>{w[f] && <Icon name="check" />}{f === 'price_alerts' ? 'Giá giảm' : 'Nguồn gần bạn'}</button>
+                                <button className={`chip${w[f] ? ' active' : ''}`} type="submit" aria-pressed={w[f]}><Icon name={w[f] ? 'check' : 'add'} /> {f === 'price_alerts' ? 'Giá giảm' : 'Nguồn gần bạn'}</button>
                               </form>
                             ))}
                           </div>

@@ -167,7 +167,7 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
                           <input type="hidden" name="id" value={g.id} />
                           <input type="hidden" name="user_id" value={j.user_id} />
                           <input type="hidden" name="paid" value={j.paid ? '0' : '1'} />
-                          <button className={`btn secondary small${j.paid ? ' on' : ''}`} type="submit">{j.paid ? 'Đã trả tiền' : 'Đánh dấu đã trả'}</button>
+                          <button className={`btn secondary small hold-l${j.paid ? ' on' : ''}`} type="submit">{j.paid ? 'Đã trả tiền' : 'Đánh dấu đã trả'}</button>
                         </form>
                       </td>
                     </tr>

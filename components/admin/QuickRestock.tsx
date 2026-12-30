@@ -33,7 +33,7 @@ export default function QuickRestock({ id, name, stock }: { id: string; name: st
       })
     }}>
       <input autoFocus name="add" inputMode="decimal" aria-label={`Số gram nhập thêm của ${name}, đang còn ${fmtG(now)}`} placeholder="Số gram" readOnly={busy} />
-      <button className="btn small" type="submit" disabled={busy}>{busy ? 'Đang lưu…' : 'Nhập kho'}</button>
+      <button className="btn small hold-s" type="submit" disabled={busy}>{busy ? 'Đang lưu…' : 'Nhập kho'}</button>
       <button className="btn secondary small" type="button" disabled={busy} onClick={() => setOpen(false)}>Thôi</button>
       {msg && !msg.ok && <span className="small error-text" role="alert">{msg.text}</span>}
     </form>

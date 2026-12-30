@@ -896,7 +896,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
         {step > 0 && <IconButton onClick={() => goTo(step - 1)} icon="arrow_back" label={`Quay lại: ${STEPS[step - 1]}`} />}
         {step < STEPS.length - 1 && (
           <>
-            <button type="submit" className="btn secondary editor-save" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu nháp'}</button>
+            <button type="submit" className="btn secondary editor-save hold-m" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu nháp'}</button>
             <button type="button" className="btn" onClick={() => goTo(step + 1)}>Tiếp tục: {STEPS[step + 1]} <Icon name="arrow_forward" /></button>
           </>
         )}
