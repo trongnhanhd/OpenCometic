@@ -21,6 +21,7 @@ import RecentLabels, { type RecentLabel } from '@/components/analyze/RecentLabel
 import ShareCard, { type ShareFrom } from '@/components/analyze/ShareCard'
 import SimilarRecipes from '@/components/analyze/SimilarRecipes'
 import LoginLink from '@/components/auth/LoginLink'
+import Invite from '@/components/campaign/Invite'
 import { cleanLabel, MAX_LABEL } from '@/lib/clean-label'
 import { cardOf } from '@/lib/label-card'
 import { SAMPLES, findSample } from '@/lib/label-sample'
@@ -227,6 +228,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
 
           <div className="section-head" id="tong-quan"><h2>Tổng quan nhanh</h2><span className="count-pill">{view.rows.length} thành phần</span></div>
           <Overview report={view.report} estimated={view.estimated} coverage={view.coverage} />
+          {!user && <Invite />}
           <div className="row wrap-row decode-actions">
             <ShareCard key={from && 'id' in from ? from.id : ''} data={cardOf(view)} from={from} />
             <Link className="btn secondary pill" href={`/giai-ma-nhan/so-sanh${savedId ? `?a=${savedId}` : ''}`} prefetch={false}>

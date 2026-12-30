@@ -8,6 +8,7 @@ import JsonLd from '@/components/JsonLd'
 import ShareButtons from '@/components/ShareButtons'
 import { MadeBannerSoon } from '@/components/made/MadeBanner'
 import ReadMore from '@/components/blog/ReadMore'
+import Invite from '@/components/campaign/Invite'
 import SkinMatchBadge from '@/components/skin/SkinMatchBadge'
 import WarningGroups from '@/components/WarningGroups'
 import UseNotes from './UseNotes'
@@ -195,6 +196,7 @@ export default function RecipePreview({ r, buyKit, made, match }: {
               {r.equipment.length > 0 && <p className="small"><strong>Dụng cụ:</strong> {r.equipment.map((e) => e.name_vi).join(', ')}. <Link href="/equipment">Cách dùng dụng cụ</Link></p>}
             </section>
           )}
+          <Invite />
           <UseNotes benefits={r.benefits_vi} usage={r.usage_vi} storage={r.storage_vi} />
           <section id="an-toan">
             <h2>Cảnh báo an toàn &amp; Lưu ý</h2>

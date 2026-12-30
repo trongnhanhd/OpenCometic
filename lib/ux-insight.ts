@@ -252,3 +252,14 @@ export const KNOT_LABEL: Record<KnotKind, string> = {
   goal: 'Bỏ dở việc', exit: 'Rời trang', off: 'Nút khoá', dead: 'Bấm không ăn', rage: 'Bấm dồn', form: 'Biểu mẫu', error: 'Báo lỗi', wall: 'Đăng nhập',
   back: 'Mở nhầm', slow: 'Chậm', empty: 'Không kết quả', zoom: 'Khó đọc', missing: 'Hỏng liên kết',
 }
+
+/** Trang nào trong web đưa khách sang một trang khác: số lượt sang và số lượt xem của trang đó, nhiều nhất trước */
+export function feeders(raw: UxData, target: string): { page: string; name: string; n: number; views: number }[] {
+  const sum = new Map<string, { n: number; views: number }>()
+  for (const [page, , metric, detail, n] of raw.rows) {
+    if (metric !== 'view' && !(metric === 'next' && detail === target)) continue
+    const x = sum.get(page) ?? { n: 0, views: 0 }
+    sum.set(page, metric === 'view' ? { ...x, views: x.views + n } : { ...x, n: x.n + n })
+  }
+  return [...sum].filter(([, x]) => x.n > 0).map(([page, x]) => ({ page, name: pageName(page), ...x })).sort((a, b) => b.n - a.n)
+}

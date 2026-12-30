@@ -4,10 +4,12 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { confirmLead, reopenGift, resendCode, submitLead } from '@/app/dat-cong-thuc-mien-phi/actions'
 import CodeForm from '@/components/auth/CodeForm'
+import MailLink from '@/components/auth/MailLink'
 import Icon from '@/components/Icon'
 import Link from '@/components/Link'
 import { adsContext, adsTrack } from '@/lib/ads-client'
-import { CONSENT, SEGMENTS, SEGMENT_KEYS, TIKTOK_EVENT, emailHint, eventId, pickSlug, type Answers, type FormulaCard, type Segment } from '@/lib/campaign'
+import { CONSENT, SEGMENTS, SEGMENT_KEYS, TIKTOK_EVENT, eventId, pickSlug, type Answers, type FormulaCard, type Segment } from '@/lib/campaign'
+import { emailHint } from '@/lib/email-hint'
 import { SKIN_TYPE } from '@/lib/labels'
 import { recallQuiz, rememberQuiz } from '@/lib/skin-quiz'
 import { visitSource } from '@/lib/ux-record'
@@ -15,8 +17,8 @@ import NextSteps, { type YearPlan } from './NextSteps'
 
 type Done = { id: string; segment: Segment; slug: string; skin: string | null; email: string; name: string; view: ReactNode; verified: boolean; sent: boolean }
 type Props = {
-  /** đã ghi sẵn trên liên kết quảng cáo */
-  segment: Segment | null; product: string | null
+  /** nhóm và câu trả lời đã ghi sẵn trên liên kết: không hỏi lại */
+  segment: Segment | null; preset: Answers
   cards: Record<string, FormulaCard>
   plan: YearPlan | null; zalo: string | null; premium: boolean
   /** email của tài khoản đang đăng nhập */
@@ -33,11 +35,11 @@ const writeKept = (k: Omit<Kept, 'at'> | null) => { try { if (k) localStorage.se
  * Biểu mẫu ba bước của trang nhận công thức: nhu cầu, vài câu hỏi (mỗi lúc một câu, chọn là sang câu sau), rồi tên và email.
  * Gửi xong công thức hiện ngay tại chỗ; mã trong email để giữ công thức trong tài khoản, không chặn việc xem.
  */
-export default function LeadForm({ segment: first, product, cards, plan, zalo, premium, account }: Props) {
+export default function LeadForm({ segment: first, preset, cards, plan, zalo, premium, account }: Props) {
   const router = useRouter()
   const [segment, setSegment] = useState<Segment | null>(first)
-  const [answers, setAnswers] = useState<Answers>(first && product ? { sp: product } : {} as Answers)
-  const [skip, setSkip] = useState(!!first && !!product)
+  const [answers, setAnswers] = useState<Answers>(preset)
+  const [skip, setSkip] = useState(true)
   const [at, setAt] = useState(first ? 1 : 0)
   const [form, setForm] = useState({ name: account?.name ?? '', email: account?.email ?? '', phone: '', save: false, contact: false })
   const [bad, setBad] = useState<{ field: string; error: string } | null>(null)
@@ -48,7 +50,7 @@ export default function LeadForm({ segment: first, product, cards, plan, zalo, p
   const trap = useRef<HTMLInputElement>(null)
   const moved = useRef(false)
 
-  const questions = useMemo(() => (segment ? SEGMENTS[segment].questions.filter((q) => !(skip && q.key === 'sp')) : []), [segment, skip])
+  const questions = useMemo(() => (segment ? SEGMENTS[segment].questions.filter((q) => !(skip && Object.hasOwn(preset, q.key))) : []), [segment, skip, preset])
   const last = questions.length + 1
   // Chưa chọn nhu cầu thì chưa biết có mấy câu: lấy số nhiều nhất để vạch tiến độ không lùi lại
   const total = segment ? last + 1 : 5
@@ -126,6 +128,7 @@ export default function LeadForm({ segment: first, product, cards, plan, zalo, p
               <div>
                 <strong>Giữ công thức này trong tài khoản</strong>
                 <p className="small m-0">{done.sent ? <>Mã vừa gửi tới <strong>{done.email}</strong>. Nhập mã ở đây, công thức vẫn mở.</> : <>Chưa gửi được mã tới <strong>{done.email}</strong>. Công thức vẫn mở bên dưới, hãy bấm Gửi lại mã sau một phút.</>}</p>
+                {done.sent && <MailLink email={done.email} />}
               </div>
               <CodeForm key={askCode} focus={askCode > 0} verify={async (code) => {
                 const problem = await confirmLead(done.email, code, done.id, adsContext())

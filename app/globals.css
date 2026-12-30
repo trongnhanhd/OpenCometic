@@ -5067,6 +5067,21 @@ body:has(.cp-form) .nav-main { display: none; }
 .cp-invite > .icon { flex: none; font-size: 28px; color: var(--accent); }
 .cp-invite > span:nth-of-type(2) { flex: 1; min-width: 0; display: grid; }
 .cp-invite:hover { border-color: var(--accent); }
+.cp-invite { margin-block: 1.25rem; }
+.cp-promo { justify-self: start; }
+.mail-link { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.2rem; font-weight: 600; }
+/* Trên điện thoại, rời trang đăng nhập có thể làm mất ô nhập mã nên không mời mở hộp thư */
+@media (hover: none) { .auth-sent .mail-link { display: none; } }
+/* Câu hỏi loại da ở đầu trang chủ, cho khách chưa đăng nhập */
+.skin-start { max-width: 32rem; margin-top: 1rem; padding: 0.9rem; border-radius: var(--radius-lg); background: var(--card); color: var(--ink); }
+.skin-start h2 { margin: 0 0 0.2rem; font-size: var(--t-xl); }
+.home-hero .skin-start p { font-size: var(--t-sm); }
+.skin-start-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; margin-top: 0.7rem; }
+.skin-start-tiles a { display: grid; place-items: center; min-height: 2.75rem; padding: 0.35rem 0.5rem; border: 1.5px solid var(--vien); border-radius: var(--radius); color: var(--ink); font-weight: 600; font-size: var(--t-sm); text-align: center; text-decoration: none; }
+.skin-start-tiles a:hover { border-color: var(--accent); background: var(--surface-low); }
+.home-hero .skin-start-more { display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; margin-top: 0.6rem; }
+.skin-start-more a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2rem; }
+.skin-start-more .icon { color: var(--accent); }
 @media (max-width: 560px) {
   .cp-page { gap: 1.2rem; }
   .cp-gift-head { grid-template-columns: minmax(0, 1fr); }

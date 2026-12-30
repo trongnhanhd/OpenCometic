@@ -108,3 +108,15 @@ export const perMonth = (p: { price: number; months: number }) => Math.round(p.p
 
 /** Số lượt đã dùng hôm nay, từ my_label_quota(); limit null là không giới hạn */
 export type LabelQuota = { used: number; limit: number | null }
+
+/** Một dòng của quote_premium(): giá một gói sau khi thử một mã; error khi mã không dùng được cho gói đó */
+export type Quote = { plan_id: string; price_vnd: number; discount_vnd: number; label: string | null; error: string | null }
+/** code: mã phải gửi kèm khi tạo đơn, null khi giá này không cần mã */
+export type BestQuote = Quote & { code: string | null }
+/** Giá thấp nhất của từng gói qua các mã đã thử; bằng giá thì giữ dòng đứng trước, nên để dòng không dùng mã lên đầu */
+export function cheapest(rows: { code: string | null; quotes: Quote[] }[]): Map<string, BestQuote> {
+  const best = new Map<string, BestQuote>()
+  for (const { code, quotes } of rows)
+    for (const q of quotes) if (!q.error && q.price_vnd < (best.get(q.plan_id)?.price_vnd ?? Infinity)) best.set(q.plan_id, { ...q, code })
+  return best
+}

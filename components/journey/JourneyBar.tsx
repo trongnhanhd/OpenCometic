@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, useTransition } from 'react'
 import Icon, { type IconName } from '@/components/Icon'
 import NavPending from '@/components/NavPending'
+import { campaignHref } from '@/lib/campaign'
 import { fileRecipeAction } from '@/app/recipes/file-actions'
 import { useMarketOpen } from '@/components/MarketContext'
 import { PART_EVENT } from '@/components/recipes/RecipeTabs'
@@ -238,7 +239,13 @@ export default function JourneyBar({ journey, name, slug, trip: key = slug ?? ''
         </div>
       )}
       <div className="jdock">
-        {idle ? (
+        {idle && guest && !alt ? (
+          // Khách chưa theo công thức nào: trình soạn cần tài khoản, nên mời việc làm được ngay
+          <>
+            <div className="jcell"><span className="jcap"><Icon name="spa" /> Miễn phí</span><strong>Công thức hợp da</strong></div>
+            <Link className="btn pill small" href={campaignHref('personal_user')} prefetch={false}>Nhận<NavPending /></Link>
+          </>
+        ) : idle ? (
           <>
             <div className="jcell"><span className="jcap"><Icon name="explore" /> {alt ? 'Đang làm dở' : rest ? 'Sẵn sàng làm công thức mới' : 'Chưa làm công thức nào'}</span><strong>{alt ? alt.text.replace(/^Làm tiếp /, '') : 'Tạo công thức theo 9 bước'}</strong></div>
             {alt ? <Link className="btn pill small" href={alt.href}>Làm tiếp<NavPending /></Link> : <Link className="btn pill small" href="/recipes/new">Bắt đầu<NavPending /></Link>}
