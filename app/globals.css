@@ -986,13 +986,16 @@ form.card fieldset.row-actions { display: flex; flex-wrap: wrap; border: 0; padd
 .sort-pick { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: auto; padding-left: 0.85rem; background: var(--surface-lowest); }
 .sort-pick:focus-within { border-color: var(--accent); }
 .sort-pick > .icon { flex: none; color: var(--accent); font-size: 20px; }
-.sort-pick > span { color: var(--muted); white-space: nowrap; }
+.sort-pick > span:not(.icon) { color: var(--muted); white-space: nowrap; }
 .sort-pick > select { min-width: 0; min-height: 2.6rem; padding-left: 0.2rem; border: 0; border-radius: var(--radius-pill); background-color: transparent !important; box-shadow: none !important; font-size: var(--t-sm); font-weight: 600; }
 .find-count { margin: 0.6rem 0 1rem; }
+.find-bar + .letter-chips { margin: 0 0 1.5rem; }
 @media (max-width: 640px) {
   .find-bar > .search-pill, .find-bar > .search-pill ~ .search-pill { flex-basis: 100%; }
   :is(.find-bar > select, .find-bar > .check-pill, .find-bar > .chip) { flex: 1 1 calc(50% - 0.25rem); min-width: 0; max-width: none; justify-content: center; }
-  .find-bar > .sort-pick { flex: 1 1 100%; margin: 0; } .sort-pick > select { flex: 1; }
+  .find-bar > .chip { flex: 1 1 auto; }
+  /* Chữ "Sắp xếp" vẫn là tên ô cho trình đọc màn hình; ký hiệu hai mũi tên đủ để nhận ra, nhường chỗ cho cách đang chọn */
+  .find-bar > .sort-pick { flex: 3 1 calc(50% - 0.25rem); min-width: 0; margin: 0; } .sort-pick > select { flex: 1; } .sort-pick > span:not(.icon) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 /* Đầu cột bấm để sắp xếp: hai mũi tên nhạt là chưa xếp, một mũi tên hồng là đang xếp theo cột này */
