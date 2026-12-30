@@ -1,7 +1,7 @@
 /** Kiểm thử trang nhận công thức miễn phí (lib/campaign.ts, lib/tiktok-events.ts): node scripts/check-campaign.mts */
 import { readFileSync } from 'node:fs'
 import {
-  CAMPAIGN_PATH, CONSENT, FAQ, GIFT_SLUGS, SAMPLE_SLUG, SEGMENTS, SEGMENT_KEYS, TIKTOK_EVENT, answerLabels, arrivalOf, campaignHref, cleanAnswers, cleanCode, cleanLead, cleanPhone, cleanZalo, eventId, isLeadError, nextStep, pickSlug, segmentFromLink, zaloHref,
+  CAMPAIGN_PATH, CONSENT, FAQ, GIFT_SLUGS, SAMPLE_SLUG, SEGMENTS, SEGMENT_KEYS, TIKTOK_EVENT, answerLabels, arrivalOf, campaignHref, cleanAnswers, cleanCode, cleanLead, cleanPhone, cleanZalo, eventId, isLeadError, nextStep, pickSlug, segmentFromLink, zaloHref, zaloText,
   type Answers, type Segment,
 } from '../lib/campaign.ts'
 import { emailHint, mailbox } from '../lib/email-hint.ts'
@@ -73,6 +73,7 @@ same(['0912 345 678', '84912345678', '(091) 234-5678', '1234', '09123456789'].ma
 same(['123 456', 'Mã: 12345678', '12345', '12345678901'].map(cleanCode), ['123456', '12345678', null, null], 'mã trong thư')
 same(['0912.345.678', 'https://zalo.me/1234567890123', 'zalo', '+84912345678'].map(cleanZalo), ['0912345678', '1234567890123', null, '0912345678'], 'Zalo')
 same(zaloHref('0912345678'), 'https://zalo.me/0912345678', 'liên kết Zalo')
+same(['0912345678', '1234567890123'].map(zaloText), [' 0912 345 678', ''], 'số Zalo trên nút')
 same(['lan@gmail.con', 'lan@gmial.com', 'lan@gmail.com', 'lan@congty.vn', 'lan@yahoo.con', 'a@b@gmail.con', '@gmail.con'].map(emailHint), ['lan@gmail.com', 'lan@gmail.com', null, null, 'lan@yahoo.com', null, null], 'email gõ nhầm')
 
 same(['a@gmail.com', 'a@Yahoo.com.vn', 'a@congty.vn', 'a', 'a@gmail.com.kedoc.com'].map((e) => mailbox(e)?.name ?? null), ['Gmail', 'Yahoo Mail', null, null, null], 'hộp thư')

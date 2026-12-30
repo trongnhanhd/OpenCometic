@@ -211,3 +211,5 @@ export const cleanZalo = (v: unknown): string | null => {
   return /^\d{8,20}$/.test(d) ? d : null
 }
 export const zaloHref = (zalo: string) => `https://zalo.me/${zalo}`
+/** Số để đọc trên nút: trên máy tính zalo.me bắt đăng nhập, nên khách cần thấy số để tự tìm trong ứng dụng. Mã Zalo OA thì không ai tìm theo được nên để trống */
+export const zaloText = (zalo: string) => (/^0\d{9}$/.test(zalo) ? ` ${zalo.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3')}` : '')

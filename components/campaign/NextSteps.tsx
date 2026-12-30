@@ -1,6 +1,6 @@
 import Icon from '@/components/Icon'
 import Link from '@/components/Link'
-import { nextStep, zaloHref, type Segment } from '@/lib/campaign'
+import { nextStep, zaloHref, zaloText, type Segment } from '@/lib/campaign'
 import { formatVnd } from '@/lib/labels'
 import { PLAN_CAPS, PRO_RECIPES, perMonth } from '@/lib/plans'
 
@@ -29,7 +29,7 @@ export default function NextSteps({ segment, plan, zalo, premium }: { segment: S
       )}
       <div className="cp-next-more">
         <Link className="card cp-free" href={free.href}><strong>{free.label} <Icon name="arrow_forward" /></strong><span className="small muted">{free.text}</span></Link>
-        {zalo && <a className="card cp-free" href={zaloHref(zalo)} target="_blank" rel="noopener"><strong>Hỏi qua Zalo <Icon name="chat_bubble_outline" /></strong><span className="small muted">Hỏi về công thức vừa nhận hoặc về các gói.</span></a>}
+        {zalo && <a className="card cp-free" href={zaloHref(zalo)} target="_blank" rel="noopener"><strong>Hỏi qua Zalo{zaloText(zalo)} <Icon name="chat_bubble_outline" /></strong><span className="small muted">Hỏi về công thức vừa nhận hoặc về các gói.</span></a>}
       </div>
     </section>
   )

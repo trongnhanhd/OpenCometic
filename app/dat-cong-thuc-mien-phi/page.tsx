@@ -7,7 +7,7 @@ import NextSteps, { type YearPlan } from '@/components/campaign/NextSteps'
 import Icon from '@/components/Icon'
 import JsonLd from '@/components/JsonLd'
 import Link from '@/components/Link'
-import { CAMPAIGN_PATH, FAQ, SAMPLE_SLUG, SEGMENTS, arrivalOf, cleanAnswers, isSegment, segmentFromLink, zaloHref } from '@/lib/campaign'
+import { CAMPAIGN_PATH, FAQ, SAMPLE_SLUG, SEGMENTS, arrivalOf, cleanAnswers, isSegment, segmentFromLink, zaloHref, zaloText } from '@/lib/campaign'
 import { loadCampaignSettings, loadFormulaCards, loadGift } from '@/lib/campaign-load'
 import { planDeal } from '@/lib/plans'
 import { bestQuotes } from '@/lib/promotions'
@@ -48,7 +48,7 @@ export default async function CampaignPage({ searchParams }: { searchParams: Pro
   const arrival = arrivalOf(sourceOf(h.get('referer') ?? '', new URL(SITE_URL).hostname, `?${query}`, h.get('user-agent') ?? ''))
   // Gõ mã hoặc bấm liên kết trong thư xong đều về đây. Chỉ chủ tài khoản đọc được đăng ký của mình, nên chưa xác nhận email thì không thấy công thức
   const got = sp.xong && mine && isSegment(mine.segment) ? { segment: mine.segment, name: mine.name as string, skin: (mine.answers as { da?: string }).da, gift: await loadGift(mine.formula, SEGMENTS.personal_user.questions[0].options.find((o) => o.code === (mine.answers as { da?: string }).da && o.code !== 'chua-ro')?.code) } : null
-  const zaloLine = settings.zalo && <a className="btn secondary pill" href={zaloHref(settings.zalo)} target="_blank" rel="noopener"><Icon name="chat_bubble_outline" /> Nhắn Zalo</a>
+  const zaloLine = settings.zalo && <a className="btn secondary pill" href={zaloHref(settings.zalo)} target="_blank" rel="noopener"><Icon name="chat_bubble_outline" /> Nhắn Zalo{zaloText(settings.zalo)}</a>
 
   if (got?.gift) {
     return (
