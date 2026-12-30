@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
 import { loadRecipePage, recipeForMeta } from '@/lib/recipe-page'
@@ -165,7 +166,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ slug: 
                         const delta = i === 0 ? '' : c == null && prev != null ? ' bỏ' : c != null && prev == null ? ' mới' : c != null && prev != null && c > prev ? 'len' : c != null && prev != null && c < prev ? 'xuong' : ''
                         return (
                           <td key={i} className="num lc-cell" style={{ '--a': c == null ? 0 : 0.06 + 0.3 * (c / max) } as React.CSSProperties}>
-                            {c == null ? <span className="muted">–</span> : pct(c)}{delta && <span className="tiny lc-delta">{delta === 'len' ? <Icon name="arrow_upward" label="tăng" /> : delta === 'xuong' ? <Icon name="arrow_downward" label="giảm" /> : delta}</span>}
+                            {c == null ? <Empty /> : pct(c)}{delta && <span className="tiny lc-delta">{delta === 'len' ? <Icon name="arrow_upward" label="tăng" /> : delta === 'xuong' ? <Icon name="arrow_downward" label="giảm" /> : delta}</span>}
                           </td>
                         )
                       })}

@@ -20,7 +20,7 @@ export const groupOf = (id: string | undefined) => GROUPS.find((g) => g.id === i
 export const groupOfFn = (fn: string | null) => (fn ? GROUPS.find((g) => g.fns.includes(fn)) ?? null : null)
 
 /** Cách sắp xếp; cách đầu tiên là mặc định */
-export const SORTS = { popular: 'Phổ biến nhất', name: 'Tên A–Z', price: 'Giá thấp trước', rating: 'Đánh giá cao trước', sellers: 'Nhiều nơi bán' } as const
+export const SORTS = { popular: 'Phổ biến nhất', name: 'Tên A–Z', name_desc: 'Tên Z–A', price: 'Giá thấp trước', price_desc: 'Giá cao trước', rating: 'Đánh giá cao trước', sellers: 'Nhiều nơi bán' } as const
 export type Sort = keyof typeof SORTS
 export const DEFAULT_SORT: Sort = 'popular'
 export const parseSort = (s: string | undefined): Sort => (s && Object.hasOwn(SORTS, s) ? (s as Sort) : DEFAULT_SORT)
@@ -63,21 +63,24 @@ export type Ranks = {
 }
 
 /** So hai tên theo tiếng Việt; tên hoá học bắt đầu bằng số hay dấu (1,2-…) xuống cuối */
-export function nameOrder(): (a: string, b: string) => number {
+export function nameOrder(down = false): (a: string, b: string) => number {
   const collator = new Intl.Collator('vi')
   const symbol = (n: string) => (/^\p{L}/u.test(n) ? 0 : 1)
-  return (a, b) => symbol(a) - symbol(b) || collator.compare(a, b)
+  return (a, b) => symbol(a) - symbol(b) || (down ? collator.compare(b, a) : collator.compare(a, b))
 }
 
 /** Sắp xếp, trả về mảng mới. Bằng nhau thì theo tên. */
 export function sortRows<T extends Row>(rows: T[], sort: Sort, r: Ranks): T[] {
-  const byName = nameOrder()
+  const byName = nameOrder(), fromEnd = nameOrder(true)
   const desc = (m: Map<string, number>) => (a: T, b: T) => (m.get(b.id) ?? 0) - (m.get(a.id) ?? 0)
   const big = Number.MAX_SAFE_INTEGER
   const by: Record<Sort, (a: T, b: T) => number> = {
     popular: desc(r.used),
     name: () => 0,
+    name_desc: (a, b) => fromEnd(a.name_vi, b.name_vi),
     price: (a, b) => (r.price.get(a.id) ?? big) - (r.price.get(b.id) ?? big),
+    // Chưa có giá vẫn xuống cuối, dù xếp chiều nào
+    price_desc: (a, b) => (r.price.get(b.id) ?? -1) - (r.price.get(a.id) ?? -1),
     rating: desc(r.stars),
     sellers: desc(r.sellers),
   }

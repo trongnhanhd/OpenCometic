@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
@@ -145,8 +146,8 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
 
       {anyShop && <dl className="hero-stats">
         <div><dt>Cần mua</dt><dd>{toBuy.length}<small> / {rows.length}</small></dd></div>
-        <div><dt>Chi phí theo lượng dùng</dt><dd className="mono-num">{priced.length ? formatVnd(roundVnd(total)) : '–'}</dd></div>
-        <div><dt>Nếu mua mỗi thứ một gói</dt><dd className="mono-num">{priced.length ? formatVnd(packTotal) : '–'}</dd></div>
+        <div><dt>Chi phí theo lượng dùng</dt><dd className="mono-num">{priced.length ? formatVnd(roundVnd(total)) : <Empty />}</dd></div>
+        <div><dt>Nếu mua mỗi thứ một gói</dt><dd className="mono-num">{priced.length ? formatVnd(packTotal) : <Empty />}</dd></div>
         <div><dt>Chưa có giá</dt><dd>{toBuy.length - priced.length}</dd></div>
       </dl>}
 
@@ -197,13 +198,13 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
                       {x.best ? (
                         <>
                           <Link href={`/suppliers/${x.best.supplier_id}`}>{shopName(x.best.supplier_id)}</Link>
-                          <div className="row-sub">{per100g(x.best.median_vnd_per_g)} / 100 g · gói {fmtGram(x.best.last_pack_g)} {formatVnd(x.best.last_price_vnd)}</div>
+                          <div className="row-sub">{per100g(x.best.median_vnd_per_g)}/100 g · gói {fmtGram(x.best.last_pack_g)} {formatVnd(x.best.last_price_vnd)}</div>
                         </>
                       ) : x.listing ? (
                         <>
                           <Link href={`/suppliers/${x.listing.supplier_id}`}>{shopName(x.listing.supplier_id)}</Link>
                           <div className="row-sub">
-                            Giá niêm yết {per100g(listingVndPerG(x.listing))} / 100 g · gói {fmtGram(x.listing.pack_g)} {formatVnd(x.listing.price_vnd)}
+                            Giá niêm yết {per100g(listingVndPerG(x.listing))}/100 g · gói {fmtGram(x.listing.pack_g)} {formatVnd(x.listing.price_vnd)}
                             {x.listing.product_url && <> · <a href={goHref(x.listing.supplier_id, x.listing.id)} rel="nofollow noopener" target="_blank">Mua</a></>}
                           </div>
                         </>
@@ -213,7 +214,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
                         !x.have && <a className="small nowrap" href={webSearch(x.ingredient.name_vi, x.ingredient.inci_name)} target="_blank" rel="noopener noreferrer" title="Tìm trên Google">Tìm nơi bán</a>
                       )}
                     </td>
-                    {anyShop && <td className="num mono-num">{x.have ? <span className="muted">–</span> : x.cost != null ? formatVnd(Math.max(100, roundVnd(x.cost))) : '–'}</td>}
+                    {anyShop && <td className="num mono-num">{x.have ? <Empty /> : x.cost != null ? formatVnd(Math.max(100, roundVnd(x.cost))) : <Empty />}</td>}
                   </tr>
                 ))}
               </tbody>

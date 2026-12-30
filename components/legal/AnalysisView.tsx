@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import Hazards from '@/components/Hazards'
 import HazardRules from '@/components/HazardRules'
@@ -81,7 +82,7 @@ export default function AnalysisView({
                   {it.typical === 'above' && <div className="verdict warn">Trên mức thường dùng</div>}
                   {it.typical === 'below' && <div className="verdict warn">Dưới mức thường dùng</div>}
                 </td>
-                <td className="num">{it.suggested ? `${fmtPct(it.suggested.min)} – ${fmtPct(it.suggested.max)}` : '–'}</td>
+                <td className="num">{it.suggested ? `${fmtPct(it.suggested.min)}–${fmtPct(it.suggested.max)}` : '–'}</td>
                 {regionsPicked.map((g) => {
                   const l = it.limits.find((x) => x.region === g.code)
                   if (!l) return <td key={g.code} className="muted">Không giới hạn riêng</td>
@@ -131,7 +132,7 @@ export default function AnalysisView({
                       <li key={i}>
                         <div>{e.effect_vi}{e.note_vi && <div className="muted">{e.note_vi}</div>}</div>
                         <div className="range-value">
-                          <strong>{Number(e.min_pct) === Number(e.max_pct) ? fmtPct(e.min_pct) : `${fmtPct(e.min_pct)} – ${fmtPct(e.max_pct)}`}</strong>
+                          <strong>{Number(e.min_pct) === Number(e.max_pct) ? fmtPct(e.min_pct) : `${fmtPct(e.min_pct)}–${fmtPct(e.max_pct)}`}</strong>
                           {e.inRange !== null && <span className={`verdict ${e.inRange ? 'pass' : 'warn'}`}>{e.inRange ? 'Trong khoảng' : 'Ngoài khoảng'}</span>}
                         </div>
                       </li>
@@ -210,7 +211,7 @@ export default function AnalysisView({
                       {c.entry.cas && <div className="muted">CAS {c.entry.cas}</div>}
                     </td>
                     <td>{fmtPct(c.line.pct)}</td>
-                    <td>{c.entry.functions.map((f) => CATALOG_FN_VI[f] ?? f).join(', ') || '–'}</td>
+                    <td>{c.entry.functions.map((f) => CATALOG_FN_VI[f] ?? f).join(', ') || <Empty />}</td>
                     <td>
                       {groupEu(c.eu).map((g) => (
                         <div key={g.id} className="eu-group">
@@ -266,7 +267,7 @@ export default function AnalysisView({
                           {u.source === 'function' && <span className="muted"> · hướng dẫn chung theo nhóm chức năng</span>}
                         </p>
                         <p className="small">
-                          <strong>Khoảng dùng phổ biến:</strong> {fmtPct(u.min)} – {fmtPct(u.max)}
+                          <strong>Khoảng dùng phổ biến:</strong> {fmtPct(u.min)}–{fmtPct(u.max)}
                           {u.cappedBy && <span className="muted"> (đã cắt theo mức tối đa EU, {u.cappedBy})</span>}{' '}
                           {u.status && (
                             <span className={`verdict ${u.status === 'in' ? 'pass' : 'warn'}`}>

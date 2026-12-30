@@ -122,8 +122,8 @@ export default async function AdminMade({ searchParams }: { searchParams: Promis
           }}><input type="hidden" name="open" value="1" /><button className="btn" type="submit">Mở nhận đơn</button></ConfirmForm>
         )}
       </section>
-      <nav className="chips mt-l mb-l" aria-label="Mục">
-        {TABS.map((t) => <Link key={t.key} className={`chip big${t.key === tab ? ' active' : ''}`} aria-current={t.key === tab ? 'page' : undefined} href={`/admin/dat-lam${t.key === 'gia' ? '' : `?muc=${t.key}`}`}><Icon name={t.icon} /> {t.label}{t.key === 'noi-lam' && !!waiting && ` (${waiting} chờ)`}</Link>)}
+      <nav className="hub-tabs mt-l" aria-label="Mục">
+        {TABS.map((t) => <Link key={t.key} className={t.key === tab ? 'active' : undefined} aria-current={t.key === tab ? 'page' : undefined} href={`/admin/dat-lam${t.key === 'gia' ? '' : `?muc=${t.key}`}`}><Icon name={t.icon} /> {t.label}{t.key === 'noi-lam' && !!waiting && ` (${waiting} chờ)`}</Link>)}
       </nav>
       {tab === 'gia' ? <Prices db={supabase} prices={prices as LevelPrice[]} maxGram={s.max_gram} ct={sp.ct} /> : tab === 'noi-lam' ? <Makers db={supabase} edit={sp.sua} /> : <SettingsForm settings={s} />}
     </>

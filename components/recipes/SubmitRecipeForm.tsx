@@ -270,7 +270,7 @@ export default function SubmitRecipeForm({ initial, slug: firstSlug, fromLab = f
 
       <aside className="editor-side">
         <div className="panel sf-send">
-          <h2>Gửi kiểm duyệt</h2>
+          <h2 className="aside-title">Gửi kiểm duyệt</h2>
           {gaps.length > 0 ? (
             <ul className="live-checks">
               {gaps.map((g) => <li key={g.text} className={tried ? 'fail' : 'info'}><Icon name={tried ? 'error' : 'edit'} /> <button type="button" className="link-btn" onClick={() => goTo(g.at)}>{g.text}</button></li>)}

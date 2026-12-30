@@ -12,9 +12,9 @@ export const metadata = { title: 'Tài khoản và bảo mật' }
 
 const PROVIDER_LABEL: Record<string, string> = { email: 'Liên kết email', google: 'Google', facebook: 'Facebook' }
 const fmt = (ts: string | null | undefined) =>
-  ts ? new Date(ts).toLocaleString('vi-VN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }) : '—'
+  ts ? new Date(ts).toLocaleString('vi-VN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }) : '–'
 const fmtDay = (ts: string | null | undefined) =>
-  ts ? new Date(ts).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '—'
+  ts ? new Date(ts).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : '–'
 
 export default async function AccountPage() {
   const { supabase, user, profile, premiumUntil, isAdmin } = await getViewer()

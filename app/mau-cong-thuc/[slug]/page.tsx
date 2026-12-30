@@ -35,7 +35,7 @@ function H({ n, id, children }: { n: number; id?: string; children: React.ReactN
   return <h2 className="analyze-h3" id={id}>{n}. {children}</h2>
 }
 
-const range = (a: number, b: number) => (a === b ? fmtPct(a) : `${fmtPct(a)} – ${fmtPct(b)}`)
+const range = (a: number, b: number) => (a === b ? fmtPct(a) : `${fmtPct(a)}–${fmtPct(b)}`)
 const num = (n: number) => String(n).replace('.', ',')
 
 export default async function TemplatePage({ params }: Props) {
@@ -77,7 +77,7 @@ export default async function TemplatePage({ params }: Props) {
           {user ? <Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link> : <Link className="btn" href={`/login?next=/mau-cong-thuc/${t.slug}`}>Đăng nhập để nâng cấp Pro</Link>}
           {' '}<MadeLink href={`/mau-cong-thuc/${t.slug}/dat-lam`} />
         </div>
-        <p className="small"><Link href="/mau-cong-thuc?xem=co-ban"><Icon name="arrow_back" /> Xem các mẫu cơ bản miễn phí</Link></p>
+        <p className="small"><Link href="/mau-cong-thuc?xem=co-ban">Xem các mẫu cơ bản miễn phí</Link></p>
       </>
     )
   }

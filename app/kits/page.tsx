@@ -1,3 +1,5 @@
+import AutoSubmitSelect from '@/components/AutoSubmitSelect'
+import FindBar, { FindCount } from '@/components/FindBar'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
@@ -55,21 +57,18 @@ export default async function KitsPage({ searchParams }: { searchParams: Promise
         </header>
         <Flash />
 
-        <form method="get" action="/kits" className="filter-panel">
+        <FindBar action="/kits">
           {seller && <input type="hidden" name="ch" value={seller} />}
-          <div className="filter-selects">
-            <select name="tinh" defaultValue={tinh} aria-label="Nhận hàng ở">
+            <AutoSubmitSelect name="tinh" all="" defaultValue={tinh} aria-label="Nhận hàng ở">
               <option value="">Mọi tỉnh thành</option>
               {Object.keys(REGION).map((r) => (
                 <optgroup key={r} label={REGION[r]}>
                   {provinces.filter((p) => p.region === r).map((p) => <option key={p.code} value={p.code}>{p.name_vi}{p.code === area ? ' (khu vực của tôi)' : ''}</option>)}
                 </optgroup>
               ))}
-            </select>
-            <button className="btn" type="submit">Lọc</button>
-          </div>
-          <p className="small muted m-0 mt-s">{kits.length} bộ kit đang bán{tinh ? ` gửi được tới ${provName.get(tinh)}` : ''}{seller && <> của một cửa hàng. <Link href="/kits">Xem mọi bộ kit</Link></>}</p>
-        </form>
+            </AutoSubmitSelect>
+        </FindBar>
+        <FindCount total={kits.length} noun={`bộ kit đang bán${tinh ? ` gửi được tới ${provName.get(tinh)}` : ''}${seller ? ' của một cửa hàng' : ''}`} on={!!(tinh || seller)} reset="/kits" />
 
         {kits.length === 0 ? (
           <div className="empty-state">

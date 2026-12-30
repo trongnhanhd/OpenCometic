@@ -1,3 +1,5 @@
+import AutoSubmitSelect from '@/components/AutoSubmitSelect'
+import FindBar, { FindCount } from '@/components/FindBar'
 import type { Metadata } from 'next'
 import { IngredientField } from '@/components/IngredientPick'
 import Link from '@/components/Link'
@@ -68,12 +70,6 @@ export default async function WantedPage({ searchParams }: { searchParams: Promi
   type MyRep = { id: number; wanted_id: number; status: string; created_at: string; wanted: { id: number; ingredient: { name_vi: string } | null } | null }
   const myReps = (myRepData ?? []) as unknown as MyRep[]
 
-  const href = (over: Partial<SP>) => {
-    const u = new URLSearchParams()
-    const m: Record<string, string | undefined> = { tinh: sp.tinh, ing: sp.ing, ...over }
-    for (const [k, v] of Object.entries(m)) if (v) u.set(k, v)
-    return `/sharing/wanted${u.size ? `?${u}` : ''}`
-  }
 
   return (
     <div className="layout-side">
@@ -84,24 +80,20 @@ export default async function WantedPage({ searchParams }: { searchParams: Promi
         </header>
         <Flash />
 
-        <form method="get" action="/sharing/wanted" className="filter-panel">
-          <div className="filter-selects">
-            <select name="tinh" defaultValue={tinh || 'all'} aria-label="Tỉnh, thành phố">
+        <FindBar action="/sharing/wanted">
+            <IngredientField key={sp.ing ?? ''} find name="ing" defaultId={sp.ing && ingName.has(sp.ing) ? sp.ing : ''} defaultName={ingName.get(sp.ing ?? '')} placeholder="Tìm theo nguyên liệu" label="Tìm theo nguyên liệu" />
+            <AutoSubmitSelect name="tinh" all="all" defaultValue={tinh || 'all'} aria-label="Tỉnh, thành phố">
               <option value="all">Mọi tỉnh thành</option>
               {Object.keys(REGION).map((r) => (
                 <optgroup key={r} label={REGION[r]}>
                   {provinces.filter((p) => p.region === r).map((p) => <option key={p.code} value={p.code}>{p.name_vi}{p.code === area ? ' (khu vực của tôi)' : ''}</option>)}
                 </optgroup>
               ))}
-            </select>
-            <IngredientField name="ing" defaultId={sp.ing && ingName.has(sp.ing) ? sp.ing : ''} defaultName={ingName.get(sp.ing ?? '')} placeholder="Mọi nguyên liệu" />
-            <button className="btn" type="submit">Lọc</button>
-          </div>
-          <p className="small muted m-0 mt-s">
-            {list.length} tin đang tìm{tinh ? ` ở ${provName.get(tinh)}` : ' trên cả nước'}
-            {tinh && <> · <Link href={href({ tinh: 'all' })}>Xem mọi tỉnh thành</Link></>}
-          </p>
-        </form>
+            </AutoSubmitSelect>
+        </FindBar>
+        <FindCount total={list.length} noun={`tin đang tìm${tinh ? ` ở ${provName.get(tinh)}` : ' trên cả nước'}`} on={!!(tinh || (sp.ing && ingName.has(sp.ing)))} reset="/sharing/wanted?tinh=all">
+          {sp.ing && ingName.has(sp.ing) ? ` · ${ingName.get(sp.ing)}` : ''}
+        </FindCount>
 
         {list.length === 0 ? (
           <div className="empty-state">

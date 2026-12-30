@@ -1,5 +1,6 @@
 'use client'
 
+import Empty from '@/components/Empty'
 import { useState } from 'react'
 import Icon from '@/components/Icon'
 import { MAX_IMPORT_ROWS, parseCsv, readImport, type ImportError, type ImportItem } from '@/lib/ingredient-import'
@@ -31,7 +32,7 @@ function Rows<T extends { row: number; inci_name: string }>({ list, children }: 
     <>
       <div className="table-wrap data-table"><table className="small">
         <thead><tr><th>Dòng</th><th>INCI</th><th>Nội dung</th></tr></thead>
-        <tbody>{shown.map((x, i) => <tr key={i}><td>{x.row || '–'}</td><td data-label="INCI">{x.inci_name || '–'}</td><td data-label="Nội dung">{children(x)}</td></tr>)}</tbody>
+        <tbody>{shown.map((x, i) => <tr key={i}><td>{x.row || <Empty />}</td><td data-label="INCI">{x.inci_name || <Empty />}</td><td data-label="Nội dung">{children(x)}</td></tr>)}</tbody>
       </table></div>
       {list.length > shown.length && <p className="small muted">Và {nf(list.length - shown.length)} dòng nữa.</p>}
     </>

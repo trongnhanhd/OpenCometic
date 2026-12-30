@@ -100,7 +100,7 @@ export default async function ManageSupplierPage({ params }: { params: Promise<{
           {listings.length > 0 && (
             <div className="table-wrap data-table">
               <table className="price-table">
-                <thead><tr><th>Nguyên liệu</th><th className="num">Gói</th><th className="num">Giá / 100 g</th><th className="num">Bấm</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
+                <thead><tr><th>Nguyên liệu</th><th className="num">Gói</th><th className="num">Giá/100 g</th><th className="num">Bấm</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
                 <tbody>
                   {listings.map((l) => (
                     <tr key={l.id} className={l.status === 'hidden' ? 'hidden-item' : undefined}>

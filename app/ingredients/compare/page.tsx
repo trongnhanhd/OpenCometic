@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import { IngredientField } from '@/components/IngredientPick'
 import Link from '@/components/Link'
@@ -88,11 +89,11 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
   const bestComedo = pick(cols.map((c) => c.comedogenic_rating), 'min')
   const sharedFns = cols.length > 1 ? cols[0].functions.filter((f) => cols.every((c) => c.functions.includes(f))) : []
 
-  const dash = <span className="muted">—</span>
+  const dash = <Empty />
   const rows: { label: string; cell: (i: LibraryIngredient & Comedo) => ReactNode }[] = [
     { label: 'Tên INCI', cell: (i) => <span className="mono small">{i.inci_name}</span> },
     { label: 'Chức năng', cell: (i) => (i.functions.length ? <span className="chips">{i.functions.map((f) => <span key={f} className={`chip${sharedFns.includes(f) ? ' mint' : ''}`}>{fnLabel(f)}</span>)}</span> : dash) },
-    { label: 'Liều thường dùng', cell: (i) => <span className="mono">{doseRange(i.typical_use_min, i.typical_use_max) || '—'}</span> },
+    { label: 'Liều thường dùng', cell: (i) => <span className="mono">{doseRange(i.typical_use_min, i.typical_use_max) || '–'}</span> },
     { label: 'Pha thêm vào', cell: (i) => (i.phase_hint ? ING_PHASE[i.phase_hint] ?? i.phase_hint : dash) },
     { label: 'Nguồn gốc', cell: (i) => (i.origin ? ING_ORIGIN[i.origin] ?? i.origin : dash) },
     { label: 'Thuần chay', cell: (i) => (i.is_vegan ? <span className="chip mint">Có</span> : <span className="chip">Không</span>) },
@@ -140,7 +141,7 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
       },
     },
     {
-      label: 'Giá rẻ nhất / 100 g',
+      label: 'Giá rẻ nhất/100 g',
       cell: (i) => {
         const c = cheapest.get(i.id)
         const n = sellers.get(i.id) ?? 0
@@ -178,7 +179,7 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
           {Array.from({ length: MAX }, (_, k) => (
             <label key={k} className="field">
               <span>Nguyên liệu {k + 1}</span>
-              <IngredientField key={cols[k]?.id ?? ''} name="id" defaultId={cols[k]?.id} defaultName={cols[k]?.name_vi} label={`Nguyên liệu ${k + 1}`} placeholder={k < 2 ? 'Gõ tên nguyên liệu' : 'Không chọn'} />
+              <IngredientField key={cols[k]?.id ?? ''} name="id" defaultId={cols[k]?.id} defaultName={cols[k]?.name_vi} label={`Nguyên liệu ${k + 1}`} placeholder={k < 2 ? 'Gõ tên nguyên liệu hoặc INCI' : 'Không chọn'} />
             </label>
           ))}
           <button className="btn" type="submit"><Icon name="compare_arrows" /> So sánh</button>
@@ -186,20 +187,17 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
         <form method="get" action="/ingredients/compare#theo-chuc-nang" className="cmp-fn-bar cmp-fn-sep">
           <h2 id="theo-chuc-nang-h" className="cmp-fn-title">Tìm theo chức năng</h2>
           {chosen.map((id) => <input key={id} type="hidden" name="id" value={id} />)}
-          <label className="fn-select">
-            <Icon name="tune" />
-            <AutoSubmitSelect name="fn" defaultValue={fn ?? ''} aria-label="Chọn chức năng để xem nguyên liệu cùng chức năng">
+          <AutoSubmitSelect className="pick" name="fn" all="" defaultValue={fn ?? ''} aria-label="Chọn chức năng để xem nguyên liệu cùng chức năng">
               <option value="">Chọn chức năng…</option>
               {Object.keys(ING_FUNCTION).filter((f) => fnCount.get(f)).map((f) => <option key={f} value={f}>{fnLabel(f)} ({fnCount.get(f)})</option>)}
-            </AutoSubmitSelect>
-          </label>
+          </AutoSubmitSelect>
           <noscript><button className="btn small" type="submit">Xem nhóm này</button></noscript>
           {fn && <span className="small muted">{fnTotal} nguyên liệu{fnTotal > FN_MAX ? `, liệt kê ${FN_MAX} chất đầu theo tên; chất khác gõ tên ở ô phía trên` : ''} · bấm “+ So sánh” để đưa vào bảng (tối đa {MAX})</span>}
         </form>
         {fn && (
           <div className="table-wrap data-table cmp-fn-table mt-s">
             <table>
-              <thead><tr><th>Nguyên liệu</th><th className="num">Liều dùng</th><th>Pha</th><th className="num">Giá / 100 g</th><th>Đánh giá</th><th><span className="sr-only">Chọn để so sánh</span></th></tr></thead>
+              <thead><tr><th>Nguyên liệu</th><th className="num">Liều dùng</th><th>Pha</th><th className="num">Giá/100 g</th><th>Đánh giá</th><th><span className="sr-only">Chọn để so sánh</span></th></tr></thead>
               <tbody>
                 {fnList.map((o) => {
                   const on = chosen.includes(o.id)
@@ -211,9 +209,9 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
                         <Link className="row-title" href={`/ingredients/${o.id}`}>{o.name_vi}</Link>
                         <div className="row-sub">{o.inci_name}{o.functions.length > 1 ? ` · ${o.functions.filter((x) => x !== fn).map(fnLabel).join(', ')}` : ''}</div>
                       </td>
-                      <td className="num">{doseRange(o.typical_use_min, o.typical_use_max) || <span className="muted">—</span>}</td>
-                      <td className="phase-cell">{o.phase_hint ? ING_PHASE[o.phase_hint] ?? o.phase_hint : <span className="muted">—</span>}</td>
-                      <td className="num">{c ? <span className="mono">{per100g(c.vndPerG)}</span> : <span className="muted">—</span>}</td>
+                      <td className="num">{doseRange(o.typical_use_min, o.typical_use_max) || <Empty />}</td>
+                      <td className="phase-cell">{o.phase_hint ? ING_PHASE[o.phase_hint] ?? o.phase_hint : <Empty />}</td>
+                      <td className="num">{c ? <span className="mono">{per100g(c.vndPerG)}</span> : <Empty />}</td>
                       <td className="mono">{st?.review_count ? <><Star /> {avg(st.avg_stars)} <span className="muted">({st.review_count})</span></> : <span className="muted">Chưa có</span>}</td>
                       <td className="tray-cell">
                         {on ? (

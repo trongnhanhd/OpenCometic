@@ -1,5 +1,6 @@
 'use client'
 
+import { ShowMore } from '@/components/NavIcon'
 import Link from '@/components/Link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent } from 'react'
@@ -350,6 +351,7 @@ export default function FormulaLab(props: {
 
   const extraCount = profile.preferences.length + (profile.allergies?.trim() ? 1 : 0) + (profile.pregnant_or_nursing ? 1 : 0)
   const shownConcerns = Object.entries(CONCERN_SHORT).filter(([k], i) => k !== 'other' && (allConcerns || i < FIRST_CONCERNS || profile.concerns.includes(k)))
+  const moreConcerns = Object.keys(CONCERN_SHORT).filter((k) => k !== 'other').length - shownConcerns.length
   const profileSummary = [
     label(SKIN_TYPE, profile.skin_type),
     label(SENSITIVITY, profile.sensitivity).toLowerCase(),
@@ -380,8 +382,8 @@ export default function FormulaLab(props: {
               <input type="checkbox" checked={profile.concerns.includes(k)} onChange={() => toggle('concerns', k)} /><span>{v}</span>
             </label>
           ))}
-          {!allConcerns && <button type="button" className="small link-btn" onClick={() => setAllConcerns(true)}>Xem thêm</button>}
         </div>
+        {!allConcerns && moreConcerns > 0 && <ShowMore small noun="vấn đề da" left={moreConcerns} onClick={() => setAllConcerns(true)} />}
       </div>
       <details className="lab-more">
         <summary className="small">Dị ứng, mang thai, ưu tiên{extraCount > 0 && ` (đã chọn ${extraCount})`}</summary>

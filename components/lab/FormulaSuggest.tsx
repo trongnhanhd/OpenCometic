@@ -1,5 +1,6 @@
 'use client'
 
+import { ShowMore } from '@/components/NavIcon'
 import Link from '@/components/Link'
 import { useEffect, useState } from 'react'
 import Icon from '@/components/Icon'
@@ -63,7 +64,7 @@ export default function FormulaSuggest({ profile, profileName, pt, category, fir
             </li>
           ))}
         </ul>
-        {list.length > FIRST && <button type="button" className="small link-btn" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Thu gọn' : `Xem thêm ${list.length - FIRST} công thức`}</button>}
+        {list.length > FIRST && <ShowMore small noun="công thức" left={list.length - FIRST} open={all} onClick={() => setAll(!all)} />}
       </div>
       {got?.list && !profile.concerns.some((c) => c !== 'other') && <p className="muted small m-0">Chọn ít nhất một vấn đề da ở phần 1 để có thêm công thức dựng riêng cho bạn.</p>}
     </details>

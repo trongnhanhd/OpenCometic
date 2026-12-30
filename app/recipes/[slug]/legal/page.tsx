@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { notFound } from 'next/navigation'
@@ -87,8 +88,8 @@ export default async function RecipeLegalPage({ params }: { params: Promise<{ sl
                         {Number(x.percentage)}%
                         {x.basis === 'as_acid' && x.effective_pct != null && <div className="muted">≈ {Number(x.effective_pct)}% axit</div>}
                       </td>
-                      <td className="num">{x.max_pct != null ? `${Number(x.max_pct)}%${x.basis === 'as_acid' ? ' (axit)' : ''}` : '–'}</td>
-                      <td>{x.ref ?? '–'}</td>
+                      <td className="num">{x.max_pct != null ? `${Number(x.max_pct)}%${x.basis === 'as_acid' ? ' (axit)' : ''}` : <Empty />}</td>
+                      <td>{x.ref ?? <Empty />}</td>
                       <td><strong>{LEGAL_STATUS[x.status]}</strong><div>{x.message_vi}</div></td>
                     </tr>
                   ))}

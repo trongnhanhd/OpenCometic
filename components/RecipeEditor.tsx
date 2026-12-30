@@ -579,7 +579,7 @@ export default function RecipeEditor({ initial, known, equipment, tags, claimRul
           </p>
           <div className="quick-add wide">
             <div className="quick-pick">
-              <IngredientPick options={picks} skip={usedSet} value="" name="" placeholder="Gõ tên hoặc INCI để thêm" label="Thêm nguyên liệu" onPick={(id) => { if (id) quickAdd(id) }}
+              <IngredientPick options={picks} skip={usedSet} value="" name="" placeholder="Gõ tên nguyên liệu hoặc INCI" label="Thêm nguyên liệu" onPick={(id) => { if (id) quickAdd(id) }}
                 onOpen={() => { if (listFailed) loadList() }}
                 status={fullList ? 'Không tìm thấy. Dùng nút Thêm nhiều nguyên liệu bên dưới để tự nhập tên.' : listFailed ? 'Chưa tải được danh sách. Bấm ra ngoài rồi bấm lại để thử lại.' : 'Đang tải danh sách…'} />
               <button type="button" className="btn secondary small" onClick={() => compare({ fn: roles[0]?.fn ?? 'humectant' })}><Icon name="compare_arrows" /> Chọn theo chức năng</button>

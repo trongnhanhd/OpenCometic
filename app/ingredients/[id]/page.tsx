@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import { COMEDO_SOURCES } from '@/lib/ingredient-article-refs'
 import { KIND_VI } from '@/lib/hlb'
 import Term from '@/components/Term'
@@ -260,9 +261,9 @@ export default async function IngredientPage({ params, searchParams }: { params:
             {ing.allergens.map((a) => <span key={a} className="chip danger">Dị ứng: {a}</span>)}
           </div>
           <dl className="hero-stats">
-            <div><dt>Liều thường dùng</dt><dd className="mono">{banned ? 'Không dùng' : range || '—'}</dd></div>
+            <div><dt>Liều thường dùng</dt><dd className="mono">{banned ? 'Không dùng' : range || <Empty />}</dd></div>
             {guide && (guide.ph_min != null || guide.ph_max != null) && isPremium && <div><dt>pH hiệu quả</dt><dd className="mono accent">{guide.ph_min ?? '?'}–{guide.ph_max ?? '?'}</dd></div>}
-            <div><dt>Đánh giá</dt><dd className="mono">{stat?.review_count ? <><Star /> {avg(stat.avg_stars)}<small> ({stat.review_count})</small></> : '—'}</dd></div>
+            <div><dt>Đánh giá</dt><dd className="mono">{stat?.review_count ? <><Star /> {avg(stat.avg_stars)}<small> ({stat.review_count})</small></> : <Empty />}</dd></div>
             {hlbInfo?.hlb != null && <div><dt><Term k="hlb" /></dt><dd className="mono">{num(hlbInfo.hlb)}</dd></div>}
             {hlbInfo?.required_hlb != null && <div><dt><Term k="hlb_can" /></dt><dd className="mono">{num(hlbInfo.required_hlb)}</dd></div>}
             {ing.comedogenic_rating != null && <div><dt>Bít tắc</dt><dd className="mono">{ing.comedogenic_basis === 'estimate' ? <>~{ing.comedogenic_rating}/5 <small>ước tính</small></> : `${ing.comedogenic_rating}/5`}</dd></div>}
@@ -472,7 +473,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
               </div>
             </div>
             <dl className="facts">
-              <dt>Chức năng</dt><dd>{ing.functions.map(fnLabel).join(', ') || '–'}</dd>
+              <dt>Chức năng</dt><dd>{ing.functions.map(fnLabel).join(', ') || <Empty />}</dd>
               {ing.phase_hint && <><dt>Pha thêm vào</dt><dd>{ING_PHASE[ing.phase_hint] ?? ing.phase_hint}</dd></>}
               {(banned || range) && <><dt>Liều thường dùng</dt><dd>{banned ? 'Không dùng' : range}</dd></>}
               {ing.origin && <><dt>Nguồn gốc</dt><dd>{ING_ORIGIN[ing.origin] ?? ing.origin}</dd></>}
@@ -546,7 +547,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
             const o = otherSide(s, id)
             return (
               <li key={s.id} className="card">
-                <strong>{o ? <Link href={`/ingredients/${o.id}`}>{o.name_vi}</Link> : '–'}</strong>
+                <strong>{o ? <Link href={`/ingredients/${o.id}`}>{o.name_vi}</Link> : <Empty />}</strong>
                 {o && <Link className="chip" href={`/ingredients/compare?id=${encodeURIComponent(id)}&id=${encodeURIComponent(o.id)}`}><Icon name="compare_arrows" /> So sánh</Link>}
                 {s.status === 'pending' && <span className="chip">Chờ duyệt</span>}
                 {s.status === 'hidden' && <span className="chip danger">Đã ẩn</span>}
@@ -620,7 +621,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
             )}
             <div className="table-wrap data-table">
               <table className="price-table">
-                <thead><tr><th>Cửa hàng</th><th className="num">Giá / 100 g</th><th className="num">Gói gần nhất</th><th>Cập nhật</th></tr></thead>
+                <thead><tr><th>Cửa hàng</th><th className="num">Giá/100 g</th><th className="num">Gói gần nhất</th><th>Cập nhật</th></tr></thead>
                 <tbody>
                   {sellers.map((x) => {
                     const st = priceOf.get(x.id)
@@ -648,7 +649,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
                           )}
                         </td>
                         <td className="num">{st ? <><strong className="mono-num">{per100g(st.median_vnd_per_g)}</strong><div className="row-sub">{st.reports} báo giá</div></> : <Link className="small" href={`/suppliers/${x.id}#nguyen-lieu`}>Báo giá</Link>}</td>
-                        <td className="num">{st ? <><span className="mono-num">{formatVnd(st.last_price_vnd)}</span><div className="row-sub">{fmtGram(st.last_pack_g)}</div></> : '–'}</td>
+                        <td className="num">{st ? <><span className="mono-num">{formatVnd(st.last_price_vnd)}</span><div className="row-sub">{fmtGram(st.last_pack_g)}</div></> : <Empty />}</td>
                         <td className="muted small">{st ? fmtDay(st.last_reported_on) : ''}</td>
                       </tr>
                     )
@@ -702,7 +703,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
                     <Link href={`/group-buys/${g.id}`}>
                       <span className="chip mint">Mua chung</span>
                       <strong className="mono">{fmtAmount(g.pack_g)}</strong>
-                      <span className="mono">{per100g(gbPerG(g))} / 100 g</span>
+                      <span className="mono">{per100g(gbPerG(g))}/100 g</span>
                       <span className="small muted">{provName.get(g.province)}{g.area ? ` · ${g.area}` : ''} · chốt {gbDay(g.deadline)}</span>
                       {area && g.province === area && <span className="chip mint small-chip">Gần bạn</span>}
                     </Link>

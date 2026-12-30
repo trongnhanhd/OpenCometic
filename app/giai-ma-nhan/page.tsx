@@ -245,18 +245,7 @@ export default async function DecodePage({ searchParams }: { searchParams: Promi
           </p>
           <IngredientTable rows={view.rows} from={(page - 1) * PER_PAGE} to={page * PER_PAGE} oneLine={view.oneLine} buy={buyLinks} />
           {hasBuy && <BuyNote />}
-          {pages > 1 && (
-            <Pager prev={page > 1 ? pageHref(page - 1) : null} next={page < pages ? pageHref(page + 1) : null}>
-              <span className="small muted">
-                Trang <strong>{page}</strong>/{pages} · {(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, rowCount)} trong {rowCount} thành phần
-                <span className="pager-pages">
-                  {Array.from({ length: pages }, (_, i) => i + 1).map((n) =>
-                    n === page ? <strong key={n} className="chip active">{n}</strong> : <Link key={n} className="chip" href={pageHref(n)}>{n}</Link>,
-                  )}
-                </span>
-              </span>
-            </Pager>
-          )}
+          <Pager page={page} pages={pages} href={pageHref} total={rowCount} per={PER_PAGE} noun="thành phần" />
 
           <div className="section-head" id="tu-pha"><h2>Bạn có thể tự pha sản phẩm tương tự tại nhà</h2></div>
           {view.banned ? (

@@ -76,7 +76,7 @@ Hoa và cây trong `public/hoa.svg` chỉ xuất hiện khi chất đó có mặ
 
 ## Biểu tượng
 
-Dùng bộ Material Symbols nét viền từ `public/icons.svg`, gọi qua `components/Icon.tsx`, cỡ 20px trong nút, 19px trong tab, luôn đứng trước chữ. Không dùng biểu tượng cảm xúc hay ký tự gõ tay (✓ ✕ ★ ▲ + ×) thay cho biểu tượng. Điểm sao dùng `components/Stars.tsx`. Mũi tên "→" chỉ dùng giữa hai con số trước và sau.
+Dùng bộ Material Symbols nét viền từ `public/icons.svg`, gọi qua `components/Icon.tsx`, cỡ 20px trong nút, 19px trong tab, luôn đứng trước chữ. Ngoại lệ duy nhất là mũi tên `arrow_forward` ở cuối nút dẫn sang bài đọc tiếp. Ký hiệu đầu tiêu đề màu `accent`. Không dùng biểu tượng cảm xúc hay ký tự gõ tay (✓ ✕ ★ ▲ + ×) thay cho biểu tượng. Điểm sao dùng `components/Stars.tsx`. Mũi tên "→" chỉ dùng giữa hai con số trước và sau.
 
 ## Hình dạng và khoảng cách
 
@@ -101,6 +101,37 @@ Dùng bộ Material Symbols nét viền từ `public/icons.svg`, gọi qua `comp
 - Rời đi mà không làm gì là "Thôi". Đóng khung chỉ để đọc là "Đóng". "Huỷ" chỉ dùng khi thật sự huỷ một thứ, như "Huỷ đơn".
 - Chép vào bộ nhớ tạm là "Sao chép", xong thì "Đã sao chép".
 - Đang chạy thì nút tự nói: "Đang lưu…", và mờ đi còn 45%.
+
+## Tìm, lọc, sắp xếp
+
+Mọi danh sách dùng chung `components/FindBar.tsx`. Không viết ô tìm hay nút "Tìm", "Lọc" riêng cho từng trang.
+
+- **Thứ tự trong trang:** tab đổi khu, thanh tìm, hàng lọc viên thuốc, dòng đếm "34 mẫu · Bỏ lọc", danh sách, chuyển trang.
+- **Thứ tự trong thanh tìm:** ô tìm, các ô lọc, ô sắp xếp ở cuối. Mọi ô cao 44px, dáng viên thuốc. Trên điện thoại ô tìm chiếm cả dòng, ô lọc chia đôi.
+- **Ô tìm** (`AutoSubmitSearch`, `SearchField`): kính lúp đứng trước, dấu xoá hiện khi đã gõ, vòng xoay thay kính lúp khi đang chờ. Lời gợi ý bắt đầu bằng "Tìm". Gõ xong là danh sách tự đổi.
+- **Ô lọc** (`AutoSubmitSelect`): mức chưa lọc viết "Mọi tỉnh thành", đang lọc thì viền và chữ `accent`. 
+- **Dòng đếm** (`FindCount`): "34 mẫu · Bỏ lọc". "Bỏ lọc" chỉ hiện khi đang lọc, và luôn viết đúng hai chữ đó. Danh sách trống thì hiện khung `empty-state`.
+- **Ô sắp xếp** (`SortBox`): ký hiệu `swap_vert`, chữ "Sắp xếp", cách đang chọn.
+- **Đầu cột sắp xếp được** (`SortHead`): `unfold_more` nhạt là chưa xếp, `arrow_upward` hồng là từ thấp tới cao, `arrow_downward` hồng là từ cao tới thấp. Cột không sắp xếp được thì không có ký hiệu.
+- Ô để **điền** tên nguyên liệu vào biểu mẫu là ô chữ nhật, gợi ý bắt đầu bằng "Gõ". Chỉ ô để tìm mới có dáng viên thuốc và kính lúp.
+- Mọi ô chọn dùng chung mũi nhọn `--caret`. Đổi nền ô chọn thì viết `background-color`, viết `background` sẽ mất mũi nhọn.
+
+## Chuyển trang
+
+Dùng `components/NavIcon.tsx`.
+
+- **Đổi trang** (`Pager`): `chevron_left`, dãy số, `chevron_right`, mỗi nút tròn 36px, trang đang xem tô kín. Dòng dưới ghi "41–80 trong 195 chất".
+- **Hiện thêm** (`ShowMore`): nút phụ có `expand_more`, ghi "Xem thêm công thức (còn 12)". Khi mở hết thì đổi thành "Thu gọn" với `expand_less`.
+- **Trở về** (`BackLink`): nút phụ gọn có `arrow_back`, ghi rõ nơi tới: "Về công thức". `arrow_back` chỉ dùng cho việc trở về.
+- **Tab** (`hub-tabs`, `group-tabs`) là chữ nhật, dùng để đổi khu. Viên thuốc chỉ để lọc trong một khu.
+
+## Ký hiệu trong ô bảng
+
+- Chưa có số liệu: dùng `components/Empty.tsx`, hiện "–" màu nhạt và có lời cho trình đọc màn hình. Không gõ "—" hay "N/A".
+- Khoảng số viết liền: "1–5%", "4,8–5,5".
+- Đơn giá viết liền: "12.000 ₫/100 g".
+- Cột số canh phải, cột chữ canh trái.
+- Khung bên: tiêu đề dùng `aside-title`, ký hiệu đứng trước chữ, một cỡ `t-md`.
 
 ## Chuyển động
 

@@ -1,3 +1,5 @@
+import AutoSubmitSelect from '@/components/AutoSubmitSelect'
+import FindBar, { FindCount } from '@/components/FindBar'
 import Link from '@/components/Link'
 import { redirect } from 'next/navigation'
 import AutoSubmitSearch from '@/components/AutoSubmitSearch'
@@ -41,17 +43,16 @@ export default async function AdminGuidesPage({ searchParams }: { searchParams: 
         <h1>Hướng dẫn nguyên liệu</h1>
       <p className="lead">Hướng dẫn dùng hiện cho thành viên Pro ở trang nguyên liệu; ưu tiên thay khoảng “theo hướng dẫn biên tập” bằng nguồn đã công bố.</p>
       </header>
-      <form className="row-actions" method="get">
-        <AutoSubmitSearch name="q" value={q} placeholder="Tên hoặc INCI" />
-        <select name="f" defaultValue={sp.f ?? ''}>
-          <option value="">Tất cả</option>
+      <FindBar action="/admin/guides">
+        <AutoSubmitSearch value={q} placeholder="Tìm tên nguyên liệu hoặc INCI" />
+        <AutoSubmitSelect name="f" all="" defaultValue={sp.f ?? ''} aria-label="Tình trạng hướng dẫn">
+          <option value="">Mọi tình trạng</option>
           <option value="has">Đã có hướng dẫn</option>
           <option value="missing">Chưa có hướng dẫn</option>
           <option value="nosource">Có hướng dẫn nhưng chưa có nguồn</option>
-        </select>
-        <button className="btn secondary small" type="submit">Lọc</button>
-      </form>
-      <p className="small muted">{guideMap.size.toLocaleString('vi-VN')} nguyên liệu có hướng dẫn · {found.length.toLocaleString('vi-VN')} khớp bộ lọc</p>
+        </AutoSubmitSelect>
+      </FindBar>
+      <FindCount total={found.length} noun="nguyên liệu" on={!!(q || sp.f)} reset="/admin/guides"> · {guideMap.size.toLocaleString('vi-VN')} đã có hướng dẫn</FindCount>
       <div className="table-wrap data-table"><table>
         <thead><tr><th>Nguyên liệu</th><th>Hướng dẫn</th><th>Nguồn</th><th>Khoảng tác dụng</th></tr></thead>
         <tbody>
@@ -65,7 +66,7 @@ export default async function AdminGuidesPage({ searchParams }: { searchParams: 
           ))}
         </tbody>
       </table></div>
-      {pages > 1 && <Pager prev={page > 1 ? at(page - 1) : null} next={page < pages ? at(page + 1) : null}>Trang {page}/{pages}</Pager>}
+      <Pager page={page} pages={pages} href={at} total={found.length} per={PER_PAGE} noun="nguyên liệu" />
     </>
   )
 }

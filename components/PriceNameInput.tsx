@@ -15,7 +15,7 @@ export default function PriceNameInput({ custom, preset }: { custom: string[]; p
     <>
       <datalist id="price-ing-options">{(names ?? custom).map((n, i) => <option key={i} value={n} />)}</datalist>
       <input name="name" list="price-ing-options" required autoComplete="off" maxLength={120} defaultValue={preset} onFocus={load}
-        placeholder="Gõ tên tiếng Việt, tiếng Anh hoặc INCI" />
+        placeholder="Gõ tên nguyên liệu hoặc INCI" />
     </>
   )
 }

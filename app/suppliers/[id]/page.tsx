@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import { IngredientField } from '@/components/IngredientPick'
 import Link from '@/components/Link'
@@ -108,7 +109,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           </div>
         </header>
         <dl className="hero-stats">
-          <div><dt>Điểm trung bình</dt><dd>{avgStars != null ? <>{avgStars.toFixed(1)} <Stars n={avgStars} /></> : '–'}</dd></div>
+          <div><dt>Điểm trung bình</dt><dd>{avgStars != null ? <>{avgStars.toFixed(1)} <Stars n={avgStars} /></> : <Empty />}</dd></div>
           <div><dt>Đánh giá</dt><dd>{visible.length}</dd></div>
           <div><dt>Nguyên liệu có bán</dt><dd>{ings.length}</dd></div>
           <div><dt>Rẻ nhất cho</dt><dd>{cheapestHere}<small> món</small></dd></div>
@@ -134,7 +135,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
             ) : (
               <div className="table-wrap data-table">
                 <table className="price-table">
-                  <thead><tr><th>Nguyên liệu</th><th className="num">Gói</th><th className="num">Giá / 100 g</th><th><span className="sr-only">Mua</span></th></tr></thead>
+                  <thead><tr><th>Nguyên liệu</th><th className="num">Gói</th><th className="num">Giá/100 g</th><th><span className="sr-only">Mua</span></th></tr></thead>
                   <tbody>
                     {listings.map((l) => (
                       <tr key={l.id} className={l.status === 'hidden' ? 'hidden-item' : undefined}>
@@ -175,7 +176,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           {ings.length > 0 && (
             <div className="table-wrap data-table">
               <table className="price-table">
-                <thead><tr><th>Nguyên liệu</th><th className="num">Giá / 100 g</th><th className="num">Gói gần nhất</th><th>Cập nhật</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
+                <thead><tr><th>Nguyên liệu</th><th className="num">Giá/100 g</th><th className="num">Gói gần nhất</th><th>Cập nhật</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
                 <tbody>
                   {ings.map((i) => {
                     const st = statOf.get(i.ingredient_id)
@@ -202,7 +203,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
                             </>
                           ) : <span className="muted">Chưa có giá</span>}
                         </td>
-                        <td className="num">{st ? <><span className="mono-num">{formatVnd(st.last_price_vnd)}</span><div className="row-sub">{fmtGram(st.last_pack_g)}</div></> : '–'}</td>
+                        <td className="num">{st ? <><span className="mono-num">{formatVnd(st.last_price_vnd)}</span><div className="row-sub">{fmtGram(st.last_pack_g)}</div></> : <Empty />}</td>
                         <td className="muted small">{st ? fmtDay(st.last_reported_on) : ''}</td>
                         <td className="price-actions"><div className="price-actions-inner">
                           {user && s.status === 'visible' && !isPartnerOwner && (
@@ -262,7 +263,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
           {user && s.status === 'visible' && (
             <form action={addSupplierIngredient} className="inline-add">
               <input type="hidden" name="supplier_id" value={s.id} />
-              <IngredientField name="ingredient_id" required exclude={[...listed]} placeholder="Gõ tên nguyên liệu cửa hàng có bán" />
+              <IngredientField name="ingredient_id" required exclude={[...listed]} placeholder="Gõ tên nguyên liệu hoặc INCI" />
               <button className="btn secondary" type="submit"><Icon name="add_circle" /> Thêm nguyên liệu</button>
             </form>
           )}
@@ -281,7 +282,7 @@ export default async function SupplierPage({ params }: { params: Promise<Params>
                       <Link href={`/group-buys/${g.id}`}>
                         <strong>{g.ingredient?.name_vi ?? g.ingredient_id}</strong>
                         <span className="mono">{fmtGram(g.pack_g)} · {formatVnd(g.pack_price_vnd)}</span>
-                        <span className="mono">{per100g((g.pack_price_vnd + g.shipping_vnd) / Number(g.pack_g))} / 100 g</span>
+                        <span className="mono">{per100g((g.pack_price_vnd + g.shipping_vnd) / Number(g.pack_g))}/100 g</span>
                         <span className="small muted">chốt {new Date(g.deadline + 'T00:00:00Z').toLocaleDateString('vi-VN', { timeZone: 'UTC' })}</span>
                       </Link>
                     </li>

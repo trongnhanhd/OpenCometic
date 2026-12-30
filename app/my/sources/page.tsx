@@ -135,7 +135,7 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
                   <dl className="facts">
                     {s.ingredient_id && <><dt>Tương đương</dt><dd><Link href={`/ingredients/${s.ingredient_id}`}>{nameOf.get(s.ingredient_id) ?? s.ingredient_id}</Link></dd></>}
                     {s.origin_note && <><dt>Lấy ở đâu</dt><dd>{s.origin_note}</dd></>}
-                    {c != null && <><dt>Giá vốn</dt><dd className="mono">{vnd(c)} / 100 g</dd></>}
+                    {c != null && <><dt>Giá vốn</dt><dd className="mono">{vnd(c)}/100 g</dd></>}
                     {s.ingredient_id && (() => {
                       const m = market.get(s.ingredient_id)
                       if (!m) return <><dt>Trên thị trường</dt><dd className="small muted">Chưa ai báo giá · <Link href={`/ingredients/${s.ingredient_id}#noi-mua`}>nơi bán</Link></dd></>
@@ -143,7 +143,7 @@ export default async function MySourcesPage({ searchParams }: { searchParams: Pr
                       const diff = c != null && mk > 0 ? Math.round(((c - mk) / mk) * 100) : null
                       return (
                         <><dt>Trên thị trường</dt><dd>
-                          <span className="mono">từ {per100g(m.vndPerG)} / 100 g</span>
+                          <span className="mono">từ {per100g(m.vndPerG)}/100 g</span>
                           {diff != null && <span className={diff <= 0 ? 'ok-text' : 'warn-text'}> · nguồn của bạn {c === 0 ? 'gần như không tốn tiền' : diff <= 0 ? `rẻ hơn ${-diff} %` : `đắt hơn ${diff} %`}</span>}
                           {' · '}<Link href={`/ingredients/${s.ingredient_id}#noi-mua`}>nơi bán</Link>
                         </dd></>

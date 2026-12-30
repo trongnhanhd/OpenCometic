@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import { redirect } from 'next/navigation'
@@ -149,7 +150,7 @@ export default async function MyShopPage() {
                     <td><strong>{p.title_vi}</strong><div className="row-sub">{p.code ? `Mã ${p.code}` : 'Tự áp dụng'}{!p.listed && ', không công khai'}</div></td>
                     <td>{discountText(p)}<div className="row-sub">{offerTerms(p)}</div></td>
                     <td className="small">{p.kit_id ? <Link href={`/kits/${p.kit_id}`}>{kitTitle.get(p.kit_id) ?? 'Một bộ kit'}</Link> : p.channel === 'kits' ? 'Mọi bộ kit' : shopName.get(p.supplier_id ?? 0) ?? 'Cửa hàng đã thôi liên kết'}</td>
-                    <td className="num">{p.channel === 'kits' ? <>{uses.get(p.id) ?? 0}{p.max_uses ? ` / ${p.max_uses}` : ''}</> : '–'}</td>
+                    <td className="num">{p.channel === 'kits' ? <>{uses.get(p.id) ?? 0}{p.max_uses ? ` / ${p.max_uses}` : ''}</> : <Empty />}</td>
                     <td><span className={`chip${st.chip}`}>{st.text}</span>{p.hidden_reason && <div className="row-sub">{p.hidden_reason}</div>}</td>
                     <td>{!p.hidden_reason && (
                       <form action={togglePromo}>

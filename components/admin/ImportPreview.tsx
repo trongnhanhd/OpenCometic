@@ -1,5 +1,7 @@
 'use client'
 
+import { ShowMore } from '@/components/NavIcon'
+import Empty from '@/components/Empty'
 import { useMemo, useState } from 'react'
 import type { Current } from '@/app/admin/kho/actions'
 import type { ImportItem } from '@/lib/ingredient-import'
@@ -17,7 +19,7 @@ const nextStock = (i: ImportItem, now: Current | undefined) => (now && i.stock_g
 
 function Change({ next, now, fmt }: { next: Num; now: Num; fmt: (n: number) => string }) {
   const old = now == null ? null : fmt(Number(now))
-  if (!differs(next, now)) return old ?? <span className="muted">–</span>
+  if (!differs(next, now)) return old ?? <Empty />
   return <>{old && <><s className="muted">{old}</s> </>}<strong>{fmt(Number(next))}</strong></>
 }
 
@@ -45,12 +47,12 @@ export default function ImportPreview({ items, current }: { items: ImportItem[];
               <td data-label="Giá mỗi gram"><Change next={item.price_per_gram} now={now?.price_per_gram} fmt={formatVnd} /></td>
               <td data-label="Cỡ gói"><Change next={item.min_pack_gram} now={now?.min_pack_gram} fmt={fmtG} /></td>
               <td data-label="Tồn kho"><Change next={nextStock(item, now)} now={now?.stock_gram} fmt={fmtG} /></td>
-              <td data-label="Link mua trong tệp">{item.affiliate_links?.map((l) => l.seller).join(', ') || <span className="muted">–</span>}</td>
+              <td data-label="Link mua trong tệp">{item.affiliate_links?.map((l) => l.seller).join(', ') || <Empty />}</td>
             </tr>
           ))}
         </tbody>
       </table></div>
-      {lines.length > shown && <button type="button" className="btn secondary small" onClick={() => setShown((n) => n + STEP * 4)}>Xem thêm, còn {(lines.length - shown).toLocaleString('vi-VN')} dòng</button>}
+      {lines.length > shown && <ShowMore small noun="dòng" left={lines.length - shown} onClick={() => setShown((n) => n + STEP * 4)} />}
     </section>
   )
 }

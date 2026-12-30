@@ -1,3 +1,5 @@
+import AutoSubmitSelect, { AutoSubmitCheck } from '@/components/AutoSubmitSelect'
+import FindBar, { FindCount, SortBox } from '@/components/FindBar'
 import Link from '@/components/Link'
 import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import Icon from '@/components/Icon'
@@ -40,7 +42,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
   const ing = sp.ing && ingNames.has(sp.ing) ? sp.ing : ''
   const sellsIng = new Set(carries.filter((c) => c.ingredient_id === ing).map((c) => c.supplier_id))
   const ingPrice = new Map(stats.filter((x) => x.ingredient_id === ing).map((x) => [x.supplier_id, Number(x.median_vnd_per_g)]))
-  const SORTS: Record<string, string> = { rating: 'Đánh giá cao', cheap: 'Rẻ nhất nhiều món', items: 'Nhiều nguyên liệu', ...(ing ? { price: 'Giá nguyên liệu đã chọn' } : {}) }
+  const SORTS: Record<string, string> = { rating: 'Đánh giá cao trước', cheap: 'Nhiều món rẻ nhất trước', items: 'Nhiều nguyên liệu trước', ...(ing ? { price: 'Giá thấp trước' } : {}) }
   const sort = sp.sort && sp.sort in SORTS ? sp.sort : ing ? 'price' : 'rating'
   const all = (data ?? []) as Supplier[]
   const rating = reviewStats((reviewRows ?? []) as { supplier_id: number; stars: number }[])
@@ -77,16 +79,9 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
           <p className="lead">Cửa hàng do thành viên đóng góp và điều hành viên duyệt; không cửa hàng nào trả tiền để có mặt hay được xếp cao hơn.</p>
         </header>
         <Flash />
-        <form className="filter-panel" method="get">
-          <div className="filter-top">
-            <label className="search-pill">
-              <Icon name="search" />
-              <AutoSubmitSearch name="q" value={sp.q ?? ''} placeholder="Tên cửa hàng hoặc mô tả" aria-label="Tìm cửa hàng" />
-            </label>
-            <span className="count-pill"><Icon name="storefront" /> {list.length} cửa hàng</span>
-          </div>
-          <div className="filter-selects">
-            <select name="tinh" defaultValue={tinh} aria-label="Tỉnh, thành phố">
+        <FindBar action="/suppliers">
+            <AutoSubmitSearch value={sp.q ?? ''} placeholder="Tìm tên cửa hàng hoặc mô tả" />
+            <AutoSubmitSelect name="tinh" all="" defaultValue={tinh} aria-label="Tỉnh, thành phố">
               <option value="">Mọi tỉnh thành</option>
               {Object.keys(REGION).map((r) => (
                 <optgroup key={r} label={REGION[r]}>
@@ -95,19 +90,20 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
                   ))}
                 </optgroup>
               ))}
-            </select>
-            <select name="ing" defaultValue={ing} aria-label="Có bán nguyên liệu">
+            </AutoSubmitSelect>
+            <AutoSubmitSelect name="ing" all="" defaultValue={ing} aria-label="Có bán nguyên liệu">
               <option value="">Mọi nguyên liệu</option>
               {ingOptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-            </select>
-            <select name="sort" defaultValue={sort} aria-label="Sắp xếp">
-              {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-            </select>
-            <label className="check-pill"><input type="checkbox" name="ship" value="1" defaultChecked={sp.ship === '1'} /> Giao toàn quốc</label>
-            <label className="check-pill"><input type="checkbox" name="lk" value="1" defaultChecked={sp.lk === '1'} /> Cửa hàng liên kết</label>
-            <button className="btn" type="submit">Lọc</button>
-          </div>
-        </form>
+            </AutoSubmitSelect>
+            <AutoSubmitCheck name="ship" defaultChecked={sp.ship === '1'}>Giao toàn quốc</AutoSubmitCheck>
+            <AutoSubmitCheck name="lk" defaultChecked={sp.lk === '1'}>Cửa hàng liên kết</AutoSubmitCheck>
+            <SortBox>
+              <AutoSubmitSelect name="sort" defaultValue={sort}>
+                {Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </AutoSubmitSelect>
+            </SortBox>
+        </FindBar>
+        <FindCount total={list.length} noun="cửa hàng" on={!!(sp.q || tinh || ing || sp.ship || sp.lk)} reset="/suppliers" />
         {list.length === 0 && (
           <div className="empty-state">
             <Icon name="storefront" />
@@ -143,7 +139,7 @@ export default async function SuppliersPage({ searchParams }: { searchParams: Pr
                   </span>
                   {ing && (
                     <span className="small">
-                      {ingNames.get(ing)}: {ingPrice.has(s.id) ? <strong className="mono">{per100g(ingPrice.get(s.id))} / 100 g</strong> : <span className="muted">chưa có giá</span>}
+                      {ingNames.get(ing)}: {ingPrice.has(s.id) ? <strong className="mono">{per100g(ingPrice.get(s.id))}/100 g</strong> : <span className="muted">chưa có giá</span>}
                     </span>
                   )}
                   <Link href={`/suppliers/${s.id}`}>Xem cửa hàng</Link>

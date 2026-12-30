@@ -1,5 +1,5 @@
 import Link from '@/components/Link'
-import { IconLink } from '@/components/NavIcon'
+import { BackLink } from '@/components/NavIcon'
 import { notFound } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
 import { loadRecipePage } from '@/lib/recipe-page'
@@ -77,7 +77,8 @@ export default async function LabelPage({ params, searchParams }: { params: Prom
   return (
     <article>
       <div className="no-print">
-        <div className="title-back"><IconLink href={`/recipes/${r.slug}`} icon="arrow_back" label={`Về ${r.title_vi}`} /><h1>In nhãn chai</h1></div>
+        <p className="m-0"><BackLink href={`/recipes/${r.slug}`} to="công thức" /></p>
+        <h1>In nhãn chai</h1>
         <p className="muted small">
           Thành phần ghi theo tên INCI, tỷ lệ giảm dần. Hạn dùng là ước tính của công thức, không thay cho kiểm nghiệm.
           Sản phẩm tự làm chỉ dùng cá nhân; muốn bán cần công bố mỹ phẩm theo quy định.

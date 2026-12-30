@@ -1,3 +1,5 @@
+import AutoSubmitSelect from '@/components/AutoSubmitSelect'
+import FindBar, { FindCount } from '@/components/FindBar'
 import type { Metadata } from 'next'
 import { IngredientField } from '@/components/IngredientPick'
 import Link from '@/components/Link'
@@ -104,29 +106,24 @@ export default async function SharingPage({ searchParams }: { searchParams: Prom
           </div>
         )}
 
-        <form method="get" action="/sharing" className="filter-panel">
-          <div className="filter-selects">
-            <select name="tinh" defaultValue={tinh || 'all'} aria-label="Tỉnh, thành phố">
+        <FindBar action="/sharing">
+            <IngredientField key={sp.ing ?? ''} find name="ing" defaultId={sp.ing && ingName.has(sp.ing) ? sp.ing : ''} defaultName={ingName.get(sp.ing ?? '')} placeholder="Tìm theo nguyên liệu" label="Tìm theo nguyên liệu" />
+            <AutoSubmitSelect name="tinh" all="all" defaultValue={tinh || 'all'} aria-label="Tỉnh, thành phố">
               <option value="all">Mọi tỉnh thành</option>
               {Object.keys(REGION).map((r) => (
                 <optgroup key={r} label={REGION[r]}>
                   {provinces.filter((p) => p.region === r).map((p) => <option key={p.code} value={p.code}>{p.name_vi}{p.code === area ? ' (khu vực của tôi)' : ''}</option>)}
                 </optgroup>
               ))}
-            </select>
-            <IngredientField name="ing" defaultId={sp.ing && ingName.has(sp.ing) ? sp.ing : ''} defaultName={ingName.get(sp.ing ?? '')} placeholder="Mọi nguyên liệu" />
-            <select name="kind" defaultValue={kind} aria-label="Hình thức">
+            </AutoSubmitSelect>
+            <AutoSubmitSelect all="" name="kind" defaultValue={kind} aria-label="Hình thức">
               <option value="">Mọi hình thức</option>
               {Object.entries(OFFER_KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-            </select>
-            <button className="btn" type="submit">Lọc</button>
-          </div>
-          <p className="small muted m-0 mt-s">
-            {offers.length} tin{tinh ? ` ở ${provName.get(tinh)}` : ' trên cả nước'}
-            {sp.ing && ingName.has(sp.ing) ? ` · ${ingName.get(sp.ing)}` : ''}
-            {tinh && <> · <Link href={href({ tinh: 'all' })}>Xem mọi tỉnh thành</Link></>}
-          </p>
-        </form>
+            </AutoSubmitSelect>
+        </FindBar>
+        <FindCount total={offers.length} noun={`tin${tinh ? ` ở ${provName.get(tinh)}` : ' trên cả nước'}`} on={!!(tinh || kind || (sp.ing && ingName.has(sp.ing)))} reset="/sharing?tinh=all">
+          {sp.ing && ingName.has(sp.ing) ? ` · ${ingName.get(sp.ing)}` : ''}
+        </FindCount>
 
         {offers.length === 0 ? (
           <div className="empty-state">

@@ -83,7 +83,7 @@ export default function CostStep({ items, unmatched, offers, onOffer, target, ki
                   <div className="cost-name">
                     <strong>{i.name}</strong>
                     <span className="muted small">
-                      {grams((i.pct / 100) * kit.batch_g)} mỗi bộ{l && <> · {l.packs} gói {grams(l.offer.pack_g)} ở {l.offer.supplier} ({OFFER_KIND[l.offer.kind].toLowerCase()}, {per100g(l.offer.price_vnd / l.offer.pack_g)} / 100 g)</>}
+                      {grams((i.pct / 100) * kit.batch_g)} mỗi bộ{l && <> · {l.packs} gói {grams(l.offer.pack_g)} ở {l.offer.supplier} ({OFFER_KIND[l.offer.kind].toLowerCase()}, {per100g(l.offer.price_vnd / l.offer.pack_g)}/100 g)</>}
                     </span>
                   </div>
                   <span className="cost-money">
@@ -97,7 +97,7 @@ export default function CostStep({ items, unmatched, offers, onOffer, target, ki
                 {open === i.id && (
                   <div className="quotes">
                     {offers.filter((o) => o.ingredient_id === i.id).sort((a, b) => a.price_vnd / a.pack_g - b.price_vnd / b.pack_g).map((o, k) => (
-                      <p key={k} className="small m-0"><strong>{o.supplier}</strong>: {vnd(o.price_vnd)} / {grams(o.pack_g)} <span className="muted">({per100g(o.price_vnd / o.pack_g)} / 100 g, {OFFER_KIND[o.kind].toLowerCase()})</span></p>
+                      <p key={k} className="small m-0"><strong>{o.supplier}</strong>: {vnd(o.price_vnd)} / {grams(o.pack_g)} <span className="muted">({per100g(o.price_vnd / o.pack_g)}/100 g, {OFFER_KIND[o.kind].toLowerCase()})</span></p>
                     ))}
                     <QuoteForm item={i} shops={shops} onSaved={onOffer} />
                   </div>

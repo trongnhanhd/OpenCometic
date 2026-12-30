@@ -1,5 +1,6 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
-import { IconLink } from '@/components/NavIcon'
+import { BackLink } from '@/components/NavIcon'
 import { notFound, redirect } from 'next/navigation'
 import PrintButton from '@/app/recipes/[slug]/print/PrintButton'
 import { getViewer } from '@/lib/supabase/server'
@@ -49,7 +50,7 @@ export default async function PifPrintPage({ params }: { params: Promise<{ id: s
   return (
     <article className="pif-print">
       <div className="no-print row mb-m">
-        <IconLink href={`/my/pif/${d.id}`} icon="arrow_back" label="Về hồ sơ" />
+        <BackLink href={`/my/pif/${d.id}`} to="hồ sơ" />
         <PrintButton />
         <span className="small muted">Đạt {p.ok}/{p.total} mục kiểm tra{p.ready ? '' : ' · bản nháp chưa sẵn sàng'}</span>
       </div>
@@ -111,7 +112,7 @@ export default async function PifPrintPage({ params }: { params: Promise<{ id: s
             return (
               <tr key={i.ingredient_id}>
                 <td>{i.inci_name}</td><td>{m?.supplier_name || '…'}</td><td>{m?.lot_no || '…'}</td>
-                <td>{yes(m?.coa_path)}</td><td>{yes(m?.sds_path)}</td><td>{i.functions.includes('fragrance') ? yes(m?.ifra_path) : '—'}</td>
+                <td>{yes(m?.coa_path)}</td><td>{yes(m?.sds_path)}</td><td>{i.functions.includes('fragrance') ? yes(m?.ifra_path) : <Empty />}</td>
               </tr>
             )
           })}
@@ -127,7 +128,7 @@ export default async function PifPrintPage({ params }: { params: Promise<{ id: s
       </dl>
       <h3>Kết quả kiểm nghiệm</h3>
       {tests.length ? (
-        <ul className="small">{tests.map((t, k) => <li key={k}>{TEST_KIND_VI[t.kind]}{t.tested_on ? `, ${vnDate(t.tested_on)}` : ''}: {Object.entries(t.results).map(([a, b]) => `${a} ${typeof b === 'boolean' ? (b ? 'có' : 'không') : b}`).join(', ') || (t.report_path ? 'có báo cáo' : '—')}</li>)}</ul>
+        <ul className="small">{tests.map((t, k) => <li key={k}>{TEST_KIND_VI[t.kind]}{t.tested_on ? `, ${vnDate(t.tested_on)}` : ''}: {Object.entries(t.results).map(([a, b]) => `${a} ${typeof b === 'boolean' ? (b ? 'có' : 'không') : b}`).join(', ') || (t.report_path ? 'có báo cáo' : '–')}</li>)}</ul>
       ) : <p className="small">Chưa có phiếu kiểm nghiệm.</p>}
       {home && <p className="small">Thử ổn định tự làm tại nhà: {home.days} ngày, {home.fails} cảnh báo không đạt. Không thay báo cáo phòng thí nghiệm.</p>}
       <h3>Quy trình</h3>

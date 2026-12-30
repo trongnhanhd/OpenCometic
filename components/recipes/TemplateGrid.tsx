@@ -1,3 +1,4 @@
+import { ShowMore } from '@/components/NavIcon'
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import Plant from '@/components/Plant'
@@ -31,7 +32,7 @@ export default async function TemplateGrid({ list, filters, size, href, note, pr
         <div className="empty-state">
           <Icon name="search" />
           <p>Không có {noun} nào khớp bộ lọc.</p>
-          <Link className="btn secondary" href={href(NO_TEMPLATE_FILTERS)}>Xem tất cả {noun}</Link>
+          <Link className="btn secondary" href={href(NO_TEMPLATE_FILTERS)}>Bỏ lọc</Link>
         </div>
       )}
       <h2 className="sr-only">Danh sách {noun}</h2>
@@ -39,9 +40,7 @@ export default async function TemplateGrid({ list, filters, size, href, note, pr
         {shown.map((t) => <TemplateTile key={t.slug} template={t} ings={ings} locked={locked} />)}
       </div>
       {shown.length < found.length && (
-        <p className="home-more">
-          <Link className="btn secondary" href={href(filters, shown.length + PAGE)} scroll={false}>Xem thêm {noun} (còn {found.length - shown.length})</Link>
-        </p>
+        <ShowMore noun={noun} left={found.length - shown.length} href={href(filters, shown.length + PAGE)} />
       )}
       {browsing && (
         <section className="template-kinds" aria-labelledby="template-kinds-h">

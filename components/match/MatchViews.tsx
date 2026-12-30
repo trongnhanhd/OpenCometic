@@ -1,5 +1,6 @@
 'use client'
 
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import { Chart, Swatch } from '@/components/lab/charts'
 import type { TraitNeed } from '@/lib/ingredient-match'
@@ -19,7 +20,7 @@ export function NeedsChart({ needs, who }: { needs: TraitNeed[]; who: string }) 
       table={
         <table className="small">
           <thead><tr><th>Đặc tính</th><th className="num">Trọng số</th><th>Giúp vấn đề da</th></tr></thead>
-          <tbody>{needs.map((n) => <tr key={n.code}><td>{n.label}</td><td className="num">{signed(n.weight)}</td><td>{n.concerns.join(', ') || '–'}</td></tr>)}</tbody>
+          <tbody>{needs.map((n) => <tr key={n.code}><td>{n.label}</td><td className="num">{signed(n.weight)}</td><td>{n.concerns.join(', ') || <Empty />}</td></tr>)}</tbody>
         </table>
       }
     >

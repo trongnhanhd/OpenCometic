@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
@@ -279,8 +280,8 @@ export default async function BasePage({ searchParams }: { searchParams: Promise
                   <tr key={a.id}>
                     <td><Link href={`/nen?hc=${a.id}#ket-qua`}>{a.name}</Link></td>
                     <td className="small">{PHASE_NAME[a.phase]}</td>
-                    <td className="num">{a.phMin != null ? `${num(a.phMin)}–${num(a.phMax ?? 7)}` : <span className="muted">–</span>}</td>
-                    <td className="num">{a.max != null ? `${vn(a.min ?? a.max)}–${vn(a.max)}%` : <span className="muted">–</span>}</td>
+                    <td className="num">{a.phMin != null ? `${num(a.phMin)}–${num(a.phMax ?? 7)}` : <Empty />}</td>
+                    <td className="num">{a.max != null ? `${vn(a.min ?? a.max)}–${vn(a.max)}%` : <Empty />}</td>
                     <td className="num">{n > 0 ? n : <span className="muted">cần sản phẩm riêng</span>}</td>
                   </tr>
                 )

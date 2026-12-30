@@ -1,6 +1,6 @@
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
-import { IconLink, StepNav } from '@/components/NavIcon'
+import { BackLink, StepNav } from '@/components/NavIcon'
 import { notFound } from 'next/navigation'
 import { loadRecipePage, recipeForMeta } from '@/lib/recipe-page'
 import { grams } from '@/lib/recipes'
@@ -43,7 +43,7 @@ export default async function PrintPage({
       <article>
         <h1>{r.title_vi}</h1>
         <p>Bản in công thức Pro chỉ dành cho thành viên Pro.</p>
-        <StepNav back={<IconLink href={`/recipes/${r.slug}`} icon="arrow_back" label="Quay lại công thức" />}><Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link></StepNav>
+        <StepNav back={<BackLink href={`/recipes/${r.slug}`} to="công thức" />}><Link className="btn" href="/nang-cap#goi" data-pro="recipe" aria-haspopup="dialog">Nâng cấp Pro</Link></StepNav>
       </article>
     )
   }
@@ -69,7 +69,7 @@ export default async function PrintPage({
   const page = (
     <article className="sheet">
       <div className="no-print row mb-m sheet-tools">
-        <IconLink href={`/recipes/${r.slug}`} icon="arrow_back" label="Quay lại công thức" />
+        <BackLink href={`/recipes/${r.slug}`} to="công thức" />
         <PrintButton />
         <form method="get" className="row small">
           <label>Cỡ mẻ (g) <input name="batch" inputMode="decimal" defaultValue={batch} size={6} /></label>

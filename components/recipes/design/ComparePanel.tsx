@@ -1,5 +1,6 @@
 'use client'
 
+import { ShowMore } from '@/components/NavIcon'
 import { useEffect, useRef, useState } from 'react'
 import Icon from '@/components/Icon'
 import { CORE_FUNCTION, doseRange, fnLabel } from '@/lib/ingredients'
@@ -141,7 +142,7 @@ export default function ComparePanel({ target, onTarget, find, conflict, ready, 
           )
         })}
       </ul>
-      {list.length > fit && <button type="button" className="add-row" onClick={() => setShown(fit + PAGE)}>Xem thêm ({list.length - fit})</button>}
+      {list.length > fit && <ShowMore small noun="chất" left={list.length - fit} onClick={() => setShown(fit + PAGE)} />}
     </section>
   )
 }

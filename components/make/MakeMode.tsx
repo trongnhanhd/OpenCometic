@@ -2,7 +2,7 @@
 
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
-import { IconButton, IconLink, StepNav } from '@/components/NavIcon'
+import { BackLink, IconLink, StepNav, IconButton } from '@/components/NavIcon'
 import { useEffect, useMemo, useState } from 'react'
 import { analyzeStep, type PhaseKind } from '@/lib/process'
 import { EQUIP_GUIDE, techniqueById } from '@/lib/equipment-guide'
@@ -189,7 +189,7 @@ export default function MakeMode(props: {
                 </li>
               ))}
             </ul>
-            <StepNav back={<IconLink href={`/recipes/${props.slug}`} icon="arrow_back" label="Về trang công thức" />}>
+            <StepNav back={<BackLink href={`/recipes/${props.slug}`} to="công thức" />}>
               <button type="button" className="btn" onClick={() => go(1)}>{ready.size >= tools.length ? 'Đủ dụng cụ, bắt đầu' : 'Bắt đầu'} <Icon name="arrow_forward" /></button>
             </StepNav>
           </div>

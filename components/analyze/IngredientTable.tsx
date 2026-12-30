@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import { Fragment } from 'react'
 import { BuyButtons } from '@/components/BuyLinks'
@@ -51,7 +52,7 @@ export default function IngredientTable({ rows, from, to, oneLine, buy }: { rows
                     )}
                     {r.est?.conflict && r.stated === null && <div className="muted">Thứ tự trên nhãn lệch liều thường dùng</div>}
                   </td>
-                  <td>{r.role || <span className="muted">–</span>}</td>
+                  <td>{r.role || <Empty />}</td>
                   <td className="decode-bar-col"><Pct r={r} x={x} /></td>
                   {hasBuy && <td>{links && r.ingId && <Buy id={r.ingId} name={r.nameVi ?? r.name} links={links} />}</td>}
                 </tr>

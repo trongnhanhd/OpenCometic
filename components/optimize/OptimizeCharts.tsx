@@ -1,5 +1,6 @@
 'use client'
 
+import Empty from '@/components/Empty'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Chart, Swatch } from '@/components/lab/charts'
 import { PERM, permeationLayout } from '@/lib/chart-labels'
@@ -107,7 +108,7 @@ export function PermeationChart({ actives }: { actives: Absorption[] }) {
         <table className="small">
           <thead><tr><th>Hoạt chất</th><th className="num">%</th><th className="num">MW (Da)</th><th className="num">logP</th><th className="num">log kp (cm/giờ)</th><th className="num">Vào da (0–100)</th><th>Nhóm</th></tr></thead>
           <tbody>{actives.map((a) => (
-            <tr key={a.id}><td>{a.name}{a.label && <span className="muted"> ({a.label})</span>}</td><td className="num">{vn(a.pct, 2)}</td><td className="num">{a.mw > 5000 ? '> 100.000' : a.mw}</td><td className="num">{vn(a.logp, 2)}</td><td className="num">{a.logKp == null ? '–' : vn(a.logKp, 2)}</td><td className="num">{a.index ?? '–'}</td><td>{ZONE[a.zone]}</td></tr>
+            <tr key={a.id}><td>{a.name}{a.label && <span className="muted"> ({a.label})</span>}</td><td className="num">{vn(a.pct, 2)}</td><td className="num">{a.mw > 5000 ? '> 100.000' : a.mw}</td><td className="num">{vn(a.logp, 2)}</td><td className="num">{a.logKp == null ? '–' : vn(a.logKp, 2)}</td><td className="num">{a.index ?? <Empty />}</td><td>{ZONE[a.zone]}</td></tr>
           ))}</tbody>
         </table>
       }

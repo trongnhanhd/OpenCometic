@@ -53,6 +53,7 @@ for (const r of rules) {
     if (k === 'font-family' && !/^(inherit|var\(--font-(name|body|mono)\))$/.test(v)) bad('phông lạ', `${k}: ${v}`)
     if (k === 'transition' && r.sel !== '.timer-fg' /* vòng đếm giờ phải chạy đều */ && !v.split(/,(?![^(]*\))/).every((x) => /var\(--ease-(state|enter)\)|^none/.test(x.trim()))) bad('nhịp chuyển động lạ', `${k}: ${v}`)
     if (/^border-(left|right|inline-start)$/.test(k) && /^([2-9]|\d{2,})px solid/.test(v) && !SIDE_LINE.some((x) => x.test(r.sel))) bad('vạch màu một bên', `${k}: ${v}`)
+    if (k === 'background' && /(^|[ ,(>])select(?![\w-])/.test(r.sel) && !/::|option/.test(r.sel) && r.sel !== 'input, select, textarea') bad('nền ô chọn phải viết background-color để giữ mũi nhọn', `${k}: ${v}`)
     if (/gradient\(/.test(v) && !GRADIENT.some((x) => x.test(r.sel))) bad('dải chuyển màu', `${k}: ${v}`)
   }
 }
@@ -65,6 +66,8 @@ const PALETTE = new Set(rules.filter((r) => TOKEN_BLOCK.test(r.sel)).flatMap((r)
 const OWN_COLOR = new Set(['lib/brand-icon.tsx', 'lib/plants.ts', 'lib/label-scan.ts'])
 /** "Open cosmetic formulas" ở bản tiếng Anh là câu mô tả (công thức mỹ phẩm mở), không phải tên thương hiệu */
 const NAME = /Open cosmetic(?! formulas)|OpenCosmetics|Open Cosmetic|Opencosmetic|opencosmetic\.com/
+/** Nơi được tự viết ô tìm: chính thành phần dùng chung, và ô tìm toàn trang ở đầu trang */
+const SEARCH_OWN = new Set(['components/SearchField.tsx', 'components/IngredientPick.tsx'])
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2700}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}\u{25B2}-\u{25C4}\u{2605}\u{2606}]/u
 for (const f of files) {
   readFileSync(f, 'utf8').split('\n').forEach((s, i) => {
@@ -79,6 +82,13 @@ for (const f of files) {
     if (/>\s*[×↑↓←→]\s|>[×↑↓←→]<|\s[←→]<\//.test(code)) bad('dấu gõ tay thay biểu tượng')
     if (f.endsWith('.tsx') && /(?<!Nhân )(khóa|xóa|hủy|hòa|thủy|hóa)/i.test(code)) bad('dấu thanh khác cách viết của trang (xoá, khoá, huỷ, hoá)')
     if (/chúng tôi|các nàng|chị em ơi|quý khách/i.test(code)) bad('cách xưng hô khác giọng của trang')
+    if (f.endsWith('.tsx') && !SEARCH_OWN.has(f) && (/type="search"/.test(code) || /placeholder=(["'`]|\{['"`])Tìm /.test(code) && !/<(AutoSubmitSearch|SearchField|IngredientPick|IngredientField)\b/.test(code) && !/^\s*placeholder=/.test(code))) bad('ô tìm viết riêng, dùng SearchField hoặc AutoSubmitSearch')
+    if (f !== 'components/NavIcon.tsx' && /Trang (trước|sau|kế)\b(?! đó)/.test(code) && /<(Link|a|button)\b/.test(code)) bad('nút chuyển trang viết riêng, dùng Pager')
+    if (f !== 'components/NavIcon.tsx' && /btn[^>]*>\s*(<Icon[^>]*>\s*)?(Xem thêm|Tải thêm|Hiện thêm)\b/.test(code)) bad('nút hiện thêm viết riêng, dùng ShowMore')
+    if (f !== 'components/FindBar.tsx' && /type="submit"[^>]*>\s*(<Icon[^>]*>\s*)?(Lọc|Tìm|Tìm kiếm)</.test(code)) bad('nút Lọc hoặc Tìm thừa, danh sách tự đổi')
+    if (/(Xoá|Xóa) (bộ )?lọc|Bỏ (hết|tất cả) (bộ )?lọc|Xoá tất cả lọc/.test(code)) bad('bỏ điều kiện lọc luôn ghi là "Bỏ lọc"')
+    if (/(\?\?|\|\||:)\s*['"`]—['"`]|>—</.test(code)) bad('ô trống dùng <Empty/>')
+    if (/ \/ ?(100 ?g|kg|ml|lít)\b|\/ (100 ?g|kg|ml|lít)\b/.test(code) && !/\bper\b/.test(code)) bad('đơn giá viết liền "/100 g"')
     if (/\b(small-btn|danger-btn)\b|\bbtn\b[^'"`]*\bpill\b|\bpill\b[^'"`]*\bbtn\b/.test(code)) bad('lớp nút cũ')
   })
 }

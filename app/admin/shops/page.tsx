@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import { redirect } from 'next/navigation'
 import Flash from '@/components/Flash'
@@ -40,7 +41,7 @@ export default async function AdminShops() {
             <tbody>{shops.map((s) => (
               <tr key={s.owner_id}>
                 <td><Link href={`/u/${s.owner_id}`}>{s.shop ?? 'Thành viên'}</Link></td>
-                <td>{s.business_until ? <>{vnDate(s.business_until)}{!isFuture(s.business_until) && <div className="row-sub">Hết hạn</div>}</> : '–'}</td>
+                <td>{s.business_until ? <>{vnDate(s.business_until)}{!isFuture(s.business_until) && <div className="row-sub">Hết hạn</div>}</> : <Empty />}</td>
                 <td className="num">{s.affiliates}</td>
                 <td className="num">{s.orders}{s.voided > 0 && <div className="row-sub">{s.voided} đã huỷ</div>}</td>
                 <td className="num">{formatVnd(s.due_vnd)}{s.overdue_vnd > 0 && <div><span className="chip danger small-chip">Quá hạn {formatVnd(s.overdue_vnd)}</span></div>}</td>

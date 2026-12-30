@@ -1,8 +1,7 @@
-import Link from '@/components/Link'
+import { BackLink } from '@/components/NavIcon'
 import { redirect } from 'next/navigation'
 import PrintButton from '@/app/recipes/[slug]/print/PrintButton'
 import PackingSlip, { MadeSlip, type SlipOrder } from '@/components/admin/PackingSlip'
-import Icon from '@/components/Icon'
 import GroupSheet from '@/components/made/GroupSheet'
 import { KIT_ORDER_SELECT, PAY_LABEL, TO_SHIP, type KitOrder } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
@@ -24,7 +23,7 @@ export default async function PackingSlips({ searchParams }: { searchParams: Pro
   if (dot)
     return (
       <>
-        <div className="promo-acts no-print"><Link className="btn secondary" href="/admin/don-hang?loai=dat-lam"><Icon name="arrow_back" /> Về đơn hàng</Link><PrintButton /></div>
+        <div className="promo-acts no-print"><BackLink href="/admin/don-hang?loai=dat-lam" to="đơn hàng" /><PrintButton /></div>
         <GroupSheet db={supabase} id={dot} />
       </>
     )
@@ -34,7 +33,7 @@ export default async function PackingSlips({ searchParams }: { searchParams: Pro
   return (
     <>
       <div className="promo-acts no-print">
-        <Link className="btn secondary" href={`/admin/don-hang${made || orders[0]?.kind === 'made' ? '?loai=dat-lam' : ''}`}><Icon name="arrow_back" /> Về đơn hàng</Link>
+        <BackLink href={`/admin/don-hang${made || orders[0]?.kind === 'made' ? '?loai=dat-lam' : ''}`} to="đơn hàng" />
         {orders.length > 0 && <PrintButton />}
       </div>
       {error ? <p className="error">Chưa đọc được đơn. Tải lại trang để thử lại.</p>

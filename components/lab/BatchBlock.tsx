@@ -1,5 +1,6 @@
 'use client'
 
+import Empty from '@/components/Empty'
 import { Fragment, useState } from 'react'
 import LoginLink from '@/components/auth/LoginLink'
 import { BuyButtons, BuyList, BuyNote } from '@/components/BuyLinks'
@@ -93,7 +94,7 @@ export function CostCard({ result, kit, setKit, offers, onOffer, buyLinks, logge
     <section className="card lab-batch" id="gia-von">
       <h3 className="m-0">Giá vốn và bộ kit</h3>
       {priced > 0 && <dl className="kit-result">
-        <div><dt>Nguyên liệu mẻ {vn(batchG)} g</dt><dd>{cost.totalVnd !== null ? vnd(cost.totalVnd) : priced ? `Trên ${vnd(cost.knownVnd)}` : '–'}</dd></div>
+        <div><dt>Nguyên liệu mẻ {vn(batchG)} g</dt><dd>{cost.totalVnd !== null ? vnd(cost.totalVnd) : priced ? `Trên ${vnd(cost.knownVnd)}` : <Empty />}</dd></div>
         <div><dt>Nguyên liệu mỗi 100 g</dt><dd>{money(cost.vndPerGram === null ? null : cost.vndPerGram * 100)}</dd></div>
         <div><dt>Giá vốn một bộ kit</dt><dd>{money(plan.costPerKitVnd)}</dd></div>
         <div><dt>Giá bán gợi ý</dt><dd>{money(plan.suggestedPriceVnd)}</dd></div>

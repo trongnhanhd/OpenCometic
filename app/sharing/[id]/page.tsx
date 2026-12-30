@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
@@ -58,7 +59,7 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
           <div><dt>Lượng</dt><dd className="mono-num">{fmtAmount(o.amount_g)}</dd></div>
           <div><dt>{o.kind === 'share' ? 'Giá' : 'Hình thức'}</dt><dd className="mono-num">{offerPrice(o)}</dd></div>
           <div><dt>Ở</dt><dd className="small-dd">{prov?.name_vi ?? o.province}{o.area && <small> · {o.area}</small>}</dd></div>
-          <div><dt>Hạn dùng</dt><dd className="small-dd">{o.expires_on ? fmtDay(o.expires_on) : '–'}</dd></div>
+          <div><dt>Hạn dùng</dt><dd className="small-dd">{o.expires_on ? fmtDay(o.expires_on) : <Empty />}</dd></div>
         </dl>
 
         <section className="detail-section">
@@ -66,7 +67,7 @@ export default async function OfferPage({ params }: { params: Promise<{ id: stri
           <dl className="kv">
             <dt>Nguyên liệu</dt><dd><Link href={`/ingredients/${o.ingredient_id}`}>{o.ingredient?.name_vi}</Link> <span className="muted small mono">{o.ingredient?.inci_name}</span></dd>
             <dt>Giao nhận</dt><dd>{HANDOVER[o.handover]}</dd>
-            {o.kind === 'share' && o.price_vnd != null && <><dt>Quy ra</dt><dd>{per100g(o.price_vnd / Number(o.amount_g))} / 100 g · <Link href={`/ingredients/${o.ingredient_id}#noi-mua`}>so với giá cửa hàng</Link></dd></>}
+            {o.kind === 'share' && o.price_vnd != null && <><dt>Quy ra</dt><dd>{per100g(o.price_vnd / Number(o.amount_g))}/100 g · <Link href={`/ingredients/${o.ingredient_id}#noi-mua`}>so với giá cửa hàng</Link></dd></>}
           </dl>
           {o.note && <p className="prewrap">{o.note}</p>}
         </section>

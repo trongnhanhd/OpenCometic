@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import ReminderForm from '@/components/pif/ReminderForm'
 import { shortDay, vnToday } from '@/lib/reminders'
@@ -31,11 +32,11 @@ const vnDate = (s: string) => new Date(`${s.slice(0, 10)}T00:00:00Z`).toLocaleDa
 
 function testSummary(t: TestRow) {
   const r = t.results
-  if (t.kind === 'heavy_metal') return HEAVY_METALS.map((m) => `${m.key.toUpperCase()} ${typeof r[m.key] === 'number' ? vn(r[m.key] as number) : '—'}`).join(' · ') + ' mg/kg'
-  if (t.kind === 'micro') return [`${typeof r.tamc === 'number' ? vn(r.tamc) : '—'} cfu/g`, ...PATHOGENS.map((p) => `${p.key.toUpperCase()} ${r[p.key] === false ? 'không có' : r[p.key] === true ? 'CÓ' : '—'}`)].join(' · ')
-  if (t.kind === 'ph') return typeof r.ph === 'number' ? `pH ${vn(r.ph)}` : '—'
-  if (t.kind === 'challenge') return r.criteria_a === true ? 'Đạt tiêu chí A' : r.criteria_a === false ? 'Chưa đạt tiêu chí A' : '—'
-  return t.report_path ? 'Có báo cáo' : '—'
+  if (t.kind === 'heavy_metal') return HEAVY_METALS.map((m) => `${m.key.toUpperCase()} ${typeof r[m.key] === 'number' ? vn(r[m.key] as number) : '–'}`).join(' · ') + ' mg/kg'
+  if (t.kind === 'micro') return [`${typeof r.tamc === 'number' ? vn(r.tamc) : '–'} cfu/g`, ...PATHOGENS.map((p) => `${p.key.toUpperCase()} ${r[p.key] === false ? 'không có' : r[p.key] === true ? 'CÓ' : '–'}`)].join(' · ')
+  if (t.kind === 'ph') return typeof r.ph === 'number' ? `pH ${vn(r.ph)}` : '–'
+  if (t.kind === 'challenge') return r.criteria_a === true ? 'Đạt tiêu chí A' : r.criteria_a === false ? 'Chưa đạt tiêu chí A' : '–'
+  return t.report_path ? 'Có báo cáo' : '–'
 }
 
 export default async function PifPage({ params }: { params: Promise<{ id: string }> }) {
@@ -275,7 +276,7 @@ export default async function PifPage({ params }: { params: Promise<{ id: string
               {(tests as TestRow[]).map((t) => (
                 <tr key={t.id}>
                   <td>{TEST_KIND_VI[t.kind]}</td>
-                  <td>{t.lab_name ?? '—'}{t.tested_on ? `, ${vnDate(t.tested_on)}` : ''}</td>
+                  <td>{t.lab_name ?? <Empty />}{t.tested_on ? `, ${vnDate(t.tested_on)}` : ''}</td>
                   <td>{testSummary(t)}{t.report_path && signed.get(t.report_path) && <> · <a href={signed.get(t.report_path)} target="_blank" rel="noreferrer">Phiếu</a></>}</td>
                   <td>{canEdit && <form action={deleteTest}><input type="hidden" name="id" value={d.id} /><input type="hidden" name="test_id" value={t.id} /><button className="btn secondary small" type="submit" aria-label="Xoá phiếu">Xoá</button></form>}</td>
                 </tr>

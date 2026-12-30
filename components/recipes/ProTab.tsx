@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import { getViewer } from '@/lib/supabase/server'
 import Icon, { type IconName } from '@/components/Icon'
@@ -94,7 +95,7 @@ export default async function ProTab({ params }: { params: RawParams }) {
                   <td>{label(REQUEST_TYPE, q.request_type)}</td>
                   <td><span className={`chip ${REQ_CHIP[q.status] ?? ''}`}>{label(REQUEST_STATUS, q.status)}</span></td>
                   <td className="num mono-num">{formatVnd(q.price_vnd)}</td>
-                  <td>{['shipped', 'delivered'].includes(q.status) && q.recipe ? <Link href={`/recipes/${q.recipe.slug}`}>{q.recipe.title_vi}</Link> : <span className="muted">–</span>}</td>
+                  <td>{['shipped', 'delivered'].includes(q.status) && q.recipe ? <Link href={`/recipes/${q.recipe.slug}`}>{q.recipe.title_vi}</Link> : <Empty />}</td>
                   <td className="muted">{new Date(q.created_at).toLocaleDateString('vi-VN')}</td>
                 </tr>
               ))}

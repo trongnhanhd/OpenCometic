@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import { redirect } from 'next/navigation'
@@ -58,7 +59,7 @@ export default async function ShopReportPage({ searchParams }: { searchParams: P
               <tbody>{channels.map((c) => (
                 <tr key={c.key}>
                   <td><strong>{c.name}</strong><div className="row-sub">{c.group}</div></td>
-                  <td className="num" data-label="Lượt mở">{c.tracked ? num(c.visits) : '–'}</td>
+                  <td className="num" data-label="Lượt mở">{c.tracked ? num(c.visits) : <Empty />}</td>
                   <td className="num" data-label="Đơn">{num(c.orders)}{c.returned > 0 && <div className="row-sub">{c.returned} hoàn hàng</div>}</td>
                   <td className="num" data-label="Doanh thu">{formatVnd(c.revenue_vnd)}</td>
                   <td className="num" data-label="Hoa hồng">{formatVnd(c.commission_vnd)}</td>

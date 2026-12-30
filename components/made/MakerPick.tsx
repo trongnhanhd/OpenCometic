@@ -1,5 +1,6 @@
 'use client'
 
+import { ShowMore } from '@/components/NavIcon'
 import Link from '@/components/Link'
 import { useState } from 'react'
 import Icon from '@/components/Icon'
@@ -41,7 +42,7 @@ export default function MakerPick({ quote: q, grams, maker, onPick, admin }: { q
           <span className="maker-price">{formatVnd(madePrice(q, grams, m.price_pct))}</span>
         </label>
       ))}
-      {list.length < q.makers.length && <button type="button" className="small link-btn" onClick={() => setAll(true)}>Xem thêm {q.makers.length - list.length} nơi làm</button>}
+      {list.length < q.makers.length && <ShowMore small noun="nơi làm" left={q.makers.length - list.length} onClick={() => setAll(true)} />}
       {maker ? (
         <p className="small m-0">
           {maker.intro && <>{maker.intro}. </>}Nơi sản xuất: {maker.producer}.{maker.user_id && <> <Link href={`/u/${maker.user_id}`} target="_blank">Xem hồ sơ</Link></>}

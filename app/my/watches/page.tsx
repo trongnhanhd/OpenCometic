@@ -70,7 +70,7 @@ export default async function WatchesPage() {
           ) : (
             <div className="table-wrap data-table">
               <table>
-                <thead><tr><th>Nguyên liệu</th><th className="num">Rẻ nhất / 100 g</th><th className="num">Gần bạn</th><th>Báo khi</th><th><span className="sr-only">Bỏ</span></th></tr></thead>
+                <thead><tr><th>Nguyên liệu</th><th className="num">Rẻ nhất/100 g</th><th className="num">Gần bạn</th><th>Báo khi</th><th><span className="sr-only">Bỏ</span></th></tr></thead>
                 <tbody>
                   {watches.map((w) => {
                     const b = best.get(w.ingredient_id)

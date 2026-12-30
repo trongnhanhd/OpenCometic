@@ -1,3 +1,4 @@
+import { ShowMore } from '@/components/NavIcon'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
@@ -128,7 +129,7 @@ export default async function SkinMatchPage({ searchParams }: { searchParams: Pr
               {!items ? <p className="notice small">Chưa tải được xếp hạng. Hãy tải lại trang sau ít phút.</p>
                 : items.length === 0 ? <p className="small muted">{worst ? 'Không có nguyên liệu nào cần tránh trong nhóm này.' : 'Không có nguyên liệu nào phù hợp trong nhóm này.'}</p>
                   : <RankCards items={items} />}
-              {!overview && ranked[n]?.more && limit < 300 && <Link className="more-btn" href={view({ sl: limit + PAGE })} scroll={false}><Icon name="add_circle" /> Xem thêm</Link>}
+              {!overview && ranked[n]?.more && limit < 300 && <ShowMore noun="nguyên liệu" href={view({ sl: limit + PAGE })} />}
             </section>
           )
         })}

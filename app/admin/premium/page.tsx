@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import { redirect } from 'next/navigation'
 import { getViewer } from '@/lib/supabase/server'
@@ -88,11 +89,11 @@ export default async function AdminPremium() {
           <tbody>
             {txList.map((t) => (
               <tr key={t.id}>
-                <td>{t.transaction_at ? new Date(t.transaction_at).toLocaleString('vi-VN') : '–'}</td>
-                <td>{t.gateway ?? '–'}</td>
+                <td>{t.transaction_at ? new Date(t.transaction_at).toLocaleString('vi-VN') : <Empty />}</td>
+                <td>{t.gateway ?? <Empty />}</td>
                 <td className="num">{formatVnd(t.amount_vnd)}</td>
                 <td>{t.content}</td>
-                <td>{t.custom_request_id ? <a href={`/exclusive/${t.custom_request_id}`}>{t.payment_code}</a> : t.kit_order_id ? <a href={`/cua-toi/don-hang/${t.kit_order_id}`}>{t.payment_code}</a> : t.payment_code ?? '–'}</td>
+                <td>{t.custom_request_id ? <a href={`/exclusive/${t.custom_request_id}`}>{t.payment_code}</a> : t.kit_order_id ? <a href={`/cua-toi/don-hang/${t.kit_order_id}`}>{t.payment_code}</a> : t.payment_code ?? <Empty />}</td>
                 <td><span className={`chip${t.result === 'applied' ? ' mint' : t.result === 'review' ? ' danger' : ''}`}>{TX_RESULT[t.result] ?? t.result}</span>{t.note && <div className="muted">{t.note}</div>}</td>
               </tr>
             ))}
@@ -128,7 +129,7 @@ export default async function AdminPremium() {
                   <td><strong>{l.label}</strong><div className="row-sub">{l.unit}</div></td>
                   {PLANS.map((p) => {
                     const x = stats.find((r) => r.kind === 'limit' && r.key === l.key && r.plan === p)
-                    return <td key={p} data-label={PLAN_NAME[p]}>{x ? <>{x.people > 0 ? <strong>{x.people} người</strong> : <span className="muted">Chưa ai</span>}<div className="row-sub">chạm mức {x.cap}</div></> : <span className="muted">–</span>}</td>
+                    return <td key={p} data-label={PLAN_NAME[p]}>{x ? <>{x.people > 0 ? <strong>{x.people} người</strong> : <span className="muted">Chưa ai</span>}<div className="row-sub">chạm mức {x.cap}</div></> : <Empty />}</td>
                   })}
                 </tr>
               ))}

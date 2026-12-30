@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
@@ -99,7 +100,7 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
             <dt>Nguyên liệu</dt><dd><Link href={`/ingredients/${g.ingredient_id}`}>{g.ingredient?.name_vi}</Link> <span className="muted small mono">{g.ingredient?.inci_name}</span></dd>
             <dt>Cửa hàng</dt><dd>{g.supplier ? <Link href={`/suppliers/${g.supplier.id}`}>{g.supplier.name}</Link> : 'Người tổ chức sẽ ghi trong ghi chú'}</dd>
             <dt>Mỗi phần</dt><dd>Tối thiểu {fmtAmount(g.min_join_g)}, ví dụ {[1, 2].map((n) => `${fmtAmount(g.min_join_g * n)} ≈ ${formatVnd(gbShareVnd(g, g.min_join_g * n))}`).join(', ')}</dd>
-            {retailPerG && <><dt>Mua lẻ</dt><dd>{per100g(retailPerG)} / 100 g (trung vị báo giá gói nhỏ hơn ở các cửa hàng) · <Link href={`/ingredients/${g.ingredient_id}#noi-mua`}>xem giá</Link></dd></>}
+            {retailPerG && <><dt>Mua lẻ</dt><dd>{per100g(retailPerG)}/100 g (trung vị báo giá gói nhỏ hơn ở các cửa hàng) · <Link href={`/ingredients/${g.ingredient_id}#noi-mua`}>xem giá</Link></dd></>}
             <dt>Tổng tiền</dt><dd>{formatVnd(gbTotalVnd(g))} chia theo gam, làm tròn lên nghìn đồng</dd>
           </dl>
           {g.note && <p className="prewrap">{g.note}</p>}
@@ -160,7 +161,7 @@ export default async function GroupBuyPage({ params }: { params: Promise<{ id: s
                       <td><UserLink id={j.user_id} name={j.member?.display_name} /><TrustBadge t={trust.get(j.user_id)} /><div className="row-sub">{fmtTime(j.created_at)}</div></td>
                       <td className="num mono-num">{fmtAmount(j.amount_g)}</td>
                       <td className="num mono-num">{formatVnd(gbShareVnd(g, Number(j.amount_g)))}</td>
-                      <td className="small">{j.contact ?? <span className="muted">–</span>}</td>
+                      <td className="small">{j.contact ?? <Empty />}</td>
                       <td>
                         <form action={markPaid}>
                           <input type="hidden" name="id" value={g.id} />

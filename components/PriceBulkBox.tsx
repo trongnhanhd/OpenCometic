@@ -1,5 +1,6 @@
 'use client'
 
+import Empty from '@/components/Empty'
 import { useMemo, useState } from 'react'
 import { loadFullList } from '@/components/IngredientPick'
 import { makeMatcher, toMatchable, type Matchable } from '@/lib/ingredient-names'
@@ -68,8 +69,8 @@ export default function PriceBulkBox({ custom }: { custom: Matchable[] }) {
                         : !library ? <span className="chip">{l.name} · {failed ? 'sẽ khớp khi lưu' : 'đang khớp…'}</span>
                         : <span className="chip names-new" title="Chưa có trong thư viện: lưu là nguyên liệu tự nhập">{l.name} · tự nhập</span>}
                     </td>
-                    <td className="num">{l.price_vnd != null ? vnd(l.price_vnd) : '—'}</td>
-                    <td className="num">{l.pack_g != null ? `${l.pack_g.toLocaleString('vi-VN')} g` : '—'}</td>
+                    <td className="num">{l.price_vnd != null ? vnd(l.price_vnd) : <Empty />}</td>
+                    <td className="num">{l.pack_g != null ? `${l.pack_g.toLocaleString('vi-VN')} g` : '–'}</td>
                     <td className="small">{l.supplier}</td>
                   </tr>
                 )

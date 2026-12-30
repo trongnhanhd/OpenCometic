@@ -1,3 +1,4 @@
+import Empty from '@/components/Empty'
 import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { redirect } from 'next/navigation'
@@ -122,11 +123,11 @@ export default async function PricesPage({ searchParams }: { searchParams: Promi
                 <td className="num">
                   {(() => {
                     const k = compare(r)
-                    if (!k) return <span className="muted">—</span>
+                    if (!k) return <Empty />
                     return (
                       <>
                         <Link className="mono" href={`/ingredients/${r.ingredient_id}#noi-mua`}>{per100g(k.c.vndPerG)}</Link>
-                        <span className="small muted"> / 100 g</span>
+                        <span className="small muted">/100 g</span>
                         <div className={`row-sub${k.diff >= 15 ? ' price-up' : k.diff <= -5 ? ' price-down' : ''}`}>
                           {k.diff > 0 ? `bạn mua đắt hơn ${k.diff}%` : k.diff < 0 ? `bạn mua rẻ hơn ${-k.diff}%` : 'ngang giá'}
                         </div>

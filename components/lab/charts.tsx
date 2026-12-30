@@ -1,5 +1,6 @@
 'use client'
 
+import Empty from '@/components/Empty'
 import { useState, type ReactNode } from 'react'
 import { SKIN_TYPE, label } from '@/lib/labels'
 import { verdictClass } from '@/lib/skin'
@@ -113,7 +114,7 @@ export function ContributionChart({ scores, initial }: { scores: SkinResult[]; i
       table={
         <table className="compare-table small">
           <thead><tr><th>Đặc tính</th><th>Từ nguyên liệu</th><th className="num">Điểm</th></tr></thead>
-          <tbody>{rows.map((r) => <tr key={r.code}><td>{r.label}</td><td>{r.names || '–'}</td><td className="num">{signed(r.pts)}</td></tr>)}</tbody>
+          <tbody>{rows.map((r) => <tr key={r.code}><td>{r.label}</td><td>{r.names || <Empty />}</td><td className="num">{signed(r.pts)}</td></tr>)}</tbody>
         </table>
       }
     >
