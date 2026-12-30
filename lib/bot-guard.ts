@@ -65,6 +65,11 @@ export function guard(pathname: string, method: string, headers: Headers, now = 
   if (!ua.trim() || BLOCKED_UA.test(ua)) {
     return { ok: false, status: 403, message: 'Truy cập tự động bị chặn.' }
   }
+  // Trình duyệt luôn kèm Origin khi gửi biểu mẫu hay gọi server action. Máy quét lỗ hổng thường không kèm: chặn ở đây để khỏi tốn công dựng trang.
+  // /api có cách kiểm tra riêng ở từng nơi nhận
+  if (method === 'POST' && !headers.has('origin') && !pathname.startsWith('/api/')) {
+    return { ok: false, status: 403, message: 'Yêu cầu không gửi từ trang này.' }
+  }
   // Chỉ đếm yêu cầu đọc; gửi form (POST) đã có giới hạn riêng ở từng thao tác
   if (method !== 'GET' && method !== 'HEAD') return { ok: true }
   // Next.js tự tải trước các liên kết đang hiện trên màn hình. Trong proxy, Next đã gỡ các header rsc và next-router-prefetch
