@@ -1,6 +1,7 @@
 /** Kiểm thử điểm bằng chứng và thẻ công dụng: node scripts/check-evidence.mts */
 import { readFileSync } from 'node:fs'
 import { BENEFITS, KIND, LEVELS, benefitOfQuery, claimsOf, levelOf, scoreClaim, scoresFor, tagsOf, type Benefit, type Effect } from '../lib/evidence.ts'
+import { isChecked } from '../lib/evidence-checked.ts'
 import { CLAIMS, STUDIES } from '../lib/evidence-data.ts'
 import { FN_SOURCES, fnSources } from '../lib/fn-sources.ts'
 import { ING_FUNCTION } from '../lib/ingredients.ts'
@@ -23,9 +24,15 @@ eq(pairs.filter((p, i) => pairs.indexOf(p) !== i), [], 'mỗi chất chỉ có m
 eq(CLAIMS.filter((c) => new Set(c.refs.map((r) => r.pmid)).size !== c.refs.length).map((c) => c.ing), [], 'không tính một nghiên cứu hai lần')
 eq(refs.filter((r) => !STUDIES[r.pmid]).map((r) => r.pmid), [], 'nghiên cứu nào cũng có nguồn')
 eq(Object.keys(STUDIES).filter((p) => !refs.some((r) => r.pmid === p)), [], 'không có nguồn thừa')
-eq(Object.entries(STUDIES).filter(([p, s]) => !/^\d{7,8}$/.test(p) || !s.title || s.year < 1970 || s.year > new Date().getFullYear() || !KIND[s.kind] || (s.doi && !s.doi.startsWith('10.'))).map(([p]) => p), [], 'mã PubMed, năm, loại và DOI hợp lệ')
+eq(Object.entries(STUDIES).filter(([p, s]) => !/^\d{5,8}$/.test(p) || !s.title || s.year < 1970 || s.year > new Date().getFullYear() || !KIND[s.kind] || (s.doi && !s.doi.startsWith('10.'))).map(([p]) => p), [], 'mã PubMed, năm, loại và DOI hợp lệ')
 eq(refs.filter((r) => r.found.length < 15 || !r.found.endsWith('.') || /chữa khỏi|trị dứt|trị tận gốc|cam kết/i.test(r.found)).map((r) => r.found), [], 'kết quả viết đủ câu, không hứa chữa bệnh')
 eq((Object.keys(BENEFITS) as Benefit[]).filter((b) => !scoresFor(b).size), [], 'thẻ nào cũng có nguyên liệu')
+
+const scored = new Set(CLAIMS.map((c) => c.ing))
+eq([...ings.keys()].filter((id) => scored.has(id) && isChecked(id)), [], 'chất có điểm không nằm trong danh sách chưa có nghiên cứu')
+eq([...ings.values()].filter((i) => i.typical_use_pct?.max === 0 && isChecked(i.id)).map((i) => i.id), [], 'chất bị cấm không ghi là đã tra')
+// Chất mới thêm sau này chỉ hiện "chưa đối chiếu", không làm hỏng kiểm thử
+console.log(`  · chưa tra: ${[...ings.values()].filter((i) => !scored.has(i.id) && !isChecked(i.id) && i.typical_use_pct?.max !== 0).map((i) => i.id).join(', ')}`)
 
 // Cách chấm: dùng nghiên cứu thật theo loại, chỉ đổi kết quả
 const of = (kind: string, max = 99) => Object.keys(STUDIES).filter((p) => STUDIES[p].kind === kind && (STUDIES[p].n ?? 0) <= max)

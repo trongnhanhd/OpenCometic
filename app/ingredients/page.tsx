@@ -236,7 +236,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
           {meant?.loose && <p className="small muted lib-note">Thư viện chưa có nhóm riêng cho “{q}”. Đang hiện cả nhóm {fnLabel(meant.fn)}, nên đọc công dụng từng chất trước khi chọn.</p>}
           {byStudy && evidence && (
             <p className="small muted lib-note">
-              {picks?.pool ? `${picks.top.length} chất đầu lấy ngẫu nhiên trong ${nf(picks.pool)} chất trên ${HIGH_SCORE} điểm. ` : ''}{sort === DEFAULT_SORT ? 'Xếp theo điểm bằng chứng, thang 100,' : 'Điểm bằng chứng, thang 100,'} cho công dụng “{BENEFITS[byStudy].name}”. Điểm nói nghiên cứu chắc đến đâu, không phải tác dụng mạnh đến đâu. Bấm vào tên chất để đọc nguồn. {meant || fn ? 'Chất không ghi điểm là chưa được đối chiếu nghiên cứu.' : ''}
+              {picks?.pool ? `${picks.top.length} chất đầu lấy ngẫu nhiên trong ${nf(picks.pool)} chất trên ${HIGH_SCORE} điểm. ` : ''}{sort === DEFAULT_SORT ? 'Xếp theo điểm bằng chứng, thang 100,' : 'Điểm bằng chứng, thang 100,'} cho công dụng “{BENEFITS[byStudy].name}”. Điểm nói nghiên cứu chắc đến đâu, không phải tác dụng mạnh đến đâu. Bấm vào tên chất để đọc nguồn. {meant || fn ? 'Chất không ghi điểm là chưa tìm thấy nghiên cứu phù hợp cho công dụng này.' : ''}
             </p>
           )}
           {!byStudy && picks && picks.top.length > 0 && page === 1 && (
