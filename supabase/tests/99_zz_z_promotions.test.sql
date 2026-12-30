@@ -100,6 +100,12 @@ select tests.throws($$select referee_id from public.referral_commissions$$, 'per
 select tests.ok((select holding_vnd = 88200 and available_vnd = 0 and people = 1 from public.my_referral()), 'hoa hồng đang chờ đủ ngày');
 select tests.throws($$select public.request_payout('VietinBank', '0123456789', 'Nguyen Lan')$$, 'Cần có ít nhất', 'chưa rút được khi còn chờ');
 select pg_temp.act('c2');
+-- Hết hạn gói rồi mua lại (còn hạn thì đã bị chặn từ trước khi xét mã)
+reset role;
+select pg_temp.act('');
+update public.profiles set premium_until = now() - interval '1 minute' where id = '00000000-0000-0000-0000-0000000feec2';
+set local role authenticated;
+select pg_temp.act('c2');
 select tests.throws($$select public.create_premium_order('month_1', 'DUOCSILAN')$$, 'đầu tiên', 'đã mua rồi thì không dùng mã giới thiệu');
 select tests.eq((select count(*) from public.referral_commissions)::int, 0, 'người khác không thấy hoa hồng');
 

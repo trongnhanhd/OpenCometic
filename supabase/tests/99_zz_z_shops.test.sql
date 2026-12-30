@@ -26,6 +26,8 @@ select public.update_premium_order(:'o1', 'confirm_paid');
 select pg_temp.act('b1');
 select tests.ok(public.is_business() and public.is_premium(), 'Business gồm cả Pro');
 select tests.ok(public.my_business_until() between now() + interval '27 days' and now() + interval '32 days', 'hạn một tháng');
+select tests.throws($$select public.create_premium_order('business_12')$$, 'đang dùng gói Business', 'còn hạn Business thì không mua thêm Business');
+select tests.throws($$select public.create_premium_order('month_1')$$, 'đang dùng gói Business', 'còn hạn Business thì không mua Pro');
 reset role;
 select tests.throws($$update public.profiles set business_until = now() + interval '9 years' where id = '00000000-0000-0000-0000-0000000fccb1'$$, 'chỉ thay đổi qua thanh toán', 'không tự đặt hạn Business');
 -- b2 chỉ có Pro

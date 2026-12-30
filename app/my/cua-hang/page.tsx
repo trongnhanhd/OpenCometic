@@ -85,7 +85,7 @@ export default async function MyShopPage() {
     )
   }
 
-  const renew = onSale ? <Link href="/nang-cap#business">Gia hạn</Link> : 'Gói này đang tạm ngừng bán, chưa gia hạn được.'
+  const renew = onSale ? <Link href="/nang-cap#business">Mua tiếp</Link> : 'Gói này đang tạm ngừng bán.'
 
   return (
     <>
@@ -95,7 +95,7 @@ export default async function MyShopPage() {
       </header>
       <Flash />
       {!on && <p className="notice">Gói Business đã hết hạn nên khuyến mãi và liên kết tiếp thị đang ngừng. Hoa hồng tới hạn vẫn cần trả. {renew}</p>}
-      {on && until && !isStaff && <p className="small muted">Gói Business còn hạn đến {vnDate(until)}. {renew}</p>}
+      {on && until && !isStaff && <p className="small muted">Gói Business còn hạn đến {vnDate(until)}. Hết hạn thì mua tiếp được.</p>}
 
       <dl className="hero-stats mb-l">
         <div><dt>Bộ kit đang bán</dt><dd>{kits.filter((k) => k.status === 'open').length}</dd></div>

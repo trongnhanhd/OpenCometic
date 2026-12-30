@@ -60,6 +60,7 @@ select tests.eq((select (public.create_premium_order('month_1')).id::text), :'o'
 select tests.eq((select price_vnd from public.premium_orders where id = :'o'), 49000, 'giá lấy từ bảng gói');
 select tests.throws(format($$select public.update_premium_order(%L, 'confirm_paid')$$, :'o'), 'Chỉ ban quản trị', 'thành viên không tự xác nhận thanh toán');
 select tests.throws($$select public.create_premium_order('khong_co')$$, 'không tồn tại', 'gói không tồn tại');
+select (public.create_premium_order('month_12')).id as o2 \gset
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated"}', false);
 select tests.eq((select count(*) from public.premium_orders where id = :'o')::int, 0, 'thành viên khác không thấy đơn');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', false);
@@ -75,12 +76,30 @@ select tests.throws($$select premium_until from public.profiles$$, 'permission d
 select tests.throws($$select * from public.premium_members()$$, 'Chỉ ban quản trị', 'thành viên không xem danh sách premium');
 select tests.eq((select count(*) from public.recipe_items where recipe_id = :'p')::int, 2, 'thành viên premium thấy tỷ lệ');
 select tests.eq((select count(*) from public.recipe_steps where recipe_id = :'p')::int, 5, 'thành viên premium thấy quy trình');
--- Gia hạn tiếp: cộng dồn từ hạn hiện tại
-select (public.create_premium_order('month_12')).id as o2 \gset
+-- Còn hạn Pro: không mua thêm Pro, vẫn lên được Business (20270222000000_one_plan_at_a_time.sql)
+select tests.throws($$select public.create_premium_order('month_1')$$, 'đang dùng gói Pro', 'còn hạn Pro thì không mua thêm Pro');
+reset role;
+update public.premium_plans set active = true where id = 'business_1';
+set role authenticated;
+select (public.create_premium_order('business_1')).id as ob \gset
+select tests.eq((select status from public.premium_orders where id = :'ob'), 'pending', 'còn hạn Pro vẫn lên được Business');
+select public.update_premium_order(:'ob', 'cancel');
+-- Đơn tạo từ trước mà tiền đã về: vẫn cộng dồn từ hạn hiện tại
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', false);
 select public.update_premium_order(:'o2', 'confirm_paid');
 select tests.ok((select premium_until > now() + interval '12 months' + interval '27 days'
-                   from public.premium_members() where id = '00000000-0000-0000-0000-0000000000c1'), 'gia hạn cộng dồn thời hạn còn lại');
+                   from public.premium_members() where id = '00000000-0000-0000-0000-0000000000c1'), 'đơn tạo từ trước cộng dồn thời hạn còn lại');
+
+-- Hết hạn thì mua lại được
+reset role;
+select set_config('request.jwt.claims', '', false);
+begin;
+update public.profiles set premium_until = now() - interval '1 minute' where id = '00000000-0000-0000-0000-0000000000c1';
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c1","role":"authenticated"}', true);
+select tests.eq((select (public.create_premium_order('month_1')).status), 'pending', 'hết hạn thì mua lại được Pro');
+rollback;
+set role authenticated;
 
 -- Công thức mở vẫn như cũ: thành viên c2 (không premium) xem đủ, sao chép được
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000c2","role":"authenticated"}', false);

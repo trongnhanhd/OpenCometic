@@ -9,7 +9,7 @@ import PayButton from '@/components/pay/PayButton'
 import PlanCards, { type PlanTier } from '@/components/pro/PlanCards'
 import PlanTable from '@/components/PlanTable'
 import PromoBanner from '@/components/PromoBanner'
-import { PLAN_CAPS, PLAN_NAME, type LabelQuota, type Quote } from '@/lib/plans'
+import { PLAN_CAPS, PLAN_NAME, onSale, type LabelQuota, type Quote } from '@/lib/plans'
 import { bestQuotes, cleanCode, vnDate } from '@/lib/promotions'
 import { cancelPremiumOrder } from './actions'
 
@@ -26,6 +26,7 @@ const ORDER_STATUS: Record<string, string> = { pending: 'Chờ thanh toán', pai
 
 const FAQ: [string, string][] = [
   ['Gói có tự gia hạn, tự trừ tiền không?', 'Không. Bạn chuyển khoản từng lần. Hết hạn mà không gia hạn thì tài khoản về gói Miễn phí.'],
+  ['Đang còn hạn thì mua thêm được không?', 'Gói đang dùng chỉ mua tiếp được sau khi hết hạn. Đang dùng Pro thì vẫn lên Business được bất cứ lúc nào.'],
   ['Hết hạn thì dữ liệu có mất không?', 'Không. Công thức, hồ sơ da và nhật ký mẻ vẫn còn. Bộ kit đang bán tạm ẩn, hồ sơ PIF chỉ xem được cho tới khi bạn gia hạn.'],
   ['Đang dùng Pro mà lên Business thì sao?', 'Business gồm mọi quyền của Pro. Hạn Pro còn lại không mất, thời gian mới được cộng thêm vào.'],
 ]
@@ -60,17 +61,21 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
 
   const businessUntil = businessRow as string | null
   const business = isFuture(businessUntil)
-  const pro = isPremium && !isStaff
+  // Tính theo gói đã mua, nên ban quản trị có mua gói cũng thấy gói của mình
+  const pro = isFuture(premiumUntil)
   const tierOf = (key: 'pro' | 'business'): PlanTier => ({
     key,
-    included: key === 'pro' && business && !isStaff,
-    until: isStaff ? null : key === 'business' ? (business ? vnDate(businessUntil!) : null) : pro && !business && premiumUntil ? vnDate(premiumUntil) : null,
+    included: key === 'pro' && business,
+    until: key === 'business' ? (business ? vnDate(businessUntil!) : null) : pro && !business ? vnDate(premiumUntil!) : null,
     options: planList.filter((p) => (p.tier === 'business') === (key === 'business')).map((p) => {
       const q = quotes.get(p.id)
       return { id: p.id, months: p.months, list: p.price_vnd, price: q?.price_vnd ?? p.price_vnd, promo: q?.discount_vnd ? q.label : null, error: applied ? (q?.error ?? null) : null, code: q?.code || null }
     }),
   })
-  const tiers = [tierOf('pro'), tierOf('business')].filter((t) => t.options.length > 0)
+  const tiers = [tierOf('pro'), tierOf('business')].filter((t) => t.options.length > 0 || !!t.until)
+  const selling = tiers.some(onSale)
+  // Đơn còn chờ của gói đang có thì không mời trả tiền nữa
+  const owned = (o: Order) => business || (pro && planOf.get(o.plan_id)?.tier !== 'business' && !o.plan_id.startsWith('business'))
   // Đã có bộ kit hoặc đã là Pro thì bước tiếp theo hợp lý là Business
   const suggest = business || isStaff ? null : (pro || (kits ?? 0) > 0) && tiers.some((t) => t.key === 'business') ? 'business' : 'pro'
   const quota = labelRow as LabelQuota | null
@@ -99,11 +104,11 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
             return (
               <div key={o.id} className="card order-card mb-m">
                 <div className="order-top"><div><strong>{showCode(o.payment_code)}</strong><div className="small muted">{nameOf(o)}</div></div><span className="chip">Chờ thanh toán</span></div>
-                <div className="order-main"><p className="small m-0">{o.discount_vnd ? `${o.discount_label}, đã giảm ${formatVnd(o.discount_vnd)}.` : autoConfirm() ? 'Gói tự kích hoạt khi tiền về.' : 'Ban quản trị kích hoạt khi nhận được tiền.'}</p><div className="order-total"><strong>{formatVnd(o.price_vnd)}</strong></div></div>
+                <div className="order-main"><p className="small m-0">{owned(o) ? 'Gói của bạn đang còn hạn nên không cần trả đơn này.' : o.discount_vnd ? `${o.discount_label}, đã giảm ${formatVnd(o.discount_vnd)}.` : autoConfirm() ? 'Gói tự kích hoạt khi tiền về.' : 'Ban quản trị kích hoạt khi nhận được tiền.'}</p><div className="order-total"><strong>{formatVnd(o.price_vnd)}</strong></div></div>
                 <div className="row-actions">
-                  <PayButton small code={o.payment_code} amount={o.price_vnd} openNow={o.id === don} title={nameOf(o)}
+                  {!owned(o) && <PayButton small code={o.payment_code} amount={o.price_vnd} openNow={o.id === don} title={nameOf(o)}
                     success={shop ? { title: 'Chúc mừng, gói Business đã kích hoạt!', text: 'Bạn chạy được khuyến mãi và tiếp thị liên kết cho cửa hàng.', href: '/my/cua-hang', action: 'Mở trang cửa hàng ngay' }
-                      : { title: 'Chúc mừng, gói Pro đã kích hoạt!', text: 'Mọi công cụ Pro đã mở cho tài khoản của bạn.', href: '/lab', action: 'Mở tính năng Pro ngay' }} />
+                      : { title: 'Chúc mừng, gói Pro đã kích hoạt!', text: 'Mọi công cụ Pro đã mở cho tài khoản của bạn.', href: '/lab', action: 'Mở tính năng Pro ngay' }} />}
                   <ConfirmForm action={cancelPremiumOrder} ask={{ title: `Huỷ đơn ${showCode(o.payment_code)}?`, text: 'Nếu bạn đã chuyển khoản, đừng huỷ. Hãy gửi ảnh biên lai trong hộp thanh toán.', yes: 'Huỷ đơn', danger: true }}>
                     <input type="hidden" name="id" value={o.id} />
                     <button className="btn secondary danger small" type="submit">Huỷ đơn</button>
@@ -122,11 +127,11 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
         {tiers.length > 0
           ? <PlanCards key={`${code}-${ky ?? ''}`} tiers={tiers} startCycle={Number(ky) || null} loggedIn={!!user} code={code} suggest={suggest} free={!!user && !isPremium && !isStaff} />
           : <p className="notice">Các gói trả phí đang tạm ngừng bán.</p>}
-        <p className="small muted plan-note">
+        {selling && <p className="small muted plan-note">
           Chuyển khoản bằng mã VietQR, {autoConfirm() ? 'gói tự kích hoạt khi tiền về' : 'ban quản trị kích hoạt khi nhận được tiền'}.
           {' '}Công thức Pro để tự làm cho bản thân, <Link href="/terms#cong-thuc-premium-va-doc-quyen">không chia sẻ lại</Link>.
-        </p>
-        <details className="plan-code" open={!!raw}>
+        </p>}
+        {selling && <details className="plan-code" open={!!raw}>
           <summary className="small">Có mã giảm giá hoặc mã giới thiệu?</summary>
           <form className="promo-form" method="get" action="/nang-cap#goi">
             <label className="field"><span className="sr-only">Mã giảm giá hoặc mã giới thiệu</span>
@@ -138,7 +143,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
           {raw && !code && <p className="error" role="alert">Mã gồm 4 đến 20 chữ không dấu hoặc số.</p>}
           {code && !user && <p className="notice small">Mã {code} được kiểm tra sau khi bạn đăng nhập.</p>}
           {code && user && !applied && quoteList.length > 0 && <p className="error" role="alert">{quoteList[0].error}.</p>}
-        </details>
+        </details>}
       </section>
 
       <details id="so-sanh" className="plan-section plan-compare">

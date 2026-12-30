@@ -138,7 +138,7 @@ Không đánh chỉ mục mảng trên `recipes`: RLS ở đó phụ thuộc ng�
 
 `mv_top_ingredients` (materialized view) giữ Top 10 nguyên liệu. Trigger chạy lúc kết thúc giao dịch, so với số đếm hiện tại và chỉ làm mới khi mười dòng đầu thật sự đổi. Luôn đọc kèm `order by rank`.
 
-Chi tiết công thức Pro (`recipe_phases`, `recipe_items`, `recipe_steps`, `recipe_equipment`) chỉ mở cho người có `profiles.premium_until` còn hạn, ban điều hành và tác giả. Không có bảng gói riêng: `premium_orders` là lịch sử mua, `premium_until` là hạn hiện tại.
+Chi tiết công thức Pro (`recipe_phases`, `recipe_items`, `recipe_steps`, `recipe_equipment`) chỉ mở cho người có `profiles.premium_until` còn hạn, ban điều hành và tác giả. Không có bảng gói riêng: `premium_orders` là lịch sử mua, `premium_until` là hạn hiện tại. Còn hạn gói nào thì `create_premium_order` không cho mua thêm gói đó (còn Pro vẫn lên được Business); hết hạn mới mua tiếp được.
 
 `ingredient_facts` (view) gom tên INCI, tên Việt, chức năng, liều tối đa, khoảng pH và giá tham khảo. Dựng lại bảng lọc khi cần: `select public.refresh_recipe_facets(array(select id from public.recipes));`. Lệnh ghi khi đã tắt trigger phải tự gọi hàm này.
 

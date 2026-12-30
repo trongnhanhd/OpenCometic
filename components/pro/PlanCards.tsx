@@ -6,10 +6,10 @@ import { subscribePremium } from '@/app/nang-cap/actions'
 import Icon from '@/components/Icon'
 import Plant from '@/components/Plant'
 import { formatVnd } from '@/lib/labels'
-import { PLAN_CARDS, PLAN_NAME, cycleName, perMonth, planDeal, type PlanKey } from '@/lib/plans'
+import { PLAN_CARDS, PLAN_NAME, cycleName, onSale, perMonth, planDeal, type PlanKey } from '@/lib/plans'
 
 export type PlanOption = { id: string; months: number; /** giá niêm yết */ list: number; /** giá phải trả sau mã giảm giá, khuyến mãi */ price: number; promo: string | null; error: string | null; /** mã gửi kèm khi tạo đơn */ code: string | null }
-export type PlanTier = { key: Exclude<PlanKey, 'free'>; options: PlanOption[]; /** đang dùng gói này, còn hạn tới ngày */ until: string | null; /** đang ở gói cao hơn nên đã có đủ quyền của gói này */ included: boolean }
+export type PlanTier = { key: Exclude<PlanKey, 'free'>; options: PlanOption[]; /** đang dùng gói này, còn hạn tới ngày; còn hạn thì không bán thêm */ until: string | null; /** đang ở gói cao hơn nên đã có đủ quyền của gói này */ included: boolean }
 
 /** Ba thẻ gói và nút chọn trả theo tháng hay năm. Chọn sẵn kỳ dài nhất vì rẻ hơn, số tiền phải trả luôn ghi đủ. */
 export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, free }: {
@@ -22,10 +22,11 @@ export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, 
   /** đang ở gói Miễn phí */
   free: boolean
 }) {
-  const cycles = [...new Set(tiers.flatMap((t) => t.options.map((o) => o.months)))].sort((a, b) => a - b)
+  const selling = tiers.filter(onSale)
+  const cycles = [...new Set(selling.flatMap((t) => t.options.map((o) => o.months)))].sort((a, b) => a - b)
   const [months, setMonths] = useState(startCycle && cycles.includes(startCycle) ? startCycle : cycles[cycles.length - 1])
   const monthOf = (t: PlanTier) => t.options.find((o) => o.months === 1)
-  const best = Math.max(0, ...tiers.flatMap((t) => t.options.map((o) => planDeal(monthOf(t), o)?.pct ?? 0)))
+  const best = Math.max(0, ...selling.flatMap((t) => t.options.map((o) => planDeal(monthOf(t), o)?.pct ?? 0)))
 
   return (
     <>
@@ -57,7 +58,6 @@ export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, 
           const year = t.options[t.options.length - 1]
           const yearDeal = o?.months === 1 ? planDeal(o, year) : null
           const next = `/nang-cap?${new URLSearchParams({ ...(code ? { ma: code } : {}), ky: String(months) })}#goi`
-          const verb = t.until ? 'Gia hạn' : 'Nâng cấp'
           const btn = `btn${t.key === suggest ? '' : ' secondary'}`
           return (
             <div key={t.key} id={t.key} className={`card plan-card plan-${t.key}${t.key === suggest ? ' pick' : ''}`}>
@@ -66,7 +66,8 @@ export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, 
               <span className="plan-flower">{t.key === 'pro' ? <Plant id="hoa-sen" /> : <><Plant id="hoa-sen" /><Plant id="hoa-sen" /><Plant id="nu-sen" /></>}</span>
               <h3>{PLAN_NAME[t.key]}</h3>
               <p className="muted m-0">{PLAN_CARDS[t.key].who}</p>
-              {o ? (
+              {t.until ? <div className="plan-price"><span className="muted">Còn hạn đến</span><strong>{t.until}</strong></div>
+                : t.included ? <p className="muted">Business đã gồm mọi quyền của Pro.</p> : o ? (
                 <div className="plan-price">
                   {(deal || o.price < o.list) && <s className="muted"><span className="sr-only">{deal ? 'Nếu trả từng tháng: ' : 'Giá gốc: '}</span>{formatVnd(deal?.was ?? o.list)}</s>}
                   <div><strong>{formatVnd(o.price)}</strong><span className="muted">/{cycleName(o.months)}</span></div>
@@ -77,16 +78,16 @@ export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, 
                     : yearDeal && <button type="button" className="small link-btn" onClick={() => setMonths(year.months)}>Trả theo {cycleName(year.months)} tiết kiệm {formatVnd(yearDeal.saved)}</button>}
                 </div>
               ) : <p className="muted">Gói này chưa bán theo {cycleName(months)}.</p>}
-              {t.included ? <div className="plan-cta"><span className="chip">Đã có trong gói của bạn</span></div> : o && (
+              {t.until ? <div className="plan-cta"><span className="chip mint"><Icon name="check_circle" /> Gói bạn đang dùng</span><p className="small muted m-0">Hết hạn thì mua tiếp được.</p></div>
+                : t.included ? <div className="plan-cta"><span className="chip">Đã có trong gói của bạn</span></div> : o && (
                 <div className="plan-cta">
                   {loggedIn ? (
                     <form action={subscribePremium}>
                       <input type="hidden" name="plan_id" value={o.id} />
                       {o.code && <input type="hidden" name="code" value={o.code} />}
-                      <button className={btn} type="submit">{verb} {PLAN_NAME[t.key]}</button>
+                      <button className={btn} type="submit">Nâng cấp {PLAN_NAME[t.key]}</button>
                     </form>
-                  ) : <a className={btn} href={`/login?next=${encodeURIComponent(next)}`} rel="nofollow" data-login="plan" data-next={next}>{verb} {PLAN_NAME[t.key]}</a>}
-                  {t.until && <p className="small muted m-0">Đang dùng, còn hạn đến {t.until}</p>}
+                  ) : <a className={btn} href={`/login?next=${encodeURIComponent(next)}`} rel="nofollow" data-login="plan" data-next={next}>Nâng cấp {PLAN_NAME[t.key]}</a>}
                 </div>
               )}
               <Points of={t.key}>{t.key === 'business' && <li><Icon name="storefront" /> <Link href="/nang-cap/cua-hang-mau">Xem cửa hàng mẫu</Link></li>}</Points>
