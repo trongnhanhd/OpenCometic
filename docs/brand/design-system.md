@@ -1,245 +1,186 @@
----
-name: "Open Cosmetic Design System"
-description: "Clinical-botanical open-source cosmetic formulation platform powered by AI, built on crisp emerald-teal surfaces, coral AI accents, and high-legibility geometric typography."
----
+# Phong cách thương hiệu OpenCosmetic
 
-## Overview
+Tài liệu này nói cách dùng. Trị số của từng màu, cỡ chữ và góc bo nằm ở khối `:root` trong `app/globals.css`, đó là nguồn duy nhất cho trang web: đổi màu thì đổi ở đó, không chép lại sang đây.
 
-Open Cosmetic is an open-source cosmetic formulation platform supported by AI. The interface blends **Minimalism** with **Modern Technical** clarity: generous botanical-tinted whitespace, crisp tonal surface layering, and deliberate coral-amber accents reserved strictly for AI-assisted insights and formulation actions.
+OpenCosmetic giúp người mua mỹ phẩm **biết rõ mình đang bôi gì**. Mọi thứ mang tên thương hiệu đều phải làm một việc: cho người xem nhìn thấy bên trong hũ có gì, bằng lời dễ hiểu và con số có nguồn.
 
-The target audience includes cosmetic chemists, indie skincare formulators, and open-source contributors who value transparency, scientific precision, and effortless collaboration.
+Viết tên đúng một cách: **OpenCosmetic**, liền một chữ, hoa chữ O và chữ C. Địa chỉ trang là **opencometic.com**, không có chữ s. Khi nói hay viết địa chỉ trong video, luôn kèm chữ hiện trên màn hình để người xem gõ đúng.
 
-## Colors
+## Tính cách
 
-The palette derives from the brand's vibrant emerald-teal (`#008763`), electric mint (`#2DD4A8`), and coral-orange (`#F25C3B`) AI spark. Light mode uses a fresh, clean botanical-white canvas (`#F6FBF5`) with high-contrast forest ink (`#171D1A`), while dark mode shifts to deep midnight-forest neutrals (`#0F1512`) with luminous mint-emerald primaries.
+OpenCosmetic giống một người chị làm trong phòng pha chế: biết nghề, nói thẳng, kiên nhẫn, không doạ.
 
-- **Primary (`#006B4E` / `#71DAB0`):** Primary actions, active navigation states, and brand anchors.
-- **Secondary (`#006C53` / `#3EDEB2`):** Supporting formulation tags, ingredient chips, and secondary controls.
-- **Tertiary (`#B02D10` / `#FFB4A3`):** Reserved for AI Assistant highlights, neural spark indicators, and smart formulation suggestions.
+| Là | Không phải là |
+| --- | --- |
+| Nói rõ chất gì, bao nhiêu phần trăm, vì sao | Nói bóng gió, giấu công thức sau lời hoa mỹ |
+| Bình tĩnh, chỉ cách làm tiếp theo | Hù doạ để người ta sợ rồi mua |
+| Tôn trọng người mới, giải thích từ khó ngay lần đầu | Khoe chữ, dùng thuật ngữ để tỏ ra giỏi |
+| Nhận phần chưa biết: "chưa đủ bằng chứng" | Hứa chắc kết quả trên da |
 
-```yaml
-colors:
-  accent-ai: "#F25C3B"
-  accent-mint: "#2DD4A8"
-  light:
-    primary: "#006B4E"
-    on-primary: "#FFFFFF"
-    primary-container: "#008763"
-    on-primary-container: "#FFFFFF"
-    secondary: "#006C53"
-    on-secondary: "#FFFFFF"
-    secondary-container: "#5FF9CA"
-    on-secondary-container: "#007057"
-    tertiary: "#B02D10"
-    on-tertiary: "#FFFFFF"
-    tertiary-container: "#D24627"
-    on-tertiary-container: "#FFFFFF"
-    error: "#BA1A1A"
-    on-error: "#FFFFFF"
-    error-container: "#FFDAD6"
-    on-error-container: "#93000A"
-    background: "#F6FBF5"
-    on-background: "#171D1A"
-    surface: "#F6FBF5"
-    surface-dim: "#D6DBD6"
-    surface-bright: "#F6FBF5"
-    surface-container-lowest: "#FFFFFF"
-    surface-container-low: "#F0F5F0"
-    surface-container: "#EAEFEA"
-    surface-container-high: "#E4E9E4"
-    surface-container-highest: "#DFE4DF"
-    on-surface: "#171D1A"
-    surface-variant: "#D9E6DD"
-    on-surface-variant: "#3E4943"
-    outline: "#6E7A73"
-    outline-variant: "#BDCAC1"
-    inverse-surface: "#2C322E"
-    inverse-on-surface: "#EDF2ED"
-    inverse-primary: "#71DAB0"
-  dark:
-    primary: "#71DAB0"
-    on-primary: "#003827"
-    primary-container: "#008763"
-    on-primary-container: "#FFFFFF"
-    secondary: "#3EDEB2"
-    on-secondary: "#00382A"
-    secondary-container: "#00C297"
-    on-secondary-container: "#004937"
-    tertiary: "#FFB4A3"
-    on-tertiary: "#630F00"
-    tertiary-container: "#D24627"
-    on-tertiary-container: "#FFFFFF"
-    error: "#FFB4AB"
-    on-error: "#690005"
-    error-container: "#93000A"
-    on-error-container: "#FFDAD6"
-    background: "#0F1512"
-    on-background: "#DFE4DF"
-    surface: "#0F1512"
-    surface-dim: "#0F1512"
-    surface-bright: "#353A37"
-    surface-container-lowest: "#0A0F0D"
-    surface-container-low: "#171D1A"
-    surface-container: "#1B211E"
-    surface-container-high: "#262B28"
-    surface-container-highest: "#303633"
-    on-surface: "#DFE4DF"
-    surface-variant: "#3E4943"
-    on-surface-variant: "#BDCAC1"
-    outline: "#87948C"
-    outline-variant: "#3E4943"
-    inverse-surface: "#DFE4DF"
-    inverse-on-surface: "#2C322E"
-    inverse-primary: "#006C4E"
-```
+Người nghe là phụ nữ dưới 45 tuổi mua mỹ phẩm thường xuyên, và chủ spa tư vấn cho khách mỗi ngày.
 
-## Typography
+## Hai nền, hai việc
 
-An editorial-scientific pairing: **Playfair Display** brings luxury cosmetic editorial character to headlines, **Raleway** delivers crisp geometric legibility for UI copy and Vietnamese diacritics, and **Red Hat Mono** provides precision for ingredient percentages, INCI codes, and formula ratios.
+- **Đêm mận** (`dem`, thêm quầng `dem-sang` ở góc trên bên phải): dùng khi nêu chỗ đau, đặt câu hỏi, mở đầu video. Chữ `chu-dem`, chữ nhấn `hong-dem`, con số `vang-so`.
+- **Hồng cánh sen** (`canh`): dùng khi đưa lời giải, mời dùng trang, làm ảnh bìa. Chữ `on-canh`, chữ nhấn và con số lớn đều `accent`.
+- Trang web dùng nền `bg`, khung phụ `surface-low`, mảng cánh sen `canh` ở đầu trang.
+- Một ảnh chỉ có một nền. Khi cần nói cả chỗ đau lẫn lời giải, chia ngang: Đêm mận ở trên, Hồng cánh sen ở dưới.
 
-```yaml
-typography:
-  display-lg:
-    fontFamily: "Playfair Display"
-    fontSize: 48px
-    fontWeight: 700
-    lineHeight: 56px
-    letterSpacing: -0.5px
-  display-lg-mobile:
-    fontFamily: "Playfair Display"
-    fontSize: 32px
-    fontWeight: 700
-    lineHeight: 38px
-    letterSpacing: -0.25px
-  headline-lg:
-    fontFamily: "Playfair Display"
-    fontSize: 36px
-    fontWeight: 700
-    lineHeight: 44px
-    letterSpacing: -0.25px
-  headline-lg-mobile:
-    fontFamily: "Playfair Display"
-    fontSize: 28px
-    fontWeight: 700
-    lineHeight: 34px
-    letterSpacing: -0.25px
-  headline-md:
-    fontFamily: "Playfair Display"
-    fontSize: 24px
-    fontWeight: 700
-    lineHeight: 32px
-    letterSpacing: 0px
-  title-lg:
-    fontFamily: "Playfair Display"
-    fontSize: 20px
-    fontWeight: 700
-    lineHeight: 28px
-    letterSpacing: 0px
-  title-md:
-    fontFamily: "Raleway"
-    fontSize: 16px
-    fontWeight: 600
-    lineHeight: 24px
-    letterSpacing: 0px
-  body-lg:
-    fontFamily: "Raleway"
-    fontSize: 16px
-    fontWeight: 400
-    lineHeight: 24px
-    letterSpacing: 0px
-  body-md:
-    fontFamily: "Raleway"
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 20px
-    letterSpacing: 0px
-  label-lg:
-    fontFamily: "Raleway"
-    fontSize: 14px
-    fontWeight: 600
-    lineHeight: 20px
-    letterSpacing: 0.1px
-  label-sm:
-    fontFamily: "Raleway"
-    fontSize: 12px
-    fontWeight: 500
-    lineHeight: 16px
-    letterSpacing: 0.2px
-  mono-md:
-    fontFamily: "Red Hat Mono"
-    fontSize: 13px
-    fontWeight: 500
-    lineHeight: 18px
-    letterSpacing: 0px
-```
+## Màu
 
-## Layout & Spacing
+- `accent` là màu nhận diện. Mỗi màn hình có một nút chính tô kín `accent`, chữ `accent-ink`.
+- `vang-so` chỉ dành cho **con số** trên nền `dem`. Không tô chữ thường, không dùng trên nền sáng.
+- Một câu nhấn nhiều nhất một cụm từ.
+- `ok`, `warn`, `danger`, `info` chỉ để báo tình trạng, luôn đi kèm chữ, không dùng để trang trí.
+- `la` là việc đã xong. `coral` là việc đang chờ người xem.
+- Sáu màu `lop-nuoc`, `lop-nen`, `lop-nhu-hoa`, `lop-hoat-chat`, `lop-bao-quan`, `lop-huong-mau` chỉ dùng cho lọ nhìn thấu, giữ đúng nghĩa ở mọi nơi.
+- Không dùng dải chuyển màu nào khác ngoài `dem` sang `dem-sang`.
 
-Desktop uses a **Fixed-Max-Width Grid** (`max-w-7xl` / `1280px` container) with a 12-column CSS Grid and `24px` gutters. Mobile collapses cleanly to a single-column **Fluid Grid** with `16px` page margins. A strict `4px` / `8px` spacing scale governs all internal component padding and section rhythm.
+## Chữ
 
-```yaml
-spacing:
-  gutter-xs: 4px
-  gutter-sm: 8px
-  gutter-md: 16px
-  gutter-lg: 24px
-  gutter-xl: 32px
-  section: 48px
-  page-margin: 24px
-```
+- **Playfair Display 600** cho tên và câu lớn: tên trang, tên công thức, tên chất, câu mở đầu. Không dùng cho đoạn văn, nút, bảng.
+- **Be Vietnam Pro** cho mọi chữ còn lại, và cho **mọi con số**, kể cả số nằm giữa câu Playfair.
+- **Red Hat Mono** cho bảng thành phần chép từ nhãn và mã lô.
+- Viết hoa chữ đầu câu, không viết hoa cả dòng. Không gạch chân để nhấn.
+- Trong ảnh và video rộng 1080, chữ nhỏ nhất là 28px.
 
-## Elevation & Depth
+## Ba dấu hiệu riêng
 
-Hierarchy relies on **Tonal Layers** and **Low-contrast Outlines** rather than heavy drop shadows. Primary page backgrounds sit on `surface`, formula cards step up to `surface-container-lowest` (`#FFFFFF`) with a hairline `outline-variant` border, and AI assistant panels use `surface-container-low`.
+Mỗi ảnh hay video có ít nhất một, nhiều nhất hai dấu hiệu này. Thiếu cả ba thì ảnh chưa ra chất OpenCosmetic.
 
-## Shapes
+1. **Vòng mở.** Vòng tròn hở lấy từ logo. Ba cách dùng: ôm một vật (`canh-dam` trên `canh`), làm kính soi một chữ (`accent`), làm nền tràn mép (`dem-khung` trên `dem`). Khe hở luôn quay về phía điều muốn người xem nhìn. Không khép kín, không đổi độ dày nét.
+2. **Lọ nhìn thấu.** Hũ, chai hoặc lọ nhỏ giọt vẽ các lớp chất theo phần trăm thật. Khi là ví dụ, ghi "tỷ lệ minh hoạ" ngay trong ảnh.
+3. **Tờ nhãn.** Thẻ trắng ghi bảng thành phần bằng Red Hat Mono, chất đang nói tới tô nền hồng. Nhãn ví dụ ghi "nhãn minh hoạ". Không chụp hay vẽ lại nhãn của hãng khác.
 
-Clean, approachable precision: medium rounded corners (`12px`–`16px`) for formula cards and workspace panels, `8px` for inputs and standard buttons, and `full` (`9999px`) for ingredient tags, status pills, and primary pill actions.
+Hoa và cây trong `public/hoa.svg` chỉ xuất hiện khi chất đó có mặt trong nội dung, hoặc làm luống hoa ở chân ảnh.
 
-```yaml
-rounded:
-  sm: 4px
-  DEFAULT: 8px
-  md: 12px
-  lg: 16px
-  xl: 24px
-  full: 9999px
-```
+## Logo
 
-## Motion & Micro-interaction
+- Trên nền trắng hoặc `canh`: `public/brand/logo-ngang.svg`, `public/brand/logo.svg`. Trên nền `dem`: `public/brand/logo-ngang-dark.svg`, `public/brand/logo-dark.svg`. Hình trong mã nguồn vẽ từ `lib/brand-icon.tsx`.
+- Chừa trống mỗi bên bằng nửa chiều cao logo.
+- Nhỏ nhất: biểu tượng 24px, logo ngang cao 28px. Dưới 48px thì bỏ dòng phụ.
+- Không xoay, không đổi màu từng phần, không đặt lên ảnh chụp rối, không thêm bóng.
 
-Motion is crisp and scientific. Interactive state changes land in `120ms` (`ease-out`), while panels and AI suggestion drawers enter in `240ms` with a decelerating curve. Always respect `prefers-reduced-motion` and animate only `transform`, `opacity`, and color.
+## Hình ảnh
 
-```yaml
-motion:
-  state-change:
-    duration: 120ms
-    delay: 0ms
-    timingFunction: ease-out
-  surface-enter:
-    duration: 240ms
-    delay: 0ms
-    timingFunction: cubic-bezier(0.2, 0, 0, 1)
-  surface-exit:
-    duration: 160ms
-    delay: 0ms
-    timingFunction: cubic-bezier(0.3, 0, 1, 1)
-```
+- Hình vẽ phẳng, nét gọn, màu lấy từ bảng màu. Cùng một kiểu với `public/hoa.svg`.
+- Ảnh chụp: ánh sáng ban ngày, chụp tay cầm, bao bì, kết cấu kem. Không chụp trước và sau trên da.
+- Màn hình trang web phải là ảnh thật của trang, dữ liệu mẫu ghi "minh hoạ".
 
-## Voice & Content Strategy
+## Biểu tượng
 
-- **Tone of voice:** Clear, scientific, and collaborative—like a knowledgeable formulation chemist welcoming contributors. Avoid marketing buzzwords.
-- **Capitalisation:** Sentence case for headings, buttons, and navigation items; exact INCI names for cosmetic ingredients.
-- **Button and action labels:** Action-oriented verb phrases (e.g., *Tạo công thức mới*, *Phân tích với AI*, *Sao chép công thức*).
-- **Numbers & units:** Always use `tabular-nums` and `Spline Sans Mono` for ingredient percentages (`%`), pH values, and batch weights (`g`, `ml`).
+Dùng bộ Material Symbols nét viền từ `public/icons.svg`, gọi qua `components/Icon.tsx`, cỡ 20px trong nút, 19px trong tab, luôn đứng trước chữ. Không dùng biểu tượng cảm xúc thay cho biểu tượng.
 
-## Components
+## Hình dạng và khoảng cách
 
-Component implementations live as individual HTML sticker sheet files in
-`components/`. Each file contains the canonical, styled HTML components with
-`<!-- COMPONENT: name -->` comment markers. Read each file before use.
+- **Ba dáng, ba nghĩa.** Chữ nhật bo góc `radius` là nút bấm. Viên thuốc là bộ lọc. Chữ trên nền nhạt là nhãn chỉ để đọc.
+- Thẻ và khung lớn bo `radius-lg`, ô nhập và khung báo bo `radius-sm`.
+- Thứ bấm được có viền `vien`. Đường kẻ `line` chỉ để ngăn khu. Thẻ không đổ bóng, chỉ bảng nổi lên trên trang dùng `shadow-pop`.
+- Khung chọn bằng bàn phím: viền liền 2px màu `accent`, cách 2px.
+- Lề trang trên điện thoại 1rem, bài đăng rộng 1080 để lề 84px, video dọc để lề trái 60px.
 
-- **Button** → `@components/button.html` — `button-primary`, `button-icon`, `button-with-icon`
-- **Card** → `@components/card.html` — `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`
-- **Chip** → `@components/chip.html` — `chip-action`, `chip-input`, `chip-with-icon`
-- **Input Field** → `@components/input-field.html` — `input-field-text`, `input-field-icon`
+## Chuyển động
+
+- Đổi trạng thái: 120ms, ease-out. Hiện khung mới: 240ms, cubic-bezier(.2, 0, 0, 1).
+- Trong video, mỗi cảnh có một chuyển động chính. Vòng mở xoay về phía nội dung, chất rót vào lọ từng lớp, số chạy tới đích rồi dừng.
+- Người xem đã bật giảm chuyển động thì mọi hình đứng yên ở trạng thái cuối.
+
+## Thêm vào ngoài phần đang có trên trang
+
+`dem`, `dem-sang`, `dem-khung`, `chu-dem`, `hong-dem`, `vang-so`, `dong-dau` là màu riêng cho video và bài đăng. Trang web không dùng các màu này.
+
+| Tên | Trị số | Chỗ dùng |
+| --- | --- | --- |
+| `dem` | #33091F | Nền video và bài đăng khi nêu vấn đề |
+| `dem-sang` | #661848 | Quầng sáng ở góc nền `dem` |
+| `dem-khung` | #541A3D | Khung và vòng mở nằm trên `dem` |
+| `chu-dem` | #FFF3F8 | Chữ chính trên `dem` |
+| `hong-dem` | #FF93BE | Chữ nhấn trên `dem` |
+| `vang-so` | #FFD84D | Con số trên `dem` |
+| `dong-dau` | #C81E3A | Con dấu "KHÔNG RÕ", "CHẤT CẤM", luôn kèm chữ |
+
+## Giọng văn
+
+Gọi người đọc là **bạn**, tự gọi là **trang** hoặc **OpenCosmetic**. Không xưng "chúng tôi", không gọi "các nàng", "chị em ơi".
+
+### Cách viết
+
+- Một câu một ý. Đọc lên thấy hụt hơi thì tách ra.
+- Nói điều cụ thể trước, giải thích sau: "Linalool là chất thơm dễ gây dị ứng", rồi mới tới lý do.
+- Có con số thì ghi số, kèm nguồn ở dòng nhỏ. Số ví dụ thì ghi "minh hoạ".
+- Từ khó phải giải thích ngay lần đầu: "INCI, tức tên chất in trên nhãn".
+- Cảnh báo luôn đi kèm cách làm: nêu chuyện, nêu lý do, chỉ bước tiếp theo.
+- Không dùng biểu tượng cảm xúc, không dùng ba dấu chấm than, không viết hoa cả câu.
+
+### Câu mẫu
+
+| Chỗ dùng | Viết thế này | Đừng viết thế này |
+| --- | --- | --- |
+| Mở đầu video | Hũ kem này có 28 chất. Bạn biết mấy chất? | SỐC! Sự thật kinh hoàng trong hũ kem của bạn!!! |
+| Giới thiệu trang | Dán bảng thành phần trên nhãn vào trang để xem chất nào cần chú ý. | Nền tảng số một về mỹ phẩm tại Việt Nam. |
+| Cảnh báo dùng chung | Retinol và BHA dễ làm da rát nếu bôi chung một tối. Chia ra hai tối khác nhau. | Dừng ngay nếu không muốn hỏng da! |
+| Nói về công dụng | Giúp da bớt khô sau khi rửa mặt. | Chữa khỏi da khô chỉ sau 3 ngày. |
+| Mời dùng gói Pro | Xem đủ tỷ lệ từng chất và lưu công thức của bạn. | Cơ hội cuối cùng, chỉ còn hôm nay! |
+| Khi trang lỗi | Trang chưa đọc được ảnh này. Chụp lại gần hơn hoặc dán chữ vào ô bên dưới. | Đã có lỗi xảy ra. |
+
+### Không được dùng
+
+Hai mục đầu là quy định đang có hiệu lực. Ba mục sau là luật riêng của thương hiệu.
+
+- **"Điều trị", "đặc trị", "chữa khỏi", "trị mụn", "trị nám"** và mọi cách nói khiến người xem nghĩ mỹ phẩm là thuốc. Nghị định 342/2025/NĐ-CP, hiệu lực từ 15/2/2026, cấm quảng cáo mỹ phẩm gây hiểu nhầm là thuốc ([Luật sư Việt Nam](https://lsvn.vn/quang-cao-my-pham-khong-duoc-gay-hieu-nham-nhu-thuoc-chua-benh-a167931.html)). TikTok cũng có thể chặn video có các từ này.
+- **"Nhất", "duy nhất", "tốt nhất", "số một"** và từ tương tự, trừ khi có tài liệu chứng minh hợp pháp và ghi tên tài liệu đó trong quảng cáo. Theo Thông tư 12/2026/TT-BVHTTDL, hiệu lực từ 5/7/2026 ([LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tai-lieu-chung-minh-de-quang-cao-duoc-su-dung-cac-tu-nhat-duy-nhat-tot-nhat-so-mot-186-109322-article.html)).
+- **"100%", "an toàn tuyệt đối", "không kích ứng", "ai cũng dùng được".** Không ai cam kết được điều này.
+- **Ảnh trước và sau, lời khen bịa, tên khách bịa.** Chỉ dẫn lời người thật đã đồng ý.
+- **Chê đích danh hãng khác.** Nói về chất, không nói về hãng.
+
+### Thay bằng gì
+
+| Bỏ | Dùng |
+| --- | --- |
+| trị mụn | cho da dễ nổi mụn, giúp da bớt dầu |
+| trị nám, trắng da | giúp da sáng và đều màu hơn |
+| chống lão hoá | giúp da bớt khô, nếp nhăn do khô mờ hơn |
+| không hoá chất | ghi rõ không có chất nào, ví dụ không hương liệu |
+| cam kết hiệu quả | nêu chất, nồng độ và nguồn nghiên cứu |
+
+## Video và bài đăng
+
+### Bốn mẫu bài đăng, khổ 1080 x 1350
+
+| Mẫu | Dùng khi | Cần chuẩn bị |
+| --- | --- | --- |
+| Soi nhãn | Giới thiệu một chất trên nhãn | Tên INCI, vai trò, một câu cần biết, một câu nên làm |
+| Một con số | Có một con số đáng nhớ | Một số, đơn vị, một câu giải thích, nguồn nếu là số liệu |
+| Nhìn trong hũ | Cho thấy trong hũ có gì | Tỷ lệ sáu nhóm chất, cộng lại bằng 100% |
+| Hai chất | Hai món không nên dùng cùng lúc | Tên hai chất, lý do, lịch chia ngày |
+
+Đăng xen kẽ nền Đêm mận và Hồng cánh sen để trang cá nhân có nhịp. Chuỗi bài giữ cùng một thẻ loạt ở góc trên bên trái.
+
+### Video dọc, khổ 1080 x 1920
+
+1. **Hai giây đầu** trên nền Đêm mận: một câu tối đa 12 chữ, nêu chỗ đau hoặc câu hỏi có con số.
+2. **Phần đau** mỗi ý một cảnh, mỗi cảnh một hình. Không quá 5 ý.
+3. **Chuyển sang Hồng cánh sen** đúng lúc nói tới lời giải. Người xem phải thấy màu đổi.
+4. **Phần giải** dùng màn hình thật của trang, phóng to đúng chỗ đang nói.
+5. **Thẻ kết** giữ 3 giây, đọc rõ địa chỉ opencometic.com.
+
+- Chữ và hình chính nằm trong khung an toàn: ngang 60 tới 960, dọc 230 tới 1480.
+- Trang cá nhân TikTok hiện ảnh bìa theo tỷ lệ 3:4, cắt mất 240 điểm ở trên và 240 điểm ở dưới. Vì vậy câu trên bìa nằm trong khoảng 260 tới 900.
+- Phụ đề Be Vietnam Pro 600, 44 tới 48px, tối đa hai dòng, luôn bật vì nhiều người xem tắt tiếng.
+- Lời đọc chậm, rõ, giọng nói chuyện. Nhạc nền nhỏ hơn giọng rõ rệt, tắt khi đọc địa chỉ.
+
+### Ảnh của trang
+
+| Ảnh | Khổ | Lưu ý |
+| --- | --- | --- |
+| Ảnh đại diện | 1080 x 1080 | Các ứng dụng cắt thành hình tròn, biểu tượng đã chừa lề |
+| Bìa Facebook | 1640 x 924 | Máy tính chỉ hiện dải giữa cao khoảng 624. Góc dưới bên trái bị ảnh đại diện che |
+| Bìa YouTube | 2560 x 1440 | Điện thoại chỉ hiện ô giữa 1546 x 423. Tệp tối đa 6 MB |
+
+### Trước khi đăng, tự hỏi năm câu
+
+1. Xoá logo đi, người quen có nhận ra bài của OpenCosmetic không?
+2. Có từ nào trong mục "Không được dùng" của phần Giọng văn không?
+3. Mỗi con số có nguồn, hoặc có chữ "minh hoạ" chưa?
+4. Địa chỉ viết đúng opencometic.com chưa?
+5. Người chưa biết gì về hoá chất đọc một lần có hiểu không?

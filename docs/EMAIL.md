@@ -15,7 +15,7 @@ Chưa cài khoá thì tác vụ bỏ qua và không gửi gì.
 3. **API Keys → Create API Key**: quyền *Sending access*, chọn tên miền trên. Khoá chỉ hiện một lần. Không gửi khoá cho ai, không đưa vào repo.
 4. **GitHub → Settings → Secrets and variables → Actions → New repository secret**:
    - `RESEND_API_KEY`: khoá ở bước 3
-   - `EMAIL_FROM` (không bắt buộc): mặc định `Open Cosmetic <nhac@mail.opencometic.com>`
+   - `EMAIL_FROM` (không bắt buộc): mặc định `OpenCosmetic <nhac@mail.opencometic.com>`
    - `EMAIL_TEST_TO` (không bắt buộc): email của bạn, để nhận thư mẫu. Bỏ trống thì thư mẫu tới hộp giả lập của Resend.
 5. **Thử**: GitHub → Actions → *Thư nhắc hạn* → Run workflow. Chọn `dem` để đếm số thư đang chờ, `thu` để nhận một thư mẫu.
 
