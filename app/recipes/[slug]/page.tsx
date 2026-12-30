@@ -447,7 +447,6 @@ export default async function RecipePage({ params, searchParams }: { params: Pro
         {showChecks && (
           <div className="card validation tool-card" id="gui-duyet">
             <h3 className="aside-title"><Icon name="verified" /> Kiểm tra tự động</h3>
-            <Flash echo />
             {checkList.length === 0 ? (
               <p className="small m-s">Đạt tất cả quy tắc: tổng 100%, chất bảo quản, pH, giới hạn EU/ASEAN.</p>
             ) : (

@@ -29,8 +29,10 @@ export default function GentleTile({ formula: g, ings, pro, locked, library }: {
         <h3><Link className="title" href={href} prefetch={false}>{g.name}</Link></h3>
         <p className="tile-meta">{library ? label(CATEGORY, gentleCategory(g)) : TEMPLATE_CATEGORIES[g.category].label} · {g.productType === 'rinse_off' ? 'Rửa trôi' : 'Lưu trên da'}{library && ` · ${label(DIFFICULTY, gentleDifficulty(g))}`}</p>
         <p className="tile-desc">{g.summary}</p>
-        <p className="tile-meta">{pro ? <><Icon name="auto_awesome" /> Công thức Pro</> : library ? <><Icon name="spa" /> Bản dịu nhẹ, chưa pha thử</> : <><Icon name="science" /> Mẻ {g.batch} g · {g.ph ? `pH ${vn(g.ph[0])}–${vn(g.ph[1])}` : 'Không nước'}</>}</p>
-        {library && <SkinMatchBadge match={library.match} category={gentleCategory(g)} skinType={library.skinType} />}
+        <div className="tile-notes">
+          <p className="tile-meta">{pro ? <><Icon name="auto_awesome" /> Công thức Pro</> : library ? <><Icon name="spa" /> Bản dịu nhẹ, chưa pha thử</> : <><Icon name="science" /> Mẻ {g.batch} g · {g.ph ? `pH ${vn(g.ph[0])}–${vn(g.ph[1])}` : 'Không nước'}</>}</p>
+          {library && <SkinMatchBadge match={library.match} category={gentleCategory(g)} skinType={library.skinType} />}
+        </div>
       </div>
       <div className="tile-foot">
         <Link className="btn secondary small" href={href} prefetch={false} aria-label={`Xem công thức: ${g.name}`}>Xem công thức</Link>

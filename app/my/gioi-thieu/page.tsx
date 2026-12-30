@@ -48,7 +48,7 @@ export default async function ReferralPage() {
         <>
           {!s.referral_enabled && <p className="notice">Chương trình giới thiệu đang tạm đóng nên mã chưa dùng được. Hoa hồng đã có vẫn rút được như thường.</p>}
           <div className="ref-grid">
-            <section className="card panel">
+            <section className="card panel stack">
               <h2>Mã của bạn</h2>
               <p className="ref-code">{me.code}</p>
               {s.referral_enabled && <ShareButtons url={url} title="Gói Pro OpenCosmetic" text={`Nhập mã ${me.code} để được giảm ${s.referee_discount_pct}% lần mua Pro đầu tiên`} label="Chia sẻ mã giới thiệu" />}
@@ -59,7 +59,7 @@ export default async function ReferralPage() {
                 </form>
               )}
             </section>
-            <section className="card panel">
+            <section className="card panel stack">
               <h2>Quyền lợi</h2>
               <dl className="kv">
                 <dt>Người dùng mã</dt><dd>Giảm {s.referee_discount_pct}% lần mua Pro đầu tiên</dd>

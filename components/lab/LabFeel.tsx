@@ -102,7 +102,7 @@ export default function LabFeel({ inp, ctx, onCtx, findings, ingredients, onAppl
                 )}
                 <div className="row small">
                   <button type="button" className="btn small" onClick={() => { onApply(s.items); setPreview(null) }}>Áp dụng</button>
-                  <button type="button" className="btn secondary small" aria-pressed={preview === s.id} onClick={() => setPreview(preview === s.id ? null : s.id)}>{preview === s.id ? 'Bỏ xem trước' : 'Xem trước trên biểu đồ'}</button>
+                  <button type="button" className="btn secondary small hold-xl" aria-pressed={preview === s.id} onClick={() => setPreview(preview === s.id ? null : s.id)}>{preview === s.id ? 'Bỏ xem trước' : 'Xem trước trên biểu đồ'}</button>
                 </div>
               </div>
             )

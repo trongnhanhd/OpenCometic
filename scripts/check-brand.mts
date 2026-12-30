@@ -39,11 +39,19 @@ const SIDE_LINE = [/^\.doc-toc /, /^\.bullet-limit$/, /^\.ph-line$/, /^\.flow-li
 const GRADIENT = [/^\.ph-band\.off$/, /^\.gauge-track$/]
 /** Cỡ chữ riêng: tựa lớn co theo màn hình, ô nhập tối thiểu 16px để iPhone không tự phóng to, chữ trong hình SVG 40 đơn vị, tên ẩn khi bảng hẹp */
 const FONT_SIZE = [/^clamp\(var\(--t-\w+\), [\d.]+vw, var\(--t-\w+\)\)$/, /^max\(16px, var\(--t-md\)\) !important$/]
+/** Mục đang chọn được đậm hơn vì chiếm cả dòng, cả ô bảng, hoặc có bề rộng cố định, nên không đẩy mục bên cạnh */
+const BOLD_ON = [/^\.foot-lang /, /^\.forum-cats /, /^\.page-no\.on$/, /^\.make-steps /, /^\.make-src-list /, /^\.pro-table /, /^\.lesson-layout /]
 const FONT_SIZE_SEL = [/^\.tc-ax$/, /^\.imx-name$/]
 
 for (const r of rules) {
   if (TOKEN_BLOCK.test(r.sel) || r.at.includes('@media print') || PAPER.test(r.sel) || r.at.startsWith('@keyframes')) continue
   const bad = (what: string, v: string) => errors.push(`globals.css:${r.line} ${what}: ${r.sel.slice(0, 90)} { ${v.slice(0, 110)} }`)
+  // :has nằm trong :has là sai cú pháp, trình duyệt bỏ cả khối mà không báo
+  for (const m of r.sel.matchAll(/:has\(/g)) {
+    let depth = 1, i = m.index + 5
+    while (depth && i < r.sel.length) { depth += r.sel[i] === '(' ? 1 : r.sel[i] === ')' ? -1 : 0; i++ }
+    if (r.sel.slice(m.index + 5, i).includes(':has(')) { bad(':has lồng trong :has, trình duyệt bỏ cả khối', r.sel.slice(m.index, i)); break }
+  }
   for (const [k, v] of r.decls) {
     if (k.startsWith('--') ? COLOR.test(v) : COLOR.test(v.replace(/#000\b/g, (m) => (/color-mix/.test(v) ? '' : m)))) bad('màu viết tay', `${k}: ${v}`)
     if (/^border(-\w+)*-radius$/.test(k) && !v.split(' ').every((x) => /^(0|50%|inherit|var\(--radius(-\w+)?\))$/.test(x))) bad('góc bo lạ', `${k}: ${v}`)
@@ -54,6 +62,8 @@ for (const r of rules) {
     if (k === 'transition' && r.sel !== '.timer-fg' /* vòng đếm giờ phải chạy đều */ && !v.split(/,(?![^(]*\))/).every((x) => /var\(--ease-(state|enter)\)|^none/.test(x.trim()))) bad('nhịp chuyển động lạ', `${k}: ${v}`)
     if (/^border-(left|right|inline-start)$/.test(k) && /^([2-9]|\d{2,})px solid/.test(v) && !SIDE_LINE.some((x) => x.test(r.sel))) bad('vạch màu một bên', `${k}: ${v}`)
     if (k === 'background' && /(^|[ ,(>])select(?![\w-])/.test(r.sel) && !/::|option/.test(r.sel) && r.sel !== 'input, select, textarea') bad('nền ô chọn phải viết background-color để giữ mũi nhọn', `${k}: ${v}`)
+    if (k === 'font-weight' && /(\.(on|active|is-on)|\[aria-(pressed|current|selected)[^\]]*\])(?![\w-])[^ ]*$/.test(r.sel) && !BOLD_ON.some((x) => x.test(r.sel))) bad('mục đang chọn đổi độ đậm làm lệch mục bên cạnh', `${k}: ${v}`)
+    if (k === 'min-height' && /^(44px|2\.75rem)$/.test(v)) bad('chiều cao nút và ô nhập viết var(--o-cao)', `${k}: ${v}`)
     if (/gradient\(/.test(v) && !GRADIENT.some((x) => x.test(r.sel))) bad('dải chuyển màu', `${k}: ${v}`)
   }
 }
@@ -70,7 +80,13 @@ const NAME = /Open cosmetic(?! formulas)|OpenCosmetics|Open Cosmetic|Opencosmeti
 const SEARCH_OWN = new Set(['components/SearchField.tsx', 'components/IngredientPick.tsx'])
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2700}-\u{27BF}\u{2B50}\u{2B55}\u{FE0F}\u{25B2}-\u{25C4}\u{2605}\u{2606}]/u
 for (const f of files) {
-  readFileSync(f, 'utf8').split('\n').forEach((s, i) => {
+  const src = readFileSync(f, 'utf8')
+  // Nút bật tắt đổi chữ khi bấm mà không giữ chỗ thì đẩy nút bên cạnh; rank-add giữ chỗ trong CSS
+  for (const m of f.endsWith('.tsx') ? src.matchAll(/<button\b[^]*?<\/button>/g) : []) {
+    const [tag] = m
+    if (/aria-pressed|\? ' on'/.test(tag) && /className=[^>]*\bbtn\b/.test(tag) && !/\bhold-(s|m|l|xl)\b|\brank-add\b/.test(tag) && /\? '[^']+' : '[^']+'\}\s*<\/button>|\? <>[^]*<\/> : <>/.test(tag)) errors.push(`${f}:${src.slice(0, m.index).split('\n').length} nút đổi chữ khi bấm phải thêm hold-s, hold-m, hold-l hoặc hold-xl: ${tag.replace(/\s+/g, ' ').slice(0, 120)}`)
+  }
+  src.split('\n').forEach((s, i) => {
     const bad = (what: string) => errors.push(`${f}:${i + 1} ${what}: ${s.trim().slice(0, 150)}`)
     const code = s.replace(/^\s*(\/\/|\*|\/\*).*/, '')
     for (const [hex] of OWN_COLOR.has(f) ? [] : code.matchAll(/(?<=['"`:\s])#([0-9a-f]{6}|[0-9a-f]{3})\b(?=['"`;,)\s])/gi)) {

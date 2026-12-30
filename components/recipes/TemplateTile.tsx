@@ -26,7 +26,7 @@ export default function TemplateTile({ template: t, ings, locked }: { template: 
           ? <p className="tile-meta tile-allergen"><Icon name="warning" /> Không nên tự làm</p>
           : <p className="tile-meta">{TEMPLATE_CATEGORIES[t.category].label} · {t.productType === 'rinse_off' ? 'Rửa trôi' : 'Lưu trên da'} · {t.level}</p>}
         <p className="tile-desc">{t.summary}</p>
-        {!t.notRecommended && <p className="tile-meta"><Icon name="science" /> {t.phases.length} pha · {t.ph ? `pH ${range(t.ph[0], t.ph[1])}` : 'Không nước'}</p>}
+        {!t.notRecommended && <div className="tile-notes"><p className="tile-meta"><Icon name="science" /> {t.phases.length} pha · {t.ph ? `pH ${range(t.ph[0], t.ph[1])}` : 'Không nước'}</p></div>}
       </div>
       <div className="tile-foot">
         <Link className="btn secondary small" href={href} prefetch={false} aria-label={`${open}: ${t.name}`}>{open}</Link>

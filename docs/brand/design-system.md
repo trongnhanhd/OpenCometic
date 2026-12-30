@@ -88,6 +88,16 @@ Dùng bộ Material Symbols nét viền từ `public/icons.svg`, gọi qua `comp
 - Khung chọn bằng bàn phím: viền liền 2px màu `accent`, cách 2px.
 - Lề trang trên điện thoại 1rem, bài đăng rộng 1080 để lề 84px, video dọc để lề trái 60px.
 
+## Thẳng hàng
+
+- **Một chiều cao cho cả hàng.** Ô nhập, ô chọn và nút cao 44px (`--o-cao`). Nút `small` đứng cạnh ô nhập hoặc nút thường tự cao bằng ô đó; trong ô bảng thì cao ít nhất 36px. Không viết tay chiều cao cho từng nút.
+- **Nút bấm vào không đổi bề rộng.** Nút đổi chữ khi bấm ("Tủ" thành "Trong tủ", hay "Đổi tên" thành "Đang lưu…" khi bên cạnh còn nút khác) thêm lớp giữ chỗ theo chữ dài nhất: `hold-s` 7rem, `hold-m` 8,25rem, `hold-l` 10,5rem, `hold-xl` 12,75rem. Mục đang chọn đổi màu, không đổi độ đậm của chữ, vì chữ đậm rộng hơn và đẩy mục bên cạnh.
+- **Các thẻ cùng hàng dùng chung một bộ dòng** (`grid-template-rows: subgrid`): tên, nhóm, mô tả, ghi chú và nút của mọi thẻ bắt đầu ở cùng độ cao, dù tên dài ngắn khác nhau. Thẻ cùng hàng cao bằng nhau, nút cuối thẻ nằm trên một đường.
+- **Trên điện thoại, hàng chỉ gồm nút** tự giãn đầy từng dòng, để hai mép thẳng nhau khi các nút xuống dòng.
+- **Nhãn ô nhập dài hai dòng thì ô vẫn thẳng:** các ô trong một hàng canh theo đáy.
+- **Cột của bảng:** đầu cột và ô cùng cách canh, chữ canh trái, số canh phải, nút ở cột cuối canh phải và thẳng nhau từ dòng đầu tới dòng cuối.
+- **Báo kết quả không đẩy trang.** Người xem bấm nút ở giữa trang thì thông báo nổi dưới thanh đầu trang (`Flash` tự làm), nội dung đang xem đứng yên.
+
 ## Nút
 
 | Loại | Lớp | Khi nào |
