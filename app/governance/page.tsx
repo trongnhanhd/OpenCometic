@@ -107,8 +107,8 @@ export default async function GovernancePage({ searchParams }: { searchParams: P
                   <form action={vote} className="row-actions">
                     <input type="hidden" name="id" value={n.id} />
                     <input name="comment" maxLength={500} placeholder="Nhận xét (không bắt buộc)" defaultValue={mine?.comment ?? ''} />
-                    <button className={mine?.support === true ? 'btn small' : 'btn secondary small'} type="submit" name="support" value="yes">Ủng hộ</button>
-                    <button className={mine?.support === false ? 'btn small' : 'btn secondary small'} type="submit" name="support" value="no">Phản đối</button>
+                    <button className={`btn secondary small${mine?.support === true ? ' on' : ''}`} type="submit" name="support" value="yes">Ủng hộ</button>
+                    <button className={`btn secondary small${mine?.support === false ? ' on' : ''}`} type="submit" name="support" value="no">Phản đối</button>
                     {mine && <button className="btn secondary small" type="submit" name="support" value="remove">Rút phiếu</button>}
                   </form>
                 )}
