@@ -54,6 +54,7 @@ export default function Privacy() {
         <UxOptOut />
         <h2 id="cach-su-dung">Cách sử dụng</h2>
         <ul>
+          <li>Khung chat “Hỏi về trang” trả lời bằng nội dung soạn sẵn ngay trên trình duyệt. Câu bạn gõ không được gửi đi và không được lưu; trình duyệt chỉ nhớ lần gần nhất bạn mở chat hoặc tắt lời mời.</li>
           <li>Để đăng nhập và hiển thị tên của bạn bên cạnh nội dung bạn đóng góp.</li>
           <li>Email không bao giờ hiển thị công khai và không bán. Email chỉ được chuyển cho dịch vụ gửi thư để gửi thư cho chính bạn.</li>
           <li>Nếu bạn có cửa hàng hoặc làm tiếp thị, chúng tôi gửi thư nhắc hoa hồng tới hạn, khoản chờ xác nhận, khiếu nại chờ trả lời và gói Business sắp hết hạn, nhiều nhất một thư mỗi ngày.

@@ -20,6 +20,7 @@ import NavMenus from '@/components/NavMenus'
 import Icon from '@/components/Icon'
 import LoginLink from '@/components/auth/LoginLink'
 import LessonBar from '@/components/course/LessonBar'
+import ChatGuide from '@/components/chat/ChatGuide'
 import T, { TLink } from '@/components/T'
 import LangSwitch from '@/components/LangSwitch'
 import LoginModal from '@/components/auth/LoginModal'
@@ -179,6 +180,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </SkinProfileProvider>
           <SiteMap />
           <LessonBar />
+          <ChatGuide signedIn={!!viewer?.user} />
         </MarketProvider>
         {ready && !viewer?.user && <LoginModal />}
         {ready && <ProModal loggedIn={!!viewer?.user} isPremium={!!viewer?.isPremium} />}
