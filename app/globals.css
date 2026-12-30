@@ -4986,3 +4986,16 @@ html, body, :is(a, button, summary, label, input, select, textarea) { touch-acti
 .ev-claim h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; margin: 0 0 0.3rem; font-size: var(--t-md); }
 .ev-claim ul { display: grid; gap: 0.6rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
 .ev-claim li { padding-top: 0.6rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+
+/* Mua ở shop trên sàn (components/ShopPlan) */
+.shop-plan { margin-bottom: 1.5rem; }
+.shop-plan .shop-group { margin-bottom: 0.9rem; }
+.shop-plan h3 { font-size: var(--t-lg); overflow-wrap: anywhere; }
+.shop-plan .shop-lines .btn { flex: none; min-height: 44px; }
+.shop-plan .buy-num { min-width: 5.5rem; }
+@media (max-width: 520px) {
+  .shop-plan .shop-lines > li > .buy-name { flex-basis: 100%; }
+  .shop-plan .shop-lines > li > .buy-num { flex: 1; text-align: left; min-width: 0; }
+  .shop-plan .shop-lines > li > .buy-num .row-sub { display: inline; margin-left: 0.4rem; }
+  .shop-plan .shop-lines > li > .btn { margin-left: auto; }
+}

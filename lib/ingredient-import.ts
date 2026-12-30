@@ -146,7 +146,7 @@ export function readImport(table: Cell[][]): { items: ImportItem[]; errors: Impo
       const cut = part.indexOf('|')
       const shop = readShopUrl(cut < 0 ? part : part.slice(cut + 1))
       const seller = cut < 0 ? '' : part.slice(0, cut).trim().replace(/\s+/g, ' ')
-      if (!shop) bad('Link mua phải là trang sản phẩm https của Shopee hoặc Lazada Việt Nam')
+      if (!shop) bad('Link mua phải là trang sản phẩm https trên Shopee, Lazada hoặc website của shop')
       else if (seller.length < 2 || seller.length > 80) bad('Link mua cần tên nhà bán đứng trước, dạng: Tên shop | link')
       else links.push({ ...shop, seller })
     }

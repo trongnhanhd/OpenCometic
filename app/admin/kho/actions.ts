@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { refreshTag } from '@/lib/shared-cache'
-import { dropLink, putLink, readShopUrl, type StoredLink } from '@/lib/buy-links'
+import { dropLink, keepPrice, putLink, readShopUrl, type StoredLink } from '@/lib/buy-links'
 import { editLinks } from '@/lib/buy-links-save'
 import { MIN_PRICE_PER_G, type ImportError, type ImportItem } from '@/lib/ingredient-import'
 import { getViewer } from '@/lib/supabase/server'
@@ -46,11 +46,11 @@ export async function saveBuyLink(id: string, old: Pick<StoredLink, 'platform' |
   } else {
     const shop = readShopUrl(url)
     const name = seller.trim().replace(/\s+/g, ' ')
-    if (!shop) return { error: 'Link phải là trang sản phẩm https của Shopee hoặc Lazada Việt Nam.' }
+    if (!shop) return { error: 'Link phải là trang sản phẩm https trên Shopee, Lazada hoặc website của shop.' }
     if (name.length < 2 || name.length > 80) return { error: 'Tên nhà bán dài từ 2 đến 80 ký tự.' }
     change = (links) => {
       const i = at(links)
-      const next = { ...shop, seller: name, active: i < 0 || links[i].active !== false }
+      const next = keepPrice(links[i], { ...shop, seller: name, active: i < 0 || links[i].active !== false })
       return i < 0 ? putLink(links, next) : dropLink(links.toSpliced(i, 1), next).toSpliced(i, 0, next)
     }
   }

@@ -38,7 +38,7 @@ export default function BuyLinkCell({ id, name, links, onSaved }: { id: string; 
         setOpen(false)
       })
     }}>
-      <input autoFocus aria-label={`Link Shopee hoặc Lazada của ${name}`} placeholder="Link Shopee hoặc Lazada" value={url} onChange={(e) => setUrl(e.target.value)} readOnly={busy} maxLength={500} />
+      <input autoFocus aria-label={`Link mua của ${name}`} placeholder="Link sản phẩm" value={url} onChange={(e) => setUrl(e.target.value)} readOnly={busy} maxLength={500} />
       <input name="seller" aria-label="Tên nhà bán" placeholder="Tên nhà bán" defaultValue={old?.seller} readOnly={busy} maxLength={80} />
       <span className="link-acts">
         <button className="btn pill small-btn" type="submit" disabled={busy}>{busy ? 'Đang lưu…' : old && !url.trim() ? 'Xoá link' : 'Lưu'}</button>

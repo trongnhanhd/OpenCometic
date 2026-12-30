@@ -60,7 +60,7 @@ export default function IngredientsManager({ rows }: { rows: StockRow[] }) {
     <>
       <p className="small muted">Bấm vào ô để sửa, Enter để lưu, Esc để bỏ. Món cần đủ giá và cỡ gói mới bán được. Số tồn đã trừ hàng của các đơn chưa huỷ.</p>
       <div className="table-wrap data-table"><table className="stock-table">
-        <thead><tr><th>Nguyên liệu</th><th>Giá mỗi gram</th><th>Cỡ gói</th><th>Tồn kho</th><th>Link Shopee, Lazada</th></tr></thead>
+        <thead><tr><th>Nguyên liệu</th><th>Giá mỗi gram</th><th>Cỡ gói</th><th>Tồn kho</th><th>Link mua</th></tr></thead>
         <tbody>{rows.map((r) => <Row key={r.id} row={r} confirm={confirm} />)}</tbody>
       </table></div>
       {dialog}

@@ -8,6 +8,9 @@ import { loadRecipePage } from '@/lib/recipe-page'
 import { formatVnd, viNumber } from '@/lib/labels'
 import { shortfall } from '@/lib/ingredients'
 import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
+import { ShopPlan } from '@/components/ShopPlan'
+import { planShops } from '@/lib/buy-links'
+import { loadBuyLinks } from '@/lib/buy-links-load'
 import BuyTabs from '@/components/recipes/BuyTabs'
 import OrderBuy from '@/components/shopping/OrderBuy'
 import { needText } from '@/lib/kit-orders'
@@ -53,7 +56,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
 
   const items = r.phases.flatMap((p) => p.items.map((i) => ({ ...i, phase: p.code, grams: (Number(i.percentage) * batch) / 100 })))
   const ids = [...new Set(items.map((i) => i.ingredient.id))]
-  const [{ data: statRows }, { data: carryRows }, { data: pantryRows }, { data: listingRows }, area, { data: offerRows }, { data: kitData }, shopKit] = await Promise.all([
+  const [{ data: statRows }, { data: carryRows }, { data: pantryRows }, { data: listingRows }, area, { data: offerRows }, { data: kitData }, shopKit, buyMap] = await Promise.all([
     supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', ids),
     supabase.from('supplier_ingredients').select('ingredient_id, supplier:suppliers(id, name, city, ships_nationwide, status)').in('ingredient_id', ids),
     user ? supabase.from('my_pantry').select('ingredient_id, amount_g').in('ingredient_id', ids) : Promise.resolve({ data: [] }),
@@ -63,6 +66,7 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
     // Bộ kit cân sẵn cho công thức này (mua nhanh thay vì đi chợ từng món)
     supabase.from('recipe_kits').select(KIT_SELECT).eq('recipe_id', r.id).eq('status', 'open').order('price_vnd').limit(3),
     sellsKit(r.id, r.status),
+    loadBuyLinks('ingredient'),
   ])
   // Giá niêm yết của cửa hàng liên kết: chỉ dùng khi nguyên liệu chưa có báo giá của cộng đồng
   const listed = cheapestListing((listingRows ?? []) as Listing[])
@@ -104,6 +108,15 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
     const short = pantry.has(id) ? shortfall(need, amt) : need
     return pantry.has(id) && short <= 1e-9 ? { id, g: need, have: `Có trong tủ${amt != null ? `, còn ${Math.round(Number(amt))} g` : ''}` } : { id, g: short }
   })
+  // Chia các món cần mua cho ít shop trên sàn nhất; một chất nằm ở nhiều pha thì gộp lại
+  const buyG = new Map<string, { id: string; name: string; g: number }>()
+  for (const x of toBuy) {
+    if (x.ingredient.id === 'ing_aqua') continue // nước cất tự chuẩn bị, không tính là món còn thiếu shop
+    const cur = buyG.get(x.ingredient.id)
+    buyG.set(x.ingredient.id, { id: x.ingredient.id, name: x.ingredient.name_vi, g: (cur?.g ?? 0) + x.buy })
+  }
+  const plan = planShops([...buyG.values()], buyMap)
+  const planOf = new Map(plan.groups.flatMap((s) => s.lines.map((l) => [l.id, s.seller] as const)))
   const priced = toBuy.filter((x) => x.cost != null)
   const total = priced.reduce((n, x) => n + x.cost!, 0)
   const packTotal = priced.reduce((n, x) => n + Number(x.best ? x.best.last_price_vnd : x.listing!.price_vnd), 0)
@@ -165,12 +178,18 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
         </div>
       )}
 
-      {!anyShop && kits.length === 0 && !shopKit && (
+      {!anyShop && kits.length === 0 && !shopKit && plan.groups.length === 0 && (
         <p className="notice small">Công thức này chưa có giá và bộ kit. Bạn vẫn xem được lượng cần mua của từng nguyên liệu và nơi tìm mua ở dưới.</p>
       )}
 
       <div className="layout-side">
         <section>
+          {plan.groups.length > 0 && (
+            <>
+              <div className="section-head"><h2>Mua ở shop</h2><span className="count-pill">{planOf.size}/{buyG.size} món · {plan.groups.length} shop</span></div>
+              <ShopPlan groups={plan.groups} source="recipe" />
+            </>
+          )}
           <div className="section-head"><h2>Danh sách mua</h2>{user && pantry.size > 0 && <span className="count-pill">{rows.filter((x) => x.have).length} đủ trong tủ</span>}</div>
           <div className="table-wrap data-table">
             <table className="shop-table">
@@ -209,6 +228,8 @@ export default async function ShoppingPage({ params, searchParams }: { params: P
                         </>
                       ) : x.sellers > 0 ? (
                         <span className="small">{x.sellers} cửa hàng có bán, <Link href={`/ingredients/${x.ingredient.id}#noi-mua`}>chưa có giá</Link></span>
+                      ) : !x.have && planOf.has(x.ingredient.id) ? (
+                        <span className="small">{planOf.get(x.ingredient.id)}</span>
                       ) : (
                         !x.have && <a className="small nowrap" href={webSearch(x.ingredient.name_vi, x.ingredient.inci_name)} target="_blank" rel="noopener noreferrer" title="Tìm trên Google">Tìm nơi bán</a>
                       )}

@@ -10,6 +10,9 @@ import { OFFER_KIND, fmtAmount, myArea, offerPrice } from '@/lib/sharing'
 import { gbDay, gbPerG } from '@/lib/groupbuys'
 import { formatVnd } from '@/lib/labels'
 import { LISTING_SELECT, PRICE_STAT_SELECT, fmtDay, fmtGram, goHref, isStale, listingVndPerG, loadActivePartners, per100g, webSearch, type Listing, type PriceStat } from '@/lib/suppliers'
+import { IngredientShops } from '@/components/ShopPlan'
+import { sortLinks } from '@/lib/buy-links'
+import { loadBuyLinks } from '@/lib/buy-links-load'
 import RulesGate from '@/components/RulesGate'
 import Icon from '@/components/Icon'
 import MotionToggle from '@/components/MotionToggle'
@@ -150,6 +153,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
     [{ rows: sellerRows, partners }, { data: priceStatRows }, { data: offerRows }, area, { data: gbRows }, { data: listingRows }],
     [{ data: watchRow }, { data: pantryRow }],
     { data: subData },
+    buyMap,
   ] = await Promise.all([
     reading,
     Promise.all([
@@ -175,6 +179,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
       user ? supabase.from('my_pantry').select('ingredient_id').eq('ingredient_id', id).maybeSingle() : Promise.resolve({ data: null }),
     ]),
     active ? supabase.from('ingredient_substitutes').select(SUBSTITUTE_SELECT).or(`ingredient_id.eq.${id},substitute_id.eq.${id}`).order('created_at') : none,
+    loadBuyLinks('ingredient'),
   ])
   const ing = core?.ing
   if (!core || !ing || (ing.status !== 'approved' && !isStaff)) notFound()
@@ -232,6 +237,9 @@ export default async function IngredientPage({ params, searchParams }: { params:
   const vial = banned ? [] : dose.length ? dose : wholeLayer({ id, functions: ing.functions })
   const plants = recipePlants([ing.inci_name])
   const inPantry = !!pantryRow
+  // Link mua trên sàn; chất cấm đã được bỏ từ lúc đọc
+  const buyLinks = sortLinks(buyMap[id] ?? [])
+  const fromVnd = buyLinks.find((l) => l.price_vnd)
   const subs = (subData ?? []) as unknown as Substitute[]
   const taken = subs.map((s) => otherSide(s, id)?.id).filter((x) => x != null)
 
@@ -299,6 +307,7 @@ export default async function IngredientPage({ params, searchParams }: { params:
           ) : (
             <Link className="btn secondary pill small-btn" href={`/login?next=/ingredients/${id}`}><Icon name="inventory_2" /> Đăng nhập để thêm vào tủ</Link>
           )}
+          {buyLinks.length > 0 && <a className="btn secondary pill small-btn" href="#noi-mua"><Icon name="shopping_cart" /> {fromVnd ? `Mua, ${fromVnd.pack_g ? `${fmtGram(fromVnd.pack_g)} ` : ''}${formatVnd(fromVnd.price_vnd!)}` : 'Xem nơi mua'}</a>}
           {inPantry && <Link className="small" href="/my/pantry">Xem tủ nguyên liệu</Link>}
           {user && !banned && <Link className="small" href={`/my/prices?ing=${encodeURIComponent(id)}#them-gia`}>Ghi giá mua</Link>}
         </div>
@@ -601,7 +610,8 @@ export default async function IngredientPage({ params, searchParams }: { params:
             <WatchButton ingredientId={id} watching={!!watchRow} signedIn={!!user} back={`/ingredients/${id}#noi-mua`} />
           </div>
         </div>
-        {sellers.length === 0 ? (
+        {buyLinks.length > 0 && <IngredientShops id={id} name={ing.name_vi} links={buyLinks} />}
+        {sellers.length === 0 ? buyLinks.length === 0 && (
           <p className="small">
             <a href={webSearch(ing.name_vi, ing.inci_name)} target="_blank" rel="noopener noreferrer">Tìm nơi bán trên Google</a>
             {market.suppliers && <span className="muted">. Chưa có cửa hàng nào được ghi là bán nguyên liệu này: <Link href="/suppliers">xem danh bạ cửa hàng</Link> và thêm nếu bạn biết.</span>}

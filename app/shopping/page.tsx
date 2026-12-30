@@ -23,6 +23,9 @@ import { SOURCE_KIND, SOURCE_STAGE } from '@/lib/sources'
 import Flash from '@/components/Flash'
 import { IngredientField } from '@/components/IngredientPick'
 import AddTabs from '@/components/shopping/AddTabs'
+import { ShopPlan } from '@/components/ShopPlan'
+import { PLATFORM, planShops } from '@/lib/buy-links'
+import { loadBuyLinks } from '@/lib/buy-links-load'
 import BasketMemory from '@/components/shopping/BasketMemory'
 import MadeLink from '@/components/made/MadeLink'
 import CopyList from '@/components/shopping/CopyList'
@@ -124,12 +127,13 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
   const haveIds = new Set([...pantryList.map((p) => p.ingredient_id), ...ids])
   const quickIds = ((usageRows ?? []) as { ingredient_id: string }[]).map((u) => u.ingredient_id).filter((id) => !haveIds.has(id)).slice(0, 8)
   const none = Promise.resolve({ data: [] })
-  const [{ data: quickRows }, { data: statRows }, { data: carryRows }, { data: gbRows }, { data: srcRows }] = await Promise.all([
+  const [{ data: quickRows }, { data: statRows }, { data: carryRows }, { data: gbRows }, { data: srcRows }, buyMap] = await Promise.all([
     quickIds.length ? supabase.from('ingredients').select('id, name_vi').in('id', quickIds) : none,
     ids.length ? supabase.from('supplier_price_stats').select(PRICE_STAT_SELECT).in('ingredient_id', ids) : none,
     ids.length ? supabase.from('supplier_ingredients').select('ingredient_id, supplier:suppliers(id, name, city, ships_nationwide, status)').in('ingredient_id', ids) : none,
     ids.length ? supabase.from('group_buys').select('id, ingredient_id, pack_g, pack_price_vnd, shipping_vnd, province, deadline').in('ingredient_id', ids).eq('status', 'open').order('deadline').limit(100) : none,
     ids.length && user ? supabase.from('my_ingredient_sources').select('id, name, ingredient_id, kind, stage').in('ingredient_id', ids).neq('stage', 'dropped') : none,
+    loadBuyLinks('ingredient'),
   ])
   // Nguồn riêng: đang dùng hoặc đang thử thì coi như tự lo được, không cần mua; đang tìm hiểu thì chỉ nhắc
   type Src = { id: number; name: string; ingredient_id: string; kind: string; stage: string }
@@ -166,12 +170,12 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
   // Chia theo cửa hàng rẻ nhất cho từng nguyên liệu
   type Line = Need & { cost: number; stat: PriceStat }
   const groups = new Map<number, Line[]>()
-  const unpriced: Need[] = []
+  const noQuote: Need[] = []
   for (const n of toBuy) {
     const b = best.get(n.id)
     const stat = b && stats.find((s) => s.supplier_id === b.supplierId && s.ingredient_id === n.id)
     if (!b || !stat) {
-      unpriced.push(n)
+      noQuote.push(n)
       continue
     }
     const list = groups.get(b.supplierId) ?? []
@@ -181,14 +185,20 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
   const shopGroups = [...groups.entries()]
     .map(([id, lines]) => ({ id, shop: shops.get(id), lines, total: lines.reduce((s, l) => s + l.cost, 0) }))
     .sort((a, b) => b.lines.length - a.lines.length || b.total - a.total)
-  const total = shopGroups.reduce((s, g) => s + g.total, 0)
+  // Món cộng đồng chưa báo giá: chia cho ít shop trên sàn nhất
+  const plan = planShops(noQuote.map((n) => ({ id: n.id, name: n.name, g: n.buy ?? n.grams })), buyMap)
+  const left = new Set(plan.left.map((n) => n.id))
+  const unpriced = noQuote.filter((n) => left.has(n.id))
+  const shopCount = shopGroups.length + plan.groups.length
+  const total = shopGroups.reduce((s, g) => s + g.total, 0) + plan.groups.reduce((s, g) => s + g.cost, 0)
   const shopName = (id: number) => shops.get(id)?.name ?? `Cửa hàng ${id}`
 
   const buyG = (n: Need) => n.buy ?? n.grams
   const text = [
     'Danh sách đi chợ',
     ...shopGroups.flatMap((x) => [`\n${shopName(x.id)}:`, ...x.lines.map((l) => `- ${l.name} (${l.inci}): ${fmtNeed(buyG(l))}`)]),
-    ...(unpriced.length ? [shopGroups.length ? '\nChưa rõ nơi mua:' : '', ...unpriced.map((n) => `- ${n.name} (${n.inci}): ${fmtNeed(buyG(n))}`)] : []),
+    ...plan.groups.flatMap((x) => [`\n${x.seller} (${PLATFORM[x.platform]}):`, ...x.lines.map((l) => `- ${l.name} (${needs.get(l.id)!.inci}): ${fmtNeed(l.g)}`)]),
+    ...(unpriced.length ? [shopCount ? '\nChưa rõ nơi mua:' : '', ...unpriced.map((n) => `- ${n.name} (${n.inci}): ${fmtNeed(buyG(n))}`)] : []),
   ].join('\n')
 
   const inBasket = new Set(picks.map((p) => p.key))
@@ -349,7 +359,7 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
             <div className="section-head">
               <h2>Cần mua {toBuy.length}<small className="muted">/{all.length} món</small></h2>
               <div className="nav-icons">
-                {shopGroups.length > 0 && <span className="count-pill">≈ {formatVnd(roundVnd(total))} · {shopGroups.length} cửa hàng</span>}
+                {shopCount > 0 && <span className="count-pill">{total > 0 && `≈ ${formatVnd(roundVnd(total))} · `}{shopCount} cửa hàng</span>}
                 {toBuy.length > 0 && <CopyList text={text} />}
               </div>
             </div>
@@ -379,9 +389,11 @@ export default async function MultiShoppingPage({ searchParams }: { searchParams
               </div>
             ))}
 
+            <ShopPlan groups={plan.groups} source="basket" />
+
             {unpriced.length > 0 && (
               <div className="card shop-group">
-                {shopGroups.length > 0 && <div className="shop-group-head"><strong>Chưa có giá</strong></div>}
+                {shopCount > 0 && <div className="shop-group-head"><strong>Chưa có giá</strong></div>}
                 <ul className="buy-list shop-lines">
                   {unpriced.map((n) => (
                     <li key={n.id}>

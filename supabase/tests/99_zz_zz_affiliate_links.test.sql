@@ -18,8 +18,20 @@ select tests.ok(not public.affiliate_links_ok(l::jsonb), 'không nhận: ' || l)
   '[{"platform":"shopee","seller":"Shop A","url":"https://shopee.vn@evil.com/a"}]',
   '[{"platform":"shopee","seller":"Shop A","url":"https://www.lazada.vn/a"}]',
   '[{"platform":"lazada","seller":"Shop A","url":"https://lazada.vn/a","active":"no"}]',
-  '[{"platform":"lazada","seller":"Shop A","url":"https://lazada.vn/a"},{"platform":"lazada","seller":"shop a","url":"https://lazada.vn/b"}]'
+  '[{"platform":"lazada","seller":"Shop A","url":"https://lazada.vn/a"},{"platform":"lazada","seller":"shop a","url":"https://lazada.vn/b"}]',
+  '[{"platform":"web","seller":"Shop A","url":"http://shop-a.vn/a"}]',
+  '[{"platform":"web","seller":"Shop A","url":"https://shopee.vn.evil.com/a"}]',
+  '[{"platform":"web","seller":"Shop A","url":"https://10.0.0.1/a"}]',
+  '[{"platform":"web","seller":"Shop A","url":"https://shop-a.vn@evil.com/a"}]',
+  '[{"platform":"lazada","seller":"Shop A","url":"https://lazada.vn/a","price_vnd":"45000"}]',
+  '[{"platform":"lazada","seller":"Shop A","url":"https://lazada.vn/a","price_vnd":0}]',
+  '[{"platform":"lazada","seller":"Shop A","url":"https://lazada.vn/a","price_vnd":45000.5}]',
+  '[{"platform":"lazada","seller":"Shop A","url":"https://lazada.vn/a","pack_g":0}]',
+  '[{"platform":"lazada","seller":"Shop A","url":"https://lazada.vn/a","pack_g":-5}]',
+  '[{"platform":"lazada","seller":"Shop A","url":"https://lazada.vn/a","priced_on":"30/12/2026"}]'
 ]) l;
+select tests.ok(public.affiliate_links_ok('[{"platform":"web","seller":"Shop A","url":"https://www.shop-a.vn/san-pham/glycerin?ref=oc"}]'), 'nhận website riêng của shop');
+select tests.ok(public.affiliate_links_ok('[{"platform":"shopee","seller":"Shop A","url":"https://s.shopee.vn/abc","price_vnd":45000,"pack_g":100,"priced_on":"2026-12-30"},{"platform":"shopee","seller":"Shop B","url":"https://s.shopee.vn/x","price_vnd":9000,"pack_g":0.5}]'), 'nhận link kèm giá, cỡ gói và ngày xem giá');
 
 begin;
 select id as ing, coalesce(updated_at::text, 'trống') as upd from public.ingredients where status = 'approved' order by id limit 1 \gset
@@ -34,6 +46,7 @@ select tests.eq(public.affiliate_go(:'ing', 'shopee', 'shop a', 'lab'), 'https:/
 select public.affiliate_go(:'ing', 'shopee', 'Shop A', 'lab');
 select public.affiliate_go(:'ing', 'shopee', 'Shop A', 'inci');
 select public.affiliate_go(:'ing', 'shopee', 'Shop A', 'chỗ lạ');
+select public.affiliate_go(:'ing', 'shopee', 'Shop A', s) from unnest(array['ingredient', 'recipe', 'basket']) s;
 select tests.eq(public.affiliate_go(:'eq', 'lazada', 'Shop C', 'lab', 'equipment'), 'https://www.lazada.vn/can', 'dụng cụ cũng có link');
 select tests.ok(public.affiliate_go(:'ing', 'lazada', 'Shop B') is null, 'link đã tắt thì không trả');
 select tests.ok(public.affiliate_go(:'ing', 'shopee', 'Shop lạ') is null, 'nhà bán không có thì không trả');
@@ -50,6 +63,6 @@ select tests.eq((select jsonb_array_length(affiliate_links) from public.ingredie
 
 reset role;
 select set_config('request.jwt.claims', '', true);
-select tests.eq((select string_agg(source || ':' || clicks, ' ' order by source) from public.affiliate_clicks where item_id = :'ing'), 'inci:1 lab:2 other:1', 'cộng dồn theo nơi bấm');
-select tests.eq((select count(*) from public.affiliate_clicks)::int, 4, 'lượt không có link thì không đếm');
+select tests.eq((select string_agg(source || ':' || clicks, ' ' order by source) from public.affiliate_clicks where item_id = :'ing'), 'basket:1 inci:1 ingredient:1 lab:2 other:1 recipe:1', 'cộng dồn theo nơi bấm');
+select tests.eq((select count(*) from public.affiliate_clicks)::int, 7, 'lượt không có link thì không đếm');
 rollback;
