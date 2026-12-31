@@ -25,7 +25,7 @@ const HARSH = 4
 /** Nói lên nguồn gốc hay cách gọi chung, không cho biết chất làm việc gì */
 const GENERIC = new Set(['active', 'botanical_extract'])
 
-export type AltIngredient = { id: string; name_vi: string; inci_name: string; functions: string[]; phase_hint: string | null; typical_use_max: number | null; comedogenic_rating: number | null; irritation_risk: number | null; /** hạng phổ biến trong danh mục INCI, 1 là hay gặp hơn cả */ rank?: number }
+export type AltIngredient = { id: string; name_vi: string; inci_name: string; functions: string[]; phase_hint: string | null; typical_use_max: number | null; comedogenic_rating: number | null; irritation_risk: number | null; /** có cảnh báo an toàn mức nguy hiểm đã duyệt */ danger?: boolean; /** hạng phổ biến trong danh mục INCI, 1 là hay gặp hơn cả */ rank?: number }
 
 /** Tiêu chí: mã công dụng (BENEFITS) hoặc mã chức năng (ING_FUNCTION). Chức năng có công dụng cùng nghĩa thì gộp vào công dụng để có điểm */
 const critOfFn = (fn: string): string => benefitOfFn(fn) ?? fn
@@ -74,7 +74,13 @@ const PROVEN = 60
  * Mọi tiêu chí của một chất, việc chính đứng trước: công dụng có bằng chứng khá trở lên (điểm cao trước), chức năng ghi trong thư viện,
  * chức năng có số liệu kỹ thuật, rồi mới tới công dụng bằng chứng yếu. Thiếu bậc này thì phenoxyethanol lại được so theo "Giảm mụn" 23 điểm thay vì "Bảo quản".
  */
-export function critsOf(i: AltIngredient): string[] {
+export const critsOf = (i: AltIngredient): string[] => rated(i).map((x) => x.c)
+/** Chọn sẵn khi người dùng chưa xếp: chỉ lấy việc chính; chất không có việc chính nào thì lấy chức năng đầu tiên */
+const autoCrits = (i: AltIngredient): string[] => {
+  const all = rated(i)
+  return (all.some((x) => x.r >= 200) ? all.filter((x) => x.r >= 200) : all.slice(0, 1)).slice(0, CRIT_AUTO).map((x) => x.c)
+}
+function rated(i: AltIngredient): { c: string; r: number }[] {
   const main = new Set(i.functions.filter((f) => f in CORE_FUNCTION).map(critOfFn))
   const all = [...new Set([...claimsOf(i.id).map((c) => c.benefit as string), ...i.functions.filter((f) => ING_FUNCTION[f] && !GENERIC.has(f)).map(critOfFn)])]
   const rate = (c: string) => {
@@ -83,7 +89,7 @@ export function critsOf(i: AltIngredient): string[] {
     const proven = isBenefit(c) && g?.value != null
     return proven ? (v >= PROVEN ? 400 + v : main.has(c) ? 300 + v : v ? 100 + v : -1) : main.has(c) ? 300 : g?.value != null ? 200 : 100
   }
-  return all.filter((c) => rate(c) >= 0).toSorted((a, b) => rate(b) - rate(a))
+  return all.map((c) => ({ c, r: rate(c) })).filter((x) => x.r >= 0).sort((a, b) => b.r - a.r)
 }
 
 /** Thứ tự ưu tiên trên địa chỉ trang: "ing_panthenol.hydration.soothing". Mã chất đứng đầu để đổi ô 1 thì thứ tự cũ tự hết hiệu lực */
@@ -91,7 +97,7 @@ export const prioParam = (id: string, crits: string[]) => [id, ...crits].join('.
 export function readPrio(raw: string | undefined, base: AltIngredient, add?: string): { crits: string[]; custom: boolean } {
   const [id, ...rest] = (raw ?? '').split('.')
   const picked = id === base.id ? [...new Set(rest.filter((c) => VALID.has(c)))].slice(0, CRIT_MAX) : []
-  const start = picked.length ? picked : critsOf(base).slice(0, CRIT_AUTO)
+  const start = picked.length ? picked : autoCrits(base)
   const more = add && VALID.has(add) && !start.includes(add) && start.length < CRIT_MAX
   return { crits: more ? [...start, add] : start, custom: picked.length > 0 || !!more }
 }
@@ -102,13 +108,14 @@ export function moveCrit(crits: string[], at: number, by: -1 | 1): string[] {
   return crits.with(at, crits[to]).with(to, crits[at])
 }
 
-/** better: hơn · equal: ngang · same: cùng chức năng, cả hai chưa có số · worse: kém hoặc chưa có số trong khi ô 1 có · none: không có chức năng này */
+/** better: hơn · equal: ngang · same: cùng chức năng nhưng thiếu số để nói hơn kém · worse: kém hoặc chưa có số trong khi ô 1 có · none: không có chức năng này */
 export type Versus = 'better' | 'equal' | 'same' | 'worse' | 'none'
 export function versus(base: Grade | null, other: Grade | null): Versus {
   if (!other) return 'none'
   if (!base) return other.value === 0 ? 'worse' : 'better'
   if (other.value === null) return base.value === null ? 'same' : 'worse'
-  if (base.value === null) return other.value === 0 ? 'worse' : 'better'
+  // Ô 1 thiếu số liệu kỹ thuật thì không suy ra chất kia tốt hơn; còn điểm bằng chứng thì có nghiên cứu là hơn chưa có
+  if (base.value === null) return other.detail ? 'same' : other.value === 0 ? 'worse' : 'better'
   const d = other.value - base.value
   return d >= NEAR ? 'better' : d <= -NEAR ? 'worse' : 'equal'
 }
@@ -116,13 +123,13 @@ const OK = new Set<Versus>(['better', 'equal', 'same'])
 
 export type AltPart = { crit: string; base: Grade | null; mine: Grade | null; vs: Versus }
 export type Verdict = 'better' | 'equal' | 'same' | 'partly'
-export type Alternative<T extends AltIngredient = AltIngredient> = { ing: T; verdict: Verdict; /** số tiêu chí ngang hoặc hơn */ met: number; parts: AltPart[]; score: number; harsher: boolean; otherPhase: boolean }
+export type Alternative<T extends AltIngredient = AltIngredient> = { ing: T; verdict: Verdict; /** số tiêu chí ngang hoặc hơn */ met: number; parts: AltPart[]; score: number; /** dễ kích ứng hơn ô 1 */ harsher: boolean; /** có cảnh báo nguy hiểm mà ô 1 không có */ danger: boolean; otherPhase: boolean }
 
 /** Pha nguội cũng là pha nước, chỉ khác lúc cho vào */
 const phase = (p: string | null) => (p === 'cool_down' ? 'water' : p)
 
 /**
- * Chất ngang hoặc hơn `base` ở chức năng ưu tiên số 1. Xếp: đạt đủ mọi chức năng đứng trước, rồi tới điểm cộng có trọng số
+ * Chất ngang hoặc hơn `base` ở chức năng ưu tiên số 1. Xếp: chất có cảnh báo nguy hiểm luôn ở cuối, đạt đủ mọi chức năng đứng trước, rồi tới điểm cộng có trọng số
  * (mỗi bậc ưu tiên nặng gấp đôi bậc sau), chất dễ kích ứng hơn thì lùi lại, bằng điểm thì ưu tiên cùng pha, ít kích ứng, ít bít tắc, hay gặp.
  */
 export function findAlternatives<T extends AltIngredient>(base: AltIngredient, library: T[], crits: string[]): Alternative<T>[] {
@@ -140,13 +147,15 @@ export function findAlternatives<T extends AltIngredient>(base: AltIngredient, l
     const verdict: Verdict = met < parts.length ? 'partly' : parts.some((p) => p.vs === 'better') ? 'better' : parts.some((p) => p.vs === 'equal') ? 'equal' : 'same'
     out.push({
       ing, verdict, met, parts,
-      score: parts.reduce((s, p, k) => s + (p.mine ? p.mine.value ?? UNKNOWN : 0) / 2 ** k, 0),
+      score: parts.reduce((s, p, k) => s + (!p.mine ? 0 : p.vs === 'same' ? UNKNOWN : p.mine.value ?? UNKNOWN) / 2 ** k, 0),
       harsher: (ing.irritation_risk ?? 0) >= HARSH && (base.irritation_risk ?? 0) < HARSH,
+      danger: !!ing.danger && !base.danger,
       otherPhase: !!base.phase_hint && !!ing.phase_hint && phase(base.phase_hint) !== phase(ing.phase_hint),
     })
   }
   return out.sort((a, b) =>
-    Number(a.verdict === 'partly') - Number(b.verdict === 'partly')
+    Number(a.danger) - Number(b.danger)
+    || Number(a.verdict === 'partly') - Number(b.verdict === 'partly')
     || Number(a.harsher) - Number(b.harsher)
     || b.score - a.score
     || Number(a.otherPhase) - Number(b.otherPhase)
@@ -159,7 +168,7 @@ export function findAlternatives<T extends AltIngredient>(base: AltIngredient, l
 /** Một dòng đọc được: chất này so với ô 1 ở một chức năng */
 export function partText(p: AltPart): string {
   if (p.vs === 'none') return 'không có'
-  if (p.vs === 'same') return 'cùng chức năng'
+  if (p.vs === 'same') return p.mine?.detail ? `${p.mine.detail}, ô 1 chưa có số liệu` : 'cùng chức năng'
   const m = p.mine!
   if (m.value === null) return 'chưa có số liệu'
   const say = m.detail ?? `${m.value}/100`

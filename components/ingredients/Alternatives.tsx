@@ -9,6 +9,8 @@ import type { ApprovedIngredient } from '@/lib/approved-ingredients'
 import { loadCatalogFunctions, withExtraFns } from '@/lib/catalog-functions'
 import { EXTRA_FUNCTION, doseRange } from '@/lib/ingredients'
 import { inciKey } from '@/lib/propose-suggest'
+import { readAll } from '@/lib/read-all'
+import { sharedCache } from '@/lib/shared-cache'
 import { PRICE_STAT_SELECT, cheapestByIngredient, per100g, type PriceStat } from '@/lib/suppliers'
 import { createPublicClient } from '@/lib/supabase/server'
 
@@ -24,11 +26,20 @@ const LOOK: Record<Versus, { icon: IconName; cls: string }> = {
 }
 
 function VerdictChip({ a }: { a: Alternative }) {
+  // Có rủi ro hơn ô 1 thì không gọi là tốt hơn hay tương đương, chỉ nói đạt mấy chức năng
+  if (a.danger || a.harsher) return <span className="chip">Đạt {a.met}/{a.parts.length} chức năng</span>
   if (a.verdict === 'better') return <span className="chip mint">Tốt hơn</span>
   if (a.verdict === 'equal') return <span className="chip mint">Tương đương</span>
   if (a.verdict === 'same') return <span className="chip">Cùng chức năng</span>
   return <span className="chip">Đạt {a.met}/{a.parts.length} chức năng</span>
 }
+
+/** Mã các chất có cảnh báo mức nguy hiểm đã duyệt. Lỗi thì ném ra để không lưu đệm danh sách thiếu */
+const loadDanger = sharedCache(async (): Promise<string[]> => {
+  const { data, error } = await readAll<{ target_id: string }>((a, b) => createPublicClient().from('safety_warnings').select('target_id').eq('scope', 'ingredient').eq('status', 'approved').eq('severity', 'danger').order('id').range(a, b))
+  if (error) throw error
+  return data.map((w) => w.target_id)
+}, ['danger-ingredients'], { revalidate: 3600, tags: ['ingredients'] })
 
 /** Chất ngang hoặc hơn chất ở ô 1, theo các chức năng người dùng xếp thứ tự ưu tiên */
 export default async function Alternatives({ baseId, library, chosen, max, prio, add, show, link }: {
@@ -48,7 +59,8 @@ export default async function Alternatives({ baseId, library, chosen, max, prio,
   const rows = await withExtraFns(library, Object.keys(EXTRA_FUNCTION))
   // Hạng phổ biến chỉ để xếp các chất bằng điểm: đọc lỗi thì bỏ qua
   const rank = new Map((await loadCatalogFunctions().catch(() => [])).map((c) => [c.inci_key, c.popularity_rank]))
-  const ranked = rows.map((i) => ({ ...i, rank: rank.get(inciKey(i.inci_name)) }))
+  const danger = await loadDanger().then((x) => new Set(x), (e) => { console.error(e); return null })
+  const ranked = rows.map((i) => ({ ...i, danger: danger?.has(i.id), rank: rank.get(inciKey(i.inci_name)) }))
   const base = ranked.find((i) => i.id === baseId)
   if (!base) return null
 
@@ -128,6 +140,7 @@ export default async function Alternatives({ baseId, library, chosen, max, prio,
                         <div className="row-sub">{i.inci_name}</div>
                         <div className="alt-notes">
                           <VerdictChip a={a} />
+                          {i.danger && <span className="chip danger">Có cảnh báo nguy hiểm</span>}
                           {a.harsher && <span className="chip danger">Dễ kích ứng hơn</span>}
                           {a.otherPhase && <span className="chip warn">Khác pha: {PHASE[i.phase_hint!] ?? i.phase_hint}</span>}
                         </div>
@@ -152,7 +165,7 @@ export default async function Alternatives({ baseId, library, chosen, max, prio,
           </div>
           {all.length > count && count < SHOW_MAX && <ShowMore noun="chất" left={all.length - count} href={link(chosen, now, count + PAGE)} />}
           {chosen.length >= 2 && <p className="m-0 mt-s"><a className="btn secondary small" href="#bang-so-sanh"><Icon name="compare_arrows" /> Xem bảng so sánh {chosen.length} nguyên liệu</a></p>}
-          <p className="small muted mt-s mb-0">Điểm trên 100 nói nghiên cứu về công dụng đó chắc đến đâu, không phải tác dụng mạnh đến đâu. Chênh dưới 10 điểm coi như ngang. “Cùng chức năng” là cả hai chất chưa có số liệu để nói hơn kém.</p>
+          <p className="small muted mt-s mb-0">Điểm trên 100 nói nghiên cứu về công dụng đó chắc đến đâu, không phải tác dụng mạnh đến đâu. Chênh dưới 10 điểm coi như ngang. “Cùng chức năng” là chưa đủ số liệu để nói hơn kém.{!danger && ' Hiện chưa tải được cảnh báo an toàn, hãy xem trang từng chất trước khi dùng.'}</p>
         </>
       ) : <p className="m-0 mt-s">Chưa tìm thấy chất nào ngang hoặc hơn {base.name_vi} về {critLabel(crits[0]).toLowerCase()}. Đưa chức năng khác lên số 1 để tìm tiếp.</p>)}
     </details>

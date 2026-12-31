@@ -32,6 +32,8 @@ eq([byScore[0].ing.id, byScore[0].verdict], ['ing_glycerin', 'better'], 'chất 
 eq(findAlternatives(ing('a', ['emollient']), [ing('b', ['emollient'])], ['emollient'])[0].verdict, 'same', 'cả hai chưa có số thì chỉ nói cùng chức năng')
 eq(ids(findAlternatives(ing('a', ['wax']), [ing('b', ['wax'], { irritation_risk: 5 }), ing('c', ['wax'], { phase_hint: 'oil' }), ing('d', ['wax'], { phase_hint: 'cool_down' })], ['wax'])), ['d', 'c', 'b'], 'bằng điểm: cùng pha trước, dễ kích ứng hơn thì cuối')
 
+eq(findAlternatives(ing('ing_phenoxyethanol', ['preservative']), [ing('ing_dmdm_hydantoin', ['preservative'])], ['preservative'])[0].verdict, 'same', 'ô 1 thiếu số liệu kỹ thuật thì không gọi chất kia là tốt hơn')
+eq(ids(findAlternatives(panthenol, [{ ...oat, danger: true }, glycerin], ['hydration', 'soothing'])), ['ing_glycerin', 'ing_colloidal_oatmeal'], 'chất có cảnh báo nguy hiểm xuống cuối')
 eq([versus({ value: 80 }, { value: 71 }), versus({ value: 80 }, { value: 70 }), versus({ value: 70 }, { value: 80 }), versus({ value: 70 }, null), versus(null, { value: null })], ['equal', 'worse', 'better', 'none', 'better'], 'chênh dưới 10 điểm là ngang')
 eq(gradeOf(ing('ing_carbomer', ['thickener']), 'thickener')?.detail?.includes('pH 5–9'), true, 'chất tạo đặc có số liệu kỹ thuật')
 eq(partText({ crit: 'hydration', base: { value: 83 }, mine: { value: 42 }, vs: 'worse' }), '42/100, kém 41 điểm', 'diễn giải')
@@ -39,5 +41,6 @@ eq(partText({ crit: 'hydration', base: { value: 83 }, mine: { value: 42 }, vs: '
 eq(readPrio(prioParam('ing_panthenol', ['soothing', 'hydration']), panthenol), { crits: ['soothing', 'hydration'], custom: true }, 'đọc lại đúng thứ tự đã xếp')
 eq(readPrio('ing_glycerin.soothing', panthenol), { crits: ['hydration', 'barrier', 'soothing'], custom: false }, 'đổi ô 1 thì bỏ thứ tự cũ')
 eq(readPrio('ing_panthenol.la.hydration.hydration', panthenol, 'emollient').crits, ['hydration', 'emollient'], 'bỏ mã lạ, mã trùng; thêm chức năng vào cuối')
+eq(readPrio(undefined, ing('ing_phenoxyethanol', ['preservative'])).crits, ['preservative'], 'chọn sẵn chỉ gồm việc chính')
 eq([moveCrit(['a', 'b', 'c'], 2, -1), moveCrit(['a', 'b'], 0, -1)], [['a', 'c', 'b'], ['a', 'b']], 'đưa lên, hạ xuống')
 if (failed) { console.error(`${failed} lỗi`); process.exit(1) }
