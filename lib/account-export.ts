@@ -70,6 +70,7 @@ export const EXPORT_SOURCES: ExportSource[] = [
   { key: 'made_group_joins', table: 'made_group_joins', owner: 'user_id', select: '*, group:made_groups(recipe_id, closes_at)', label: 'Đợt đặt làm chung đang gom' },
   { key: 'made_makers', table: 'made_makers', owner: 'user_id', select: '*, made_payouts(order_id, amount_vnd, paid_at)', label: 'Hồ sơ nhận đặt làm và tiền được trả' },
   { key: 'payment_receipts', table: 'payment_receipts', owner: 'user_id', select: 'payment_code, amount_vnd, note, status, reply, created_at, decided_at', label: 'Biên lai chuyển khoản đã gửi' },
+  { key: 'refund_claims', table: 'refund_claims', owner: 'user_id', select: 'payment_code, amount_vnd, bank_name, account_number, account_name, note, status, reply, created_at, decided_at', label: 'Khiếu nại hoàn tiền' },
   { key: 'shop_promos', table: 'shop_promos', owner: 'owner_id', label: 'Khuyến mãi của cửa hàng' },
   { key: 'shop_programs', table: 'shop_programs', owner: 'owner_id', label: 'Chương trình tiếp thị của cửa hàng' },
   { key: 'shop_kit_rates', table: 'shop_kit_rates', owner: 'owner_id', label: 'Mức hoa hồng riêng theo bộ kit' },

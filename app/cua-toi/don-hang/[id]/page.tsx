@@ -10,6 +10,7 @@ import { KIT_ORDER_SELECT, PAY_LABEL, fmtG, orderSize, orderStatus, orderSteps, 
 import { formatVnd } from '@/lib/labels'
 import { shopGroup } from '@/lib/my-orders'
 import { showCode } from '@/lib/payment'
+import { loadRefunds } from '@/lib/refunds'
 import { loadProvinces } from '@/lib/sharing'
 import { getViewer } from '@/lib/supabase/server'
 
@@ -21,7 +22,7 @@ export default async function KitOrderPage({ params }: { params: Promise<{ id: s
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound()
   const { supabase, user, isAdmin } = await getViewer()
   if (!user) redirect(`/login?next=/cua-toi/don-hang/${id}`)
-  const [{ data }, provinces] = await Promise.all([supabase.from('kit_orders').select(KIT_ORDER_SELECT).eq('id', id).maybeSingle(), loadProvinces(supabase)])
+  const [{ data }, provinces, refunds] = await Promise.all([supabase.from('kit_orders').select(KIT_ORDER_SELECT).eq('id', id).maybeSingle(), loadProvinces(supabase), loadRefunds(supabase)])
   const o = data as unknown as KitOrder | null
   if (!o) notFound()
   const steps = orderSteps(o)
@@ -40,7 +41,7 @@ export default async function KitOrderPage({ params }: { params: Promise<{ id: s
       </header>
       <Flash />
       {at >= 0 && <ol className="order-steps" aria-label="Tiến trình đơn">{steps.map((s, i) => <li key={s} className={i <= at ? 'done' : ''}>{orderStatus({ status: s, payment_method: o.payment_method, kind: o.kind })}</li>)}</ol>}
-      {mine && <div className="order-acts"><ShopOrderActions order={o} back={`/cua-toi/don-hang/${o.id}`} /></div>}
+      {mine && <div className="order-acts"><ShopOrderActions order={o} back={`/cua-toi/don-hang/${o.id}`} refund={refunds.get(o.payment_code)} /></div>}
 
       <div className="layout-side">
         <section><h2>{o.kind === 'made' ? 'Sản phẩm đặt làm' : 'Trong bộ kit'}</h2><ShopKitItems order={o} /></section>

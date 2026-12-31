@@ -9,6 +9,7 @@ import { PAY_LABEL, holdExpired, orderSize, orderStatus, orderTitle, type KitOrd
 import { formatVnd } from '@/lib/labels'
 import type { MadeLine, MadePayout } from '@/lib/made'
 import { showCode } from '@/lib/payment'
+import CancelOrder from './CancelOrder'
 import { ConfirmForm } from './ConfirmDialog'
 
 /** lines: công thức chốt lúc đặt của đơn đặt làm; payout: phần tiền của nơi làm. Người mua không đọc được cả hai */
@@ -64,10 +65,7 @@ function Actions({ order: o, back }: { order: KitOrder; back: string }) {
           <Link className="btn secondary" href={`/admin/don-hang/phieu?id=${o.id}`} target="_blank"><Icon name="assignment" /> In lại phiếu</Link>
         </div>
       )}
-      <ConfirmForm action={moveOrder} ask={{ title: `Huỷ đơn ${showCode(o.payment_code)}?`, text: `${o.kind === 'made' ? 'Người mua được báo' : 'Hàng được trả về kho và người mua được báo'}.${refund ? ` Bạn cần tự chuyển trả khách ${formatVnd(o.total_vnd)}.` : ''}`, yes: 'Huỷ đơn', danger: true }}>
-        {key}<input type="hidden" name="status" value="CANCELLED" />
-        <button className="btn secondary danger small" type="submit">Huỷ đơn</button>
-      </ConfirmForm>
+      <CancelOrder code={o.payment_code} back={back} text={`${o.kind === 'made' ? 'Khách được báo kèm lý do' : 'Hàng được trả về kho và khách được báo kèm lý do'}.${refund ? ` Khách gửi số tài khoản qua khiếu nại hoàn tiền, bạn chuyển trả ${formatVnd(o.total_vnd)}.` : ''}`} />
     </div>
   )
 }
@@ -87,6 +85,7 @@ export default function KitOrderCard({ order: o, province, back, open, makers }:
         {o.recipient ? <><dt>Giao tới</dt><dd>{o.recipient}, <a href={`tel:${o.phone}`}>{o.phone}</a><br />{o.address}, {province}</dd></> : <><dt>Người mua</dt><dd>Đã xoá tài khoản</dd></>}
         {o.note && <><dt>Ghi chú</dt><dd>{o.note}</dd></>}
         {(o.carrier || o.tracking_code) && <><dt>Vận chuyển</dt><dd>{[o.carrier, o.tracking_code].filter(Boolean).join(', ')}</dd></>}
+        {o.cancel_reason && <><dt>Lý do huỷ</dt><dd>{o.cancel_reason}</dd></>}
         {o.rating && <><dt>Đánh giá</dt><dd>{o.rating}/5 sao{o.review && <>, “{o.review}”</>}</dd></>}
       </dl>
       {o.kind === 'made' && <Maker order={o} makers={makers} back={back} />}

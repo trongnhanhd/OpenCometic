@@ -19,7 +19,7 @@ async function run(form: FormData, fn: string, args: Record<string, string | nul
   redirect(`/admin/don-hang?${new URLSearchParams(str(form, 'back'))}`)
 }
 
-const MOVED: Record<string, string> = { PAID: 'Đã ghi nhận tiền về.', SHIPPING: 'Đã báo người mua là hàng đang giao.', COMPLETED: 'Đã hoàn tất đơn.', CANCELLED: 'Đã huỷ đơn và trả hàng về kho.' }
+const MOVED: Record<string, string> = { PAID: 'Đã ghi nhận tiền về.', SHIPPING: 'Đã báo người mua là hàng đang giao.', COMPLETED: 'Đã hoàn tất đơn.' }
 
 /** Chuyển trạng thái đơn bộ kit */
 export async function moveOrder(form: FormData) {
@@ -42,6 +42,18 @@ export async function decideReceipt(form: FormData) {
   const ok = str(form, 'ok') === '1'
   revalidatePath('/nang-cap')
   return run(form, 'decide_payment_receipt', { p_id: str(form, 'id'), p_ok: ok ? 'true' : 'false', p_reply: str(form, 'reply') || null }, ok ? 'Đã duyệt. Đơn được ghi là đã thanh toán.' : 'Đã từ chối và báo khách.')
+}
+
+/** Huỷ đơn bộ kit, đặt làm hoặc đơn gói; CSDL báo khách kèm lý do và cách nhận lại tiền */
+export async function cancelOrder(form: FormData) {
+  revalidatePath('/nang-cap')
+  return run(form, 'cancel_order', { p_code: str(form, 'code'), p_reason: str(form, 'reason') }, 'Đã huỷ đơn và báo khách.')
+}
+
+/** Khiếu nại hoàn tiền của đơn đã huỷ: đã chuyển khoản trả khách, hoặc từ chối có lý do */
+export async function decideRefund(form: FormData) {
+  const ok = str(form, 'ok') === '1'
+  return run(form, 'decide_refund_claim', { p_id: str(form, 'id'), p_ok: ok ? 'true' : 'false', p_reply: str(form, 'reply') || null }, ok ? 'Đã ghi nhận hoàn tiền và báo khách.' : 'Đã từ chối và báo khách.')
 }
 
 /** Ghi nhận tiền về hoặc huỷ đơn mua gói */

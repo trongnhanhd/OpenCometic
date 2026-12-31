@@ -278,6 +278,24 @@ update public.kit_requests set status = 'accepted' where id = :r11;
 update public.kit_requests set status = 'shipped' where id = :r11;
 select pg_temp.act('c1');
 update public.kit_requests set status = 'received' where id = :r11;
+savepoint tu_choi;
+reset role;
+select set_config('request.jwt.claims', '', true);
+alter table public.kit_requests disable trigger user;
+update public.kit_requests set status = 'declined', payment = 'cod', updated_at = now() where id = :r11;
+alter table public.kit_requests enable trigger user;
+select pg_temp.act('c1');
+select tests.throws(format($$select public.open_kit_dispute(%s, 'chua-hoan', 'Đã chuyển 120.000 đ sáng nay')$$, :r11), 'Chỉ khiếu nại được', 'đơn COD bị từ chối thì không có gì để hoàn');
+reset role;
+alter table public.kit_requests disable trigger user;
+update public.kit_requests set payment = 'transfer' where id = :r11;
+alter table public.kit_requests enable trigger user;
+select pg_temp.act('c1');
+select public.open_kit_dispute(:r11, 'chua-hoan', 'Đã chuyển 120.000 đ sáng nay') as dt \gset
+select pg_temp.act('b1');
+select public.reply_kit_dispute(:dt, null, true);
+select tests.eq((select status from public.kit_requests where id = :r11), 'returned', 'đơn chuyển khoản bị từ chối: khiếu nại hoàn tiền được');
+rollback to tu_choi;
 select public.open_kit_dispute(:r11, 'hu-hong', 'Chai bị vỡ khi nhận') as d1 \gset
 select tests.throws(format($$select public.open_kit_dispute(%s, 'khac', 'Gửi thêm lần nữa')$$, :r11), 'đã có khiếu nại', 'mỗi đơn một khiếu nại');
 select tests.throws($$update public.kit_disputes set outcome = 'nguoi-mua', status = 'resolved'$$, 'permission denied', 'không tự sửa kết quả');

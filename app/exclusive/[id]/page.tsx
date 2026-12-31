@@ -6,6 +6,8 @@ import Icon from '@/components/Icon'
 import RequestProfile, { type CustomRequest } from '@/components/RequestProfile'
 import { REQUEST_STATUS, REQUEST_TYPE, SHIPS, formatVnd, label } from '@/lib/labels'
 import { autoConfirm } from '@/lib/payment'
+import RefundBox from '@/components/refund/RefundBox'
+import { loadRefunds } from '@/lib/refunds'
 import PayButton from '@/components/pay/PayButton'
 import { cancelRequest, updateShipping } from '../actions'
 
@@ -30,6 +32,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
   const at = q.status === 'delivered' ? flow.length : flow.indexOf(q.status)
   const statusChip = q.status === 'cancelled' ? 'danger' : q.status === 'quoted' ? 'ai' : 'mint'
   const canEditShip = SHIPS(q.request_type) && !['shipped', 'delivered', 'cancelled'].includes(q.status) && q.member_id === user.id
+  const refund = q.status === 'cancelled' && q.member_id === user.id ? (await loadRefunds(supabase)).get(q.payment_code) : undefined
   const canCancel = (q.status === 'submitted' || q.status === 'quoted') && q.member_id === user.id
 
   return (
@@ -108,6 +111,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
           )}
 
           {q.status === 'cancelled' && <div className="status-card"><Icon name="remove_circle" /><div><strong>Yêu cầu đã huỷ</strong>{q.staff_note && <p className="small muted">Ghi chú: {q.staff_note}</p>}</div></div>}
+          {refund && <RefundBox refund={refund} />}
 
           {q.design_notes && ['shipped', 'delivered'].includes(q.status) && q.request_type !== 'product' && (
             <div className="card req-card">

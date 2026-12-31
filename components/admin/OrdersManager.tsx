@@ -4,6 +4,8 @@ import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import Icon from '@/components/Icon'
 import KitOrderCard, { type AdminKitOrder, type MakerName } from './KitOrderCard'
 import ReceiptOrders from './ReceiptOrders'
+import RefundOrders from './RefundOrders'
+import type { RefundClaim } from '@/lib/refunds'
 import type { Receipt } from '@/lib/receipts'
 import PlanOrders, { type PlanOrder } from './PlanOrders'
 
@@ -12,11 +14,12 @@ export type OrderList =
   | { kind: 'kit' | 'made'; orders: AdminKitOrder[]; provinces: Map<string, string>; /** nơi làm giao đơn được */ makers: MakerName[] }
   | { kind: 'plan'; orders: PlanOrder[]; planName: Map<string, string> }
   | { kind: 'receipt'; orders: Receipt[]; photos: Map<string, string> }
+  | { kind: 'refund'; orders: RefundClaim[]; photos: Map<string, string> }
 
 /** Đơn bộ kit, đơn đặt làm và đơn mua gói, lọc theo trạng thái */
-export default function OrdersManager({ list, filters, active, q, failed, receipts }: { list: OrderList; filters: OrderFilter[]; active: string; q: string; failed: boolean; /** Số biên lai chờ duyệt */ receipts: number }) {
+export default function OrdersManager({ list, filters, active, q, failed, receipts, refunds }: { list: OrderList; filters: OrderFilter[]; active: string; q: string; failed: boolean; /** Số biên lai chờ duyệt */ receipts: number; /** Số khiếu nại chờ hoàn tiền */ refunds: number }) {
   const query = (loai: string, tt?: string, find = '') => new URLSearchParams(Object.entries({ loai, tt: tt ?? '', q: find }).filter(([, v]) => v)).toString()
-  const loai = { kit: 'kit', made: 'dat-lam', plan: 'goi', receipt: 'bien-lai' }[list.kind]
+  const loai = { kit: 'kit', made: 'dat-lam', plan: 'goi', receipt: 'bien-lai', refund: 'hoan-tien' }[list.kind]
   const tab = (key: string) => ({ className: loai === key ? 'active' : undefined, 'aria-current': loai === key ? ('page' as const) : undefined })
   const back = query(loai, active, q)
   return (
@@ -26,6 +29,7 @@ export default function OrdersManager({ list, filters, active, q, failed, receip
         <Link {...tab('dat-lam')} href="/admin/don-hang?loai=dat-lam"><Icon name="blender" /> Đặt làm</Link>
         <Link {...tab('goi')} href="/admin/don-hang?loai=goi"><Icon name="workspace_premium" /> Gói Pro, Business</Link>
         <Link {...tab('bien-lai')} href="/admin/don-hang?loai=bien-lai"><Icon name="image" /> Biên lai{receipts > 0 && ` (${receipts})`}</Link>
+        <Link {...tab('hoan-tien')} href="/admin/don-hang?loai=hoan-tien"><Icon name="payments" /> Hoàn tiền{refunds > 0 && ` (${refunds})`}</Link>
       </nav>
       <FindBar action="/admin/don-hang">
         <input type="hidden" name="loai" value={loai} /><input type="hidden" name="tt" value={active} />
@@ -42,6 +46,7 @@ export default function OrdersManager({ list, filters, active, q, failed, receip
       {failed ? <p className="error">Chưa đọc được đơn. Tải lại trang để thử lại.</p>
         : list.orders.length === 0 ? <p className="empty-state">Không có đơn nào ở mục này.</p>
         : list.kind === 'receipt' ? <ReceiptOrders orders={list.orders} photos={list.photos} back={back} />
+        : list.kind === 'refund' ? <RefundOrders orders={list.orders} photos={list.photos} back={back} />
         : list.kind === 'plan' ? <PlanOrders orders={list.orders} planName={list.planName} back={back} />
         : (
           <>

@@ -59,6 +59,7 @@ export type KitRequest = {
   packed_at: string | null
   shipped_at: string | null
   received_at: string | null
+  updated_at: string
   created_at: string
   discount_vnd: number
   discount_label: string | null
@@ -71,7 +72,7 @@ export type KitRequest = {
   dispute?: Dispute | null
 }
 export const KIT_REQUEST_SELECT =
-  `id, kit_id, user_id, quantity, message, contact, status, seller_reply, recipient, phone, province, address, payment, unit_price_vnd, ship_fee_vnd, carrier, tracking_code, packed_at, shipped_at, received_at, created_at, discount_vnd, discount_label, affiliate_id, commission_pct, affiliate:shop_affiliates(member:profiles!shop_affiliates_member_id_fkey(display_name)), commission:shop_commissions(amount_vnd, status), buyer:profiles!kit_requests_user_id_fkey(display_name), dispute:kit_disputes(${DISPUTE_SELECT})`
+  `id, kit_id, user_id, quantity, message, contact, status, seller_reply, recipient, phone, province, address, payment, unit_price_vnd, ship_fee_vnd, carrier, tracking_code, packed_at, shipped_at, received_at, updated_at, created_at, discount_vnd, discount_label, affiliate_id, commission_pct, affiliate:shop_affiliates(member:profiles!shop_affiliates_member_id_fkey(display_name)), commission:shop_commissions(amount_vnd, status), buyer:profiles!kit_requests_user_id_fkey(display_name), dispute:kit_disputes(${DISPUTE_SELECT})`
 
 /** Tổng tiền một đơn: giá chốt × số bộ − giảm giá + phí gửi (null khi phí gửi thoả thuận sau) */
 export function orderTotal(o: { quantity: number; unit_price_vnd: number | null; ship_fee_vnd: number | null; discount_vnd?: number }, fallbackPrice = 0) {

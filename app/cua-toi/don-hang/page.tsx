@@ -13,6 +13,7 @@ import { formatVnd } from '@/lib/labels'
 import type { MadeGroup } from '@/lib/made'
 import { loadMarketOpen } from '@/lib/market-open'
 import { BUYER_GROUPS, ORDER_GROUP, SELLER_GROUPS, memberGroup, orderGroupOf, sellerLabel, shopGroup, type OrderGroup } from '@/lib/my-orders'
+import { loadRefunds } from '@/lib/refunds'
 import { loadProvinces } from '@/lib/sharing'
 import { getViewer } from '@/lib/supabase/server'
 import { FEEDBACK_SELECT, loadTrust, type Feedback } from '@/lib/trust'
@@ -39,7 +40,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   if (!user) redirect(`/login?next=${encodeURIComponent(href(picked))}`)
 
   const base = supabase.from('kit_requests').select(`${KIT_REQUEST_SELECT}, ${KIT}`).order('created_at', { ascending: false }).limit(LIMIT)
-  const [member, shop, provinces, { data: fbData }, { data: statRow }, { data: kitData }, { data: groupData }] = await Promise.all([
+  const [member, shop, provinces, { data: fbData }, { data: statRow }, { data: kitData }, { data: groupData }, refunds] = await Promise.all([
     selling ? base.eq('kit.seller_id', user.id) : base.eq('user_id', user.id),
     // Bộ kit OpenCosmetic tự đóng: ở đây chỉ có phía người mua, quản trị viên xử lý ở /admin/don-hang
     selling ? Promise.resolve({ data: [], error: null }) : supabase.from('kit_orders').select(KIT_ORDER_SELECT).eq('user_id', user.id).order('created_at', { ascending: false }).limit(LIMIT),
@@ -50,6 +51,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
       ? supabase.from('recipe_kits').select('id, title, status, price_vnd, batch_g, recipe:recipes(slug, title_vi)').eq('seller_id', user.id).order('created_at', { ascending: false }).limit(LIMIT)
       : Promise.resolve({ data: [] }),
     selling ? Promise.resolve({ data: [] }) : supabase.rpc('made_group_cards', { p_mine: true }),
+    selling ? null : loadRefunds(supabase),
   ])
   const gathering = (groupData ?? []) as MadeGroup[]
   const rows: Row[] = [
@@ -111,7 +113,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
           {failed ? <p className="error" role="alert">Chưa đọc được đơn. Tải lại trang để thử lại.</p>
             : shown.length > 0 ? (
               <ul className="forum-list">
-                {shown.map((r) => 'shop' in r ? <ShopOrderCard key={r.shop.id} order={r.shop} back={href(picked)} /> : (
+                {shown.map((r) => 'shop' in r ? <ShopOrderCard key={r.shop.id} order={r.shop} back={href(picked)} refund={refunds?.get(r.shop.payment_code)} /> : (
                   <KitOrderCard key={r.member.id} o={r.member} role={selling ? 'seller' : 'buyer'} kit={r.member.kit} provName={provName} back={`${href(picked)}#don-${r.member.id}`}
                     trust={trust.get(otherOf(r.member))} feedback={fb.get(`${r.member.kit_id}:${otherOf(r.member)}`) ?? null} highlight={r.member.id === Number(sp.don)} />
                 ))}
