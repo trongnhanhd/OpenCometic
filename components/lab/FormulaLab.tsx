@@ -13,6 +13,7 @@ import { fillTo100 } from '@/lib/lab-fill'
 import type { Checkup } from '@/lib/lab-review'
 import { techCheck } from '@/lib/lab-tech'
 import { batchToLab, bySeverity, legalRules, toBatch } from '@/lib/lab-warnings'
+import type { Grown, Kind } from '@/lib/formula-grow'
 import type { FixPlan, FixProblem } from '@/lib/lab-fix'
 import { CATEGORY, CONCERN, CONCERN_SHORT, PREFERENCE, PREFERENCE_SHORT, SENSITIVITY, SKIN_TYPE, label } from '@/lib/labels'
 import { PLAN_CAPS } from '@/lib/plans'
@@ -35,6 +36,7 @@ import KitDrawer from '../kit/KitDrawer'
 import MadeLink from '../made/MadeLink'
 import { IconFace } from '../recipes/IconTool'
 import FixAdvice from './FixAdvice'
+import FormulaGrow from './FormulaGrow'
 import FormulaSuggest from './FormulaSuggest'
 import FixPanel from './FixPanel'
 import FixReview from './FixReview'
@@ -56,8 +58,10 @@ const MANUAL: ProfileInput = {
 }
 /** Một bộ kit; các mức còn lại như trình soạn công thức */
 const START_KIT: BatchInput['kit'] = { sets: 1, packaging: DEFAULT_KIT.packaging, labor: DEFAULT_KIT.labor, margin: DEFAULT_KIT.margin, waste: DEFAULT_KIT.waste, ship: DEFAULT_KIT.ship, buy: DEFAULT_KIT.buy }
-type UndoAt = { at: 'formula' } | { at: 'warnings' | 'tech'; before: Checkup }
-type Undo = { rows: { id: string; pct: number }[]; phText: string; after: LabRow[]; note: string; prev: Undo | null } & UndoAt
+/** Ba ô chọn loại sản phẩm đang theo đâu: hồ sơ da, người dùng tự chọn, hay công thức vừa mở */
+type Basis = 'skin' | 'hand' | 'formula'
+type UndoAt = { at: 'formula' | 'grow' } | { at: 'warnings' | 'tech'; before: Checkup }
+type Undo = { rows: { id: string; pct: number }[]; phText: string; kind: Kind & { basis: Basis }; after: LabRow[]; note: string; prev: Undo | null } & UndoAt
 const SEV_ICON: Record<Warning['severity'], IconName> = { critical: 'close', serious: 'priority_high', warning: 'warning', info: 'lightbulb' }
 
 export default function FormulaLab(props: {
@@ -133,6 +137,8 @@ export default function FormulaLab(props: {
   const ph = parseNum(phText)
   const [category, setCategory] = useState(props.initialCategory)
   const [airborne, setAirborne] = useState(props.initialAirborne)
+  const [basis, setBasis] = useState<Basis>(props.initialRows.length ? 'formula' : 'skin')
+  const setKind = (k: Kind & { basis: Basis }) => { setPt(k.pt); setCategory(k.category); setAirborne(k.airborne); setBasis(k.basis) }
   const [batchG, setBatchG] = useState(props.initialBatchG)
   const [kit, setKit] = useState<BatchInput['kit']>(START_KIT)
   const [offers, setOffers] = useState(props.initialOffers)
@@ -213,6 +219,24 @@ export default function FormulaLab(props: {
     return () => clearTimeout(t)
   }, [props.loggedIn, openedRows])
 
+  // Bảng còn trống: loại sản phẩm, nhóm và pH đi theo hồ sơ da đang chấm. Hồ sơ mở đầu thì máy chủ đã tính sẵn
+  const empty = !rows.some((r) => r.id)
+  const follow = basis === 'skin' && empty && chosen && !noType
+  const derived = useRef<ProfileInput | null>(props.initialRows.length || recipeSlug ? null : startProfile)
+  const baseData = props.data
+  useEffect(() => {
+    if (!follow) { derived.current = null; return }
+    if (derived.current === profile) return
+    let live = true
+    import('@/lib/formula-grow').then((lib) => {
+      if (!live) return
+      derived.current = profile
+      const d = lib.skinDefaults(profile, baseData)
+      setPt(d.pt); setCategory(d.category); setAirborne(d.airborne); setPhText(d.ph === null ? '' : vn(d.ph))
+    }).catch(() => {})
+    return () => { live = false }
+  }, [follow, profile, baseData])
+
   // Thao tác
   const setRow = (key: string, patch: Partial<LabRow>) => setRows((rs) => rs.map((r) => (r.key === key ? { ...r, ...patch } : r)))
   const setPct = (key: string, text: string) => {
@@ -255,8 +279,9 @@ export default function FormulaLab(props: {
    * `prev`: lần sửa ngay trước, để hoàn tác từng bước. Người dùng tự sửa tiếp thì thôi mời hoàn tác
    */
   const [undo, setUndo] = useState<Undo | null>(null)
-  const remember = (after: LabRow[], u: { note: string } & UndoAt) => { setUndo({ rows, phText, after, prev: undo?.after === rows ? undo : null, ...u }); setFixing(null) }
+  const remember = (after: LabRow[], u: { note: string } & UndoAt) => { setUndo({ rows, phText, kind: { pt, category, airborne, basis }, after, prev: undo?.after === rows ? undo : null, ...u }); setFixing(null) }
   const problem = useMemo((): FixProblem => ({ rows, ph, pt, category, airborne, profile, data, rules: rules && legal }), [rows, ph, pt, category, airborne, profile, data, rules, legal])
+  const within = useMemo((): Kind => ({ pt, category, airborne }), [pt, category, airborne])
   // Đủ danh sách nguyên liệu và giới hạn pháp lý mới tính, không thì cách sửa thiếu chất để thay
   const fixReady = (!!full || loadFailed) && (!!rules || rulesFailed)
   const applyFix = (plan: FixPlan, note: string, at: 'warnings' | 'tech' = techFixing ? 'tech' : 'warnings') => {
@@ -270,8 +295,12 @@ export default function FormulaLab(props: {
   /** Bấm khi đã đủ và không còn ô trống thì null: nút mờ đi */
   const filled = useMemo(() => fillTo100(rows, ingById), [rows, ingById])
   const fill100 = () => { if (filled) remember(loadRows(filled.rows), { note: filled.note, at: 'formula' }) }
-  const clearAll = () => remember(loadRows([]), { note: 'Đã xoá hết bảng.', at: 'formula' })
-  const undone = (at: 'warnings' | 'formula' | 'tech') => undo?.after === rows && undo.at === at && (undo.at === 'formula'
+  const clearAll = () => {
+    remember(loadRows([]), { note: 'Đã xoá hết bảng.', at: 'formula' })
+    if (basis === 'formula') setBasis('skin')
+  }
+  // Bảng dựng từ hồ sơ da thì nút hoàn tác nằm trong phần kết quả của FormulaGrow
+  const undone = (at: 'warnings' | 'formula' | 'tech') => undo?.after === rows && undo.at === at && (!('before' in undo)
     ? <p className="small fix-done" role="status">{undo.note} <button type="button" className="link-btn" onClick={undoFix}>Hoàn tác</button></p>
     : <FixReview before={undo.before} after={checkup} note={undo.note} at={undo.at} onUndo={undoFix} onMore={(part) => setFixing(part === 'tech' ? 'kt' : 'all')} />)
   const fixPanel = (only?: string) => <FixPanel key={only ?? 'all'} problem={problem} ready={fixReady} only={only} onApply={(plan, note) => applyFix(plan, note)} onClose={() => setFixing(null)} />
@@ -279,7 +308,9 @@ export default function FormulaLab(props: {
     if (!undo) return
     const back = loadRows(undo.rows)
     setPhText(undo.phText)
-    setUndo(undo.prev && { ...undo.prev, after: back })
+    setKind(undo.kind)
+    const prev = undo.prev && { ...undo.prev, after: back }
+    setUndo(prev?.at === 'grow' ? { ...prev, at: 'formula', note: 'Đã quay lại công thức gợi ý trước đó.' } : prev)
   }
   /** Đưa công thức trang gợi ý vào bảng, hoàn tác được */
   const applyFormula = (f: SuggestedFormula & { rows: { id: string; pct: number }[] }) => {
@@ -288,6 +319,21 @@ export default function FormulaLab(props: {
     remember(after, { note: `Đã đưa “${f.name}” vào bảng. Đây là điểm bắt đầu: xem cảnh báo và chỉnh tỷ lệ trước khi làm.`, at: 'formula' })
     // Gợi ý nằm ở đầu trang: đưa người dùng tới bảng vừa điền
     setTimeout(() => document.getElementById('lab-cong-thuc')?.scrollIntoView({ block: 'start' }), 0)
+  }
+  /** Công thức vừa dựng từ hồ sơ da: thay cả bảng, loại sản phẩm và pH */
+  const applyGrown = (g: Grown) => {
+    const after = loadRows(g.rows)
+    setPhText(g.ph === null ? '' : vn(g.ph))
+    setPt(g.pt); setCategory(g.category); setAirborne(g.airborne)
+    remember(after, { note: '', at: 'grow' })
+  }
+  /** Bỏ phần tự chọn, quay về loại sản phẩm hợp hồ sơ da */
+  const followSkin = async () => {
+    const lib = await import('@/lib/formula-grow').catch(() => null)
+    if (!lib) return
+    const d = lib.skinDefaults(profile, data)
+    setKind({ ...d, basis: 'skin' })
+    if (d.ph !== null && !items.length) setPhText(vn(d.ph))
   }
   const pickProfile = (id: string) => {
     setProfileId(id)
@@ -475,21 +521,30 @@ export default function FormulaLab(props: {
           {props.source && <p className="small muted">Đang phân tích: {props.source}</p>}
           <div className="lab-grid2">
             <label className="small">Loại sản phẩm<br />
-              <select value={pt} onChange={(e) => setPt(e.target.value as ProductType)}>
+              <select value={pt} onChange={(e) => { setPt(e.target.value as ProductType); setBasis('hand') }}>
                 <option value="leave_on">Lưu trên da</option>
                 <option value="rinse_off">Rửa trôi</option>
               </select>
             </label>
             <label className="small">Dùng cho<br />
-              <select value={category} onChange={(e) => setCategory(e.target.value)}>
+              <select value={category} onChange={(e) => { setCategory(e.target.value); setBasis('hand') }}>
                 {Object.entries(CATEGORY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </label>
             <label className="small">pH dự kiến<br />
               <input inputMode="decimal" value={phText} onChange={(e) => setPhText(e.target.value)} placeholder="ví dụ: 5,5" />
             </label>
-            <label className="small row lab-air"><input type="checkbox" checked={airborne} onChange={(e) => setAirborne(e.target.checked)} /> Dạng xịt hoặc bột rời</label>
+            <label className="small row lab-air"><input type="checkbox" checked={airborne} onChange={(e) => { setAirborne(e.target.checked); setBasis('hand') }} /> Dạng xịt hoặc bột rời</label>
           </div>
+          {chosen && !noType && basis !== 'formula' && (
+            <p className="small muted m-0">{basis === 'skin' ? 'Đang chọn theo hồ sơ da ở phần 1, bạn đổi lại được.' : <>Bạn đang tự chọn. <button type="button" className="link-btn" onClick={followSkin}>Chọn theo hồ sơ da</button></>}</p>
+          )}
+          <FormulaGrow
+            profile={profile} profileName={profileName} chosen={chosen} data={data} rules={problem.rules} ready={fixReady} rows={rows}
+            block={noType ? 'Chọn loại da ở phần 1 trước.' : undefined} within={basis === 'skin' ? null : within}
+            onApply={applyGrown} onUndo={undo?.after === rows && undo.at === 'grow' ? undoFix : null}
+            onClose={() => setUndo((u) => (u?.at === 'grow' ? { ...u, at: 'formula', note: 'Đã điền bảng theo gợi ý công thức.' } : u))}
+          />
           {items.length > 0 && <LiveSkinBar live={live} profile={profile} profileName={profileName} chosen={chosen} onApply={rows.some((r) => r.id === 'ing_aqua') ? applyTip : undefined} />}
           <table className="lab-rows">
             <thead><tr><th>Nguyên liệu</th><th className="num">%</th><th><span className="sr-only">Xoá</span></th></tr></thead>
@@ -540,7 +595,7 @@ export default function FormulaLab(props: {
         {!items.length ? (
           <section className="card lab-empty">
             <h3>Chưa có thành phần</h3>
-            <p className="small">Mở <strong>OpenCosmetic gợi ý riêng cho bạn</strong> rồi bấm <strong>Dùng</strong> ở một công thức, hoặc tự thêm nguyên liệu và tỷ lệ. Điểm, biểu đồ và cảnh báo cập nhật ngay khi bạn sửa.</p>
+            <p className="small">Bấm <strong>Gợi ý công thức</strong> để dựng sẵn một công thức theo hồ sơ da, mở <strong>OpenCosmetic gợi ý riêng cho bạn</strong> để chọn công thức có sẵn, hoặc tự thêm nguyên liệu và tỷ lệ. Điểm, biểu đồ và cảnh báo cập nhật ngay khi bạn sửa.</p>
           </section>
         ) : (
           <>

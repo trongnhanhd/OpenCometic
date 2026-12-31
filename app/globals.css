@@ -2437,6 +2437,18 @@ a.en-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .fix-table td, .fix-table thead th + th { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .fix-left { margin: 0.35rem 0 0; padding-left: 1.1rem; }
 .fix-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+/* Gợi ý công thức từ hồ sơ da: dạng, hoạt chất, mùi hương, cách dùng và các vòng đánh giá */
+.grow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+.grow > .btn { justify-self: start; }
+.grow > .fix-panel { margin-top: 0.3rem; scroll-margin: 130px 0 1rem; }
+.grow-list { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem 0.9rem; margin: 0; }
+.grow-list dt { color: var(--muted); font-size: var(--t-sm); }
+.grow-list dd { margin: 0; }
+.grow-list ul, .grow-checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.4rem; }
+.grow-list strong { display: block; font-size: var(--t-sm); font-weight: 600; }
+.grow-list dd > span, .grow-list li > span { display: block; }
+.grow-checks { margin-top: 0.5rem; }
+.grow-checks li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.35rem; align-items: start; }
 
 /* Khung biểu đồ */
 .viz { position: relative; min-width: 0; }

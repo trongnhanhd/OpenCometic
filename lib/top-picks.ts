@@ -19,7 +19,7 @@ export const SKIN_FNS = new Set(['humectant', 'emollient', 'butter', 'active', '
 export const FN_CONCERN: Record<string, string> = { humectant: 'dehydration', brightening: 'dark_spots', soothing: 'redness' }
 
 /** Số ngẫu nhiên lặp lại được theo chuỗi mầm */
-function random(seed: string) {
+export function seeded(seed: string) {
   let h = 2166136261
   for (const c of seed) h = Math.imul(h ^ c.codePointAt(0)!, 16777619)
   return () => {
@@ -36,7 +36,7 @@ export function pickTop(list: Scored[], seed: string): { top: Scored[]; pool: nu
   const ranked = list.filter((x) => x.score > NEUTRAL).sort((a, b) => b.score - a.score)
   const high = ranked.filter((x) => x.score > HIGH_SCORE)
   if (high.length <= TOP_COUNT) return { top: ranked.slice(0, TOP_COUNT), pool: 0 }
-  const next = random(seed)
+  const next = seeded(seed)
   const drawn = high.map((x) => ({ x, r: next() })).sort((a, b) => a.r - b.r).slice(0, TOP_COUNT).map((d) => d.x)
   return { top: drawn.sort((a, b) => b.score - a.score), pool: high.length }
 }

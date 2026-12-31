@@ -8,7 +8,7 @@
  * Quy ước lịch là thực hành chăm sóc da phổ biến (vitamin C buổi sáng, retinoid buổi tối, axit tẩy da chết
  * không dùng chung buổi với retinoid, tăng dần tần suất cho da quen), không thay cho ý kiến bác sĩ da liễu.
  */
-import { ACTIVES, CONFLICTS, type ProfileInput } from './skin-research'
+import { ACTIVES, CONFLICTS, type ProfileInput } from './skin-research.ts'
 
 export type Slot = 'morning' | 'evening' | 'both'
 export const SLOT: Record<Slot, string> = { morning: 'Sáng', evening: 'Tối', both: 'Cả hai buổi' }

@@ -3,6 +3,7 @@ import { preloadJourney } from '@/lib/recipe-page'
 import { loadRecipeRow } from '@/lib/recipes'
 import { getAuth, getViewer } from '@/lib/supabase/server'
 import { decodeRows, type ProductType } from '@/lib/lab'
+import { skinDefaults } from '@/lib/formula-grow'
 import { suggestFormulas } from '@/lib/formula-suggest'
 import { loadSuggestSources } from '@/lib/formula-suggest-load'
 import { loadLabData } from '@/lib/lab-load'
@@ -82,6 +83,8 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
 
   // Tính gợi ý luôn tại đây: để trình duyệt hỏi sau thì phải đợi tải mã rồi xác thực lại, có lúc mất nhiều giây. Chọn hồ sơ giống FormulaLab
   const first = labProfiles.find((p) => p.id === sp.hs) ?? labProfiles.find((p) => p.is_default) ?? labProfiles[0]
+  // Bảng còn trống thì loại sản phẩm, nhóm và pH suy ra từ hồ sơ da, không giữ lựa chọn cũ trong địa chỉ
+  if (first && !rows.length && !sp.recipe && data.ingredients.length) ({ pt, category, airborne, ph } = skinDefaults(first, data))
   const suggested = first && !rows.length && data.ingredients.length ? suggestFormulas(sources, { data, profile: first, pt, category, isPro: isPremium }) : null
 
   return (
