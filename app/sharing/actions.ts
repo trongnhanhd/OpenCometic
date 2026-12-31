@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
+import { saveOwn } from '@/lib/save-own'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 const PROV = /^[a-z-]{2,40}$/
@@ -39,7 +40,7 @@ export async function setMyArea(form: FormData) {
     await done(back, error ? 'err' : 'ok', error ? error.message : 'Đã bỏ khu vực của bạn.')
   }
   if (!PROV.test(province)) await done(back, 'err', 'Tỉnh không hợp lệ.')
-  const { error } = await supabase.from('member_areas').upsert({ user_id: uid, province, updated_at: new Date().toISOString() }, { onConflict: 'user_id' })
+  const { error } = await saveOwn(supabase, 'member_areas', { user_id: uid }, {}, { province }, { updated_at: new Date().toISOString() })
   revalidatePath('/suppliers')
   await done(back, error ? 'err' : 'ok', error ? error.message : 'Đã lưu khu vực của bạn. Cửa hàng và tin chia lẻ gần bạn sẽ được ưu tiên.')
 }

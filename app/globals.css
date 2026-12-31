@@ -557,6 +557,8 @@ main.container { padding-top: 1.25rem; padding-bottom: 1.5rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0; }
 .row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
 input, select, textarea { font: inherit; padding: 0.5rem 0.7rem; border: 1px solid var(--vien); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); transition: border-color var(--ease-state), box-shadow var(--ease-state); }
+/* Ô chọn tệp có bề rộng riêng của trình duyệt, không chặn lại thì đẩy cả biểu mẫu tràn khỏi màn hình nhỏ */
+input[type='file'] { max-width: 100%; min-width: 0; }
 /* Ô nhập cao bằng nút; trong ô bảng thì cao bằng nút nhỏ */
 :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'], [type='hidden'], [type='image']), select:not([multiple], [size])) { min-height: var(--o-cao); }
 :where(td) :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'], [type='hidden'], [type='image']), select:not([multiple], [size])) { min-height: 2.25rem; }
