@@ -3542,6 +3542,16 @@ body:has(.jbar) .make-src-save.dirty { bottom: 5.25rem; }
 /* Tủ nguyên liệu: lối tự dựng công thức từ đồ đang có */
 .pantry-tray-h { display: flex; align-items: center; gap: 0.4rem; font-size: var(--t-md); margin: 0 0 0.35rem; }
 .pantry-tray-h .icon { color: var(--accent); }
+/* Gợi ý sản phẩm từ tủ: các thẻ cùng hàng dùng chung một bộ dòng */
+.pantry-ideas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; scroll-margin-top: 130px; }
+.pantry-ideas > .pantry-tray-h { margin: 0; }
+.idea-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.idea { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 5; gap: 0.6rem; margin: 0; padding: 1rem; }
+.idea h3 { margin: 0; font-size: var(--t-lg); }
+.idea .btn { justify-self: start; align-self: end; }
+.idea .grow-list { align-content: start; }
+/* Điện thoại: vuốt ngang để danh sách nguyên liệu bên dưới không bị đẩy đi quá xa */
+@media (max-width: 640px) { .idea-list { grid-template-columns: none; grid-template-rows: repeat(5, auto); grid-auto-flow: column; grid-auto-columns: 86%; gap: 0 0.75rem; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 0.4rem; } .idea { scroll-snap-align: start; } }
 .make-src { display: grid; gap: 0.35rem; margin: 0.25rem 0; }
 
 /* Trang Tài khoản và bảo mật */

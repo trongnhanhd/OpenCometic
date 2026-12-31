@@ -1,6 +1,7 @@
 import Empty from '@/components/Empty'
 import FindBar, { FindCount, SortBox, SortHead } from '@/components/FindBar'
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import AutoSubmitSearch from '@/components/AutoSubmitSearch'
 import Link from '@/components/Link'
 import NavPending from '@/components/NavPending'
@@ -13,6 +14,7 @@ import LoginLink from '@/components/auth/LoginLink'
 import Icon from '@/components/Icon'
 import AutoSubmitSelect from '@/components/AutoSubmitSelect'
 import AddMissing, { AddThisToPantry } from '@/components/ingredients/AddMissing'
+import PantryIdeas, { PantryIdeasWait } from '@/components/ingredients/PantryIdeas'
 import PantryButton from '@/components/ingredients/PantryButton'
 import { TrayButton, TrayDock, TrayLink, TrayProvider } from '@/components/ingredients/Tray'
 import { cheapestByIngredient, per100g } from '@/lib/suppliers'
@@ -61,7 +63,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   }
 }
 
-type SP = { q?: string; cd?: string; grp?: string; fn?: string; sold?: string; sort?: string; mine?: string; ban?: string; page?: string; tray?: string | string[] }
+type SP = { q?: string; cd?: string; grp?: string; fn?: string; sold?: string; sort?: string; mine?: string; ban?: string; page?: string; /** hồ sơ da dùng cho phần gợi ý từ tủ */ hs?: string; tray?: string | string[] }
 const PER_PAGE = 40
 const PHASE_SHORT: Record<string, string> = { water: 'Nước', oil: 'Dầu', cool_down: 'Nguội', solid: 'Rắn' }
 const nf = (n: number) => n.toLocaleString('vi-VN')
@@ -153,7 +155,7 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
     const u = new URLSearchParams()
     const m = {
       q: q || undefined, grp: group && !fn ? group.id : undefined, fn: fn ?? undefined, ban: ban ? '1' : undefined, sold: sold ? '1' : undefined, mine: mine ? '1' : undefined,
-      cd: cd ?? undefined, sort: sort === DEFAULT_SORT ? undefined : sort, ...over,
+      cd: cd ?? undefined, hs: mine ? sp.hs : undefined, sort: sort === DEFAULT_SORT ? undefined : sort, ...over,
     }
     for (const [k, v] of Object.entries(m)) if (v) u.set(k, v)
     return `/ingredients${u.size ? `?${u}` : ''}${hash}`
@@ -246,6 +248,9 @@ export default async function IngredientsPage({ searchParams }: { searchParams: 
           )}
         </div>
 
+        {mine && !ban && !q && page === 1 && (
+          <Suspense fallback={<PantryIdeasWait />}><PantryIdeas profileId={sp.hs} href={(hs) => href({ hs }, '#goi-y-tu')} /></Suspense>
+        )}
         {error && <p className="error">Không tải được thư viện: {error.message}</p>}
         {!error && items.length === 0 && (
           <div className="empty-state">

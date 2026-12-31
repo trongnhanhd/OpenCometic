@@ -66,6 +66,8 @@ export default async function LabPage({ searchParams }: { searchParams: Promise<
 
   if (sp.src === 'tray' && rows.length && !source)
     source = 'bản nháp từ khay nguyên liệu, tỷ lệ khởi điểm theo liều thường dùng. Chỉnh lại tỷ lệ và xem cảnh báo trước khi làm'
+  if (sp.src === 'pantry' && rows.length && !source)
+    source = 'gợi ý dựng từ tủ nguyên liệu và hồ sơ da của bạn. Xem cảnh báo và pha mẻ nhỏ thử trước'
   if (sp.src === 'template' && rows.length && !source)
     source = 'công thức khởi điểm từ mẫu hồ sơ công thức, chưa qua kiểm nghiệm. Chỉnh dầu, hoạt chất theo hồ sơ da và xem cảnh báo trước khi làm'
   if (sp.src === 'decode' && rows.length && !source)
