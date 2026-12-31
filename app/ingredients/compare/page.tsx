@@ -2,6 +2,8 @@ import Empty from '@/components/Empty'
 import type { Metadata } from 'next'
 import { IngredientField } from '@/components/IngredientPick'
 import Link from '@/components/Link'
+import Form from 'next/form'
+import Alternatives from '@/components/ingredients/Alternatives'
 import { trayString } from '@/lib/tray'
 import { Fragment, type ReactNode } from 'react'
 import Icon from '@/components/Icon'
@@ -24,9 +26,11 @@ const FN_MAX = 200
 type Limit = { ingredient_id: string; jurisdiction: string; product_type: string | null; max_pct: number | null }
 type Warn = { target_id: string; severity: string; status: string }
 
-export default async function CompareIngredientsPage({ searchParams }: { searchParams: Promise<{ id?: string | string[]; fn?: string }> }) {
+export default async function CompareIngredientsPage({ searchParams }: { searchParams: Promise<{ id?: string | string[]; fn?: string; /** thứ tự ưu tiên của phần gợi ý thay thế (lib/alternatives.ts) */ uu?: string | string[]; /** chức năng vừa chọn thêm */ them?: string | string[]; /** số chất gợi ý đang hiện */ sl?: string }> }) {
   const sp = await searchParams
   const fn = sp.fn && sp.fn in ING_FUNCTION ? sp.fn : null
+  const one = (v?: string | string[]) => (Array.isArray(v) ? v[0] : v) || undefined
+  const uu = one(sp.uu)
   const raw = Array.isArray(sp.id) ? sp.id : sp.id ? [sp.id] : []
   const ids = [...new Set(raw.filter((x) => /^[\w-]{1,80}$/.test(x)))].slice(0, MAX)
   const { supabase } = await getViewer()
@@ -157,10 +161,12 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
     { label: 'Dùng trong công thức', cell: (i) => <span className="mono">{used.get(i.id)?.size ?? 0}</span> },
   ]
 
-  const link = (list: string[], f: string | null, hash = '') => {
+  const link = (list: string[], f: string | null, hash = '', prio = uu, show?: number) => {
     const u = new URLSearchParams()
     for (const id of list) u.append('id', id)
     if (f) u.set('fn', f)
+    if (prio) u.set('uu', prio)
+    if (show) u.set('sl', String(show))
     return `/ingredients/compare${u.size ? `?${u}` : ''}${hash}`
   }
   const chosen = cols.map((c) => c.id)
@@ -170,23 +176,25 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
     <article>
       <header className="page-head">
         <h1>So sánh nguyên liệu</h1>
-        <p className="lead">Đặt tối đa {MAX} nguyên liệu cạnh nhau để chọn hoặc tìm chất thay thế; tô xanh là giá trị tốt nhất và chức năng chung.</p>
+        <p className="lead">Đặt tối đa {MAX} nguyên liệu cạnh nhau để chọn. Điền nguyên liệu 1, trang tự gợi ý chất thay thế; tô xanh là giá trị tốt nhất và chức năng chung.</p>
       </header>
 
       <section className="card cmp-fn" id="theo-chuc-nang" aria-labelledby="theo-chuc-nang-h">
-        <form method="get" action="/ingredients/compare" className="cmp-picker">
+        <Form action="/ingredients/compare" scroll={false} prefetch={false} className="cmp-picker">
           {fn && <input type="hidden" name="fn" value={fn} />}
+          {uu && <input type="hidden" name="uu" value={uu} />}
           {Array.from({ length: MAX }, (_, k) => (
             <label key={k} className="field">
               <span>Nguyên liệu {k + 1}</span>
-              <IngredientField key={cols[k]?.id ?? ''} name="id" defaultId={cols[k]?.id} defaultName={cols[k]?.name_vi} label={`Nguyên liệu ${k + 1}`} placeholder={k < 2 ? 'Gõ tên nguyên liệu hoặc INCI' : 'Không chọn'} />
+              <IngredientField key={cols[k]?.id ?? ''} name="id" auto={k === 0} defaultId={cols[k]?.id} defaultName={cols[k]?.name_vi} label={`Nguyên liệu ${k + 1}`} placeholder={k < 2 ? 'Gõ tên nguyên liệu hoặc INCI' : 'Không chọn'} />
             </label>
           ))}
           <button className="btn" type="submit"><Icon name="compare_arrows" /> So sánh</button>
-        </form>
+        </Form>
         <form method="get" action="/ingredients/compare#theo-chuc-nang" className="cmp-fn-bar cmp-fn-sep">
           <h2 id="theo-chuc-nang-h" className="cmp-fn-title">Tìm theo chức năng</h2>
           {chosen.map((id) => <input key={id} type="hidden" name="id" value={id} />)}
+          {uu && <input type="hidden" name="uu" value={uu} />}
           <AutoSubmitSelect className="pick" name="fn" all="" defaultValue={fn ?? ''} aria-label="Chọn chức năng để xem nguyên liệu cùng chức năng">
               <option value="">Chọn chức năng…</option>
               {Object.keys(ING_FUNCTION).filter((f) => fnCount.get(f)).map((f) => <option key={f} value={f}>{fnLabel(f)} ({fnCount.get(f)})</option>)}
@@ -232,12 +240,16 @@ export default async function CompareIngredientsPage({ searchParams }: { searchP
         {fn && chosen.length >= 2 && <p className="m-0 mt-s"><a className="btn small" href="#bang-so-sanh"><Icon name="compare_arrows" /> Xem bảng so sánh {chosen.length} nguyên liệu</a></p>}
       </section>
 
+      {chosen.length > 0 && (
+        <Alternatives baseId={chosen[0]} library={options} chosen={chosen} max={MAX} prio={uu} add={one(sp.them)} show={Number(sp.sl)}
+          link={(list, prio, show) => link(list, fn, '', prio, show)} />
+      )}
 
-      {cols.length < 2 ? (
+      {cols.length === 1 ? null : cols.length < 2 ? (
         <div className="empty-state">
           <Icon name="compare_arrows" />
-          <p>Chọn ít nhất 2 nguyên liệu để so sánh.</p>
-          <p className="small">Gợi ý: <Link href="/ingredients/compare?id=ing_niacinamide&id=ing_sodium_hyaluronate">so Niacinamide với Sodium Hyaluronate</Link> hoặc mở trang một nguyên liệu và bấm “So sánh”.</p>
+          <p>Chọn nguyên liệu 1, trang sẽ gợi ý các chất tương đương hoặc tốt hơn.</p>
+          <p className="small">Hoặc xem thử: <Link href="/ingredients/compare?id=ing_niacinamide&id=ing_sodium_hyaluronate">so Niacinamide với Sodium Hyaluronate</Link>.</p>
         </div>
       ) : (
         <div className="table-wrap data-table cmp-table" id="bang-so-sanh">
