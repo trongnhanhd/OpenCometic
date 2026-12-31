@@ -225,6 +225,7 @@ Bộ đệm Top 10 nằm trong bộ đệm dùng chung của Next.js. Server act
 - Đo hành vi: `components/UxRecorder.tsx` đếm trên trình duyệt (`lib/ux-record.ts`), gửi về `/api/ux`, cộng dồn vào `ux_counts` qua `note_ux()`.
   Bảng chỉ có ngày, trang, loại máy, sự kiện và số đếm nên không lần ra được ai. `/admin/hanh-vi` đọc `ux_stats()` rồi `lib/ux-insight.ts` xếp hạng nút thắt.
   Thêm sự kiện mới: khai ở `lib/ux-events.ts` và trong migration. Thêm hay sửa việc chính cần theo dõi: `lib/ux-goals.ts`. Kiểm bằng `node scripts/check-ux.mts`.
+- Lượt mở trang quản trị đếm riêng ở `admin_page_opens` (`/api/admin-open`, `note_admin_open()`), chỉ có ngày, trang và số lượt. Dùng để xếp lại thứ tự trong `lib/admin-nav.ts`.
 
 ## 10. Kiểm thử hiện có
 

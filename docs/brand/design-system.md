@@ -117,6 +117,7 @@ Dùng bộ Material Symbols nét viền từ `public/icons.svg`, gọi qua `comp
 
 Mọi danh sách dùng chung `components/FindBar.tsx`. Không viết ô tìm hay nút "Tìm", "Lọc" riêng cho từng trang.
 
+- **Thứ tự trong menu và hàng tab:** xếp theo quy trình làm việc, bước làm trước và bước lặp lại nhiều đứng đầu, phần cài đặt hiếm khi mở đứng cuối. Có số liệu thật thì chỉnh lại theo số liệu. Trang mới thêm vào đúng chỗ của nó, không nối vào cuối cho tiện.
 - **Thứ tự trong trang:** tab đổi khu, thanh tìm, hàng lọc viên thuốc, dòng đếm "34 mẫu · Bỏ lọc", danh sách, chuyển trang.
 - **Thứ tự trong thanh tìm:** ô tìm, các ô lọc, ô sắp xếp ở cuối. Mọi ô cao 44px, dáng viên thuốc. Trên điện thoại ô tìm chiếm cả dòng, các ô còn lại chia đôi dòng, ô sắp xếp chỉ hiện ký hiệu và cách đang chọn.
 - **Ô tìm** (`AutoSubmitSearch`, `SearchField`): kính lúp đứng trước, dấu xoá hiện khi đã gõ, vòng xoay thay kính lúp khi đang chờ. Lời gợi ý bắt đầu bằng "Tìm". Gõ xong là danh sách tự đổi.
