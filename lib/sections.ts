@@ -1,5 +1,6 @@
 /**
  * Trang nào đi cùng trang nào: mỗi khu là một hàng tab ở đầu trang (components/SectionTabs.tsx) và một nhóm ô ở trang Của tôi.
+ * Tab trong một khu xếp theo quy trình làm việc: bước làm trước và bước lặp lại nhiều đứng đầu, việc hiếm khi mở đứng cuối.
  * Mỗi trang chỉ thuộc một khu. Thêm trang mới thì thêm vào đây hoặc vào ALONE: node scripts/check-sections.mts
  */
 import type { IconName } from '../components/Icon.tsx'
@@ -78,12 +79,12 @@ export const SECTIONS = [
     tabs: [
       { href: '/suppliers', label: 'Nơi mua', icon: 'storefront', needs: 'suppliers' },
       { href: '/kits', label: 'Bộ kit', icon: 'inventory_2', needs: 'kits' },
+      { href: '/shopping', label: 'Giỏ đi chợ', icon: 'shopping_cart', hint: 'Danh sách mua cho nhiều công thức' },
+      { href: '/cua-toi/don-hang', label: 'Đơn đã mua', icon: 'local_shipping', hint: 'Bộ kit và đơn đặt làm, theo dõi giao hàng', member: true, needs: 'orders' },
+      { href: '/dat-lam-chung', label: 'Đặt làm chung', icon: 'blender', hint: 'Gom đơn 24 giờ, chia giá theo khối lượng', needs: 'made' },
       { href: '/sharing', label: 'Chia lẻ', icon: 'share', needs: 'sharing' },
       { href: '/sharing/wanted', label: 'Tin cần', icon: 'search', needs: 'sharing' },
       { href: '/group-buys', label: 'Mua chung', icon: 'groups', needs: 'group_buys' },
-      { href: '/dat-lam-chung', label: 'Đặt làm chung', icon: 'blender', hint: 'Gom đơn 24 giờ, chia giá theo khối lượng', needs: 'made' },
-      { href: '/shopping', label: 'Giỏ đi chợ', icon: 'shopping_cart', hint: 'Danh sách mua cho nhiều công thức' },
-      { href: '/cua-toi/don-hang', label: 'Đơn đã mua', icon: 'local_shipping', hint: 'Bộ kit và đơn đặt làm, theo dõi giao hàng', member: true, needs: 'orders' },
     ],
   },
   {
@@ -106,11 +107,11 @@ export const SECTIONS = [
     key: 'xuong', label: 'Xưởng', mine: true,
     tabs: [
       { href: '/my/pantry', label: 'Tủ nguyên liệu', icon: 'inventory_2', hint: 'Đang có gì, hạn dùng, làm được công thức nào' },
-      { href: '/my/equipment', label: 'Dụng cụ', icon: 'handyman', hint: 'Dụng cụ bạn có' },
       { href: '/my/batches', label: 'Nhật ký mẻ', icon: 'menu_book', hint: 'pH, mùi, màu theo tuần' },
       { href: '/my/prices', label: 'Bảng giá', icon: 'payments', hint: 'Giá bạn mua, để tính chi phí mỗi mẻ' },
-      { href: '/my/sources', label: 'Nguồn riêng', icon: 'eco', hint: 'Nguyên liệu tự tìm, tự chiết, tự ngâm' },
+      { href: '/my/equipment', label: 'Dụng cụ', icon: 'handyman', hint: 'Dụng cụ bạn có' },
       { href: '/my/watches', label: 'Theo dõi nguyên liệu', icon: 'notifications', hint: 'Báo khi giảm giá hoặc có nguồn gần bạn' },
+      { href: '/my/sources', label: 'Nguồn riêng', icon: 'eco', hint: 'Nguyên liệu tự tìm, tự chiết, tự ngâm' },
       { href: '/my/pif', label: 'Hồ sơ PIF', icon: 'assignment', hint: 'Bộ giấy tờ trước khi gia công', pro: true },
     ],
   },
@@ -118,19 +119,19 @@ export const SECTIONS = [
     key: 'ban-hang', label: 'Bán hàng', mine: true,
     tabs: [
       { href: '/cua-toi/don-hang?ban=1', label: 'Đơn và bộ kit', icon: 'local_shipping', hint: 'Đơn khách đặt, bộ kit bạn đang bán' },
+      { href: '/my/nhan-dat-lam', label: 'Nhận đặt làm', icon: 'blender', hint: 'Làm sẵn sản phẩm cho khách, dành cho cửa hàng và chuyên gia', needs: 'made' },
       { href: '/my/cua-hang', label: 'Cửa hàng', icon: 'storefront', hint: 'Khuyến mãi và hoa hồng, gói Business', needs: 'shops' },
       { href: '/my/cua-hang/bao-cao', label: 'Báo cáo', icon: 'bar_chart', hint: 'Khách tới từ đâu, kênh nào ra đơn', needs: 'shops' },
-      { href: '/my/nhan-dat-lam', label: 'Nhận đặt làm', icon: 'blender', hint: 'Làm sẵn sản phẩm cho khách, dành cho cửa hàng và chuyên gia', needs: 'made' },
-      { href: '/my/trang-rieng', label: 'Trang riêng', icon: 'explore', hint: 'Địa chỉ @ten để đặt ở mạng xã hội, gói Pro' },
-      { href: '/my/tiep-thi', label: 'Tiếp thị liên kết', icon: 'sell', hint: 'Giới thiệu bộ kit, nhận hoa hồng', needs: 'shops' },
       { href: '/my/gioi-thieu', label: 'Giới thiệu bạn bè', icon: 'share', hint: 'Mã của bạn, hoa hồng và rút tiền' },
+      { href: '/my/tiep-thi', label: 'Tiếp thị liên kết', icon: 'sell', hint: 'Giới thiệu bộ kit, nhận hoa hồng', needs: 'shops' },
+      { href: '/my/trang-rieng', label: 'Trang riêng', icon: 'explore', hint: 'Địa chỉ @ten để đặt ở mạng xã hội, gói Pro' },
     ],
   },
   {
     key: 'tai-khoan', label: 'Tài khoản', mine: true,
     tabs: [
-      { href: '/my/account', label: 'Tài khoản và bảo mật', icon: 'manage_accounts', hint: 'Email đăng nhập, tải dữ liệu, xoá tài khoản' },
       { href: '/notifications', label: 'Thông báo', icon: 'notifications', hint: 'Phản hồi, kết quả duyệt, nhắc việc' },
+      { href: '/my/account', label: 'Tài khoản và bảo mật', icon: 'manage_accounts', hint: 'Email đăng nhập, tải dữ liệu, xoá tài khoản' },
       { href: '/my/appeals', label: 'Kháng nghị', icon: 'gavel', hint: 'Quyết định kiểm duyệt bạn chưa đồng ý' },
     ],
   },
@@ -138,10 +139,10 @@ export const SECTIONS = [
     key: 'du-an', label: 'Về dự án',
     tabs: [
       { href: '/about', label: 'Giới thiệu', icon: 'spa' },
-      { href: '/transparency', label: 'Minh bạch kiểm duyệt', icon: 'monitoring' },
-      { href: '/governance', label: 'Quy chế', icon: 'groups' },
       { href: '/terms', label: 'Điều khoản', icon: 'gavel' },
       { href: '/privacy', label: 'Quyền riêng tư', icon: 'lock' },
+      { href: '/transparency', label: 'Minh bạch kiểm duyệt', icon: 'monitoring' },
+      { href: '/governance', label: 'Quy chế', icon: 'groups' },
     ],
   },
 ] as const satisfies Section[]
