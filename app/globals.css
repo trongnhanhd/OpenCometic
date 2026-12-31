@@ -2940,7 +2940,7 @@ a.flow-step:hover { border-color: var(--accent); }
 .ing-fit-score { margin-left: auto; min-width: 9rem; padding-top: 0; }
 .ing-fit-why { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.15rem; }
 .ing-fit-why li { display: flex; gap: 0.45rem; }
-.ing-fit-why li > span[aria-hidden] { width: 1ch; flex: none; font-weight: 600; color: var(--muted); }
+.ing-fit-why li > span[aria-hidden] { min-width: 1ch; flex: none; font-weight: 600; color: var(--muted); }
 /* Học từ phản hồi da */
 .fb-insight { --lab-label: 13rem; }
 .fb-insight .viz { margin: 0.6rem 0 1rem; }
