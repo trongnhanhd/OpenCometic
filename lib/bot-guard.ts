@@ -1,7 +1,7 @@
 // Chặn bot cào dữ liệu và giới hạn tần suất truy cập theo IP, chạy trong proxy.ts trước mọi trang.
 // Nút tải từng công thức (/api/recipes/...) dành cho người dùng trình duyệt và có giới hạn riêng, chặt hơn trang thường.
 
-/** Công cụ cào/tải tự động và bot thu thập dữ liệu huấn luyện AI: không được mở trang HTML */
+/** Công cụ cào/tải tự động và bot thu thập dữ liệu huấn luyện AI: không được mở trang HTML khi khoá máy tự động đang đóng (lib/bot-lock.ts) */
 const BLOCKED_UA = new RegExp(
   [
     // Thư viện và công cụ dòng lệnh
@@ -54,16 +54,17 @@ export function clientIp(headers: Headers) {
   return headers.get('x-real-ip') ?? headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
 }
 
-export type GuardResult = { ok: true } | { ok: false; status: 403 | 429; message: string; retryAfter?: number }
+export type GuardResult = { ok: true } | { ok: false; status: 403 | 429; message: string; retryAfter?: number; /** bị chặn vì là máy tự động */ bot?: true }
 
 /**
  * Kiểm tra một yêu cầu. Bộ đếm nằm trong bộ nhớ của từng máy chủ nên chỉ là lớp chặn thô.
+ * unlocked: khoá máy tự động đang mở, máy tự động được vào nhưng vẫn chịu giới hạn tần suất và các lớp chặn còn lại.
  */
-export function guard(pathname: string, method: string, headers: Headers, now = Date.now()): GuardResult {
+export function guard(pathname: string, method: string, headers: Headers, now = Date.now(), unlocked = false): GuardResult {
   if (ALWAYS.test(pathname) || WEBHOOKS.test(pathname)) return { ok: true }
   const ua = headers.get('user-agent') ?? ''
-  if (!ua.trim() || BLOCKED_UA.test(ua)) {
-    return { ok: false, status: 403, message: 'Truy cập tự động bị chặn.' }
+  if (!unlocked && (!ua.trim() || BLOCKED_UA.test(ua))) {
+    return { ok: false, status: 403, message: 'Truy cập tự động bị chặn.', bot: true }
   }
   // Trình duyệt luôn kèm Origin khi gửi biểu mẫu hay gọi server action. Máy quét lỗ hổng thường không kèm: chặn ở đây để khỏi tốn công dựng trang.
   // /api có cách kiểm tra riêng ở từng nơi nhận

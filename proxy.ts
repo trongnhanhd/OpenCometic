@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { SITE_URL, SUPABASE_KEY, SUPABASE_URL } from '@/lib/supabase/env'
 import { canOpenAdmin, isAdminPath } from '@/lib/admin-gate'
 import { guard } from '@/lib/bot-guard'
+import { botsAllowed } from '@/lib/bot-lock'
 import { requiresLogin } from '@/lib/login-gate'
 
 // Chặn bot cào dữ liệu, giới hạn tần suất, rồi làm mới phiên đăng nhập Supabase ở mỗi request.
@@ -15,7 +16,9 @@ export async function proxy(request: NextRequest) {
   if (canonical) return canonical
 
   // Chặn bot cào dữ liệu và giới hạn tần suất trước khi làm việc khác
-  const g = guard(request.nextUrl.pathname, request.method, request.headers)
+  let g = guard(request.nextUrl.pathname, request.method, request.headers)
+  // Chỉ hỏi khoá khi gặp máy tự động, nên khách dùng trình duyệt không phải chờ thêm
+  if (!g.ok && g.bot && (await botsAllowed())) g = guard(request.nextUrl.pathname, request.method, request.headers, Date.now(), true)
   if (!g.ok) {
     return new NextResponse(g.message, {
       status: g.status,

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/supabase/env'
 
-/** Bot thu thập dữ liệu huấn luyện AI và bot cào SEO: không được vào trang nào (proxy.ts cũng chặn). OAI-SearchBot và ChatGPT-User được vào như máy tìm kiếm. */
+/** Bot thu thập dữ liệu huấn luyện AI và bot cào SEO: không được vào trang nào, kể cả khi khoá máy tự động đang mở (khoá đóng thì proxy.ts cũng chặn). OAI-SearchBot và ChatGPT-User được vào như máy tìm kiếm. */
 const NO_SCRAPE = [
   'GPTBot', 'CCBot', 'ClaudeBot', 'Claude-Web', 'anthropic-ai', 'Bytespider', 'PerplexityBot',
   'Google-Extended', 'Applebot-Extended', 'meta-externalagent', 'FacebookBot', 'Diffbot', 'Omgilibot', 'img2dataset', 'cohere-ai',
