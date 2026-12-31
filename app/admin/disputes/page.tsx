@@ -36,7 +36,7 @@ export default async function AdminDisputesPage() {
     const { order: o } = d
     const waited = Math.floor(daysSince(d.created_at))
     return (
-      <li key={d.id} className="card stack">
+      <li key={d.id} id={`kn-${d.id}`} className="card stack">
         <div>
           <strong>Đơn #{o.id}</strong> · <Link href={`/kits/${o.kit.id}`}>{o.kit.title}</Link> <span className="chip">{KIT_REQUEST_STATUS[o.status]}</span>
           <div className="small muted">

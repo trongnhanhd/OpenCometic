@@ -6,9 +6,10 @@ import { formatVnd } from '@/lib/labels'
 import { TO_SHIP } from '@/lib/kit-orders'
 import { getViewer, loadWork } from '@/lib/supabase/server'
 import AdminOverview, { type AdminStats, type OrderToPack } from '@/components/admin/AdminOverview'
+import MemberList from '@/components/admin/MemberList'
+import type { MemberPage } from '@/lib/member-tasks'
 import Flash from '@/components/Flash'
 import Icon, { type IconName } from '@/components/Icon'
-import { setExpert, setRole } from './actions'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Tổng quan quản trị' }
@@ -28,7 +29,7 @@ export default async function AdminPage() {
   const count = (table: string) => supabase.from(table).select('id', { count: 'exact', head: true })
   // Chạy cùng lúc: nối đuôi nhau thì trang chờ đủ chừng ấy lượt đi về máy chủ dữ liệu
   const [
-    work, { data: events }, { data: profiles },
+    work, { data: events }, { data: waiting },
     // Khu mua bán chưa có dữ liệu thì ẩn với mọi người; ở đây luôn có đường vào để tạo mục đầu tiên
     market, { data: plans }, { count: pendingOrders }, { data: packing, count: kitsToShip }, { data: stats },
   ] = await Promise.all([
@@ -38,7 +39,7 @@ export default async function AdminPage() {
       .select('id, entity_type, entity_id, from_status, to_status, note, created_at, actor:profiles(display_name)')
       .order('created_at', { ascending: false })
       .limit(25),
-    isAdmin ? supabase.from('profiles').select('id, display_name, role, created_at, expert_title').order('created_at') : Promise.resolve({ data: [] }),
+    isAdmin ? supabase.rpc('admin_members', { p_group: 'can-xu-ly', p_per: 5 }) : Promise.resolve({ data: null }),
     loadMarketOpen(),
     supabase.from('premium_plans').select('price_vnd').eq('active', true).order('price_vnd').limit(1),
     count('premium_orders').eq('status', 'pending'),
@@ -46,6 +47,7 @@ export default async function AdminPage() {
     supabase.from('kit_orders').select('id, kind, quantity, payment_code, recipe_title, note, batch_size_gram, payment_method, created_at, maker_name', { count: 'exact' }).or(TO_SHIP).order('created_at').limit(5),
     isAdmin ? supabase.rpc('get_admin_dashboard_stats') : Promise.resolve({ data: null }),
   ])
+  const members = waiting as MemberPage | null
   type E = { id: number; entity_type: string; entity_id: string; from_status: string | null; to_status: string; note: string | null; created_at: string; actor: { display_name: string } | null }
 
   const planHint = [
@@ -90,6 +92,18 @@ export default async function AdminPage() {
         </nav>
       )}
 
+      {isAdmin && (
+        <section className="admin-section">
+          <div className="section-head">
+            <h2 id="thanh-vien">Thành viên đang chờ</h2>
+            <Link className="btn secondary small" href="/admin/thanh-vien"><Icon name="person" /> Quản lý thành viên</Link>
+          </div>
+          {!members ? <p className="error">Chưa đọc được danh sách thành viên. Tải lại trang để thử lại.</p>
+            : members.rows.length === 0 ? <p className="small muted">Không có thành viên nào đang chờ ban quản trị.</p>
+            : <MemberList members={members.rows} group="can-xu-ly" back="/admin/thanh-vien?nhom=can-xu-ly" />}
+        </section>
+      )}
+
       <section className="admin-section">
         <div className="section-head"><h2>Khu mua bán</h2></div>
         <p className="small muted">Khu chưa có dữ liệu được ẩn khỏi menu và các trang. Khi có mục đầu tiên, khu đó tự hiện lại sau khoảng 5 phút.</p>
@@ -128,43 +142,6 @@ export default async function AdminPage() {
       </table></div>
       </section>
 
-      {isAdmin && (
-        <>
-          <section className="admin-section">
-          <div className="section-head"><h2 id="thanh-vien">Thành viên và vai trò</h2><span className="count-pill">{(profiles ?? []).length}</span></div>
-          <p className="small muted">Thêm hoặc rút quản trị viên ở trang <Link href="/admin/quan-tri-vien">Quản trị viên</Link>.</p>
-          <div className="table-wrap data-table"><table>
-            <thead><tr><th>Tên hiển thị</th><th>Vai trò</th><th>Danh hiệu chuyên gia</th></tr></thead>
-            <tbody>
-              {(profiles ?? []).map((p) => (
-                <tr key={p.id}>
-                  <td>{p.display_name}<div className="muted small">{p.id}</div></td>
-                  <td>
-                    {p.role === 'admin' ? <span className="chip mint">Quản trị viên</span> : (
-                      <form action={setRole} className="row">
-                        <input type="hidden" name="id" value={p.id} />
-                        <select name="role" defaultValue={p.role} aria-label="Vai trò thành viên">
-                          <option value="member">Thành viên</option>
-                          <option value="moderator">Điều hành viên</option>
-                        </select>
-                        <button className="btn secondary small" type="submit">Lưu vai trò</button>
-                      </form>
-                    )}
-                  </td>
-                  <td>
-                    <form action={setExpert} className="row">
-                      <input type="hidden" name="id" value={p.id} />
-                      <input name="expert_title" defaultValue={(p as { expert_title?: string | null }).expert_title ?? ''} maxLength={80} placeholder="Ví dụ: Dược sĩ (để trống = không)" />
-                      <button className="btn secondary small" type="submit">Lưu danh hiệu</button>
-                    </form>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table></div>
-          </section>
-        </>
-      )}
     </div>
   )
 }

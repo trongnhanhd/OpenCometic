@@ -229,7 +229,7 @@ select public.grant_role_by_email('admin2@example.com', 'admin');
 ```
 
 Hàm này chỉ chạy được từ SQL Editor hoặc `psql` (gọi qua API sẽ bị từ chối) và ghi lại mỗi lần cấp quyền vào lịch sử kiểm duyệt.
-Đừng commit email thật vào repo. Sau đó quản trị viên vào `/admin` để cấp vai trò `moderator` cho người khác, vào `/admin/quan-tri-vien` để thêm quản trị viên.
+Đừng commit email thật vào repo. Sau đó quản trị viên vào `/admin/thanh-vien` để cấp vai trò `moderator` cho người khác, vào `/admin/quan-tri-vien` để thêm quản trị viên.
 
 **Tài khoản tối cao** nằm trong bảng `site_owner`, chỉ có một. Quản trị viên nào cũng cấp được quyền quản trị, chỉ tài khoản tối cao rút được, và không ai hạ hay xoá được tài khoản này. Tài khoản tối cao tự xuất bản được công thức của mình dù trang có thêm quản trị viên. Đặt hoặc chuyển người thì chạy trong SQL Editor, người đó phải đang là `admin`:
 

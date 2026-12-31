@@ -33,7 +33,7 @@ export default async function AdminAppealsPage() {
       {items.length === 0 && <p className="muted">Không có kháng nghị nào đang chờ.</p>}
       <ul className="forum-list">
         {items.map((a, i) => (
-          <li key={a.id} className="card">
+          <li key={a.id} id={`kg-${a.id}`} className="card">
             <strong>{APPEAL_ENTITY[a.entity_type] ?? a.entity_type}</strong> <span className="chip">{TARGET_STATUS[a.from_status] ?? a.from_status}</span>{' '}
             {links[i] && <Link href={links[i]!}>Xem nội dung</Link>}
             <div className="small muted"><UserLink id={a.user_id} name={a.author?.display_name} /> · {fmtTime(a.created_at)}</div>

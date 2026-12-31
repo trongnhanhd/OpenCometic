@@ -1826,6 +1826,16 @@ a.chip.danger:hover { border-color: var(--danger); }
 .report-lines { list-style: none; padding: 0.6rem 0.85rem; margin: 0.7rem 0; background: var(--bg); border-radius: var(--radius); display: grid; gap: 0.3rem; }
 .admin-actions { padding-top: 0.7rem; border-top: 1px solid var(--line); margin-top: 0.7rem; }
 
+.admin-shell .forum-list [id], .admin-shell .forum-list > li { scroll-margin-top: 90px; }
+.member-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+.member-top .admin-item-title { margin: 0; }
+.member-tasks { list-style: none; margin: 0.7rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.member-tasks > li { display: grid; grid-template-columns: 4.75rem 1fr auto; align-items: center; gap: 0.3rem 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.member-tasks .chip { justify-self: start; }
+.member-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.member-acts > details[open] { flex: 1 1 100%; }
+@media (max-width: 640px) { .member-tasks > li { grid-template-columns: auto 1fr; } .member-tasks > li > .btn { grid-column: 1 / -1; } }
+
 /* Premium */
 .status-card { display: flex; gap: 0.8rem; align-items: center; padding: 0.95rem 1.2rem; border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line); margin: 0 0 1.5rem; }
 .status-card > .icon { font-size: 24px; color: var(--muted); }

@@ -12,9 +12,9 @@ export const metadata = { title: 'Thông báo', robots: { index: false } }
 
 type N = { id: number; kind: string; title: string; body: string | null; link: string | null; read_at: string | null; created_at: string }
 
-const KIND_ICON: Record<string, IconName> = { moderation: 'gavel', comment: 'chat_bubble_outline', reply: 'forum', review: 'thumb_up', report: 'warning', follow: 'person', sharing: 'inventory_2', order: 'local_shipping', group_buy: 'groups', watch: 'notifications', payment: 'payments', reminder: 'history' }
+const KIND_ICON: Record<string, IconName> = { moderation: 'gavel', comment: 'chat_bubble_outline', reply: 'forum', review: 'thumb_up', report: 'warning', follow: 'person', sharing: 'inventory_2', order: 'local_shipping', group_buy: 'groups', watch: 'notifications', payment: 'payments', reminder: 'history', staff: 'mail' }
 
-const KIND: Record<string, string> = { moderation: 'Kiểm duyệt', comment: 'Bình luận', reply: 'Trả lời', review: 'Đánh giá', report: 'Báo cáo', follow: 'Theo dõi', sharing: 'Chia lẻ', order: 'Đơn hàng', group_buy: 'Mua chung', watch: 'Theo dõi', payment: 'Thanh toán', reminder: 'Báo hẹn' }
+const KIND: Record<string, string> = { moderation: 'Kiểm duyệt', comment: 'Bình luận', reply: 'Trả lời', review: 'Đánh giá', report: 'Báo cáo', follow: 'Theo dõi', sharing: 'Chia lẻ', order: 'Đơn hàng', group_buy: 'Mua chung', watch: 'Theo dõi', payment: 'Thanh toán', reminder: 'Báo hẹn', staff: 'Ban quản trị' }
 
 // CSDL gửi tin về đơn hàng và khiếu nại chung loại với tin chia lẻ; đường dẫn mới cho biết là đơn
 const kindOf = (n: N) => (n.kind === 'sharing' && /don-hang|\/my\/orders|\/kits\//.test(n.link ?? '') ? 'order' : n.kind)

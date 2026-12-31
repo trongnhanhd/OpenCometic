@@ -125,7 +125,7 @@ export default async function AdminReportsPage({ searchParams }: { searchParams:
               {t?.excerpt && <p className="small prewrap m-0">{t.excerpt}</p>}
               <ul className="small report-lines">
                 {rs.map((r) => (
-                  <li key={r.id}>
+                  <li key={r.id} id={`bc-${r.id}`}>
                     <strong>{REPORT_REASON[r.reason] ?? r.reason}</strong> · {r.reporter?.display_name ?? 'Thành viên'} · {fmtTime(r.created_at)}
                     {r.note && <> – <span className="prewrap">{r.note}</span></>}
                     {r.status !== 'open' && <> · <em>{REPORT_STATUS[r.status]}</em>{r.resolution && <>: {r.resolution}</>}</>}
