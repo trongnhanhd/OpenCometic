@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
+import { saveOwn } from '@/lib/save-own'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 const UUID = /^[0-9a-f-]{36}$/
@@ -42,8 +43,8 @@ export async function vote(form: FormData) {
     const { error } = await supabase.from('nomination_votes').delete().eq('nomination_id', id).eq('voter_id', uid)
     await done(back, error ? 'err' : 'ok', error ? error.message : 'Đã rút phiếu.')
   }
-  const row = { nomination_id: id, support: choice === 'yes', comment: str(form, 'comment').slice(0, 500) || null }
-  const { error } = await supabase.from('nomination_votes').upsert(row, { onConflict: 'nomination_id,voter_id' })
+  const { error } = await saveOwn(supabase, 'nomination_votes', { voter_id: uid }, { nomination_id: id },
+    { support: choice === 'yes', comment: str(form, 'comment').slice(0, 500) || null })
   await done(back, error ? 'err' : 'ok', error ? error.message : 'Đã ghi phiếu của bạn.')
 }
 

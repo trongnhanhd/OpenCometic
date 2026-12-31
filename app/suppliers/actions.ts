@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
+import { saveOwn } from '@/lib/save-own'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 
@@ -55,13 +56,11 @@ export async function removeSupplierIngredient(form: FormData) {
 
 export async function saveSupplierReview(form: FormData) {
   const id = Number(str(form, 'supplier_id'))
-  const { supabase } = await signedIn(`/suppliers/${id}`)
+  const { supabase, uid } = await signedIn(`/suppliers/${id}`)
   const stars = Number(str(form, 'stars'))
   if (!(stars >= 1 && stars <= 5)) await done(`/suppliers/${id}#danh-gia`, 'err', 'Chọn từ 1 đến 5 sao.')
-  const { error } = await supabase.from('supplier_reviews').upsert(
-    { supplier_id: id, stars, body: str(form, 'body').slice(0, 1000) || null },
-    { onConflict: 'supplier_id,user_id' },
-  )
+  const { error } = await saveOwn(supabase, 'supplier_reviews', { user_id: uid }, { supplier_id: id },
+    { stars, body: str(form, 'body').slice(0, 1000) || null })
   await done(`/suppliers/${id}#danh-gia`, error ? 'err' : 'ok', error ? error.message : 'Đã lưu đánh giá.')
 }
 
@@ -91,15 +90,13 @@ export async function moderateSupplier(form: FormData) {
 export async function saveSupplierPrice(form: FormData) {
   const id = Number(str(form, 'supplier_id'))
   const back = str(form, 'back') === 'ingredient' ? `/ingredients/${str(form, 'ingredient_id')}#noi-mua` : `/suppliers/${id}#nguyen-lieu`
-  const { supabase } = await signedIn(back)
+  const { supabase, uid } = await signedIn(back)
   const price = Math.round(Number(str(form, 'price_vnd').replace(/[.\s]/g, '').replace(',', '.')))
   const pack = Number(str(form, 'pack_g').replace(',', '.'))
   if (!(price >= 1000 && price <= 100_000_000)) await done(back, 'err', 'Giá gói từ 1.000 đ đến 100 triệu đ.')
   if (!(pack > 0 && pack <= 100_000)) await done(back, 'err', 'Khối lượng gói từ 0 đến 100.000 g.')
-  const { error } = await supabase.from('supplier_prices').upsert(
-    { supplier_id: id, ingredient_id: str(form, 'ingredient_id'), price_vnd: price, pack_g: pack, note: str(form, 'note').slice(0, 200) || null },
-    { onConflict: 'supplier_id,ingredient_id,user_id' },
-  )
+  const { error } = await saveOwn(supabase, 'supplier_prices', { user_id: uid }, { supplier_id: id, ingredient_id: str(form, 'ingredient_id') },
+    { price_vnd: price, pack_g: pack, note: str(form, 'note').slice(0, 200) || null })
   revalidatePath(`/ingredients/${str(form, 'ingredient_id')}`)
   await done(back, error ? 'err' : 'ok', error ? error.message : 'Đã lưu báo giá. Cảm ơn bạn!')
 }
