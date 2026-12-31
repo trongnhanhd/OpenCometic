@@ -124,7 +124,8 @@ type Judged = { warnings: Warning[]; score: number | null; missing: string[]; em
 const WEIGHT: Record<Severity, number> = { critical: 400, serious: 100, warning: 20, info: 4 }
 const r3 = (x: number) => Math.round(x * 1000) / 1000
 
-export function createFixer(p: FixProblem) {
+/** `extra`: chất sẽ được thử thêm qua `judge` mà không nằm sẵn trong bảng (lib/formula-grow.ts) */
+export function createFixer(p: FixProblem, extra: string[] = []) {
   const start: Record<string, number> = {}
   for (const r of p.rows) if (r.id && r.pct > 0) start[r.id] = r3((start[r.id] ?? 0) + r.pct)
   const all = new Map(p.data.ingredients.map((i) => [i.id, i]))
@@ -133,7 +134,7 @@ export function createFixer(p: FixProblem) {
   // Chỉ giữ những nguyên liệu có thể dùng tới: phép kiểm chạy hàng nghìn lần nên không thể kéo theo cả thư viện
   const thick = pickThickeners({ phase: 'nước' }).map((x) => x.t.id)
   const wash = pickSurfactants({}).map((s) => s.id)
-  const need = new Set([...Object.keys(start), ...POOL, ...thick, ...wash, ...EMULSIFIERS.flatMap((e) => e.ids), ...Object.keys(p.data.hlb ?? {}), ...Object.keys(ACTIVES)])
+  const need = new Set([...Object.keys(start), ...extra, ...POOL, ...thick, ...wash, ...EMULSIFIERS.flatMap((e) => e.ids), ...Object.keys(p.data.hlb ?? {}), ...Object.keys(ACTIVES)])
   const byId = new Map([...need].flatMap((id) => { const i = all.get(id); return i && i.typical_max !== 0 ? [[id, i] as const] : i && start[id] ? [[id, i] as const] : [] }))
   const data: LabData = { ...p.data, ingredients: [...byId.values()], limits: p.data.limits.filter((l) => byId.has(l.ingredient_id)) }
   const lines = (s: State): BatchLine[] => Object.entries(s.pct).map(([id, pct]) => ({ ing: batchOf(id), pct }))
@@ -547,7 +548,7 @@ export function createFixer(p: FixProblem) {
       score: before.score != null && j.score != null ? { from: before.score, to: j.score } : null,
     }
   }
-  return { warnings: before.warnings.filter((w) => !isTech(w.key)), tech: before.warnings.filter((w) => isTech(w.key)), plan, evaluated: () => seen.size }
+  return { warnings: before.warnings.filter((w) => !isTech(w.key)), tech: before.warnings.filter((w) => isTech(w.key)), plan, evaluated: () => seen.size, score: before.score, missing: before.missing, judge }
 }
 
 const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 })
