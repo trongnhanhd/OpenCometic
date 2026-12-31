@@ -23,7 +23,7 @@ export default function LabFeel({ inp, ctx, onCtx, findings, ingredients, onAppl
   onCtx: (patch: Partial<Ctx>) => void
   findings: Finding[]
   ingredients: LabIngredient[]
-  onApply: (list: { id: string; pct: number }[]) => void
+  onApply: (list: { id: string; pct: number }[], ph?: [number, number]) => void
   /** áp dụng / xem trước gợi ý chỉ dành cho gói Pro */
   pro: boolean
 }) {
@@ -101,7 +101,7 @@ export default function LabFeel({ inp, ctx, onCtx, findings, ingredients, onAppl
                   </ul>
                 )}
                 <div className="row small">
-                  <button type="button" className="btn small" onClick={() => { onApply(s.items); setPreview(null) }}>Áp dụng</button>
+                  <button type="button" className="btn small" onClick={() => { onApply(s.items, s.ph); setPreview(null) }}>Áp dụng</button>
                   <button type="button" className="btn secondary small hold-xl" aria-pressed={preview === s.id} onClick={() => setPreview(preview === s.id ? null : s.id)}>{preview === s.id ? 'Bỏ xem trước' : 'Xem trước trên biểu đồ'}</button>
                 </div>
               </div>

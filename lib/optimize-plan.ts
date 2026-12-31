@@ -8,8 +8,8 @@
 import {
   EMOLLIENTS, PERMEATION, SENSORY, absorption, checks, fmt, hasFn, sensory, structure, sumBy,
   type Check, type Level, type OptInput, type OptItem, type Sensory, type SensoryKey,
-} from './optimize'
-import { ageOf, bandsFor, climateOf, habitsOf, skinFactor, type Bands, type Ctx } from './optimize-ctx'
+} from './optimize.ts'
+import { ageOf, bandsFor, climateOf, habitsOf, skinFactor, type Bands, type Ctx } from './optimize-ctx.ts'
 
 export type Catalog = Map<string, Omit<OptItem, 'pct'>>
 export type Suggestion = {
@@ -17,6 +17,8 @@ export type Suggestion = {
   items: { id: string; pct: number }[]
   changes: string[]
   before: Sensory; after: Sensory
+  /** Khoảng pH mục tiêu mới, nếu gợi ý này đổi pH chứ không đổi bảng thành phần */
+  ph?: [number, number]
 }
 /** Đánh giá kèm gợi ý: sugg là id của gợi ý cải tiến tương ứng */
 export type Finding = Check & { sugg?: string }
@@ -38,8 +40,29 @@ function apply(inp: OptInput, cat: Catalog, edits: Record<string, number>): OptI
     else { const c = cat.get(id); if (c) m.set(id, { ...c, pct: round2(pct) }) }
   }
   const aqua = m.get('ing_aqua')
-  if (aqua && delta !== 0) aqua.pct = round2(Math.max(0, aqua.pct - delta))
+  if (delta !== 0) {
+    if (aqua) aqua.pct = round2(Math.max(0, aqua.pct - delta))
+    else {
+      // Công thức khan (dầu dưỡng, sáp): không có nước để bù thì hạ đều các chất còn lại, để tổng vẫn 100%
+      const rest = [...m.values()].filter((i) => !(i.id in edits) && i.pct > 0)
+      const sum = rest.reduce((s, i) => s + i.pct, 0)
+      if (sum > delta) for (const i of rest) i.pct = round2((i.pct * (sum - delta)) / sum)
+    }
+  }
   return { ...inp, items: [...m.values()] }
+}
+
+/**
+ * Bảng sau có khác bảng trước không.
+ * Gợi ý nào áp vào mà bảng không đổi (chất đã có đủ tỷ lệ, hoặc chất cần thêm không có trong danh mục)
+ * thì nút "Áp dụng" bấm cũng không có gì xảy ra và gợi ý vẫn nằm đó: những gợi ý ấy bị bỏ đi ngay từ đây.
+ */
+export function changesTable(before: OptInput, after: OptInput): boolean {
+  const a = new Map(before.items.filter((i) => i.pct > 0).map((i) => [i.id, round2(i.pct)]))
+  const b = new Map(after.items.filter((i) => i.pct > 0).map((i) => [i.id, round2(i.pct)]))
+  if (a.size !== b.size) return true
+  for (const [id, pct] of a) if (b.get(id) !== pct) return true
+  return false
 }
 
 // ---------------------------------------------------------------------------
@@ -135,11 +158,13 @@ export function suggestions(inp: OptInput, ctx: Ctx, cat: Catalog): Suggestion[]
   const seen = new Set<string>()
   const pct = (id: string) => pctOf(inp, id)
   const name = (id: string) => nameOf(inp, cat, id)
-  const add = (id: string, title: string, why: string, edits: Record<string, number>, changes: string[]) => {
+  const add = (id: string, title: string, why: string, edits: Record<string, number>, changes: string[], ph?: [number, number]) => {
     if (seen.has(id)) return
-    seen.add(id)
     const next = apply(inp, cat, edits)
-    out.push({ id, title, why, items: next.items.map((i) => ({ id: i.id, pct: i.pct })), changes, before, after: sensory(next) })
+    // Không đổi được gì trong bảng và cũng không đổi pH thì đừng mời: bấm "Áp dụng" sẽ không có gì xảy ra
+    if (!ph && !changesTable(inp, next)) return
+    seen.add(id)
+    out.push({ id, title, why, items: next.items.map((i) => ({ id: i.id, pct: i.pct })), changes, before, after: sensory(next), ...(ph ? { ph } : {}) })
   }
   const band = (k: SensoryKey) => bands[k] ?? null
   const over = (k: SensoryKey) => { const b = band(k); return b != null && before[k] > b[1] }
@@ -233,7 +258,7 @@ export function suggestions(inp: OptInput, ctx: Ctx, cat: Catalog): Suggestion[]
   }
   if (tip('ha-mix')) {
     add('ha-mix', 'Hyaluronic hai kích thước', 'Phân tử lớn giữ nước trên bề mặt, phân tử nhỏ ngấm được vào lớp sừng.',
-      { ing_hydrolyzed_hyaluronic_acid: 0.1 }, ['Axit hyaluronic thuỷ phân +0,1%'])
+      { ing_hydrolyzed_hyaluronic_acid: round2(Math.max(0.1, pct('ing_hydrolyzed_hyaluronic_acid'))) }, ['Axit hyaluronic thuỷ phân +0,1%'])
   }
   if (tip('vitc-stable')) {
     add('vitc-stable', 'Giữ vitamin C lâu hỏng', 'Vitamin C dạng axit oxy hoá nhanh; ferulic và vitamin E kéo dài hoạt tính.',
@@ -241,10 +266,11 @@ export function suggestions(inp: OptInput, ctx: Ctx, cat: Catalog): Suggestion[]
   }
   const lowPh = abs.actives.find((a) => a.tips.some((t) => t.sugg === 'lower-ph'))
   if (lowPh) {
-    const target = PERMEATION[lowPh.id]?.pka
-    // Hạ pH là đổi mục tiêu pH, không đổi bảng thành phần: giữ nguyên công thức, chỉ ghi rõ việc cần làm
+    const target = round2(PERMEATION[lowPh.id]?.pka ?? 4)
+    // Hạ pH là đổi mục tiêu pH, không đổi bảng thành phần: giữ nguyên công thức, chỉ đặt lại khoảng pH
     add('lower-ph', 'Hạ pH để hoạt chất có tác dụng', `${lowPh.name} chỉ có tác dụng ở dạng axit tự do, hiện mới ${fmt((lowPh.freeAcid ?? 0) * 100)}%.`,
-      {}, [`Đặt pH mục tiêu khoảng ${fmt(target ?? 4)}–${fmt((target ?? 4) + 0.5)}`, 'Chỉnh bằng axit citric hoặc natri hydroxit loãng, đo lại sau khi làm', 'pH thấp rát hơn: thử trên vùng da nhỏ trước'])
+      {}, [`Đặt pH mục tiêu khoảng ${fmt(target)}–${fmt(target + 0.5)}`, 'Chỉnh bằng axit citric hoặc natri hydroxit loãng, đo lại sau khi làm', 'pH thấp rát hơn: thử trên vùng da nhỏ trước'],
+      [target, round2(target + 0.5)])
   }
   return out
 }

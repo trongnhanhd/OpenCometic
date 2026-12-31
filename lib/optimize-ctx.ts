@@ -9,8 +9,8 @@
  * về hàng rào da (lớp sừng ngậm nước thì thấm tốt hơn; da lớn tuổi ít lipid và ít bã nhờn hơn).
  * Không phải số đo trên da, chỉ dùng để so sánh các phương án.
  */
-import { CLIMATE_ZONE } from './labels'
-import { GOALS, TARGET, type Goal, type SensoryKey } from './optimize'
+import { CLIMATE_ZONE } from './labels.ts'
+import { GOALS, TARGET, type Goal, type SensoryKey } from './optimize.ts'
 
 export type Climate = 'hot_humid' | 'hot_dry' | 'temperate' | 'cold_dry' | 'air_conditioned'
 export type AgeBand = 'under_18' | '18_29' | '30_44' | '45_59' | '60_plus'

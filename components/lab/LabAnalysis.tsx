@@ -43,7 +43,7 @@ export default function LabAnalysis({ items, data, ph, profile, scores, doses, a
   advice: (alert: TechAlert, order: number, more: ReactNode) => ReactNode
   review: ReactNode
   onPair: (list: { id: string; pct: number }[], note: string) => void
-  onApply: (list: { id: string; pct: number }[]) => void
+  onApply: (list: { id: string; pct: number }[], ph?: [number, number]) => void
   pro: boolean
 }) {
   const [ctx, setCtx] = useState(() => startCtx(profile))
