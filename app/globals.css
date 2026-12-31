@@ -1954,9 +1954,7 @@ form.editor .chips.even button.chip { justify-content: center; text-align: cente
 .need-prices fieldset { display: grid; grid-template-columns: minmax(0, 2fr) 1fr 1fr; gap: 0.4rem 1rem; align-items: end; margin: 0; padding: 0 0 0.6rem; border: 0; border-bottom: 1px solid var(--line); min-width: 0; }
 .need-name { display: grid; align-self: center; min-width: 0; }
 .need-prices .field { margin: 0; }
-/* Cột co được, ô nhập không giữ bề rộng riêng: nếu không, ô khối lượng bị đẩy ra ngoài màn hình điện thoại */
-.need-prices :is(.field, .field input) { grid-template-columns: minmax(0, 1fr); min-width: 0; width: 100%; }
-@media (max-width: 640px) { .need-prices fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); } .need-name { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .need-prices fieldset { grid-template-columns: 1fr 1fr; } .need-name { grid-column: 1 / -1; } }
 .form-row.even { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
 .appeal-box { margin: 0.6rem 0 0; }
 .appeal-history { margin-top: 2.25rem; }
