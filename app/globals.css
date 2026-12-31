@@ -1775,7 +1775,7 @@ label.field select { font-weight: 400; background-color: var(--surface-lowest); 
 .bulk-acts { display: flex; align-items: center; gap: 0.15rem; flex: none; }
 .bulk-ic.danger { color: var(--danger); }
 .bulk-result { position: relative; padding-right: 2.4rem; } .bulk-result .bulk-x { position: absolute; top: 0.5rem; right: 0.5rem; } .bulk-result ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
-.bulk-ask { width: min(460px, calc(100vw - 2rem)); padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); color: var(--ink); }
+.bulk-ask { text-align: left; white-space: normal; width: min(460px, calc(100vw - 2rem)); padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); color: var(--ink); }
 .bulk-ask::backdrop { background: var(--phu); } .bulk-ask form { display: grid; gap: 0.7rem; } .bulk-ask :is(h3, p, ul) { margin: 0; } .bulk-ask .chips button { cursor: pointer; font-family: inherit; }
 .bulk-impact { max-height: 9rem; overflow: auto; padding-left: 1.2rem; color: var(--danger); }
 .bulk-notes { margin: 0; padding-left: 1.1rem; max-height: 12rem; overflow: auto; }
