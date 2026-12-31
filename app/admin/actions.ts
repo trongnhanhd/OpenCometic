@@ -2,21 +2,10 @@
 
 import { revalidatePath } from 'next/cache'
 import { refreshTag } from '@/lib/shared-cache'
-import { redirect } from 'next/navigation'
 import { invalidateTopIngredients } from '@/lib/api/ingredients.service'
 import { createClient } from '@/lib/supabase/server'
-import { setFlash } from '@/lib/flash'
 import { PHOTO_BUCKET } from '@/lib/photos'
 import type { BulkResult } from '@/components/admin/BulkList'
-
-const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
-
-async function done(error: { message: string } | null, ok: string, hash = ''): Promise<never> {
-  await setFlash(error ? 'err' : 'ok', error ? error.message : ok)
-  revalidatePath('/admin')
-  revalidatePath('/')
-  redirect('/admin' + hash)
-}
 
 const clean = (ids: unknown) => (Array.isArray(ids) ? ids.filter((x): x is string => typeof x === 'string').slice(0, 100) : [])
 
@@ -70,16 +59,4 @@ export async function moderateWarnings(status: string, ids: string[], note: stri
   revalidatePath('/', 'layout')
   refreshTag('ingredients') // trang nguyên liệu lưu đệm cảnh báo và công thức đang dùng
   return { done: rows.filter((r) => r.ok).length, failed: rows.filter((r) => !r.ok).map((r) => ({ title: r.warning_id, message: r.message ?? 'Không rõ lý do' })) }
-}
-
-export async function setExpert(form: FormData) {
-  const supabase = await createClient()
-  const { error } = await supabase.rpc('set_expert', { p_user: str(form, 'id'), p_title: str(form, 'expert_title').slice(0, 80) })
-  await done(error, 'Đã cập nhật danh hiệu chuyên gia.', '#thanh-vien')
-}
-
-export async function setRole(form: FormData) {
-  const supabase = await createClient()
-  const { error } = await supabase.from('profiles').update({ role: str(form, 'role') }).eq('id', str(form, 'id'))
-  await done(error, 'Đã cập nhật vai trò.', '#thanh-vien')
 }
