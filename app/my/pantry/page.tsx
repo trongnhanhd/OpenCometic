@@ -3,10 +3,12 @@ import Link from '@/components/Link'
 import Icon from '@/components/Icon'
 import { TRAY_MAX, trayString } from '@/lib/tray'
 import { redirect } from 'next/navigation'
+import { Suspense } from 'react'
 import { getViewer } from '@/lib/supabase/server'
 import { loadApproved } from '@/lib/approved-ingredients'
 import Flash from '@/components/Flash'
 import { IngredientField } from '@/components/IngredientPick'
+import PantryIdeas, { PantryIdeasWait } from '@/components/ingredients/PantryIdeas'
 import PantryBulkAdd from '@/components/PantryBulkAdd'
 import { CATEGORY, label } from '@/lib/labels'
 import { PANTRY_SELECT, daysLeft, type PantryItem } from '@/lib/ingredients'
@@ -24,7 +26,8 @@ type Match = { recipe_id: string; slug: string; title_vi: string; category: stri
 const COMMON = 10
 const BACK = '/my/pantry#them-theo-ten'
 
-export default async function PantryPage() {
+export default async function PantryPage({ searchParams }: { searchParams: Promise<{ hs?: string }> }) {
+  const { hs } = await searchParams
   const { supabase, user } = await getViewer()
   if (!user) redirect('/login?next=/my/pantry')
   const [{ data: ingData }, { data: mine }, { data: matchData }, { data: usageData }] = await Promise.all([
@@ -102,6 +105,9 @@ export default async function PantryPage() {
               {soon.length > 0 && <><strong>Hết hạn trong 30 ngày:</strong> {soon.map((r) => `${r.name} (${r.left} ngày)`).join(', ')}.</>}
             </p>
           </div>
+        )}
+        {rows.length > 0 && (
+          <Suspense fallback={<PantryIdeasWait />}><PantryIdeas profileId={hs} href={(id) => `/my/pantry?hs=${id}#goi-y-tu`} /></Suspense>
         )}
         {rows.length > 0 && (
           <section className="panel pantry-tray mb-m" aria-labelledby="pha-tu-tu">

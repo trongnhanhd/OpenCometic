@@ -14,6 +14,12 @@ import { tidy } from './lab-fill.ts'
 import { CONCERN, SKIN_TYPE, label } from './labels.ts'
 import { bestSlot, bestTimes } from './routine.ts'
 import { NO_SKIN_SCORE } from './skin.ts'
+import { FATTY_IDS, isFatty, pickEmulsifiers } from './emulsifiers.ts'
+import { HUM_BY_ID } from './humectants.ts'
+import { OIL_BY_ID } from './carrier-oils.ts'
+import { BUTTER_BY_ID, WAX_BY_ID } from './waxes.ts'
+import { pickThickeners, THICKENER_BY_ID } from './thickeners.ts'
+import { SURFACTANTS, SURFACTANT_BY_ID } from './surfactants.ts'
 import { ACTIVES, CONCERN_ACTIVES, CONFLICTS, judgeActive, type Active, type ProfileInput } from './skin-research.ts'
 import { seeded } from './top-picks.ts'
 
@@ -32,6 +38,8 @@ export type GrowInput = {
   variant: number
   /** Mầm ngẫu nhiên: cùng mầm thì cùng công thức */
   seed: string
+  /** `data` chỉ gồm những chất người dùng đang có (lib/pantry-grow.ts): ô nào thiếu chất quen thuộc thì lấy chất cùng việc trong đó */
+  stock?: boolean
 }
 
 export type GrownActive = { id: string; name: string; pct: number; why: string }
@@ -55,6 +63,8 @@ export type Grown = Kind & {
   checks: { ok: boolean; text: string }[]
   /** Còn lại sau vòng cuối: lỗi chưa sửa được và gợi ý nhẹ */
   left: string[]
+  /** Phần trong `left` nặng tới mức không nên làm: nguy hiểm, nên sửa, hoặc bảo quản chưa đủ */
+  heavy: string[]
 }
 
 // ---------------------------------------------------------------------------
@@ -85,12 +95,12 @@ const FORM_NAME: Record<string, Partial<Record<string, string>>> = {
   body_care: { 'rua-troi': 'Sữa tắm', dau: 'Dầu dưỡng thể' },
   lip_care: { sap: 'Son dưỡng dạng sáp', dau: 'Dầu dưỡng môi' },
 }
-const formName = (b: BaseForm, category: string) => FORM_NAME[category]?.[b.id] ?? (b.id === 'rua-troi' ? 'Gel rửa mặt' : b.id === 'nuoc' ? 'Nước dưỡng (toner, xịt)' : b.name)
+export const formName = (b: BaseForm, category: string) => FORM_NAME[category]?.[b.id] ?? (b.id === 'rua-troi' ? 'Gel rửa mặt' : b.id === 'nuoc' ? 'Nước dưỡng (toner, xịt)' : b.name)
 
 // ---------------------------------------------------------------------------
 // Chấm một chất theo hồ sơ da
 // ---------------------------------------------------------------------------
-type Ctx = { p: ProfileInput; data: LabData; byId: Map<string, LabIngredient>; next: () => number; variant: number }
+type Ctx = { p: ProfileInput; data: LabData; byId: Map<string, LabIngredient>; next: () => number; variant: number; stock?: boolean }
 
 /** Điểm hợp da của riêng một chất, cùng thang với thanh chỉ số */
 function soloScore(c: Ctx, id: string, pct: number, pt: ProductType) {
@@ -197,7 +207,7 @@ const WATER_BIND = ['ing_betaine', 'ing_sodium_pca', 'ing_propanediol']
 const SOOTHE = ['ing_panthenol', 'ing_allantoin', 'ing_beta_glucan']
 const CHELATOR = ['ing_sodium_phytate', 'ing_disodium_edta']
 const GUM = ['ing_xanthan', 'ing_sclerotium', 'ing_hec']
-const EMULSIFIER = ['ing_olivate_blend', 'ing_montanov68_blend', 'ing_glyceryl_stearate_citrate']
+export const EMULSIFIER = ['ing_olivate_blend', 'ing_montanov68_blend', 'ing_glyceryl_stearate_citrate']
 const FATTY = ['ing_cetearyl_alcohol', 'ing_cetyl_alcohol']
 const LIGHT = ['ing_squalane', 'ing_coco_caprylate', 'ing_isoamyl_laurate', 'ing_jojoba', 'ing_cct']
 const RICH = ['ing_sunflower', 'ing_jojoba', 'ing_camellia_oil', 'ing_almond', 'ing_argan']
@@ -237,6 +247,30 @@ function frame(form: string, k: Kind, p: ProfileInput): { slots: Slot[]; filler:
   }
 }
 
+const SOLUBILISER = ['ing_peg20_glyceryl_triisostearate', 'ing_polysorbate80']
+const LIQUID = Object.values(OIL_BY_ID).filter((o) => o.kind === 'dầu').map((o) => o.id)
+/** Chất nhũ hoá dầu trong nước dùng được một mình */
+const singleEmulsifiers = () => pickEmulsifiers({ kind: 'dầu trong nước' }).filter((e) => e.ids.length === 1 || /_blend$/.test(e.ids[0]))
+/** Các chất làm cùng việc với một ô của khung, lấy từ các bảng đã đối chiếu nên không vướng chất lạ. Bảo quản không có ở đây: máy sửa tự chọn cả hệ */
+export function sameJob(ids: string[]): string[] {
+  const id = ids[0]
+  if (ids.some((x) => SOLUBILISER.includes(x)) || ids === CHELATOR || ids === SOOTHE) return []
+  if (isFatty(id)) return FATTY_IDS
+  if (ids === EMULSIFIER) return singleEmulsifiers().map((e) => e.ids[0])
+  if (WAX_BY_ID[id]) return Object.keys(WAX_BY_ID)
+  if (BUTTER_BY_ID[id]) return Object.keys(BUTTER_BY_ID)
+  const wash = SURFACTANT_BY_ID[id]
+  if (wash) return SURFACTANTS.filter((s) => s.role === wash.role && s.charge !== 'xà phòng').map((s) => s.id)
+  if (THICKENER_BY_ID[id]?.phase === 'nước') return pickThickeners({ phase: 'nước' }).map((x) => x.t.id)
+  if (HUM_BY_ID[id]) return Object.keys(HUM_BY_ID).filter((x) => !ACTIVES[x] || !(ACTIVES[x].irritancy || ACTIVES[x].drying))
+  return OIL_BY_ID[id] || LIGHT.includes(id) ? [...LIGHT, ...LIQUID] : []
+}
+/** Liều của chất thay: theo khoảng của chính nó, không theo liều của chất bị thay */
+function doseIn(id: string, pct: number) {
+  const r = singleEmulsifiers().find((e) => e.ids[0] === id) ?? THICKENER_BY_ID[id]
+  return r ? Math.min(r.max, Math.max(r.min, pct)) : pct
+}
+
 /** Khung cộng hoạt chất, phần bù để máy tính cho đủ 100% */
 function build(c: Ctx, base: BaseForm, k: Kind, picks: Choice[]): Row[] {
   const { slots, filler } = frame(base.id, k, c.p)
@@ -245,8 +279,9 @@ function build(c: Ctx, base: BaseForm, k: Kind, picks: Choice[]): Row[] {
   for (const [ids, pct] of slots) {
     // Hoạt chất đã làm luôn việc của ô này (panthenol, betaine…) thì không thêm chất thứ hai cùng loại
     if (ids === SOOTHE && picks.some((x) => traitsOf(c.byId.get(x.a.id)!).includes('soothing'))) continue
-    const id = choose(c, ids.filter((x) => !has(x)))
-    if (id) rows.push({ id, pct: tidy(Math.min(pct, c.byId.get(id)!.typical_max ?? pct)) })
+    const usual = choose(c, ids.filter((x) => !has(x)))
+    const id = usual ?? (c.stock ? choose(c, sameJob(ids).filter((x) => !has(x))) : undefined)
+    if (id) rows.push({ id, pct: tidy(Math.min(usual ? pct : doseIn(id, pct), c.byId.get(id)!.typical_max ?? pct)) })
   }
   // Axit salicylic và các chất khó tan phải hoà trong propanediol trước
   const solvent = picks.filter((x) => x.a.phase === 'solvent').reduce((s, x) => s + x.pct, 0)
@@ -256,7 +291,9 @@ function build(c: Ctx, base: BaseForm, k: Kind, picks: Choice[]): Row[] {
     else if (allowed(c, 'ing_propanediol')) rows.push({ id: 'ing_propanediol', pct: need })
   }
   rows.push(...picks.map((x) => ({ id: x.a.id, pct: x.pct })))
-  const fill = filler.find((id) => id === 'ing_aqua' || (!has(id) && allowed(c, id))) ?? filler[0]
+  const oils = c.stock && filler[0] !== 'ing_aqua' ? sameJob(filler).filter((id) => allowed(c, id)) : []
+  // Tủ chỉ có vài loại dầu thì loại đã nằm trong khung làm luôn phần bù
+  const fill = filler.find((id) => id === 'ing_aqua' || (!has(id) && allowed(c, id))) ?? oils.find((id) => !has(id)) ?? filler.find((id) => allowed(c, id)) ?? oils[0] ?? filler[0]
   const same = rows.findIndex((r) => r.id === fill)
   if (same >= 0) rows.splice(same, 1)
   return topUp([{ id: fill, pct: 0 }, ...rows], fill)
@@ -431,8 +468,8 @@ function checksOf(c: Ctx, base: BaseForm, end: Point & { left: Warning[]; missin
     ...(end.ph != null ? [{ ok: !end.left.some((w) => /pH \d/.test(w.title)), text: end.left.some((w) => /pH \d/.test(w.title)) ? `pH ${vn(end.ph)} chưa hợp mọi chất` : `pH ${vn(end.ph)} hợp với các chất trong bảng` }] : []),
   ]
 }
-const makeCtx = (o: Pick<GrowInput, 'profile' | 'data' | 'variant' | 'seed'>): Ctx => ({
-  p: o.profile, data: o.data, byId: new Map(o.data.ingredients.map((i) => [i.id, i])), next: seeded(o.seed), variant: o.variant,
+const makeCtx = (o: Pick<GrowInput, 'profile' | 'data' | 'variant' | 'seed' | 'stock'>): Ctx => ({
+  p: o.profile, data: o.data, byId: new Map(o.data.ingredients.map((i) => [i.id, i])), next: seeded(o.seed), variant: o.variant, stock: o.stock,
 })
 
 function formFor(c: Ctx, o: Pick<GrowInput, 'within' | 'form'>) {
@@ -480,7 +517,7 @@ export function* growFormula(o: GrowInput): Generator<GrowRound, Grown> {
       problem.rows = rows
       break
     }
-    if (!scent) scentWhy = 'Loại nào thêm vào cũng sinh cảnh báo với công thức này nên để không mùi.'
+    if (!scent) scentWhy = o.stock && !smell.ids.length ? 'Chưa có mùi hương hợp trong tủ.' : 'Loại nào thêm vào cũng sinh cảnh báo với công thức này nên để không mùi.'
   }
 
   const rounds: GrowRound[] = []
@@ -504,8 +541,13 @@ export function* growFormula(o: GrowInput): Generator<GrowRound, Grown> {
     checks: checksOf(c, base, end, !!o.rules),
     // Môi và tóc không chấm theo da mặt nên lời nhắc về vấn đề da không áp dụng
     left: end.left.filter((w) => !(NO_SKIN_SCORE.includes(kind.category) && w.key.startsWith('van-de:'))).map((w) => w.title),
+    heavy: end.left.filter((w) => w.severity === 'critical' || w.severity === 'serious' || /^(me:weak_preservative|bao-quan|kt:preservative)/.test(w.key)).map((w) => w.title),
   }
 }
+
+/** Hoạt chất nên thử trước cho một vấn đề da của hồ sơ này; null: chưa có chất nào hợp */
+export const firstActive = (profile: ProfileInput, data: LabData, concern: string): string | null =>
+  rankFor(makeCtx({ profile, data, variant: 0, seed: '' }), concern)[0]?.a.id ?? null
 
 /** "da khô, thiếu nước, căng khô": để nói gợi ý này dựa vào đâu */
 export const skinText = (p: ProfileInput) => [label(SKIN_TYPE, p.skin_type), ...problems(p).map((c) => label(CONCERN, c))].join(', ').toLowerCase()
