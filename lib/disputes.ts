@@ -6,7 +6,7 @@ export const DISPUTE_PHOTOS = 4
 export const DISPUTE_DAYS = 14
 
 export const DISPUTE_KIND: Record<string, string> = {
-  'khong-nhan': 'Chưa nhận được hàng', 'thieu-sai': 'Thiếu hoặc sai nguyên liệu', 'hu-hong': 'Hàng hư hỏng, hết hạn', khac: 'Lý do khác',
+  'khong-nhan': 'Chưa nhận được hàng', 'thieu-sai': 'Thiếu hoặc sai nguyên liệu', 'hu-hong': 'Hàng hư hỏng, hết hạn', 'chua-hoan': 'Đã chuyển tiền, chưa được hoàn', khac: 'Lý do khác',
 }
 export const DISPUTE_OUTCOME: Record<string, string> = {
   'nguoi-mua': 'Người mua đúng, người bán hoàn tiền', 'nguoi-ban': 'Người bán đúng, đơn giữ nguyên', 'tu-thoa-thuan': 'Người mua đã rút khiếu nại',

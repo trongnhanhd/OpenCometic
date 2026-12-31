@@ -2,17 +2,19 @@ import Link from '@/components/Link'
 import { cancelKitOrder, receiveKitOrder } from '@/app/cua-toi/don-hang/shop-actions'
 import { ConfirmForm } from '@/components/admin/ConfirmDialog'
 import Icon from '@/components/Icon'
+import RefundBox from '@/components/refund/RefundBox'
 import PayButton from '@/components/pay/PayButton'
 import { fmtTime } from '@/lib/forum'
 import { holdExpired, orderSize, orderStatus, orderTitle, type KitOrder } from '@/lib/kit-orders'
 import { formatVnd } from '@/lib/labels'
 import { shopGroup } from '@/lib/my-orders'
 import { showCode } from '@/lib/payment'
+import type { Refund } from '@/lib/refunds'
 import OrderFrame from './OrderFrame'
 import RateKit from './RateKit'
 
 /** Việc người mua làm được với đơn, dùng cho thẻ đơn và trang chi tiết */
-export function ShopOrderActions({ order: o, back }: { order: KitOrder; back: string }) {
+export function ShopOrderActions({ order: o, back, refund }: { order: KitOrder; back: string; refund?: Refund }) {
   const group = shopGroup(o)
   const key = <><input type="hidden" name="id" value={o.id} /><input type="hidden" name="back" value={back} /></>
   const cancel = o.status === 'PENDING_PAYMENT' && (
@@ -20,6 +22,7 @@ export function ShopOrderActions({ order: o, back }: { order: KitOrder; back: st
       {key}<button className="btn secondary danger small" type="submit">Huỷ đơn</button>
     </ConfirmForm>
   )
+  if (group === 'huy') return <>{o.cancel_reason && <p className="small m-0"><strong>Lý do huỷ:</strong> {o.cancel_reason}</p>}<RefundBox refund={refund} /></>
   return (
     <>
       {group === 'cho-tra' && holdExpired(o) && <p className="notice small m-0">{o.kind === 'made' ? 'Đơn đã quá hạn trả tiền và sắp tự huỷ. Chưa chuyển khoản thì đừng chuyển nữa; đã chuyển thì mở hộp thanh toán để gửi biên lai.' : 'Đơn đã quá hạn giữ hàng nên có thể hết món. Chưa chuyển khoản thì bạn hãy huỷ và đặt lại; đã chuyển thì mở hộp thanh toán để gửi biên lai.'}</p>}
@@ -43,12 +46,12 @@ export function ShopOrderActions({ order: o, back }: { order: KitOrder; back: st
 }
 
 /** Đơn bộ kit hoặc đặt làm của OpenCosmetic, trong danh sách của người mua */
-export default function ShopOrderCard({ order: o, back }: { order: KitOrder; back: string }) {
+export default function ShopOrderCard({ order: o, back, refund }: { order: KitOrder; back: string; refund?: Refund }) {
   return (
     <OrderFrame id={`don-${o.id}`} code={showCode(o.payment_code)} sub={<>{fmtTime(o.created_at)} · <Link href={`/cua-toi/don-hang/${o.id}`}>Chi tiết đơn</Link></>}
       title={o.recipe ? <Link href={`/recipes/${o.recipe.slug}`}>{o.recipe_title}</Link> : orderTitle(o)} size={o.kind === 'made' ? `${o.group && o.group.people > 1 ? 'Đặt chung' : 'Đặt làm'} ${orderSize(o)}${o.maker_name ? `, ${o.maker_name} làm` : ''}` : orderSize(o)} total={formatVnd(o.total_vnd)}
       totalNote={o.payment_method === 'COD' && shopGroup(o) !== 'xong' ? 'trả khi nhận' : undefined} group={shopGroup(o)} status={orderStatus(o)} carrier={o.carrier} tracking={o.tracking_code}>
-      <ShopOrderActions order={o} back={`${back}#don-${o.id}`} />
+      <ShopOrderActions order={o} back={`${back}#don-${o.id}`} refund={refund} />
     </OrderFrame>
   )
 }

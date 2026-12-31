@@ -132,6 +132,8 @@ export type KitOrder = {
   hold_until: string | null
   carrier: string | null
   tracking_code: string | null
+  /** lý do quản trị viên ghi khi huỷ */
+  cancel_reason: string | null
   rating: number | null
   review: string | null
   created_at: string
@@ -141,7 +143,7 @@ export type KitOrder = {
   items: { id: number; item_kind: string; name_vi: string; needed_gram: number | null; pack_gram: number | null; packs: number; line_total_vnd: number }[]
 }
 export const KIT_ORDER_SELECT =
-  'id, kind, quantity, difficulty, maker_id, maker_name, user_id, recipe_title, batch_size_gram, recipient, phone, province, address, note, goods_total_vnd, ship_fee_vnd, total_vnd, payment_method, payment_code, status, hold_until, carrier, tracking_code, rating, review, created_at, left_out, recipe:recipes(slug), group:made_groups(id, people, total_gram, pay_by), items:kit_order_items(id, item_kind, name_vi, needed_gram, pack_gram, packs, line_total_vnd)'
+  'id, kind, quantity, difficulty, maker_id, maker_name, user_id, recipe_title, batch_size_gram, recipient, phone, province, address, note, goods_total_vnd, ship_fee_vnd, total_vnd, payment_method, payment_code, status, hold_until, carrier, tracking_code, cancel_reason, rating, review, created_at, left_out, recipe:recipes(slug), group:made_groups(id, people, total_gram, pay_by), items:kit_order_items(id, item_kind, name_vi, needed_gram, pack_gram, packs, line_total_vnd)'
 
 /** Đơn đặt từ trang Đi chợ hoặc giỏ gửi nguyên liệu rời nên CSDL đặt tên chung; nơi đặt nằm ở đầu ghi chú (xem from của OrderBuy) */
 export function orderTitle(o: Pick<KitOrder, 'recipe_title' | 'note'>) {

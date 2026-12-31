@@ -14,6 +14,7 @@ export const WORK: Kind[] = [
   { key: 'kit_orders', title: 'Đơn bộ kit', hint: 'đơn cần đóng gói và gửi', href: '/admin/don-hang', icon: 'inventory_2' },
   { key: 'made_orders', title: 'Đơn đặt làm', hint: 'đơn cần làm và gửi', href: '/admin/don-hang?loai=dat-lam', icon: 'blender' },
   { key: 'receipts', title: 'Biên lai chuyển tiền', hint: 'chờ duyệt', href: '/admin/don-hang?loai=bien-lai', icon: 'payments' },
+  { key: 'refunds', title: 'Khiếu nại hoàn tiền', hint: 'đơn đã huỷ chờ trả tiền khách', href: '/admin/don-hang?loai=hoan-tien', icon: 'payments' },
   { key: 'disputes', title: 'Khiếu nại đơn hàng', hint: 'đang mở', href: '/admin/disputes', icon: 'local_shipping' },
   { key: 'requests', title: 'Đặt thiết kế', hint: 'chờ báo giá hoặc thiết kế', href: '/admin/requests', icon: 'auto_awesome' },
   { key: 'formula_orders', title: 'Yêu cầu công thức riêng', hint: 'chưa có đề xuất', href: '/admin/chien-dich#yeu-cau', icon: 'assignment' },

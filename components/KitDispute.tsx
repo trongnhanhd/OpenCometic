@@ -8,8 +8,10 @@ import type { KitRequest } from '@/lib/kits'
 /** Khiếu nại của một đơn bộ kit: người mua gửi, người bán trả lời hoặc nhận hoàn tiền */
 export default function KitDispute({ o, role, back }: { o: KitRequest; role: 'buyer' | 'seller'; back: string }) {
   const d = o.dispute
+  // Người bán từ chối đơn chuyển khoản: khách có thể đã chuyển tiền
+  const refund = o.status === 'declined' && o.payment === 'transfer'
   const canOpen = role === 'buyer' && (!d || d.outcome === 'tu-thoa-thuan')
-    && (o.status === 'shipped' || (o.status === 'accepted' && o.payment === 'transfer') || (o.status === 'received' && !!o.received_at && daysSince(o.received_at) < DISPUTE_DAYS))
+    && (o.status === 'shipped' || (o.status === 'accepted' && o.payment === 'transfer') || (refund && daysSince(o.updated_at) < DISPUTE_DAYS) || (o.status === 'received' && !!o.received_at && daysSince(o.received_at) < DISPUTE_DAYS))
   if (!d && !canOpen) return null
   return (
     <div className="dispute-box" id={`khieu-nai-${o.id}`}>
@@ -47,14 +49,14 @@ export default function KitDispute({ o, role, back }: { o: KitRequest; role: 'bu
 
       {canOpen && (
         <details>
-          <summary className="small">{d ? 'Khiếu nại lại' : 'Có vấn đề với đơn này?'}</summary>
+          <summary className={refund ? 'btn secondary small' : 'small'}>{d ? 'Khiếu nại lại' : refund ? 'Khiếu nại hoàn tiền' : 'Có vấn đề với đơn này?'}</summary>
           <form action={openDispute} className="stack mt-s">
             <input type="hidden" name="order_id" value={o.id} /><input type="hidden" name="back" value={back} />
-            <label className="field"><span>Vấn đề</span><select name="kind" required defaultValue=""><option value="" disabled>Chọn vấn đề</option>{Object.entries(DISPUTE_KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-            <label className="field"><span>Mô tả</span><textarea name="body" rows={3} required minLength={10} maxLength={1000} placeholder="Thiếu gì, hỏng thế nào, bạn muốn xử lý ra sao" /></label>
+            <label className="field"><span>Vấn đề</span><select name="kind" required defaultValue={refund ? 'chua-hoan' : ''}><option value="" disabled>Chọn vấn đề</option>{Object.entries(DISPUTE_KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+            <label className="field"><span>Mô tả</span><textarea name="body" rows={3} required minLength={10} maxLength={1000} placeholder={refund ? 'Số tiền đã chuyển, ngày chuyển, tài khoản nhận lại tiền' : 'Thiếu gì, hỏng thế nào, bạn muốn xử lý ra sao'} /></label>
             <label className="field"><span>Ảnh, không bắt buộc</span><PhotoInput /></label>
             <button className="btn small" type="submit">Gửi khiếu nại</button>
-            <p className="small muted m-0">Nhắn người bán trước nếu có thể. Khiếu nại được trong {DISPUTE_DAYS} ngày từ khi nhận hàng. Chỉ bạn, người bán và ban quản trị xem được.</p>
+            <p className="small muted m-0">Nhắn người bán trước nếu có thể. Khiếu nại được trong {DISPUTE_DAYS} ngày từ khi {refund ? 'đơn bị từ chối' : 'nhận hàng'}. Chỉ bạn, người bán và ban quản trị xem được.</p>
           </form>
         </details>
       )}

@@ -10,6 +10,8 @@ import PlanCards, { type PlanTier } from '@/components/pro/PlanCards'
 import PlanTable from '@/components/PlanTable'
 import PromoBanner from '@/components/PromoBanner'
 import { PLAN_CAPS, PLAN_NAME, onSale, type LabelQuota, type Quote } from '@/lib/plans'
+import RefundBox from '@/components/refund/RefundBox'
+import { loadRefunds } from '@/lib/refunds'
 import { bestQuotes, cleanCode, vnDate } from '@/lib/promotions'
 import { cancelPremiumOrder } from './actions'
 
@@ -21,7 +23,7 @@ export const metadata = {
 }
 
 type Plan = { id: string; months: number; price_vnd: number; tier: string }
-type Order = { id: string; plan_id: string; months: number; price_vnd: number; payment_code: string; status: string; created_at: string; discount_vnd?: number; discount_label?: string | null }
+type Order = { id: string; plan_id: string; months: number; price_vnd: number; payment_code: string; status: string; created_at: string; discount_vnd?: number; discount_label?: string | null; cancel_reason?: string | null }
 const ORDER_STATUS: Record<string, string> = { pending: 'Chờ thanh toán', paid: 'Đã kích hoạt', cancelled: 'Đã huỷ' }
 
 const FAQ: [string, string][] = [
@@ -31,13 +33,13 @@ const FAQ: [string, string][] = [
   ['Đang dùng Pro mà lên Business thì sao?', 'Business gồm mọi quyền của Pro. Hạn Pro còn lại không mất, thời gian mới được cộng thêm vào.'],
 ]
 
-export default async function UpgradePage({ searchParams }: { searchParams: Promise<{ ma?: string; don?: string; ky?: string }> }) {
-  const { ma: raw, don, ky } = await searchParams
+export default async function UpgradePage({ searchParams }: { searchParams: Promise<{ ma?: string; don?: string; ky?: string; huy?: string }> }) {
+  const { ma: raw, don, ky, huy } = await searchParams
   const code = cleanCode(typeof raw === 'string' ? raw : '')
   const { supabase, user, isStaff, isPremium, premiumUntil } = await getViewer()
   const count = { count: 'exact', head: true } as const
   const none = Promise.resolve({ data: null, count: 0 })
-  const [{ data: plans }, { data: orders }, { data: quoteRows }, auto, { data: businessRow }, { data: labelRow }, { count: skins }, { count: kits }, { count: pifs }] = await Promise.all([
+  const [{ data: plans }, { data: orders }, { data: quoteRows }, auto, { data: businessRow }, { data: labelRow }, { count: skins }, { count: kits }, { count: pifs }, refunds] = await Promise.all([
     supabase.from('premium_plans').select('id, months, price_vnd, tier').eq('active', true).order('months'),
     user ? supabase.from('premium_orders').select('*').eq('member_id', user.id).order('created_at', { ascending: false }).limit(10) : none,
     user && code ? supabase.rpc('quote_premium', { p_code: code }) : none,
@@ -48,6 +50,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
     user ? supabase.from('skin_profiles').select('id', count).eq('user_id', user.id) : none,
     user ? supabase.from('recipe_kits').select('id', count).eq('seller_id', user.id).eq('status', 'open') : none,
     user ? supabase.from('pif_dossiers').select('id', count).eq('owner_id', user.id) : none,
+    user ? loadRefunds(supabase) : null,
   ])
   const quoteList = (quoteRows ?? []) as Quote[]
   const quotes = auto ?? new Map(quoteList.map((q) => [q.plan_id, { ...q, code: q.error ? null : code }]))
@@ -157,13 +160,15 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
       </section>
 
       {history.length > 0 && (
-        <details id={pending.length ? undefined : 'don'} className="plan-section plan-history">
+        <details id={pending.length ? undefined : 'don'} className="plan-section plan-history" open={!!huy}>
           <summary>Đơn đã xử lý ({history.length})</summary>
           <ul className="link-rows small">
             {history.map((o) => (
               <li key={o.id}>
                 <span>{nameOf(o)}<span className="muted"> · {vnDate(o.created_at)} · {showCode(o.payment_code)}</span></span>
                 <span>{formatVnd(o.price_vnd)} <span className={`chip${o.status === 'paid' ? ' mint' : ''}`}>{ORDER_STATUS[o.status] ?? o.status}</span></span>
+                {o.cancel_reason && <span className="muted">Lý do huỷ: {o.cancel_reason}</span>}
+                <RefundBox refund={refunds?.get(o.payment_code)} open={huy === o.payment_code} />
               </li>
             ))}
           </ul>

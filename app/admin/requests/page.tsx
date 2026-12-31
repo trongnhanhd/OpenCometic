@@ -161,9 +161,9 @@ export default async function AdminRequests({ searchParams }: { searchParams: Pr
               <form action={updateRequest} className="row">
                 <input type="hidden" name="id" value={q.id} />
                 <input type="hidden" name="action" value="cancel" />
-                <input name="note" placeholder="Lý do huỷ (thành viên thấy được)" className="grow-input" />
+                <input name="note" required maxLength={300} aria-label="Lý do huỷ" placeholder="Lý do huỷ (khách đọc được)" className="grow-input" />
                 <button className="btn secondary small" type="submit">Huỷ yêu cầu</button>
-                {(q.status === 'paid' || q.status === 'in_progress') && <span className="muted small">Nhớ hoàn tiền thủ công cho thành viên.</span>}
+                {(q.status === 'paid' || q.status === 'in_progress') && <span className="muted small">Khách nhận lại tiền qua khiếu nại hoàn tiền ở trang Đơn hàng.</span>}
               </form>
             )}
           </div>

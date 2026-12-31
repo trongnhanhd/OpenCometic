@@ -17,8 +17,8 @@ export function emailOutboxKey(): string | null {
 export type OutboxEmail = {
   id: number
   email: string
-  template: 'plan_paid' | 'request_quoted' | 'request_paid' | 'request_shipped' | 'request_delivered' | 'proposal_new' | 'proposal_accepted' | 'formula_delivered'
-  data: { plan?: string; until?: string | null; amount?: number | null; id?: string; code?: string; tracking?: string | null; name?: string }
+  template: 'plan_paid' | 'request_quoted' | 'request_paid' | 'request_shipped' | 'request_delivered' | 'proposal_new' | 'proposal_accepted' | 'formula_delivered' | 'order_cancelled'
+  data: { plan?: string; until?: string | null; amount?: number | null; id?: string; code?: string; tracking?: string | null; name?: string; reason?: string | null; refund?: boolean; path?: string }
 }
 
 const vnd = (n: number | null | undefined) => `${Number(n ?? 0).toLocaleString('vi-VN')} đ`
@@ -70,6 +70,16 @@ export function composeEmail({ template, data: d }: Pick<OutboxEmail, 'template'
         lines: [`Yêu cầu ${code} đã hoàn tất. Bạn xem công thức và ghi chú thiết kế ở trang yêu cầu.`],
         button: 'Mở yêu cầu',
         path,
+      }
+    case 'order_cancelled':
+      return {
+        subject: `${d.name ?? 'Đơn'} ${code} đã huỷ`,
+        title: 'Đơn của bạn đã huỷ',
+        lines: [`${d.name ?? 'Đơn'} ${code} đã được huỷ.`, ...(d.reason ? [`Lý do: ${d.reason}`] : []),
+          ...(d.amount ? [`Bạn đã chuyển ${vnd(d.amount)}. Mở đơn và bấm “Khiếu nại hoàn tiền” để nhận lại.`]
+            : d.refund ? ['Đừng chuyển tiền cho mã này nữa. Nếu đã chuyển, mở đơn và bấm “Khiếu nại hoàn tiền” để nhận lại.'] : ['Bạn không phải trả tiền cho đơn này.'])],
+        button: d.refund ? 'Mở đơn đã huỷ' : 'Xem đơn',
+        path: d.path ?? '/cua-toi/don-hang',
       }
     // Bàn làm việc: tên do người dùng tự đặt nên chỉ nằm trong thân thư, không nằm ở tiêu đề
     case 'proposal_new':

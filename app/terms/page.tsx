@@ -93,11 +93,17 @@ export default function TermsPage() {
           <li>Đơn hàng, giao hàng và đổi trả là giữa bạn với nhà bán trên sàn. Hãy tự kiểm tra tên INCI, giấy phân tích (COA) và hạn dùng trước khi mua.</li>
         </ul>
 
+        <h3 id="hoan-tien">Hoàn tiền đơn đã huỷ</h3>
+        <ul>
+          <li>Đơn trả tiền cho OpenCosmetic mà bị huỷ thì bạn được báo kèm lý do. Đã chuyển khoản thì mở đơn, bấm Khiếu nại hoàn tiền và ghi tài khoản nhận lại.</li>
+          <li>Quản trị viên đối chiếu sao kê rồi chuyển khoản lại, hoặc trả lời lý do chưa hoàn được. Số tài khoản chỉ bạn và quản trị viên xem được.</li>
+        </ul>
+
         <h3 id="khieu-nai">Khiếu nại đơn bộ kit</h3>
         <ul>
-          <li>Người mua khiếu nại được trong 14 ngày từ khi nhận hàng, khi hàng đang giao, hoặc khi đã chuyển khoản mà người bán chưa gửi. Người bán trả lời hoặc đồng ý hoàn tiền.</li>
+          <li>Người mua khiếu nại được trong 14 ngày từ khi nhận hàng, khi hàng đang giao, hoặc khi đã chuyển khoản mà người bán chưa gửi hay từ chối đơn. Người bán trả lời hoặc đồng ý hoàn tiền.</li>
           <li>Không tự thoả thuận được thì ban quản trị xem nội dung, ảnh hai bên gửi rồi quyết định. Người mua đúng thì người bán phải hoàn tiền và đơn được ghi hoàn hàng.</li>
-          <li>OpenCosmetic không giữ tiền nên không hoàn tiền thay. Người bán không hoàn tiền theo quyết định có thể bị ẩn bộ kit hoặc khoá tài khoản.</li>
+          <li>Với đơn của cửa hàng thành viên, OpenCosmetic không giữ tiền nên không hoàn tiền thay. Người bán không hoàn tiền theo quyết định có thể bị ẩn bộ kit hoặc khoá tài khoản.</li>
         </ul>
 
         <h2 id="tai-khoan">6. Tài khoản</h2>
