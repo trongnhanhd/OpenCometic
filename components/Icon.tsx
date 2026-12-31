@@ -5,7 +5,7 @@ export const ICON_NAMES = [
   'add_circle', 'auto_awesome', 'biotech', 'brightness_auto', 'chat_bubble_outline', 'compare_arrows', 'content_copy', 'dark_mode',
   'bookmarks', 'delete', 'edit', 'explore', 'face', 'favorite', 'forum', 'gavel', 'groups', 'inventory_2', 'light_mode', 'monitoring',
   'notifications', 'payments', 'person', 'remove_circle', 'science', 'search', 'share', 'spa', 'storefront', 'thumb_up', 'tune',
-  'verified', 'warning', 'history', 'handyman', 'shopping_cart', 'check_circle', 'lock',
+  'verified', 'warning', 'history', 'handyman', 'shopping_cart', 'check_circle', 'lock', 'lock_open',
   'water_drop', 'design_services', 'local_shipping', 'sentiment_satisfied', 'content_cut', 'close',
   'mail', 'workspace_premium', 'devices', 'download', 'delete_forever', 'manage_accounts', 'playlist_add',
   'bolt', 'layers', 'blender', 'join_inner', 'shield', 'add_moderator', 'bubble_chart', 'eco', 'grain', 'balance', 'opacity', 'health_and_safety',

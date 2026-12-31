@@ -64,6 +64,8 @@ Tháng 12/2026: Node.js 22 bị báo 9 gói. Node.js 24.24.0 còn gói `tar` vì
 
 - Bộ đếm chặn truy cập dồn dập (`lib/bot-guard.ts`) nhận ra từng người bằng header `x-real-ip` do máy chủ phía trước ghi.
   Đã thử 26/12/2026: máy chủ của Nhân Hòa ghi đúng IP của từng người và bỏ giá trị do người gọi tự đặt. Đổi nơi chạy thì thử lại, vì thiếu header này mọi người bị đếm chung và dễ gặp lỗi 429.
+- Công cụ tự động và bot cào dữ liệu bị chặn (403) khi khoá ở `/admin/khoa-may` đang đóng, là trạng thái mặc định. Cần cho công cụ kiểm tra trang thật thì mở khoá, xong thì đóng lại.
+  Khoá mở thì giới hạn tần suất, đăng nhập và quyền xem vẫn giữ nguyên (`lib/bot-lock.ts`).
 - Bộ đệm trang nằm trên ổ đĩa của máy chủ, nên chỉ chạy **một bản** của ứng dụng.
 - Sau mỗi lần lên bản mới, bộ đệm này trống. `lib/shared-cache.ts` gộp các lượt cùng hỏi một dữ liệu thành một lần đọc. Trước khi có phần gộp (30/12/2026, 0:10), hơn 100 lượt cùng đọc lại cả thư viện làm trang chậm 20–40 giây và báo lỗi khoảng 4 phút.
 
