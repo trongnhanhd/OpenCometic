@@ -132,6 +132,7 @@ export default async function AdminPage() {
         <>
           <section className="admin-section">
           <div className="section-head"><h2 id="thanh-vien">Thành viên và vai trò</h2><span className="count-pill">{(profiles ?? []).length}</span></div>
+          <p className="small muted">Thêm hoặc rút quản trị viên ở trang <Link href="/admin/quan-tri-vien">Quản trị viên</Link>.</p>
           <div className="table-wrap data-table"><table>
             <thead><tr><th>Tên hiển thị</th><th>Vai trò</th><th>Danh hiệu chuyên gia</th></tr></thead>
             <tbody>
@@ -139,15 +140,16 @@ export default async function AdminPage() {
                 <tr key={p.id}>
                   <td>{p.display_name}<div className="muted small">{p.id}</div></td>
                   <td>
-                    <form action={setRole} className="row">
-                      <input type="hidden" name="id" value={p.id} />
-                      <select name="role" defaultValue={p.role} aria-label="Vai trò thành viên">
-                        <option value="member">Thành viên</option>
-                        <option value="moderator">Điều hành viên</option>
-                        <option value="admin">Quản trị viên</option>
-                      </select>
-                      <button className="btn secondary small" type="submit">Lưu vai trò</button>
-                    </form>
+                    {p.role === 'admin' ? <span className="chip mint">Quản trị viên</span> : (
+                      <form action={setRole} className="row">
+                        <input type="hidden" name="id" value={p.id} />
+                        <select name="role" defaultValue={p.role} aria-label="Vai trò thành viên">
+                          <option value="member">Thành viên</option>
+                          <option value="moderator">Điều hành viên</option>
+                        </select>
+                        <button className="btn secondary small" type="submit">Lưu vai trò</button>
+                      </form>
+                    )}
                   </td>
                   <td>
                     <form action={setExpert} className="row">
