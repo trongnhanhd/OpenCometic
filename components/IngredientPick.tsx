@@ -215,13 +215,15 @@ export function IngredientName({ options, value, onType, onPick, onOpen, onFocus
 }
 
 /** IngredientPick cho form gửi lên máy chủ: gửi id trong trường `name`, tải danh sách khi người dùng bấm vào ô */
-export function IngredientField({ name, defaultId = '', defaultName = '', onChange, find, ...rest }: {
+export function IngredientField({ name, defaultId = '', defaultName = '', onChange, find, auto, ...rest }: {
   name: string
   defaultId?: string
   defaultName?: string
   onChange?: (id: string) => void
   /** nằm trong thanh tìm: chọn hoặc xoá xong thì gửi form ngay */
   find?: boolean
+  /** chọn một nguyên liệu xong thì gửi form ngay; xoá trắng thì chưa gửi */
+  auto?: boolean
   exclude?: string[]
   required?: boolean
   placeholder?: string
@@ -244,7 +246,7 @@ export function IngredientField({ name, defaultId = '', defaultName = '', onChan
         onPick={(id, n) => {
           setSel({ id, name: n })
           onChange?.(id)
-          if (!find || !sent.current) return
+          if (!(find || (auto && id)) || !sent.current) return
           sent.current.value = id
           sent.current.form?.requestSubmit()
         }}
