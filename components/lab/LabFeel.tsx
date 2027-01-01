@@ -5,7 +5,7 @@ import Icon, { type IconName } from '@/components/Icon'
 import type { LabIngredient } from '@/lib/lab'
 import { GOALS, SENSORY, sensory, structure, type Goal, type OptInput } from '@/lib/optimize'
 import { AGES, CLIMATES, HABITS, bandsFor, ctxText, type Ctx, type Habit } from '@/lib/optimize-ctx'
-import { structureLinks, suggestions, type Finding } from '@/lib/optimize-plan'
+import { applyAll, structureLinks, suggestions, type Finding } from '@/lib/optimize-plan'
 import { SensoryChart, StructureChart } from '@/components/optimize/OptimizeCharts'
 
 const vn = (x: number, d = 1) => x.toLocaleString('vi-VN', { maximumFractionDigits: d })
@@ -85,6 +85,17 @@ export default function LabFeel({ inp, ctx, onCtx, findings, ingredients, onAppl
           </ul>
           <p className="small muted mb-0">Thay đổi cụ thể, xem trước trên biểu đồ và áp dụng một chạm dành cho thành viên Pro.</p>
         </section>
+      )}
+      {sugg.length > 0 && pro && (
+        <div className="card opt-sugg-all">
+          <div>
+            <strong>Gợi ý cải tiến ({sugg.length})</strong>
+            <p className="small muted m-0">Áp hết một lần: máy áp lần lượt rồi tính lại danh sách trên công thức mới, tới khi không còn gợi ý nào.</p>
+          </div>
+          <button type="button" className="btn" onClick={() => { const p = applyAll(inp, ctx, cat); onApply(p.items, p.ph ?? undefined); setPreview(null) }}>
+            Áp dụng tất cả
+          </button>
+        </div>
       )}
       {sugg.length > 0 && pro && (
         <section className="opt-sugg-grid">

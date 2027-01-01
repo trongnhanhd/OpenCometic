@@ -358,3 +358,57 @@ export function structureLinks(inp: OptInput): { label: string; text: string }[]
   if (pct('active') > 0) out.push({ label: `Hoạt chất ${fmt(pct('active'))}%`, text: 'phần mang tác dụng chính; khả năng thấm xem ở phần riêng.' })
   return out
 }
+
+// ---------------------------------------------------------------------------
+// Áp dụng hết gợi ý trong một lần bấm
+// ---------------------------------------------------------------------------
+/** Kết quả của việc áp lần lượt mọi gợi ý: công thức cuối, pH mục tiêu mới, các bước đã làm */
+export type PlanAll = {
+  items: { id: string; pct: number }[]
+  /** Khoảng pH mục tiêu mới, null nếu không gợi ý nào đụng tới pH */
+  ph: [number, number] | null
+  steps: { id: string; title: string; changes: string[] }[]
+  before: Sensory
+  after: Sensory
+  /** Gợi ý còn lại sau khi đã áp hết mức: bình thường là 0 */
+  left: number
+}
+
+const stateOf = (inp: OptInput) => `${inp.items.filter((i) => i.pct > 0).map((i) => `${i.id}:${round2(i.pct)}`).sort().join(',')}|${inp.ph?.join('-') ?? ''}`
+const relist = (inp: OptInput, cat: Catalog, items: { id: string; pct: number }[]): OptInput => ({
+  ...inp,
+  items: items.map((i) => {
+    const cur = inp.items.find((x) => x.id === i.id) ?? cat.get(i.id)
+    return cur ? { ...cur, pct: i.pct } : { id: i.id, name: i.id, functions: [], phase_hint: null, typical_min: null, typical_max: null, pct: i.pct }
+  }),
+})
+
+/**
+ * Áp lần lượt mọi gợi ý cho tới khi không còn gợi ý nào: mỗi lần lấy gợi ý đầu danh sách, áp vào, rồi tính lại
+ * cả danh sách trên công thức mới (gợi ý sau có thể đổi vì công thức đã khác). Dừng khi hết gợi ý, khi công thức
+ * quay lại trạng thái đã gặp, hoặc khi chạm trần số bước.
+ */
+export function applyAll(inp: OptInput, ctx: Ctx, cat: Catalog, max = 12): PlanAll {
+  const seen = new Set([stateOf(inp)])
+  const steps: PlanAll['steps'] = []
+  let cur = inp
+  let phMoved = false
+  for (let i = 0; i < max; i++) {
+    const list = suggestions(cur, ctx, cat)
+    if (!list.length) break
+    const s = list[0]
+    const next: OptInput = { ...relist(cur, cat, s.items), ph: s.ph ?? cur.ph }
+    const key = stateOf(next)
+    if (seen.has(key)) break
+    seen.add(key)
+    if (s.ph) phMoved = true
+    steps.push({ id: s.id, title: s.title, changes: s.changes })
+    cur = next
+  }
+  return {
+    items: cur.items.map((i) => ({ id: i.id, pct: i.pct })),
+    ph: phMoved ? cur.ph : null,
+    steps, before: sensory(inp), after: sensory(cur),
+    left: suggestions(cur, ctx, cat).length,
+  }
+}

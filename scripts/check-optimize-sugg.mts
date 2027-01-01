@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs'
 import type { Ctx } from '../lib/optimize-ctx.ts'
 import type { OptInput, OptItem } from '../lib/optimize.ts'
-import { changesTable, suggestions, type Catalog } from '../lib/optimize-plan.ts'
+import { applyAll, changesTable, suggestions, type Catalog } from '../lib/optimize-plan.ts'
 
 let failed = 0
 const ok = (cond: boolean, msg: string, got?: unknown) => {
@@ -117,6 +117,25 @@ for (const [label, start] of Object.entries(CASES)) {
   }
 }
 ok(worst <= MAX_BAM, `nhiều nhất ${worst} lần bấm là hết gợi ý, không lần nào quay vòng`)
+
+// --- Nút "Áp dụng tất cả": một lần bấm là không còn gì để bấm nữa ---
+console.log('Áp dụng tất cả')
+let most = 0
+let bad = 0
+for (const [label, start] of Object.entries(CASES)) {
+  for (const ctx of CTXS) {
+    const where = `${label} · ${ctx.climate}/${ctx.age}`
+    const plan = applyAll(start, ctx, cat)
+    const after: OptInput = { ...start, items: plan.items.map((i) => item(i.id, i.pct)), ph: plan.ph ?? start.ph }
+    const left = suggestions(after, ctx, cat)
+    if (plan.left !== 0 || left.length !== 0) { bad++; ok(false, `${where}: áp hết rồi mà còn ${left.length} gợi ý (${left.map((x) => x.id).join(', ')})`) }
+    const total = after.items.reduce((t, i) => t + i.pct, 0)
+    if (Math.round(total) !== Math.round(start.items.reduce((t, i) => t + i.pct, 0))) { bad++; ok(false, `${where}: tổng lệch sau khi áp hết`, total) }
+    most = Math.max(most, plan.steps.length)
+  }
+}
+ok(bad === 0, `một lần bấm là hết gợi ý trên ${Object.keys(CASES).length * CTXS.length} công thức × điều kiện, tổng vẫn đủ`)
+ok(most > 0, `nhiều nhất ${most} bước trong một lần bấm "Áp dụng tất cả"`)
 
 console.log(failed ? `check-optimize-sugg: hỏng ${failed}` : 'check-optimize-sugg: đạt')
 process.exit(failed ? 1 : 0)
