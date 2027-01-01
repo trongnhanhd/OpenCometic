@@ -88,5 +88,35 @@ for (const [label, inp] of Object.entries(CASES)) {
 }
 ok(n > 40, `đã soát ${n} gợi ý trên ${Object.keys(CASES).length} công thức × ${CTXS.length} điều kiện`)
 
+// --- Bấm Áp dụng liên tiếp thì phải hết gợi ý, không quay vòng ---
+console.log('Bấm tới khi không còn nút nào')
+const MAX_BAM = 12
+const state = (inp: OptInput) => inp.items.filter((i) => i.pct > 0).map((i) => `${i.id}:${i.pct}`).sort().join(',') + `|${inp.ph?.join('-') ?? 'x'}`
+let worst = 0
+for (const [label, start] of Object.entries(CASES)) {
+  for (const ctx of CTXS) {
+    // Người dùng bấm gợi ý đầu danh sách, và người dùng bấm gợi ý cuối danh sách (chỗ nhan báo lỗi)
+    for (const pick of ['đầu', 'cuối'] as const) {
+      let inp = start
+      const seen = new Set([state(inp)])
+      const path: string[] = []
+      let step = 0
+      for (; step <= MAX_BAM; step++) {
+        const list = suggestions(inp, ctx, cat)
+        if (!list.length) break
+        if (step === MAX_BAM) { ok(false, `${label} · ${ctx.climate}/${ctx.age} · bấm gợi ý ${pick}: quá ${MAX_BAM} lần bấm vẫn còn ${list.length} gợi ý`, path); break }
+        const s = pick === 'đầu' ? list[0] : list[list.length - 1]
+        path.push(s.id)
+        inp = { ...inp, items: s.items.map((i) => item(i.id, i.pct)), ph: s.ph ?? inp.ph }
+        const k = state(inp)
+        if (seen.has(k)) { ok(false, `${label} · ${ctx.climate}/${ctx.age} · bấm gợi ý ${pick}: quay về công thức cũ, “${s.id}” bấm mãi không hết`, path); break }
+        seen.add(k)
+      }
+      worst = Math.max(worst, step)
+    }
+  }
+}
+ok(worst <= MAX_BAM, `nhiều nhất ${worst} lần bấm là hết gợi ý, không lần nào quay vòng`)
+
 console.log(failed ? `check-optimize-sugg: hỏng ${failed}` : 'check-optimize-sugg: đạt')
 process.exit(failed ? 1 : 0)
