@@ -5,7 +5,7 @@ import Icon, { type IconName } from '@/components/Icon'
 import type { LabIngredient } from '@/lib/lab'
 import { GOALS, SENSORY, sensory, structure, type Goal, type OptInput } from '@/lib/optimize'
 import { AGES, CLIMATES, HABITS, bandsFor, ctxText, type Ctx, type Habit } from '@/lib/optimize-ctx'
-import { structureLinks, suggestions, type Finding } from '@/lib/optimize-plan'
+import { applyAll, structureLinks, suggestions, type Finding } from '@/lib/optimize-plan'
 import { SensoryChart, StructureChart } from '@/components/optimize/OptimizeCharts'
 
 const vn = (x: number, d = 1) => x.toLocaleString('vi-VN', { maximumFractionDigits: d })
@@ -23,7 +23,7 @@ export default function LabFeel({ inp, ctx, onCtx, findings, ingredients, onAppl
   onCtx: (patch: Partial<Ctx>) => void
   findings: Finding[]
   ingredients: LabIngredient[]
-  onApply: (list: { id: string; pct: number }[]) => void
+  onApply: (list: { id: string; pct: number }[], ph?: [number, number]) => void
   /** áp dụng / xem trước gợi ý chỉ dành cho gói Pro */
   pro: boolean
 }) {
@@ -87,6 +87,17 @@ export default function LabFeel({ inp, ctx, onCtx, findings, ingredients, onAppl
         </section>
       )}
       {sugg.length > 0 && pro && (
+        <div className="card opt-sugg-all">
+          <div>
+            <strong>Gợi ý cải tiến ({sugg.length})</strong>
+            <p className="small muted m-0">Áp hết một lần: máy áp lần lượt rồi tính lại danh sách trên công thức mới, tới khi không còn gợi ý nào.</p>
+          </div>
+          <button type="button" className="btn" onClick={() => { const p = applyAll(inp, ctx, cat); onApply(p.items, p.ph ?? undefined); setPreview(null) }}>
+            Áp dụng tất cả
+          </button>
+        </div>
+      )}
+      {sugg.length > 0 && pro && (
         <section className="opt-sugg-grid">
           {sugg.map((s) => {
             const moved = SENSORY.filter((k) => Math.abs(s.after[k.key] - s.before[k.key]) >= 0.3)
@@ -101,7 +112,7 @@ export default function LabFeel({ inp, ctx, onCtx, findings, ingredients, onAppl
                   </ul>
                 )}
                 <div className="row small">
-                  <button type="button" className="btn small" onClick={() => { onApply(s.items); setPreview(null) }}>Áp dụng</button>
+                  <button type="button" className="btn small" onClick={() => { onApply(s.items, s.ph); setPreview(null) }}>Áp dụng</button>
                   <button type="button" className="btn secondary small hold-xl" aria-pressed={preview === s.id} onClick={() => setPreview(preview === s.id ? null : s.id)}>{preview === s.id ? 'Bỏ xem trước' : 'Xem trước trên biểu đồ'}</button>
                 </div>
               </div>

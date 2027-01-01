@@ -2836,6 +2836,8 @@ a.flow-step:hover { border-color: var(--accent); }
 .opt-sugg-grid > .opt-sugg { display: grid; grid-template-rows: subgrid; grid-row: span 5; align-items: start; margin-bottom: 0.8rem; }
 .opt-sugg > :is(.nav-icons, .row) { grid-row: 5; }
 .opt-sugg.on { border-color: var(--viz-2); box-shadow: 0 0 0 1px var(--viz-2); }
+.opt-sugg-all { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.opt-sugg-all > div { flex: 1 1 16rem; }
 .opt-changes, .opt-moves { margin: 0.3rem 0; padding-left: 1.1rem; }
 .opt-moves { color: var(--muted); }
 .perm-window { fill: color-mix(in srgb, var(--st-good) 16%, transparent); stroke: var(--st-good); stroke-dasharray: 4 3; }

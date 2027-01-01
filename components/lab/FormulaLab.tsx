@@ -290,6 +290,12 @@ export default function FormulaLab(props: {
     if (plan.phChange) setPhText(vn(plan.phChange.to))
     remember(after, { note, at, before: checkup })
   }
+  /** Áp dụng một gợi ý cải tiến ở tab Cảm quan & Khí hậu: có gợi ý chỉ đổi pH mục tiêu chứ không đổi bảng */
+  const applySuggestion = (list: { id: string; pct: number }[], suggPh?: [number, number]) => {
+    const after = loadRows(list)
+    if (suggPh) setPhText(vn((suggPh[0] + suggPh[1]) / 2, 1))
+    return after
+  }
   /** Đổi cặp nhũ hoá ở khối Pha dầu và nước: cũng đánh giá lại như mọi cách sửa khác */
   const applyPair = (list: { id: string; pct: number }[], note: string) => remember(loadRows(list), { note, at: 'tech', before: checkup })
   /** Bấm khi đã đủ và không còn ô trống thì null: nút mờ đi */
@@ -648,7 +654,7 @@ export default function FormulaLab(props: {
               tech={tech} fixing={fixing} onFix={openFix} fixPanel={techFixing && fixPanel(fixing!)}
               advice={(a, i, more) => <FixAdvice problem={problem} ready={fixReady} only={a.key} order={i} general={a.fix} more={more} onApply={(plan, note) => applyFix(plan, note, 'tech')} />}
               review={undone('tech')} onPair={applyPair}
-              onApply={loadRows} pro={props.pro}
+              onApply={applySuggestion} pro={props.pro}
             />
           </>
         )}

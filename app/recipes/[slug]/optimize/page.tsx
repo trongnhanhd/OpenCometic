@@ -205,7 +205,7 @@ export default async function OptimizePage({ params, searchParams }: { params: P
                     )}
                     <div className="nav-icons">
                       <Link className="mini-act" href={q({ s: s.id }) + '#cam-giac'} scroll={false} prefetch={false} title="Xem trên biểu đồ cảm giác" aria-label={`Xem “${s.title}” trên biểu đồ`}><Icon name="bar_chart" /></Link>
-                      <Link className="mini-act" href={`/lab?f=${encodeURIComponent(labParam(s.items))}&pt=${r.product_type}${ph}&recipe=${r.slug}`} prefetch={false} title="Thử trong phòng pha chế" aria-label={`Thử “${s.title}” trong phòng pha chế`}><Icon name="science" /></Link>
+                      <Link className="mini-act" href={`/lab?f=${encodeURIComponent(labParam(s.items))}&pt=${r.product_type}${s.ph ? `&ph=${(s.ph[0] + s.ph[1]) / 2}` : ph}&recipe=${r.slug}`} prefetch={false} title="Thử trong phòng pha chế" aria-label={`Thử “${s.title}” trong phòng pha chế`}><Icon name="science" /></Link>
                     </div>
                   </div>
                 )

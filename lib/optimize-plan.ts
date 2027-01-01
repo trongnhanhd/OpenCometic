@@ -8,8 +8,8 @@
 import {
   EMOLLIENTS, PERMEATION, SENSORY, absorption, checks, fmt, hasFn, sensory, structure, sumBy,
   type Check, type Level, type OptInput, type OptItem, type Sensory, type SensoryKey,
-} from './optimize'
-import { ageOf, bandsFor, climateOf, habitsOf, skinFactor, type Bands, type Ctx } from './optimize-ctx'
+} from './optimize.ts'
+import { ageOf, bandsFor, climateOf, habitsOf, skinFactor, type Bands, type Ctx } from './optimize-ctx.ts'
 
 export type Catalog = Map<string, Omit<OptItem, 'pct'>>
 export type Suggestion = {
@@ -17,6 +17,8 @@ export type Suggestion = {
   items: { id: string; pct: number }[]
   changes: string[]
   before: Sensory; after: Sensory
+  /** Khoảng pH mục tiêu mới, nếu gợi ý này đổi pH chứ không đổi bảng thành phần */
+  ph?: [number, number]
 }
 /** Đánh giá kèm gợi ý: sugg là id của gợi ý cải tiến tương ứng */
 export type Finding = Check & { sugg?: string }
@@ -38,8 +40,29 @@ function apply(inp: OptInput, cat: Catalog, edits: Record<string, number>): OptI
     else { const c = cat.get(id); if (c) m.set(id, { ...c, pct: round2(pct) }) }
   }
   const aqua = m.get('ing_aqua')
-  if (aqua && delta !== 0) aqua.pct = round2(Math.max(0, aqua.pct - delta))
+  if (delta !== 0) {
+    if (aqua) aqua.pct = round2(Math.max(0, aqua.pct - delta))
+    else {
+      // Công thức khan (dầu dưỡng, sáp): không có nước để bù thì hạ đều các chất còn lại, để tổng vẫn 100%
+      const rest = [...m.values()].filter((i) => !(i.id in edits) && i.pct > 0)
+      const sum = rest.reduce((s, i) => s + i.pct, 0)
+      if (sum > delta) for (const i of rest) i.pct = round2((i.pct * (sum - delta)) / sum)
+    }
+  }
   return { ...inp, items: [...m.values()] }
+}
+
+/**
+ * Bảng sau có khác bảng trước không.
+ * Gợi ý nào áp vào mà bảng không đổi (chất đã có đủ tỷ lệ, hoặc chất cần thêm không có trong danh mục)
+ * thì nút "Áp dụng" bấm cũng không có gì xảy ra và gợi ý vẫn nằm đó: những gợi ý ấy bị bỏ đi ngay từ đây.
+ */
+export function changesTable(before: OptInput, after: OptInput): boolean {
+  const a = new Map(before.items.filter((i) => i.pct > 0).map((i) => [i.id, round2(i.pct)]))
+  const b = new Map(after.items.filter((i) => i.pct > 0).map((i) => [i.id, round2(i.pct)]))
+  if (a.size !== b.size) return true
+  for (const [id, pct] of a) if (b.get(id) !== pct) return true
+  return false
 }
 
 // ---------------------------------------------------------------------------
@@ -135,11 +158,13 @@ export function suggestions(inp: OptInput, ctx: Ctx, cat: Catalog): Suggestion[]
   const seen = new Set<string>()
   const pct = (id: string) => pctOf(inp, id)
   const name = (id: string) => nameOf(inp, cat, id)
-  const add = (id: string, title: string, why: string, edits: Record<string, number>, changes: string[]) => {
+  const add = (id: string, title: string, why: string, edits: Record<string, number>, changes: string[], ph?: [number, number]) => {
     if (seen.has(id)) return
-    seen.add(id)
     const next = apply(inp, cat, edits)
-    out.push({ id, title, why, items: next.items.map((i) => ({ id: i.id, pct: i.pct })), changes, before, after: sensory(next) })
+    // Không đổi được gì trong bảng và cũng không đổi pH thì đừng mời: bấm "Áp dụng" sẽ không có gì xảy ra
+    if (!ph && !changesTable(inp, next)) return
+    seen.add(id)
+    out.push({ id, title, why, items: next.items.map((i) => ({ id: i.id, pct: i.pct })), changes, before, after: sensory(next), ...(ph ? { ph } : {}) })
   }
   const band = (k: SensoryKey) => bands[k] ?? null
   const over = (k: SensoryKey) => { const b = band(k); return b != null && before[k] > b[1] }
@@ -150,6 +175,22 @@ export function suggestions(inp: OptInput, ctx: Ctx, cat: Catalog): Suggestion[]
   }
   const oil = sumBy(inp, (i) => i.phase_hint === 'oil' && !hasFn(i, 'emulsifier', 'active'))
   const emulsion = inp.contains_water && inp.items.some((i) => hasFn(i, 'emulsifier'))
+  const total = (x: OptInput) => x.items.reduce((s, i) => s + i.pct, 0)
+  const base = total(inp)
+  /**
+   * Một lần bấm "Áp dụng" phải đưa đặc tính vào khoảng mong muốn, không thì cùng một gợi ý hiện lại và người dùng
+   * phải bấm cả chục lần. Ở đây nhân liều lên tới khi đạt, dừng lại khi chạm trần hoặc khi không còn nước để bù.
+   */
+  const dose = (step: (k: number) => Record<string, number>, reached: (s: Sensory) => boolean, max = 4) => {
+    let best = 1
+    for (let k = 1; k <= max; k++) {
+      const next = apply(inp, cat, step(k))
+      if (Math.abs(total(next) - base) > 0.5) break
+      best = k
+      if (reached(sensory(next))) break
+    }
+    return best
+  }
 
   // --- Lệch khoảng mong muốn ---
   const heavy = inp.items
@@ -157,8 +198,12 @@ export function suggestions(inp: OptInput, ctx: Ctx, cat: Catalog): Suggestion[]
     .sort((a, b) => b.pct - a.pct)[0]
   if ((over('greasy') || over('occlusion')) && heavy) {
     const light = inp.contains_water ? 'ing_coco_caprylate' : 'ing_squalane'
-    const move = round2(heavy.pct / 2)
-    add('less-greasy', 'Nhẹ và thoáng hơn', why(over('greasy') ? 'greasy' : 'occlusion', over('greasy') ? 'Độ nhờn' : 'Khoá ẩm'),
+    const key: SensoryKey = over('greasy') ? 'greasy' : 'occlusion'
+    const top = band(key)![1]
+    // Chuyển một nửa chất nặng sang este nhẹ; còn nhờn quá thì chuyển tiếp, nhiều nhất là chuyển hết
+    const part = (k: number) => ({ [heavy.id]: round2((heavy.pct * (3 - k)) / 4), [light]: round2(pct(light) + (heavy.pct * (k + 1)) / 4) })
+    const move = round2((heavy.pct * (dose(part, (s) => s[key] <= top, 3) + 1)) / 4)
+    add('less-greasy', 'Nhẹ và thoáng hơn', why(key, key === 'greasy' ? 'Độ nhờn' : 'Khoá ẩm'),
       { [heavy.id]: round2(heavy.pct - move), [light]: round2(pct(light) + move) },
       [`${heavy.name} ${fmt(heavy.pct)}% → ${fmt(heavy.pct - move)}%`, `${name(light)} +${fmt(move)}%`])
   }
@@ -175,12 +220,21 @@ export function suggestions(inp: OptInput, ctx: Ctx, cat: Catalog): Suggestion[]
       [`${slimy.name} ${fmt(slimy.pct)}% → 0,3%`, `${name('ing_sclerotium')} +0,5% (gel mượt)`])
   }
   if (under('occlusion')) {
-    if (emulsion) add('add-occlusive', 'Giữ nước lại trên da', why('occlusion', 'Khoá ẩm'),
-      { ing_shea: round2(pct('ing_shea') + 3), ing_squalane: round2(pct('ing_squalane') + 2) },
-      ['Bơ shea +3%', 'Squalane +2%', oil + 5 > 20 ? 'Tăng chất nhũ hoá vì tổng dầu vượt 20%' : 'Tổng dầu vẫn trong mức chất nhũ hoá gánh được'])
-    else if (!inp.contains_water) add('add-occlusive', 'Giữ nước lại trên da', why('occlusion', 'Khoá ẩm'), { ing_shea: round2(pct('ing_shea') + 5) }, ['Bơ shea +5%'])
-    else add('add-occlusive', 'Giữ nước lại trên da', `${why('occlusion', 'Khoá ẩm')} Nền nước không dầu nên cần chất tạo màng.`,
-      { ing_dimethicone: round2(pct('ing_dimethicone') + 2) }, ['Dimethicone +2% (màng mượt, giảm mất nước)'])
+    const lo = band('occlusion')![0]
+    const enough = (s: Sensory) => s.occlusion >= lo
+    if (emulsion) {
+      const k = dose((k) => ({ ing_shea: round2(pct('ing_shea') + 3 * k), ing_squalane: round2(pct('ing_squalane') + 2 * k) }), enough)
+      add('add-occlusive', 'Giữ nước lại trên da', why('occlusion', 'Khoá ẩm'),
+        { ing_shea: round2(pct('ing_shea') + 3 * k), ing_squalane: round2(pct('ing_squalane') + 2 * k) },
+        [`Bơ shea +${fmt(3 * k)}%`, `Squalane +${fmt(2 * k)}%`, oil + 5 * k > 20 ? 'Tăng chất nhũ hoá vì tổng dầu vượt 20%' : 'Tổng dầu vẫn trong mức chất nhũ hoá gánh được'])
+    } else if (!inp.contains_water) {
+      const k = dose((k) => ({ ing_shea: round2(pct('ing_shea') + 5 * k) }), enough, 3)
+      add('add-occlusive', 'Giữ nước lại trên da', why('occlusion', 'Khoá ẩm'), { ing_shea: round2(pct('ing_shea') + 5 * k) }, [`Bơ shea +${fmt(5 * k)}%`])
+    } else {
+      const k = dose((k) => ({ ing_dimethicone: round2(pct('ing_dimethicone') + 2 * k) }), enough, 3)
+      add('add-occlusive', 'Giữ nước lại trên da', `${why('occlusion', 'Khoá ẩm')} Nền nước không dầu nên cần chất tạo màng.`,
+        { ing_dimethicone: round2(pct('ing_dimethicone') + 2 * k) }, [`Dimethicone +${fmt(2 * k)}% (màng mượt, giảm mất nước)`])
+    }
   }
   if (under('dryfast') && inp.contains_water && !has(inp, 'ing_dimethicone')) {
     add('dry-faster', 'Khô ráo nhanh hơn', why('dryfast', 'Khô ráo'), { ing_dimethicone: 1.5 }, ['Dimethicone +1,5% (màng mượt, giảm bóng và dính)'])
@@ -204,9 +258,19 @@ export function suggestions(inp: OptInput, ctx: Ctx, cat: Catalog): Suggestion[]
     add('emulsifier', 'Nhũ tương ổn định', em.text, { [id]: need }, [`${name(id)} → ${fmt(need)}%`])
   }
   if (hit('age-occl') || hit('age-barrier')) {
+    const lipid = emulsion || !inp.contains_water
+    // Mục "Độ tuổi" chỉ hết khi khoá ẩm đạt 4/10, nên thêm squalane cho đủ ngay trong một lần bấm
+    const edits = (k: number) => ({
+      ing_panthenol: round2(Math.max(2, pct('ing_panthenol'))),
+      ...(lipid ? {
+        ing_ceramide_np: round2(Math.max(0.5, pct('ing_ceramide_np'))),
+        ing_squalane: round2(pct('ing_squalane') + 2),
+        ing_shea: round2(pct('ing_shea') + 3 * k),
+      } : {}),
+    })
+    const k = lipid ? dose(edits, (s) => s.occlusion >= 4) : 1
     add('mature-barrier', 'Vá hàng rào cho da trưởng thành', `Da ${ageOf(ctx).label} tuổi cần lipid hàng rào và thành phần phục hồi.`,
-      { ing_panthenol: round2(Math.max(2, pct('ing_panthenol'))), ...(emulsion || !inp.contains_water ? { ing_ceramide_np: 0.5, ing_squalane: round2(pct('ing_squalane') + 2) } : {}) },
-      ['Panthenol → 2%', ...(emulsion || !inp.contains_water ? ['Ceramide NP +0,5% (pha dầu, đun tan)', 'Squalane +2%'] : [])])
+      edits(k), ['Panthenol → 2%', ...(lipid ? ['Ceramide NP → 0,5% (pha dầu, đun tan)', 'Squalane +2%', `Bơ shea +${fmt(3 * k)}%`] : [])])
   }
   if (hit('age-strong')) {
     const drop = Object.fromEntries([...ACIDS, ...RETINOIDS].filter((id) => has(inp, id)).map((id) => [id, 0]))
@@ -233,7 +297,7 @@ export function suggestions(inp: OptInput, ctx: Ctx, cat: Catalog): Suggestion[]
   }
   if (tip('ha-mix')) {
     add('ha-mix', 'Hyaluronic hai kích thước', 'Phân tử lớn giữ nước trên bề mặt, phân tử nhỏ ngấm được vào lớp sừng.',
-      { ing_hydrolyzed_hyaluronic_acid: 0.1 }, ['Axit hyaluronic thuỷ phân +0,1%'])
+      { ing_hydrolyzed_hyaluronic_acid: round2(Math.max(0.1, pct('ing_hydrolyzed_hyaluronic_acid'))) }, ['Axit hyaluronic thuỷ phân +0,1%'])
   }
   if (tip('vitc-stable')) {
     add('vitc-stable', 'Giữ vitamin C lâu hỏng', 'Vitamin C dạng axit oxy hoá nhanh; ferulic và vitamin E kéo dài hoạt tính.',
@@ -241,10 +305,14 @@ export function suggestions(inp: OptInput, ctx: Ctx, cat: Catalog): Suggestion[]
   }
   const lowPh = abs.actives.find((a) => a.tips.some((t) => t.sugg === 'lower-ph'))
   if (lowPh) {
-    const target = PERMEATION[lowPh.id]?.pka
-    // Hạ pH là đổi mục tiêu pH, không đổi bảng thành phần: giữ nguyên công thức, chỉ ghi rõ việc cần làm
+    const pka = PERMEATION[lowPh.id]?.pka ?? 4
+    // Khoảng pH đặt quanh pKa: đúng ở pKa thì một nửa hoạt chất ở dạng axit tự do, đủ để mục này thôi hiện ra sau khi áp dụng.
+    // Đặt cao hơn pKa thì áp xong vẫn dưới ngưỡng, gợi ý hiện lại và bấm mãi không hết.
+    const from = round2(pka - 0.25)
+    const to = round2(pka + 0.25)
     add('lower-ph', 'Hạ pH để hoạt chất có tác dụng', `${lowPh.name} chỉ có tác dụng ở dạng axit tự do, hiện mới ${fmt((lowPh.freeAcid ?? 0) * 100)}%.`,
-      {}, [`Đặt pH mục tiêu khoảng ${fmt(target ?? 4)}–${fmt((target ?? 4) + 0.5)}`, 'Chỉnh bằng axit citric hoặc natri hydroxit loãng, đo lại sau khi làm', 'pH thấp rát hơn: thử trên vùng da nhỏ trước'])
+      {}, [`Đặt pH mục tiêu ${fmt(from)}–${fmt(to)} (quanh pKa ${fmt(round2(pka))}: một nửa ở dạng thấm được)`, 'Chỉnh bằng axit citric hoặc natri hydroxit loãng, đo lại sau khi làm', 'pH thấp rát hơn: thử trên vùng da nhỏ trước'],
+      [from, to])
   }
   return out
 }
@@ -289,4 +357,58 @@ export function structureLinks(inp: OptInput): { label: string; text: string }[]
   if (pct('thickener') > 0) out.push({ label: `Làm đặc ${fmt(pct('thickener'))}%`, text: `kéo độ đặc lên ${num(s.body)}/10, quá tay thì nhớt và kéo sợi.` })
   if (pct('active') > 0) out.push({ label: `Hoạt chất ${fmt(pct('active'))}%`, text: 'phần mang tác dụng chính; khả năng thấm xem ở phần riêng.' })
   return out
+}
+
+// ---------------------------------------------------------------------------
+// Áp dụng hết gợi ý trong một lần bấm
+// ---------------------------------------------------------------------------
+/** Kết quả của việc áp lần lượt mọi gợi ý: công thức cuối, pH mục tiêu mới, các bước đã làm */
+export type PlanAll = {
+  items: { id: string; pct: number }[]
+  /** Khoảng pH mục tiêu mới, null nếu không gợi ý nào đụng tới pH */
+  ph: [number, number] | null
+  steps: { id: string; title: string; changes: string[] }[]
+  before: Sensory
+  after: Sensory
+  /** Gợi ý còn lại sau khi đã áp hết mức: bình thường là 0 */
+  left: number
+}
+
+const stateOf = (inp: OptInput) => `${inp.items.filter((i) => i.pct > 0).map((i) => `${i.id}:${round2(i.pct)}`).sort().join(',')}|${inp.ph?.join('-') ?? ''}`
+const relist = (inp: OptInput, cat: Catalog, items: { id: string; pct: number }[]): OptInput => ({
+  ...inp,
+  items: items.map((i) => {
+    const cur = inp.items.find((x) => x.id === i.id) ?? cat.get(i.id)
+    return cur ? { ...cur, pct: i.pct } : { id: i.id, name: i.id, functions: [], phase_hint: null, typical_min: null, typical_max: null, pct: i.pct }
+  }),
+})
+
+/**
+ * Áp lần lượt mọi gợi ý cho tới khi không còn gợi ý nào: mỗi lần lấy gợi ý đầu danh sách, áp vào, rồi tính lại
+ * cả danh sách trên công thức mới (gợi ý sau có thể đổi vì công thức đã khác). Dừng khi hết gợi ý, khi công thức
+ * quay lại trạng thái đã gặp, hoặc khi chạm trần số bước.
+ */
+export function applyAll(inp: OptInput, ctx: Ctx, cat: Catalog, max = 12): PlanAll {
+  const seen = new Set([stateOf(inp)])
+  const steps: PlanAll['steps'] = []
+  let cur = inp
+  let phMoved = false
+  for (let i = 0; i < max; i++) {
+    const list = suggestions(cur, ctx, cat)
+    if (!list.length) break
+    const s = list[0]
+    const next: OptInput = { ...relist(cur, cat, s.items), ph: s.ph ?? cur.ph }
+    const key = stateOf(next)
+    if (seen.has(key)) break
+    seen.add(key)
+    if (s.ph) phMoved = true
+    steps.push({ id: s.id, title: s.title, changes: s.changes })
+    cur = next
+  }
+  return {
+    items: cur.items.map((i) => ({ id: i.id, pct: i.pct })),
+    ph: phMoved ? cur.ph : null,
+    steps, before: sensory(inp), after: sensory(cur),
+    left: suggestions(cur, ctx, cat).length,
+  }
 }
