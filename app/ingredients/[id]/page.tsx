@@ -528,7 +528,8 @@ export default async function IngredientPage({ params, searchParams }: { params:
               </ul>
             )}
             <div className="row small">
-              <Link href={`/community?ingredient=${encodeURIComponent(id)}`}>Xem tất cả</Link>
+              {/* Chưa có bài thì không dẫn tới danh sách trống: máy tìm kiếm từng mở lần lượt cả nghìn trang như vậy */}
+              {posts.length > 0 && <Link href={`/community?ingredient=${encodeURIComponent(id)}`}>Xem tất cả</Link>}
               <Link href={`/community/new?ingredient=${encodeURIComponent(id)}&c=active`}>Mở chủ đề mới</Link>
             </div>
           </div>

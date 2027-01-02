@@ -7,6 +7,7 @@ import { setFlash } from '@/lib/flash'
 import { RULES_PATH, RULES_POST_ID, rulesHref, saysAgree } from '@/lib/rules'
 import { safeNextPath } from '@/lib/safe-redirect'
 import { SITE_URL } from '@/lib/supabase/env'
+import { refreshTag } from '@/lib/shared-cache'
 import { FORUM_CATEGORIES, FORUM_CATEGORY, SUBJECT_KINDS } from '@/lib/forum'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
@@ -15,6 +16,7 @@ const opt = (f: FormData, k: string) => str(f, k) || null
 async function done(path: string, params: { ok: string } | { err: string }, hash = ''): Promise<never> {
   await setFlash('ok' in params ? 'ok' : 'err', 'ok' in params ? params.ok : params.err)
   revalidatePath('/community')
+  if ('ok' in params) refreshTag('forum') // cột bên của trang cộng đồng lưu đệm chung
   revalidatePath(path)
   redirect(path + hash)
 }

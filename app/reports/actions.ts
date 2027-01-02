@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { setFlash } from '@/lib/flash'
+import { refreshTag } from '@/lib/shared-cache'
 import { REPORT_ENTITY, REPORT_REASON, safeBack } from '@/lib/reports'
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
@@ -45,6 +46,7 @@ export async function resolveReport(form: FormData) {
     error ? 'err' : 'ok',
     error ? error.message : `${status === 'dismissed' ? 'Đã bỏ qua' : 'Đã xử lý'} ${n ?? 1} báo cáo.`,
   )
+  if (!error) refreshTag('forum') // có thể vừa ẩn bài hay trả lời ở cộng đồng
   revalidatePath('/admin/reports')
   redirect('/admin/reports')
 }

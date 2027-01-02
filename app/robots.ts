@@ -20,6 +20,8 @@ export default function robots(): MetadataRoute.Robots {
           '/*?tray=', '/*&tray=',
           // Cùng một công cụ mở với hàng nghìn bộ tham số khác nhau
           '/ingredients/compare?', '/lab?',
+          // Danh sách thảo luận lọc theo từng nguyên liệu, công thức: không lập chỉ mục, phần lớn là trang trống
+          '/community?ingredient=', '/community?recipe=',
           // Nút mua: đếm lượt bấm rồi chuyển sang Shopee, Lazada
           '/mua?'],
         crawlDelay: 2,
