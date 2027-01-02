@@ -53,7 +53,7 @@ Nhật ký máy chủ có dòng bắt đầu bằng `paypal`. Lỗi từ PayPal 
 
 ## Trạm chuyển tiếp webhook
 
-PayPal không gọi thẳng vào máy chủ Nhân Hòa được: ngày 02/01/2027 PayPal gửi bốn lần đều lỗi mà máy chủ không nhận được yêu cầu nào, chưa rõ vì tường lửa hay vì chứng chỉ.
+PayPal không gọi thẳng vào máy chủ Nhân Hòa được: ngày 02/01/2027 PayPal gửi hai tin, tin nào cũng lỗi mà máy chủ không nhận được yêu cầu nào, chưa rõ vì tường lửa hay vì chứng chỉ.
 Nên PayPal gọi vào Edge Function `paypal-webhook` ở Supabase (mã ở `supabase/functions/paypal-webhook`), hàm này gửi nguyên văn sang `/api/payments/paypal/webhook`.
 Hàm không giữ khoá nào. Trang vẫn tự xác minh chữ ký, nên ai gọi thẳng vào hàm cũng không làm được gì.
 
