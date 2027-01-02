@@ -18,7 +18,7 @@ export type OutboxEmail = {
   id: number
   email: string
   template: 'plan_paid' | 'request_quoted' | 'request_paid' | 'request_shipped' | 'request_delivered' | 'proposal_new' | 'proposal_accepted' | 'formula_delivered' | 'order_cancelled'
-  data: { plan?: string; until?: string | null; amount?: number | null; id?: string; code?: string; tracking?: string | null; name?: string; reason?: string | null; refund?: boolean; path?: string }
+  data: { plan?: string; until?: string | null; amount?: number | null; /** trả qua PayPal: số đô la đã trả */ usd?: number; id?: string; code?: string; tracking?: string | null; name?: string; reason?: string | null; refund?: boolean; path?: string }
 }
 
 const vnd = (n: number | null | undefined) => `${Number(n ?? 0).toLocaleString('vi-VN')} đ`
@@ -35,7 +35,7 @@ export function composeEmail({ template, data: d }: Pick<OutboxEmail, 'template'
       return {
         subject: `${d.plan ?? 'Gói của bạn'} đã kích hoạt`,
         title: 'Gói của bạn đã kích hoạt',
-        lines: [`OpenCosmetic đã nhận thanh toán ${vnd(d.amount)} cho ${d.plan ?? 'gói của bạn'}.`, ...(d.until ? [`Gói còn hạn đến ${date(d.until)}.`] : [])],
+        lines: [`OpenCosmetic đã nhận thanh toán ${d.usd ? `$${Number(d.usd).toFixed(2)}` : vnd(d.amount)} cho ${d.plan ?? 'gói của bạn'}.`, ...(d.until ? [`Gói còn hạn đến ${date(d.until)}.`] : [])],
         button: 'Xem gói của tôi',
         path: '/nang-cap',
       }

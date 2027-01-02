@@ -6,9 +6,9 @@ import { subscribePremium } from '@/app/nang-cap/actions'
 import Icon from '@/components/Icon'
 import Plant from '@/components/Plant'
 import { formatVnd } from '@/lib/labels'
-import { PLAN_CARDS, PLAN_NAME, cycleName, onSale, perMonth, planDeal, type PlanKey } from '@/lib/plans'
+import { PLAN_CARDS, PLAN_NAME, cycleName, formatUsd, onSale, paypalHref, perMonth, planDeal, type PlanKey } from '@/lib/plans'
 
-export type PlanOption = { id: string; months: number; /** giá niêm yết */ list: number; /** giá phải trả sau mã giảm giá, khuyến mãi */ price: number; promo: string | null; error: string | null; /** mã gửi kèm khi tạo đơn */ code: string | null }
+export type PlanOption = { id: string; months: number; /** giá niêm yết */ list: number; /** giá phải trả sau mã giảm giá, khuyến mãi */ price: number; promo: string | null; error: string | null; /** mã gửi kèm khi tạo đơn */ code: string | null; /** giá PayPal sau giảm; null: gói không bán qua PayPal */ usd: number | null }
 export type PlanTier = { key: Exclude<PlanKey, 'free'>; options: PlanOption[]; /** đang dùng gói này, còn hạn tới ngày; còn hạn thì không bán thêm */ until: string | null; /** đang ở gói cao hơn nên đã có đủ quyền của gói này */ included: boolean }
 
 /** Ba thẻ gói và nút chọn trả theo tháng hay năm. Chọn sẵn kỳ dài nhất vì rẻ hơn, số tiền phải trả luôn ghi đủ. */
@@ -88,6 +88,7 @@ export default function PlanCards({ tiers, startCycle, loggedIn, code, suggest, 
                       <button className={btn} type="submit">Nâng cấp {PLAN_NAME[t.key]}</button>
                     </form>
                   ) : <a className={btn} href={`/login?next=${encodeURIComponent(next)}`} rel="nofollow" data-login="plan" data-next={next}>Nâng cấp {PLAN_NAME[t.key]}</a>}
+                  {o.usd && <a className="small" href={loggedIn ? paypalHref(o.id, o.code) : `/login?next=${encodeURIComponent(paypalHref(o.id, o.code))}`} rel="nofollow">PayPal hoặc thẻ quốc tế: {formatUsd(o.usd)}</a>}
                 </div>
               )}
               <Points of={t.key}>{t.key === 'business' && <li><Icon name="storefront" /> <Link href="/nang-cap/cua-hang-mau">Xem cửa hàng mẫu</Link></li>}</Points>

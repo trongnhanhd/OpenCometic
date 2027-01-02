@@ -60,6 +60,7 @@ export const EXPORT_SOURCES: ExportSource[] = [
   { key: 'nomination_votes', table: 'nomination_votes', owner: 'voter_id', label: 'Phiếu bầu điều hành viên' },
   { key: 'custom_requests', table: 'custom_requests', owner: 'member_id', label: 'Yêu cầu công thức độc quyền' },
   { key: 'premium_orders', table: 'premium_orders', owner: 'member_id', label: 'Đơn gói Pro' },
+  { key: 'payment_transactions', table: 'payment_transactions', owner: 'user_id', select: 'paypal_order_id, paypal_capture_id, amount, currency, status, created_at, updated_at', label: 'Giao dịch PayPal' },
   { key: 'referral_codes', table: 'referral_codes', owner: 'member_id', label: 'Mã giới thiệu' },
   { key: 'referral_commissions', table: 'referral_commissions', owner: 'referrer_id', select: 'id, base_vnd, pct, amount_vnd, status, available_at, void_reason, created_at', label: 'Hoa hồng giới thiệu' },
   { key: 'referral_payouts', table: 'referral_payouts', owner: 'member_id', label: 'Yêu cầu rút hoa hồng' },

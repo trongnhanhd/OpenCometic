@@ -32,6 +32,7 @@ export default function Privacy() {
             Công thức bạn bàn giao được chép lại cho khách, nên khách vẫn giữ khi bạn xoá bản gốc hoặc xoá tài khoản.</li>
           <li>Nếu bạn đăng ký bản tin: thời điểm, nơi đăng ký và câu bạn đã đồng ý.</li>
           <li>Nếu bạn nâng cấp gói Pro: gói đã chọn, số tiền, mã chuyển khoản, thời điểm thanh toán và hạn gói Pro. Hạn gói Pro chỉ bạn và ban quản trị xem được.</li>
+          <li>Nếu bạn trả bằng PayPal: mã giao dịch, số tiền, tên và email tài khoản PayPal do PayPal gửi về. Số thẻ do PayPal xử lý, OpenCosmetic không nhận được.</li>
           <li>Khi bạn đã đăng nhập và mở hộp nâng cấp từ một tính năng Pro: tính năng đó và ngày bấm, giữ 180 ngày. Ban quản trị chỉ thấy có bao nhiêu người bấm vào từng tính năng, để chỉnh giới hạn của các gói.</li>
           <li>Nếu bạn giới thiệu gói Pro: mã giới thiệu, hoa hồng và khi rút tiền là tên ngân hàng, số tài khoản, tên chủ tài khoản. Chỉ bạn và quản trị viên xem được;
             thông tin ngân hàng bị xoá khi bạn xoá tài khoản, số tiền đã trả được giữ để đối chiếu sổ sách. Người giới thiệu không thấy ai đã dùng mã của họ.</li>

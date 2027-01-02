@@ -31,9 +31,16 @@ export async function savePlan(form: FormData) {
     await setFlash('err', 'Tên gói không được trống và giá tối thiểu 1.000đ.')
     redirect('/admin/premium')
   }
+  // Ô giá USD chỉ hiện khi cơ sở dữ liệu đã có cột này. Để trống thì thôi bán qua PayPal
+  const usdText = form.has('price_usd') ? str(form, 'price_usd') : null
+  const usd = usdText ? Math.round(Number(usdText) * 100) / 100 : null
+  if (usd !== null && !(usd >= 1)) {
+    await setFlash('err', 'Giá USD tối thiểu là 1. Để trống nếu không bán gói này qua PayPal.')
+    redirect('/admin/premium')
+  }
   const { error } = await supabase
     .from('premium_plans')
-    .update({ name_vi: name, price_vnd: price, active: form.get('active') === 'on' })
+    .update({ name_vi: name, price_vnd: price, active: form.get('active') === 'on', ...(usdText === null ? {} : { price_usd: usd }) })
     .eq('id', str(form, 'id'))
   revalidatePath('/admin/premium')
   revalidatePath('/nang-cap')

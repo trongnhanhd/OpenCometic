@@ -9,9 +9,10 @@ import PayButton from '@/components/pay/PayButton'
 import PlanCards, { type PlanTier } from '@/components/pro/PlanCards'
 import PlanTable from '@/components/PlanTable'
 import PromoBanner from '@/components/PromoBanner'
-import { PLAN_CAPS, PLAN_NAME, onSale, type LabelQuota, type Quote } from '@/lib/plans'
+import { PLAN_CAPS, PLAN_NAME, PLAN_SUCCESS, onSale, paypalHref, usdPrice, type LabelQuota, type Quote } from '@/lib/plans'
 import RefundBox from '@/components/refund/RefundBox'
 import { loadRefunds } from '@/lib/refunds'
+import { paypalReady } from '@/lib/paypal'
 import { bestQuotes, cleanCode, vnDate } from '@/lib/promotions'
 import { cancelPremiumOrder } from './actions'
 
@@ -22,12 +23,12 @@ export const metadata = {
   alternates: { canonical: '/nang-cap' },
 }
 
-type Plan = { id: string; months: number; price_vnd: number; tier: string }
-type Order = { id: string; plan_id: string; months: number; price_vnd: number; payment_code: string; status: string; created_at: string; discount_vnd?: number; discount_label?: string | null; cancel_reason?: string | null }
+type Plan = { id: string; months: number; price_vnd: number; tier: string; /** chưa đặt thì gói không bán qua PayPal */ price_usd?: number | null }
+type Order = { id: string; plan_id: string; months: number; price_vnd: number; payment_code: string; status: string; created_at: string; code?: string | null; discount_vnd?: number; discount_label?: string | null; cancel_reason?: string | null }
 const ORDER_STATUS: Record<string, string> = { pending: 'Chờ thanh toán', paid: 'Đã kích hoạt', cancelled: 'Đã huỷ' }
 
 const FAQ: [string, string][] = [
-  ['Gói có tự gia hạn, tự trừ tiền không?', 'Không. Bạn chuyển khoản từng lần. Hết hạn mà không gia hạn thì tài khoản về gói Miễn phí.'],
+  ['Gói có tự gia hạn, tự trừ tiền không?', 'Không. Bạn trả tiền từng lần. Hết hạn mà không gia hạn thì tài khoản về gói Miễn phí.'],
   ['Đang còn hạn thì mua thêm được không?', 'Gói đang dùng chỉ mua tiếp được sau khi hết hạn. Đang dùng Pro thì vẫn lên Business được bất cứ lúc nào.'],
   ['Hết hạn thì dữ liệu có mất không?', 'Không. Công thức, hồ sơ da và nhật ký mẻ vẫn còn. Bộ kit đang bán tạm ẩn, hồ sơ PIF chỉ xem được cho tới khi bạn gia hạn.'],
   ['Đang dùng Pro mà lên Business thì sao?', 'Business gồm mọi quyền của Pro. Hạn Pro còn lại không mất, thời gian mới được cộng thêm vào.'],
@@ -40,7 +41,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
   const count = { count: 'exact', head: true } as const
   const none = Promise.resolve({ data: null, count: 0 })
   const [{ data: plans }, { data: orders }, { data: quoteRows }, auto, { data: businessRow }, { data: labelRow }, { count: skins }, { count: kits }, { count: pifs }, refunds] = await Promise.all([
-    supabase.from('premium_plans').select('id, months, price_vnd, tier').eq('active', true).order('months'),
+    supabase.from('premium_plans').select('*').eq('active', true).order('months'),
     user ? supabase.from('premium_orders').select('*').eq('member_id', user.id).order('created_at', { ascending: false }).limit(10) : none,
     user && code ? supabase.rpc('quote_premium', { p_code: code }) : none,
     // Không gõ mã: tự chọn mã đang quảng bá có lợi nhất
@@ -60,6 +61,8 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
   const pending = orderList.filter((o) => o.status === 'pending')
   const history = orderList.filter((o) => o.status !== 'pending')
   const planOf = new Map(planList.map((p) => [p.id, p]))
+  const paypal = paypalReady()
+  const usdOf = (p: Plan | undefined) => (paypal && p?.price_usd) || null
   const nameOf = (o: Order) => `${o.plan_id.startsWith('business') || planOf.get(o.plan_id)?.tier === 'business' ? PLAN_NAME.business : PLAN_NAME.pro} ${o.months} tháng`
 
   const businessUntil = businessRow as string | null
@@ -72,7 +75,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
     until: key === 'business' ? (business ? vnDate(businessUntil!) : null) : pro && !business ? vnDate(premiumUntil!) : null,
     options: planList.filter((p) => (p.tier === 'business') === (key === 'business')).map((p) => {
       const q = quotes.get(p.id)
-      return { id: p.id, months: p.months, list: p.price_vnd, price: q?.price_vnd ?? p.price_vnd, promo: q?.discount_vnd ? q.label : null, error: applied ? (q?.error ?? null) : null, code: q?.code || null }
+      return { id: p.id, months: p.months, list: p.price_vnd, price: q?.price_vnd ?? p.price_vnd, promo: q?.discount_vnd ? q.label : null, error: applied ? (q?.error ?? null) : null, code: q?.code || null, usd: usdOf(p) && usdPrice(usdOf(p)!, p.price_vnd, q?.price_vnd ?? p.price_vnd) }
     }),
   })
   const tiers = [tierOf('pro'), tierOf('business')].filter((t) => t.options.length > 0 || !!t.until)
@@ -110,8 +113,8 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
                 <div className="order-main"><p className="small m-0">{owned(o) ? 'Gói của bạn đang còn hạn nên không cần trả đơn này.' : o.discount_vnd ? `${o.discount_label}, đã giảm ${formatVnd(o.discount_vnd)}.` : autoConfirm() ? 'Gói tự kích hoạt khi tiền về.' : 'Ban quản trị kích hoạt khi nhận được tiền.'}</p><div className="order-total"><strong>{formatVnd(o.price_vnd)}</strong></div></div>
                 <div className="row-actions">
                   {!owned(o) && <PayButton small code={o.payment_code} amount={o.price_vnd} openNow={o.id === don} title={nameOf(o)}
-                    success={shop ? { title: 'Chúc mừng, gói Business đã kích hoạt!', text: 'Bạn chạy được khuyến mãi và tiếp thị liên kết cho cửa hàng.', href: '/my/cua-hang', action: 'Mở trang cửa hàng ngay' }
-                      : { title: 'Chúc mừng, gói Pro đã kích hoạt!', text: 'Mọi công cụ Pro đã mở cho tài khoản của bạn.', href: '/lab', action: 'Mở tính năng Pro ngay' }} />}
+                    success={PLAN_SUCCESS[shop ? 'business' : 'pro']} />}
+                  {!owned(o) && usdOf(planOf.get(o.plan_id)) && <a className="btn secondary small" href={paypalHref(o.plan_id, o.code)}>Trả bằng PayPal</a>}
                   <ConfirmForm action={cancelPremiumOrder} ask={{ title: `Huỷ đơn ${showCode(o.payment_code)}?`, text: 'Nếu bạn đã chuyển khoản, đừng huỷ. Hãy gửi ảnh biên lai trong hộp thanh toán.', yes: 'Huỷ đơn', danger: true }}>
                     <input type="hidden" name="id" value={o.id} />
                     <button className="btn secondary danger small" type="submit">Huỷ đơn</button>
@@ -132,6 +135,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
           : <p className="notice">Các gói trả phí đang tạm ngừng bán.</p>}
         {selling && <p className="small muted plan-note">
           Chuyển khoản bằng mã VietQR, {autoConfirm() ? 'gói tự kích hoạt khi tiền về' : 'ban quản trị kích hoạt khi nhận được tiền'}.
+          {planList.some(usdOf) && ' Ở nước ngoài thì trả bằng PayPal hoặc thẻ quốc tế.'}
           {' '}Công thức Pro để tự làm cho bản thân, <Link href="/terms#cong-thuc-premium-va-doc-quyen">không chia sẻ lại</Link>.
         </p>}
         {selling && <details className="plan-code" open={!!raw}>

@@ -152,7 +152,7 @@ export const section = (key: SectionKey): Section => SECTIONS.find((s) => s.key 
 
 /** Trang đứng riêng: trang nhập liệu, trang chuyển hướng, trang mở từ một nút cụ thể */
 export const ALONE = [
-  '/my', '/my/favorites', '/login', '/dat-cong-thuc-mien-phi', '/workspace', '/nang-cap', '/nang-cap/cua-hang-mau', '/en', '/offline', '/top', '/exclusive', '/huy-thu',
+  '/my', '/my/favorites', '/login', '/dat-cong-thuc-mien-phi', '/workspace', '/nang-cap', '/nang-cap/cua-hang-mau', '/nang-cap/paypal', '/en', '/offline', '/top', '/exclusive', '/huy-thu',
   '/community/new', '/ingredients/propose', '/kits/new', '/suppliers/lien-ket', '/skin-match/ban-do', '/lab/phieu', '/lab/dat-lam', '/cua-toi/don-hang/phieu', '/my/nhan-dat-lam/phieu',
 ]
 
