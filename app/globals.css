@@ -4541,6 +4541,9 @@ body:has(.jbar) .tray-fab { bottom: 5.25rem; }
 .pay-rescue form, .order-more form { display: grid; gap: 0.7rem; margin-top: 0.7rem; }
 .pay-rescue form > .btn, .order-more form > .btn { justify-self: start; }
 .pay-rescue .notice { margin-top: 0.7rem; }
+.paypal-card { display: grid; gap: 1rem; max-width: 34rem; }
+.paypal-card .pay-watch { flex-wrap: nowrap; }
+.paypal-alt { margin-top: 1rem; }
 .pay-success { display: grid; justify-items: center; gap: 0.6rem; padding: 0.8rem 0; text-align: center; }
 .pay-check { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--la-nhat); color: var(--on-la); }
 .pay-check .icon { font-size: var(--t-3xl); }

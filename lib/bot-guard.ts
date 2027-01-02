@@ -23,8 +23,8 @@ const DOWNLOADS = /^\/api\/recipes\//
 /** Bot nào cũng phải đọc được robots.txt để biết mình bị cấm */
 const ALWAYS = /^\/(robots\.txt|manifest\.webmanifest)$/
 
-/** Webhook của cổng thanh toán: máy chủ SePay gọi bằng thư viện HTTP, có khoá API riêng */
-const WEBHOOKS = /^\/api\/sepay\/webhook$/
+/** Webhook của cổng thanh toán: máy chủ SePay, PayPal gọi bằng thư viện HTTP, mỗi bên có chữ ký riêng */
+const WEBHOOKS = /^\/api\/(sepay|payments\/paypal)\/webhook$/
 
 /** Số yêu cầu tối đa mỗi phút cho một IP */
 // Trang để rộng vì nhiều người có thể dùng chung một IP (mạng di động, văn phòng)

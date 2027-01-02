@@ -6,6 +6,7 @@ import Flash from '@/components/Flash'
 import { formatVnd, isFuture } from '@/lib/labels'
 import { autoConfirm, paymentConfigured } from '@/lib/payment'
 import { emailOutboxKey } from '@/lib/email'
+import { paypalReady } from '@/lib/paypal'
 import { PLAN_NAME, type PlanKey } from '@/lib/plans'
 import { PRO_ASK, proAsk } from '@/lib/pro-upgrade'
 import { enableOrderEmails, savePlan } from './actions'
@@ -13,13 +14,15 @@ import { enableOrderEmails, savePlan } from './actions'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Giá gói và sao kê' }
 
-type Plan = { id: string; name_vi: string; months: number; price_vnd: number; active: boolean }
+type Plan = { id: string; name_vi: string; months: number; price_vnd: number; active: boolean; /** không có khi cơ sở dữ liệu chưa cập nhật */ price_usd?: number | null }
 type Member = { id: string; display_name: string; premium_until: string }
 type BankTx = {
   id: number; gateway: string | null; transaction_at: string | null; amount_vnd: number; content: string | null
   payment_code: string | null; result: string; note: string | null; premium_order_id: string | null; custom_request_id: string | null; kit_order_id: string | null
 }
 type LimitStat = { kind: 'limit' | 'ask'; key: string; plan: PlanKey; cap: number | null; people: number; times: number }
+type PayPalTx = { id: string; paypal_order_id: string; paypal_capture_id: string | null; amount: number; status: string; note: string | null; created_at: string; order: { payment_code: string } | null }
+const PAYPAL_STATUS: Record<string, string> = { CREATED: 'Chờ khách trả', COMPLETED: 'Đã nhận tiền', FAILED: 'Bị từ chối', REFUNDED: 'Đã hoàn tiền' }
 const STAT_DAYS = 30
 const LIMITS: { key: string; label: string; unit: string }[] = [
   { key: 'labels', label: 'Phân tích nhãn', unit: 'lượt mỗi ngày' },
@@ -36,19 +39,21 @@ export default async function AdminPremium() {
   if (!user) redirect('/login?next=/admin/premium')
   if (!isAdmin) return <p className="error">Trang này chỉ dành cho quản trị viên.</p>
 
-  const [{ data: plans }, { data: members }, { data: txs }, { data: statRows, error: statError }] = await Promise.all([
-    supabase.from('premium_plans').select('id, name_vi, months, price_vnd, active').order('position'),
+  const [{ data: plans }, { data: members }, { data: txs }, { data: statRows, error: statError }, { data: paypalRows }] = await Promise.all([
+    supabase.from('premium_plans').select('*').order('position'),
     supabase.rpc('premium_members'),
     supabase.from('bank_transactions')
       .select('id, gateway, transaction_at, amount_vnd, content, payment_code, result, note, premium_order_id, custom_request_id, kit_order_id')
       .order('created_at', { ascending: false }).limit(30),
     supabase.rpc('plan_limit_stats', { p_days: STAT_DAYS }),
+    supabase.from('payment_transactions').select('id, paypal_order_id, paypal_capture_id, amount, status, note, created_at, order:premium_orders(payment_code)').order('created_at', { ascending: false }).limit(30),
   ])
   const stats = (statRows ?? []) as LimitStat[]
   const asks = stats.filter((x) => x.kind === 'ask').sort((a, b) => b.people - a.people || b.times - a.times)
   const emailKey = emailOutboxKey()
   const { data: emailReady } = emailKey ? await supabase.rpc('email_outbox_ready', { p_key: emailKey }) : { data: false }
   const txList = (txs ?? []) as BankTx[]
+  const paypalList = (paypalRows ?? []) as unknown as PayPalTx[]
   const planList = (plans ?? []) as Plan[]
   const memberList = (members ?? []) as Member[]
 
@@ -95,6 +100,25 @@ export default async function AdminPremium() {
                 <td>{t.content}</td>
                 <td>{t.custom_request_id ? <a href={`/exclusive/${t.custom_request_id}`}>{t.payment_code}</a> : t.kit_order_id ? <a href={`/cua-toi/don-hang/${t.kit_order_id}`}>{t.payment_code}</a> : t.payment_code ?? <Empty />}</td>
                 <td><span className={`chip${t.result === 'applied' ? ' mint' : t.result === 'review' ? ' danger' : ''}`}>{TX_RESULT[t.result] ?? t.result}</span>{t.note && <div className="muted">{t.note}</div>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      )}
+
+      <h2 id="paypal">Giao dịch PayPal gần đây</h2>
+      {!paypalReady() && <p className="muted small">Chưa bật PayPal. Cách bật nằm ở docs/PAYPAL.md trong mã nguồn.</p>}
+      {paypalList.length === 0 ? <p className="muted">Chưa có giao dịch nào.</p> : (
+        <div className="table-wrap data-table"><table className="small">
+          <thead><tr><th>Thời gian</th><th className="num">Số tiền</th><th>Mã đơn</th><th>Mã PayPal</th><th>Kết quả</th></tr></thead>
+          <tbody>
+            {paypalList.map((t) => (
+              <tr key={t.id}>
+                <td>{new Date(t.created_at).toLocaleString('vi-VN')}</td>
+                <td className="num">${Number(t.amount).toFixed(2)}</td>
+                <td>{t.order?.payment_code ?? <Empty />}</td>
+                <td>{t.paypal_capture_id ?? t.paypal_order_id}</td>
+                <td><span className={`chip${t.note && t.status === 'COMPLETED' ? ' danger' : t.status === 'COMPLETED' ? ' mint' : ''}`}>{PAYPAL_STATUS[t.status] ?? t.status}</span>{t.note && <div className="muted">{t.note}</div>}</td>
               </tr>
             ))}
           </tbody>
@@ -151,6 +175,7 @@ export default async function AdminPremium() {
             <input type="hidden" name="id" value={p.id} />
             <label className="field"><span>Tên gói ({p.months} tháng)</span><input name="name_vi" defaultValue={p.name_vi} required /></label>
             <label className="field"><span>Giá (đồng)</span><input name="price_vnd" type="number" min={1000} step={1000} defaultValue={p.price_vnd} required /></label>
+            {p.price_usd !== undefined && <label className="field"><span>Giá PayPal (USD), để trống thì không bán qua PayPal</span><input name="price_usd" type="number" inputMode="decimal" min={1} step={0.01} defaultValue={p.price_usd ?? ''} /></label>}
             <label className="check"><input type="checkbox" name="active" defaultChecked={p.active} /> Đang bán</label>
             <button className="btn small" type="submit">Lưu gói</button>
           </form>

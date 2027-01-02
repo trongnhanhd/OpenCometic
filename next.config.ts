@@ -53,6 +53,8 @@ const nextConfig: NextConfig = {
       { source: '/:path*', headers: securityHeaders },
       // Chỉ trang nhận công thức được tải Pixel TikTok, và chỉ sau khi khách đồng ý (components/campaign/AdConsent.tsx); các trang khác vẫn chặn
       { source: '/dat-cong-thuc-mien-phi', headers: [{ key: 'Content-Security-Policy', value: csp(`${scriptSrc} https://analytics.tiktok.com`) }] },
+      // Chỉ trang trả tiền PayPal được tải nút của PayPal. Liên kết tới trang này phải là thẻ <a>, vì chuyển trang bằng Link vẫn giữ quy định của trang trước
+      { source: '/nang-cap/paypal', headers: [{ key: 'Content-Security-Policy', value: csp(`${scriptSrc} https://*.paypal.com https://*.paypalobjects.com`) }] },
       // Đường dẫn có mã phiên bản (lib/icon-sprite.ts) nên lưu lâu được
       { source: '/icons.svg', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       // Bộ đọc chữ từ ảnh chạy trong worker riêng và cần WebAssembly; chỉ mở quyền này cho tệp của nó, các trang vẫn chặn

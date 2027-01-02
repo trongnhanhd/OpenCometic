@@ -123,3 +123,16 @@ export function cheapest(rows: { code: string | null; quotes: Quote[] }[]): Map<
 
 /** Gói còn bán cho người đang xem: chưa dùng gói này và chưa ở gói cao hơn. Hết hạn thì bán lại (create_premium_order chặn cùng luật). */
 export const onSale = (t: { until: string | null; included: boolean }) => !t.until && !t.included
+
+/** Giá USD sau giảm: giảm cùng tỉ lệ với giá đồng, như paypal_begin() trong CSDL. Chỉ để hiện, số tiền thu do CSDL tính */
+export const usdPrice = (usd: number, list: number, price: number) => Math.round((Number(usd) * price * 100) / list) / 100
+export const formatUsd = (n: number) => `$${Number(n).toFixed(2)}`
+
+/** Màn hình sau khi gói kích hoạt, chung cho chuyển khoản và PayPal */
+export const PLAN_SUCCESS = {
+  pro: { title: 'Chúc mừng, gói Pro đã kích hoạt!', text: 'Mọi công cụ Pro đã mở cho tài khoản của bạn.', href: '/lab', action: 'Mở tính năng Pro ngay' },
+  business: { title: 'Chúc mừng, gói Business đã kích hoạt!', text: 'Bạn chạy được khuyến mãi và tiếp thị liên kết cho cửa hàng.', href: '/my/cua-hang', action: 'Mở trang cửa hàng ngay' },
+} as const
+
+/** Mở bằng thẻ <a>, xem app/nang-cap/paypal/page.tsx */
+export const paypalHref = (plan: string, code?: string | null) => `/nang-cap/paypal?${new URLSearchParams({ goi: plan, ...(code ? { ma: code } : {}) })}`
